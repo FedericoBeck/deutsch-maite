@@ -2702,10 +2702,12 @@
     }
 
     const MILO_CAT_SOUNDS = [
-      { kind: 'meow-1', label: 'Miau~', file: 'milo-meow-1.mp3' },
-      { kind: 'meow-2', label: 'Miau!', file: 'milo-meow-2.mp3' },
-      { kind: 'meow-3', label: 'Miau?', file: 'milo-meow-3.mp3' },
-      { kind: 'purr', label: 'Prrr...', file: 'milo-purr.mp3' }
+      { kind: 'milo-1', label: 'Miau~ Hallo Maite! Du schaffst das!', es: '¡Hola Maite! ¡Tú puedes!', file: 'milo-1.mp3' },
+      { kind: 'milo-2', label: 'Mrrp! Prrr... Super gemacht, Maite!', es: '¡Súper bien hecho, Maite!', file: 'milo-2.mp3' },
+      { kind: 'milo-3', label: 'Miau? Komm, wir lernen Deutsch! Weiter so!', es: '¡Ven, aprendamos alemán! ¡Sigue así!', file: 'milo-3.mp3' },
+      { kind: 'milo-4', label: 'Prrr... Miau! Das war echt toll, Maite!', es: '¡Eso estuvo genial, Maite!', file: 'milo-4.mp3' },
+      { kind: 'milo-5', label: 'Mrrp! Miau! Keine Angst! Wir machen das zusammen!', es: '¡Sin miedo! ¡Lo hacemos juntos!', file: 'milo-5.mp3' },
+      { kind: 'milo-6', label: 'Miau! Du bist ein Profi! Bis bald in Deutschland!', es: '¡Eres una pro! ¡Nos vemos pronto en Alemania!', file: 'milo-6.mp3' }
     ];
     let currentMiloAudio = null;
 
@@ -2730,10 +2732,15 @@
       if (!explicitKind) state.miloSoundCycle = (state.miloSoundCycle + 1) % MILO_CAT_SOUNDS.length;
 
       if (!state.sfxEnabled) {
-        return { kind: spec.kind, label: spec.label, muted: true };
+        return { kind: spec.kind, label: spec.label, es: spec.es, file: spec.file, muted: true };
       }
 
       try {
+        if (currentAudio) {
+          currentAudio.pause();
+          currentAudio.currentTime = 0;
+          currentAudio = null;
+        }
         if (currentMiloAudio) {
           currentMiloAudio.pause();
           currentMiloAudio.currentTime = 0;
@@ -2741,7 +2748,7 @@
         }
         if (typeof window !== 'undefined' && typeof window.Audio !== 'undefined') {
           const a = new window.Audio(AUDIO_BASE + spec.file);
-          a.volume = 0.85;
+          a.volume = 0.9;
           currentMiloAudio = a;
           const p = a.play();
           if (p && typeof p.catch === 'function') {
@@ -2751,7 +2758,7 @@
       } catch (e) {
         // Ignore playback errors
       }
-      return { kind: spec.kind, label: spec.label, file: spec.file, muted: false };
+      return { kind: spec.kind, label: spec.label, es: spec.es, file: spec.file, muted: false };
     }
 
     function hideBadgeUnlockBanner() {
@@ -6193,10 +6200,8 @@
     document.getElementById('btn-milo-mascot').addEventListener('click', () => {
       const snd = playMiloCatSound();
       animateMiloEl(document.querySelector('#header-milo-svg svg'));
-      const msg = MILO_GREETINGS[state.miloTipCycle % MILO_GREETINGS.length];
-      state.miloTipCycle += 1;
       const suffix = snd.muted ? ' (activá 🔔 SFX para escucharlo)' : '';
-      showToast(`🐱 Milo (${snd.label}): ${msg}${suffix}`, 'var(--primary)');
+      showToast(`🐱 Milo: «${snd.label}» (${snd.es}) 🐾${suffix}`, 'var(--primary)');
     });
 
     document.addEventListener('click', e => {
@@ -6206,7 +6211,7 @@
       const snd = playMiloCatSound();
       animateMiloEl(svgEl);
       const suffix = snd.muted ? ' (activá 🔔 SFX para escucharlo)' : '';
-      showToast(`🐱 Milo: ${snd.label} 🐾${suffix}`, 'var(--primary)');
+      showToast(`🐱 Milo: «${snd.label}» (${snd.es}) 🐾${suffix}`, 'var(--primary)');
     });
 
     document.getElementById('btn-mode-toggle').addEventListener('click', () => {
