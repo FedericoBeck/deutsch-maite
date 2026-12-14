@@ -2702,11 +2702,12 @@
     }
 
     const MILO_CAT_SOUNDS = [
-      { kind: 'meow-sweet', label: 'Miau~' },
-      { kind: 'trill-mrrp', label: 'Mrrp!' },
-      { kind: 'meow-curious', label: 'Miau?' },
-      { kind: 'purr-cozy', label: 'Prrr...' }
+      { kind: 'meow-1', label: 'Miau~', file: 'milo-meow-1.mp3' },
+      { kind: 'meow-2', label: 'Miau!', file: 'milo-meow-2.mp3' },
+      { kind: 'meow-3', label: 'Miau?', file: 'milo-meow-3.mp3' },
+      { kind: 'purr', label: 'Prrr...', file: 'milo-purr.mp3' }
     ];
+    let currentMiloAudio = null;
 
     function animateMiloEl(el) {
       if (!el || !el.classList) return;
@@ -2731,159 +2732,26 @@
       if (!state.sfxEnabled) {
         return { kind: spec.kind, label: spec.label, muted: true };
       }
+
       try {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return { kind: spec.kind, label: spec.label, muted: false };
-        if (!audioCtx) audioCtx = new Ctx();
-        if (audioCtx.state === 'suspended' && typeof audioCtx.resume === 'function') audioCtx.resume();
-        const now = audioCtx.currentTime || 0;
-
-        if (spec.kind === 'meow-sweet' || spec.kind === 'meow-curious') {
-          const isCurious = spec.kind === 'meow-curious';
-          const dur = isCurious ? 0.48 : 0.56;
-          const osc1 = audioCtx.createOscillator();
-          const osc2 = audioCtx.createOscillator();
-          const vib = audioCtx.createOscillator();
-          const vibGain = audioCtx.createGain();
-          const f1 = audioCtx.createBiquadFilter();
-          const f2 = audioCtx.createBiquadFilter();
-          const master = audioCtx.createGain();
-
-          osc1.type = 'sawtooth';
-          osc2.type = 'triangle';
-          if (isCurious) {
-            osc1.frequency.setValueAtTime(450, now);
-            osc1.frequency.exponentialRampToValueAtTime(640, now + 0.16);
-            osc1.frequency.exponentialRampToValueAtTime(770, now + dur);
-          } else {
-            osc1.frequency.setValueAtTime(470, now);
-            osc1.frequency.exponentialRampToValueAtTime(700, now + 0.16);
-            osc1.frequency.exponentialRampToValueAtTime(420, now + dur);
+        if (currentMiloAudio) {
+          currentMiloAudio.pause();
+          currentMiloAudio.currentTime = 0;
+          currentMiloAudio = null;
+        }
+        if (typeof window !== 'undefined' && typeof window.Audio !== 'undefined') {
+          const a = new window.Audio(AUDIO_BASE + spec.file);
+          a.volume = 0.85;
+          currentMiloAudio = a;
+          const p = a.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(() => {});
           }
-          osc2.frequency.setValueAtTime(isCurious ? 452 : 472, now);
-          if (isCurious) {
-            osc2.frequency.exponentialRampToValueAtTime(773, now + dur);
-          } else {
-            osc2.frequency.exponentialRampToValueAtTime(703, now + 0.16);
-            osc2.frequency.exponentialRampToValueAtTime(422, now + dur);
-          }
-
-          vib.type = 'sine';
-          vib.frequency.setValueAtTime(6.5, now);
-          vibGain.gain.setValueAtTime(11, now);
-          vib.connect(vibGain);
-          vibGain.connect(osc1.frequency);
-          vibGain.connect(osc2.frequency);
-
-          // Parallel feline "m-i-a-u" formant bandpass filters
-          f1.type = 'bandpass';
-          f1.Q.setValueAtTime(4.2, now);
-          f1.frequency.setValueAtTime(580, now);
-          f1.frequency.exponentialRampToValueAtTime(1060, now + 0.18);
-          f1.frequency.exponentialRampToValueAtTime(isCurious ? 920 : 660, now + dur);
-
-          f2.type = 'bandpass';
-          f2.Q.setValueAtTime(5.2, now);
-          f2.frequency.setValueAtTime(1200, now);
-          f2.frequency.exponentialRampToValueAtTime(2350, now + 0.18);
-          f2.frequency.exponentialRampToValueAtTime(isCurious ? 2050 : 1400, now + dur);
-
-          master.gain.setValueAtTime(0.001, now);
-          master.gain.linearRampToValueAtTime(0.24, now + 0.055);
-          master.gain.exponentialRampToValueAtTime(0.18, now + dur * 0.65);
-          master.gain.exponentialRampToValueAtTime(0.001, now + dur);
-
-          osc1.connect(f1);
-          osc2.connect(f1);
-          osc1.connect(f2);
-          osc2.connect(f2);
-          f1.connect(master);
-          f2.connect(master);
-          master.connect(audioCtx.destination);
-
-          osc1.start(now);
-          osc2.start(now);
-          vib.start(now);
-          osc1.stop(now + dur + 0.02);
-          osc2.stop(now + dur + 0.02);
-          vib.stop(now + dur + 0.02);
-        } else if (spec.kind === 'trill-mrrp') {
-          const dur = 0.28;
-          const osc = audioCtx.createOscillator();
-          const trill = audioCtx.createOscillator();
-          const trillGain = audioCtx.createGain();
-          const bp = audioCtx.createBiquadFilter();
-          const gain = audioCtx.createGain();
-
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(430, now);
-          osc.frequency.exponentialRampToValueAtTime(830, now + dur);
-
-          trill.type = 'sine';
-          trill.frequency.setValueAtTime(26, now);
-          trillGain.gain.setValueAtTime(42, now);
-          trill.connect(trillGain);
-          trillGain.connect(osc.frequency);
-
-          bp.type = 'bandpass';
-          bp.frequency.setValueAtTime(1100, now);
-          bp.Q.setValueAtTime(2.0, now);
-
-          gain.gain.setValueAtTime(0.001, now);
-          gain.gain.linearRampToValueAtTime(0.22, now + 0.03);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-
-          osc.connect(bp);
-          bp.connect(gain);
-          gain.connect(audioCtx.destination);
-
-          osc.start(now);
-          trill.start(now);
-          osc.stop(now + dur + 0.02);
-          trill.stop(now + dur + 0.02);
-        } else {
-          // Cozy 25 Hz cat purr
-          const dur = 0.68;
-          const osc = audioCtx.createOscillator();
-          const lfo = audioCtx.createOscillator();
-          const lfoGain = audioCtx.createGain();
-          const lp = audioCtx.createBiquadFilter();
-          const pulse = audioCtx.createGain();
-          const master = audioCtx.createGain();
-
-          osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(112, now);
-          osc.frequency.linearRampToValueAtTime(96, now + dur);
-
-          lp.type = 'lowpass';
-          lp.frequency.setValueAtTime(320, now);
-
-          lfo.type = 'sine';
-          lfo.frequency.setValueAtTime(25, now);
-          lfoGain.gain.setValueAtTime(0.45, now);
-          pulse.gain.setValueAtTime(0.55, now);
-          lfo.connect(lfoGain);
-          lfoGain.connect(pulse.gain);
-
-          master.gain.setValueAtTime(0.001, now);
-          master.gain.linearRampToValueAtTime(0.22, now + 0.12);
-          master.gain.linearRampToValueAtTime(0.18, now + dur - 0.14);
-          master.gain.exponentialRampToValueAtTime(0.001, now + dur);
-
-          osc.connect(lp);
-          lp.connect(pulse);
-          pulse.connect(master);
-          master.connect(audioCtx.destination);
-
-          osc.start(now);
-          lfo.start(now);
-          osc.stop(now + dur + 0.02);
-          lfo.stop(now + dur + 0.02);
         }
       } catch (e) {
-        // Ignore audio context restrictions
+        // Ignore playback errors
       }
-      return { kind: spec.kind, label: spec.label, muted: false };
+      return { kind: spec.kind, label: spec.label, file: spec.file, muted: false };
     }
 
     function hideBadgeUnlockBanner() {
