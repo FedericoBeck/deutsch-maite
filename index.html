@@ -99,6 +99,7 @@
     .p-0 { padding: 0; }
     .p-0\.5 { padding: 0.125rem; }
     .p-1 { padding: 0.25rem; }
+    .p-1\.5 { padding: 0.375rem; }
     .p-2 { padding: 0.5rem; }
     .p-2\.5 { padding: 0.625rem; }
     .p-3 { padding: 0.75rem; }
@@ -222,7 +223,17 @@
       0% { transform: scale(0.95); opacity: 0; }
       100% { transform: scale(1); opacity: 1; }
     }
+    @keyframes miloBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.5px); }
+    }
+    @keyframes miloBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.1); }
+    }
     .anim-pop { animation: popIn 0.2s ease-out; }
+    .milo-bob { animation: miloBob 2.8s ease-in-out infinite; }
+    .milo-eye { transform-box: fill-box; transform-origin: center; animation: miloBlink 4.2s infinite; }
     .tile-btn { transition: transform 0.12s ease, opacity 0.12s ease; }
     .tile-btn:active { transform: scale(0.96); }
   </style>
@@ -232,17 +243,26 @@
     <!-- Header -->
     <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 shadow-sm">
       <div class="flex flex-wrap items-start justify-between gap-3">
-        <div class="min-w-0">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
-              🇩🇪 A1 · Deutsch-Studio Maite
-            </span>
-            <span id="topic-header-badge" class="text-xs text-[var(--muted-foreground)] font-medium"></span>
+        <div class="flex items-start gap-3 min-w-0">
+          <button id="btn-milo-mascot" type="button"
+            class="shrink-0 p-1.5 rounded-2xl bg-[var(--secondary)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer flex flex-col items-center"
+            title="Toca a Milo para recibir ánimo o un consejo de estudio">
+            <span id="header-milo-svg"></span>
+            <span class="text-xs font-bold leading-snug">Milo 🐾</span>
+          </button>
+
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
+                🇩🇪 A1 · Deutsch-Studio Maite
+              </span>
+              <span id="topic-header-badge" class="text-xs text-[var(--muted-foreground)] font-medium"></span>
+            </div>
+            <h1 class="text-lg sm:text-2xl font-bold tracking-tight mt-1">
+              Mission Austausch: Plataforma de Alemán
+            </h1>
+            <p id="topic-header-subtitle" class="text-xs sm:text-sm text-[var(--muted-foreground)]"></p>
           </div>
-          <h1 class="text-lg sm:text-2xl font-bold tracking-tight mt-1">
-            Mission Austausch: Plataforma de Alemán
-          </h1>
-          <p id="topic-header-subtitle" class="text-xs sm:text-sm text-[var(--muted-foreground)]"></p>
         </div>
 
         <!-- Score & Global Controls -->
@@ -320,8 +340,8 @@
         </div>
       </div>
 
-      <!-- Toast Message -->
-      <div id="header-toast" class="hidden px-3 py-2 rounded-xl border text-xs font-semibold anim-pop" style="border-color: var(--success); color: var(--success); background: var(--secondary);"></div>
+      <!-- Toast / Milo Quick Tip Message -->
+      <div id="header-toast" class="hidden px-3 py-2 rounded-xl border text-xs font-semibold anim-pop" style="border-color: var(--success); color: var(--foreground); background: var(--secondary);"></div>
 
       <!-- Per-skill mastery pills for current topic -->
       <div class="pt-2 border-t border-[var(--card-border)] flex flex-wrap items-center gap-2">
@@ -770,7 +790,7 @@
         icon: '⭐',
         isCore: true,
         badge: 'Tema Central · 50 Alltag + ∞ Aleatorio',
-        subtitle: '¡Hola Maite! Practica los 5 verbos clave (können, wollen, möchten, dürfen, sollen) con 50 escenarios y ejemplos infinitos.',
+        subtitle: '¡Hola Maite! Practica los 5 verbos clave (können, wollen, möchten, dürfen, sollen) con Milo guiándote paso a paso.',
         skills: VERBS.map(v => ({ id: v.id, label: v.infinitive, colorVar: v.colorVar })),
         tabs: [
           { id: 'spickzettel', label: '📖 Spickzettel' },
@@ -795,7 +815,7 @@
         icon: '📘',
         isCore: false,
         badge: 'Negación A1 · 18 ejercicios por juego',
-        subtitle: 'Aprende cuándo usar kein/keine/keinen vs. nicht y dónde colocar nicht en la frase con situaciones reales.',
+        subtitle: 'Aprende cuándo usar kein/keine/keinen vs. nicht y dónde colocar nicht con ayuda de Milo.',
         skills: [
           { id: 'kein', label: 'kein / keine / keinen', colorVar: '--chart-1' },
           { id: 'nicht-uso', label: 'nicht (uso)', colorVar: '--chart-2' },
@@ -814,9 +834,259 @@
     ];
 
     // =========================================================================
+    // 1E. MILO — EL GATITO TUTOR (SVG + SOCRATIC COACHING ENGINE)
+    // =========================================================================
+    function renderMiloSvg(mood = 'idle', size = 56) {
+      const s = Number(size) || 56;
+      const earAccent = mood === 'celebrate' ? 'var(--success)' : mood === 'thinking' ? 'var(--chart-4)' : 'var(--chart-2)';
+
+      let eyesMarkup = `
+        <ellipse class="milo-eye" cx="24" cy="34" rx="2.7" ry="3.2" fill="var(--foreground)" />
+        <ellipse class="milo-eye" cx="40" cy="34" rx="2.7" ry="3.2" fill="var(--foreground)" />
+        <circle cx="25" cy="32.8" r="0.9" fill="var(--card)" />
+        <circle cx="41" cy="32.8" r="0.9" fill="var(--card)" />
+      `;
+      let mouthMarkup = `<path d="M29 41 Q32 44 35 41" fill="none" stroke="var(--foreground)" stroke-width="1.8" stroke-linecap="round" />`;
+      let badgeMarkup = '';
+
+      if (mood === 'celebrate') {
+        eyesMarkup = `
+          <path d="M20.5 34.5 Q24 30 27.5 34.5" fill="none" stroke="var(--foreground)" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M36.5 34.5 Q40 30 43.5 34.5" fill="none" stroke="var(--foreground)" stroke-width="2.2" stroke-linecap="round" />
+        `;
+        mouthMarkup = `<path d="M28 40.5 Q32 45.5 36 40.5" fill="none" stroke="var(--foreground)" stroke-width="2" stroke-linecap="round" />`;
+        badgeMarkup = `<text x="48" y="16" font-size="12">✨</text>`;
+      } else if (mood === 'thinking') {
+        eyesMarkup = `
+          <ellipse cx="24" cy="33.5" rx="2.6" ry="3" fill="var(--foreground)" />
+          <path d="M36.5 33.5 Q40 31.5 43.5 33.5" fill="none" stroke="var(--foreground)" stroke-width="2" stroke-linecap="round" />
+          <circle cx="24.8" cy="32.4" r="0.8" fill="var(--card)" />
+        `;
+        mouthMarkup = `<circle cx="32" cy="42" r="1.7" fill="none" stroke="var(--foreground)" stroke-width="1.7" />`;
+        badgeMarkup = `
+          <circle cx="51" cy="14" r="7" fill="var(--card)" stroke="var(--chart-4)" stroke-width="1.5" />
+          <text x="51" y="17.5" text-anchor="middle" font-size="10" font-weight="700" fill="var(--foreground)">?</text>
+        `;
+      } else if (mood === 'encourage') {
+        eyesMarkup = `
+          <ellipse cx="24" cy="34" rx="2.7" ry="3" fill="var(--foreground)" />
+          <ellipse cx="40" cy="34" rx="2.7" ry="3" fill="var(--foreground)" />
+          <circle cx="25" cy="32.8" r="0.9" fill="var(--card)" />
+          <circle cx="41" cy="32.8" r="0.9" fill="var(--card)" />
+        `;
+        mouthMarkup = `<path d="M28.5 41.5 Q32 44.5 35.5 41.5" fill="none" stroke="var(--foreground)" stroke-width="1.9" stroke-linecap="round" />`;
+        badgeMarkup = `<text x="47" y="16" font-size="11">🐾</text>`;
+      } else if (mood === 'sleepy') {
+        eyesMarkup = `
+          <path d="M20.5 34.5 Q24 37 27.5 34.5" fill="none" stroke="var(--foreground)" stroke-width="2" stroke-linecap="round" />
+          <path d="M36.5 34.5 Q40 37 43.5 34.5" fill="none" stroke="var(--foreground)" stroke-width="2" stroke-linecap="round" />
+        `;
+        mouthMarkup = `<path d="M30 42 Q32 43 34 42" fill="none" stroke="var(--foreground)" stroke-width="1.6" stroke-linecap="round" />`;
+        badgeMarkup = `<text x="47" y="15" font-size="11" font-weight="700" fill="var(--primary)">zZ</text>`;
+      }
+
+      return `
+        <svg class="milo-bob" width="${s}" height="${s}" viewBox="0 0 64 64" role="img" aria-label="Milo el gatito tutor">
+          <polygon points="14,28 17,11 29,21" fill="var(--card)" stroke="var(--foreground)" stroke-width="2.2" stroke-linejoin="round" />
+          <polygon points="50,28 47,11 35,21" fill="var(--card)" stroke="var(--foreground)" stroke-width="2.2" stroke-linejoin="round" />
+          <polygon points="17.5,24 19.2,15 26,21.2" fill="${earAccent}" opacity="0.65" />
+          <polygon points="46.5,24 44.8,15 38,21.2" fill="${earAccent}" opacity="0.65" />
+          <ellipse cx="32" cy="36" rx="20" ry="17" fill="var(--card)" stroke="var(--foreground)" stroke-width="2.2" />
+          <path d="M29 21 L29 25 M32 20 L32 25.5 M35 21 L35 25" stroke="var(--muted-foreground)" stroke-width="1.6" stroke-linecap="round" />
+          <ellipse cx="19" cy="39" rx="3" ry="1.8" fill="var(--chart-2)" opacity="0.35" />
+          <ellipse cx="45" cy="39" rx="3" ry="1.8" fill="var(--chart-2)" opacity="0.35" />
+          ${eyesMarkup}
+          <polygon points="30.2,38 33.8,38 32,40.2" fill="var(--chart-2)" />
+          ${mouthMarkup}
+          <path d="M10 35 L18 36.5 M9 39.5 L18 39.5 M54 35 L46 36.5 M55 39.5 L46 39.5" stroke="var(--muted-foreground)" stroke-width="1.4" stroke-linecap="round" />
+          ${badgeMarkup}
+        </svg>
+      `;
+    }
+
+    function detectModalVerb(word) {
+      const w = String(word || '').toLowerCase();
+      if (w.startsWith('kann') || w.startsWith('könn')) return 'können';
+      if (w.startsWith('will') || w.startsWith('woll')) return 'wollen';
+      if (w.startsWith('möcht')) return 'möchten';
+      if (w.startsWith('darf') || w.startsWith('dürf')) return 'dürfen';
+      if (w.startsWith('soll')) return 'sollen';
+      return null;
+    }
+
+    const MODAL_MEANING_BRIEF = {
+      'können': 'habilidad o posibilidad práctica ("can")',
+      'wollen': 'deseo firme o plan propio ("want to")',
+      'möchten': 'pedido educado o cortesía ("would like")',
+      'dürfen': 'permiso o prohibición ("may / allowed to")',
+      'sollen': 'consejo, encargo o regla de otra persona ("should / supposed to")'
+    };
+
+    function getMiloAlltagCoach(topic, q, wrongIdx) {
+      const chosen = q.options[wrongIdx];
+      const chosenLower = chosen.toLowerCase();
+
+      if (topic.id === 'modalverben') {
+        const chosenVerb = detectModalVerb(chosenLower);
+
+        if (q.level === 2 || chosenVerb === q.verb) {
+          if (/^(kannt|willt|darft|sollt)$/.test(chosenLower) || chosenLower === 'möchtet') {
+            return `Miau, ¡cuidado con esa terminación! 🐾 Elegiste "${chosen}", pero mirá bien quién hace la acción: con "ich" y "er/sie/es" los verbos modales son gemelos y NUNCA llevan "-t" extra (como "he can" en inglés). ${q.hint} ¡Probá otra vez!`;
+          }
+          if (/^(könnst|wollst|dürfst|könne|wolle|dürfe|solle)$/.test(chosenLower)) {
+            return `Miau, revisemos la vocal 🐾: en singular ("ich, du, er/sie/es") los verbos können, wollen y dürfen cambian su vocal (ö→a, o→i, ü→a), y en plural ("wir, ihr, sie") vuelven a la vocal del infinitivo. ${q.hint}`;
+          }
+          return `Miau, pensalo despacito 🐾: la palabra "${chosen}" no concuerda con el sujeto de esta frase. ${q.hint} Fijate en la persona y elegí entre las opciones que quedan.`;
+        }
+
+        const chosenDesc = chosenVerb ? MODAL_MEANING_BRIEF[chosenVerb] : 'otra intención';
+        return `Miau, analicemos qué dice la escena 🐾: elegiste "${chosen}" (que expresa ${chosenDesc}), pero mirá lo que realmente necesita la situación. Pista: ${q.hint} ¿Cuál de las opciones que quedan encaja mejor?`;
+      }
+
+      const targetLower = q.options[q.correct].toLowerCase();
+      const chosenIsKein = chosenLower.startsWith('kein');
+      const targetIsKein = targetLower.startsWith('kein');
+
+      if (!chosenIsKein && targetIsKein) {
+        return `Miau, pensemos juntos 🐾: elegiste "${chosen}", pero mirá la palabra que viene justo después del espacio. Es un sustantivo sin "der/mein". ¿Qué familia de palabras equivale a "no / not any" para negar sustantivos? Fijate también en su género.`;
+      }
+      if (chosenIsKein && !targetIsKein) {
+        return `Miau, ojo ahí 🐾: usaste "${chosen}", pero esa palabra solo niega sustantivos sueltos (sin "der/die/das" ni "mein/dein"). Acá estás negando un verbo, un adjetivo, un lugar o algo con "mein/der". ${q.hint}`;
+      }
+      if (chosenIsKein && targetIsKein) {
+        return `Miau, ¡vas muy bien! 🐾 Sí pertenece a la familia de "kein", pero revisá la terminación según el género y el caso: femenino/plural lleva "-e", neutro/masculino sujeto no cambia, y masculino tras "haben/trinken/möchten" (Akkusativ) toma "-en". ${q.hint}`;
+      }
+      return `Miau, casi casi 🐾: la palabra clave sí es "nicht", pero mirá dónde queda ubicada. Recordá: va al final si niega solo el verbo, o JUSTO DELANTE del adjetivo, lugar ("ins Kino"), posesivo ("mein") o infinitivo final. ${q.hint}`;
+    }
+
+    function getMiloMixerCoach(topic, item, placedWords) {
+      const solWords = item.solutions[0].split(' ');
+      const notes = [];
+
+      if (placedWords[0] && placedWords[0] !== solWords[0]) {
+        const startsLower = placedWords[0].charAt(0) === placedWords[0].charAt(0).toLowerCase() && placedWords[0].charAt(0) !== placedWords[0].charAt(0).toUpperCase();
+        if (startsLower) {
+          notes.push(`La frase empezó con "${placedWords[0]}" en minúscula; buscá la palabra con mayúscula que abre la idea.`);
+        }
+      }
+
+      if (topic.id === 'modalverben') {
+        const expectedModalIdx = solWords.indexOf(item.modalWord);
+        const placedModalIdx = placedWords.indexOf(item.modalWord);
+        if (expectedModalIdx !== -1 && placedModalIdx !== expectedModalIdx) {
+          if (item.punctuation === '?') {
+            notes.push(`Como es pregunta de Sí/No, el verbo modal ("${item.modalWord}") quiere saltar al primer lugar (Pos. 1).`);
+          } else {
+            notes.push(`Fijate en la Posición 2: el verbo modal ("${item.modalWord}") siempre va en el segundo bloque de la oración.`);
+          }
+        }
+        if (item.infinitiveWord) {
+          const lastPlaced = placedWords[placedWords.length - 1];
+          if (lastPlaced !== item.infinitiveWord) {
+            notes.push(`Recordá el Sándwich Alemán: la acción principal ("${item.infinitiveWord}") cierra la frase al final de todo.`);
+          }
+        }
+      } else {
+        const expectedNegIdx = solWords.indexOf(item.negWord);
+        const placedNegIdx = placedWords.indexOf(item.negWord);
+        if (expectedNegIdx !== -1 && placedNegIdx !== expectedNegIdx) {
+          if (expectedNegIdx === solWords.length - 1) {
+            notes.push(`En esta oración "${item.negWord}" niega toda la acción y prefiere ir al final de la frase.`);
+          } else {
+            notes.push(`Revisá dónde pusiste "${item.negWord}": debe ubicarse justo delante de la palabra o lugar que niega.`);
+          }
+        }
+      }
+
+      if (notes.length === 0) {
+        notes.push('Las piezas clave están cerca, pero el orden del medio todavía necesita un pequeño ajuste.');
+      }
+
+      return `Miau, miré tu frase con lupa 🐾: ${notes.join(' ')} Tocá cualquier ficha arriba para moverla.`;
+    }
+
+    function getMiloBlitzCoach(topic, card, wrongIdx) {
+      const chosen = card.options[wrongIdx];
+      if (topic.id === 'modalverben') {
+        if (card.badge.includes('Trampa del Inglés')) {
+          return `Miau, ¡cuidado con el falso amigo del inglés! 🐾 "${chosen}" cae justo en la trampa. Pensá si "wollen" significa futuro o deseo ("want to"), o qué significa "nicht dürfen". Volvé a mirar las opciones restantes.`;
+        }
+        if (card.badge.includes('Orden')) {
+          return `Miau, mirá el orden del Sándwich 🐾: en "${chosen}" el infinitivo no está esperando al final de la oración. ¿En cuál de las otras queda al final?`;
+        }
+        if (card.badge.includes('Error')) {
+          return `Miau, revisá la conjugación 🐾: en los verbos modales "ich" y "er/sie/es" son gemelos sin "-t", y "wir/ihr/sie" conservan la vocal del infinitivo. ¡Probá con las opciones que quedan!`;
+        }
+        return `Miau, pensá en cómo sonaría más natural en Alemania 🐾: compará cortesía ("möchten" vs "wollen"), permiso ("dürfen") u ofrecer ayuda ("sollen"). ¡Te quedan otras opciones!`;
+      }
+      if (card.verb === 'kein') {
+        return `Miau, analicemos el sustantivo 🐾: si estás negando un sustantivo sin "der/mein", "nicht" no sirve. Y si ya elegiste "kein", fijate si el sustantivo es femenino/plural (-e) o masculino tras el verbo (-en).`;
+      }
+      if (card.verb === 'nicht-pos') {
+        return `Miau, fijate en la posición de "nicht" 🐾: el verbo conjugado va en Posición 2, y "nicht" va justo delante del adjetivo, lugar o infinitivo final (o al final si niega solo el verbo).`;
+      }
+      return `Miau, ojo con esa trampa 🐾: cuando hay posesivos ("mein"), nombres propios, adjetivos o preposiciones, no usamos "kein". Revisá las otras opciones.`;
+    }
+
+    function getMiloAventuraCoach(sc, attempt) {
+      if (sc.type === 'choice') {
+        const chosen = sc.options[attempt];
+        if (sc.verb === 'möchten') {
+          return `Miau, pensá en el tono 🐾: "${chosen}" suena demasiado seco o no expresa un pedido amable. En Alemania, para pedir comida o bebida con cortesía se usa el "would like" alemán. ¡Intentá otra vez!`;
+        }
+        if (sc.verb === 'dürfen') {
+          return `Miau, mirá a quién le hablás 🐾: estás frente a la profesora pidiendo permiso ("May I...?"). Elegí la opción que pide permiso con respeto.`;
+        }
+        return `Miau, fijate bien en el mensaje de Thomas 🐾: te dio una regla/indicación de horario. ¿Cuál de las otras opciones repite esa obligación de otra persona?`;
+      }
+      const typed = String(attempt || '').trim().toLowerCase();
+      if (sc.verb === 'können') {
+        if (typed.includes('könn')) {
+          return `Miau, casi 🐾: escribiste "${typed}", pero con "ich" el verbo "können" cambia la vocal ö → a y no lleva terminación. ¡Editá tu respuesta y probá de nuevo!`;
+        }
+        return `Miau, mirá la persona 🐾: es "ich" (yo), así que "können" cambia ö → a y queda cortito sin "-t" ni "-st". ¡Probá de nuevo!`;
+      }
+      if (typed === 'will' || typed === 'willst' || typed === 'wollt') {
+        return `Miau, ojo con el sujeto 🐾: pusiste "${typed}", pero el sujeto es "wir" (nosotros). En plural los verbos modales NO cambian de vocal y conservan su forma base.`;
+      }
+      return `Miau, fijate en el sujeto "wir" (nosotros) 🐾: el verbo "wollen" en plural mantiene su forma completa. ¡Volvé a intentarlo!`;
+    }
+
+    function renderMiloCoachCard({ mood = 'thinking', title = 'Milo está pensando contigo...', tip, revealBtnId = null, revealLabel = 'Ver respuesta', extraHtml = '' }) {
+      return `
+        <div class="p-4 rounded-2xl border-2 flex items-start gap-3 anim-pop"
+          style="border-color: var(--chart-4); background: var(--secondary);">
+          <div class="shrink-0">${renderMiloSvg(mood, 58)}</div>
+          <div class="flex-1 min-w-0 space-y-2">
+            <div class="text-xs sm:text-sm font-bold" style="color: var(--chart-4);">🐱 ${escapeHtml(title)}</div>
+            <p class="text-xs sm:text-sm leading-snug">${escapeHtml(tip)}</p>
+            ${extraHtml}
+            ${revealBtnId ? `
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <span class="text-xs text-[var(--muted-foreground)]">Podés elegir otra opción arriba o pedir ayuda:</span>
+                <button type="button" id="${revealBtnId}"
+                  class="px-3 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-semibold cursor-pointer hover:opacity-90">
+                  🐾 ${escapeHtml(revealLabel)}
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
     // 2. PERSISTENCE, GAME STATE & AUDIO / TTS HELPERS
     // =========================================================================
     const STORAGE_KEY = 'deutsch_studio_maite_v2';
+
+    const MILO_GREETINGS = [
+      'Miau, Maite! Du schaffst das! 🐾 (¡Tú puedes!)',
+      'Consejo de Milo: en alemán el infinitivo va al final del sándwich 🥪.',
+      '¡Ojo con la Regla Gemela! ich = er/sie/es sin "-t" 🐱.',
+      '¿Un sustantivo sin "der/mein"? ¡Usá kein/keine/keinen! 📘',
+      '¿Te trabaste? Preguntame y lo pensamos juntos sin apuro ✨.'
+    ];
 
     function todayKey() {
       const d = new Date();
@@ -854,6 +1124,7 @@
       sfxEnabled: true,
       darkMode: false,
       confirmReset: false,
+      miloTipCycle: 0,
       sandwichMode: 'statement',
       expandedVerb: 'können',
       negTreeChoice: 'noun',
@@ -867,6 +1138,10 @@
       waGenCard: null,
       waGenCount: 0,
       waSelected: null,
+      waWrongIndices: [],
+      waFirstTryFailed: false,
+      waResolved: false,
+      waMiloTip: null,
       waShowHint: false,
       waShowEs: false,
       seenGenKeys: new Set(),
@@ -876,12 +1151,22 @@
       mixAvailable: [],
       mixPlaced: [],
       mixStatus: null,
+      mixAttempts: 0,
+      mixFirstTryFailed: false,
+      mixMiloTip: null,
       seenGenMixKeys: new Set(),
       blitzIndexByTopic: { modalverben: 0, negation: 0 },
       blitzSelected: null,
+      blitzWrongIndices: [],
+      blitzFirstTryFailed: false,
+      blitzResolved: false,
+      blitzMiloTip: null,
       avIndex: 0,
       avAnswered: false,
       avCorrect: false,
+      avWrongIndices: [],
+      avFirstTryFailed: false,
+      avMiloTip: null,
       avShowFallback: false,
       avInputValue: '',
       avResults: [],
@@ -970,15 +1255,44 @@
       }
     }
 
-    function showToast(msg) {
+    function showToast(msg, borderColor = 'var(--success)') {
       const el = document.getElementById('header-toast');
       if (!el) return;
       el.textContent = msg;
+      el.style.borderColor = borderColor;
       el.classList.remove('hidden');
       clearTimeout(showToast._tid);
       showToast._tid = setTimeout(() => {
         el.classList.add('hidden');
-      }, 3000);
+      }, 3600);
+    }
+
+    function resetWaCardState() {
+      state.waSelected = null;
+      state.waWrongIndices = [];
+      state.waFirstTryFailed = false;
+      state.waResolved = false;
+      state.waMiloTip = null;
+      state.waShowHint = false;
+      state.waShowEs = false;
+    }
+
+    function resetBlitzCardState() {
+      state.blitzSelected = null;
+      state.blitzWrongIndices = [];
+      state.blitzFirstTryFailed = false;
+      state.blitzResolved = false;
+      state.blitzMiloTip = null;
+    }
+
+    function resetAvSceneState() {
+      state.avAnswered = false;
+      state.avCorrect = false;
+      state.avWrongIndices = [];
+      state.avFirstTryFailed = false;
+      state.avMiloTip = null;
+      state.avShowFallback = false;
+      state.avInputValue = '';
     }
 
     function resetAllHistory() {
@@ -999,27 +1313,22 @@
       state.seenByTopic = createFreshSeenByTopic();
       state.seenGenKeys = new Set();
       state.seenGenMixKeys = new Set();
-      state.waSelected = null;
-      state.waShowHint = false;
-      state.waShowEs = false;
       state.waGenCard = null;
       state.waGenCount = 0;
+      resetWaCardState();
       buildWaDeck(state.waFilter, false);
       state.mixGenItem = null;
       initMixerSentence(0);
       TOPICS.forEach(t => { state.blitzIndexByTopic[t.id] = 0; });
-      state.blitzSelected = null;
+      resetBlitzCardState();
       state.avIndex = 0;
-      state.avAnswered = false;
-      state.avCorrect = false;
-      state.avShowFallback = false;
-      state.avInputValue = '';
+      resetAvSceneState();
       state.avResults = [];
       state.avFinished = false;
       saveState();
       renderHeaderStats();
       renderView();
-      showToast('✓ Historial reseteado por completo en todos los temas.');
+      showToast('✓ Historial reseteado por completo. ¡Milo está listo para empezar de cero!');
     }
 
     const ttsSupported = typeof window !== 'undefined' && 'speechSynthesis' in window;
@@ -1089,19 +1398,22 @@
       return topic.skills.find(s => s.id === skillId) || topic.skills[0];
     }
 
-    function recordAnswer(skillId, isCorrect, baseXp = 15, topicId = state.activeTopicId) {
+    function recordAttempt({ skillId, isCorrect, baseXp = 15, topicId = state.activeTopicId, countMastery = true, countDaily = true }) {
       const today = todayKey();
       if (state.dailyDate !== today) {
         state.dailyDate = today;
         state.dailyCount = 0;
       }
-      state.dailyCount += 1;
+      if (countDaily) state.dailyCount += 1;
 
-      const bucket = state.masteryByTopic[topicId];
-      if (bucket && bucket[skillId]) {
-        bucket[skillId].total += 1;
-        if (isCorrect) bucket[skillId].right += 1;
+      if (countMastery) {
+        const bucket = state.masteryByTopic[topicId];
+        if (bucket && bucket[skillId]) {
+          bucket[skillId].total += 1;
+          if (isCorrect) bucket[skillId].right += 1;
+        }
       }
+
       if (isCorrect) {
         state.streak += 1;
         const bonus = state.turboMode ? 10 : 0;
@@ -1145,6 +1457,7 @@
       if (!state.turboMode || !state.timerInterval) return;
       state.timerPaused = !state.timerPaused;
       updateTimerUi();
+      renderHeaderMilo();
     }
 
     function updateTimerUi() {
@@ -1174,10 +1487,24 @@
     // =========================================================================
     // 3. HEADER, TOPIC SWITCHER & NAVIGATION RENDERING
     // =========================================================================
+    function currentMiloHeaderMood() {
+      if (state.timerPaused) return 'sleepy';
+      if (state.waMiloTip || state.mixMiloTip || state.blitzMiloTip || state.avMiloTip) return 'thinking';
+      if (state.streak >= 3) return 'celebrate';
+      return 'idle';
+    }
+
+    function renderHeaderMilo() {
+      const el = document.getElementById('header-milo-svg');
+      if (el) el.innerHTML = renderMiloSvg(currentMiloHeaderMood(), 46);
+    }
+
     function renderHeaderStats() {
       const topic = currentTopic();
       document.getElementById('topic-header-badge').textContent = topic.badge;
       document.getElementById('topic-header-subtitle').textContent = topic.subtitle;
+
+      renderHeaderMilo();
 
       document.getElementById('stat-xp').textContent = state.xp;
       document.getElementById('stat-streak').textContent = `${state.streak} 🔥`;
@@ -1277,15 +1604,13 @@
       }
       state.waFilter = 'all';
       state.waMode = 'curated';
-      state.waSelected = null;
-      state.waShowHint = false;
-      state.waShowEs = false;
+      resetWaCardState();
       state.waGenCard = null;
       buildWaDeck('all', false);
       state.mixMode = 'curated';
       state.mixGenItem = null;
       initMixerSentence(0);
-      state.blitzSelected = null;
+      resetBlitzCardState();
       saveState();
       renderHeaderStats();
       renderTabs();
@@ -1295,6 +1620,7 @@
     function switchTab(tabId) {
       clearQuestionTimer();
       state.activeTab = tabId;
+      renderHeaderMilo();
       renderTabs();
       renderView();
     }
@@ -1614,7 +1940,7 @@
     }
 
     // =========================================================================
-    // 5. VIEW 2: WHATSAPP & ALLTAG (NON-REPEATING + INFINITE GENERATOR FOR CORE)
+    // 5. VIEW 2: WHATSAPP & ALLTAG (2-STEP SOCRATIC MILO COACHING)
     // =========================================================================
     function getUnseenWa(filter, topicId = state.activeTopicId) {
       const topic = TOPICS.find(t => t.id === topicId) || currentTopic();
@@ -1631,26 +1957,20 @@
       }
       state.waDeck = list;
       state.waIndex = 0;
-      state.waSelected = null;
-      state.waShowHint = false;
-      state.waShowEs = false;
+      resetWaCardState();
     }
 
     function advanceWaDeck() {
       const topic = currentTopic();
       if (topic.isCore && state.waMode === 'infinite') {
         state.waGenCard = topic.generator.nextAlltag(state.waInfSubMode, state.seenGenKeys);
-        state.waSelected = null;
-        state.waShowHint = false;
-        state.waShowEs = false;
+        resetWaCardState();
         return;
       }
       const seenSet = new Set(state.seenByTopic[topic.id] || []);
       state.waDeck = state.waDeck.filter(item => !seenSet.has(item.id));
       state.waIndex = 0;
-      state.waSelected = null;
-      state.waShowHint = false;
-      state.waShowEs = false;
+      resetWaCardState();
     }
 
     function replayWaRound() {
@@ -1663,11 +1983,91 @@
       showToast(`🔄 ¡Nueva ronda lista para ${topic.shortTitle} sin repetir!`);
     }
 
+    function handleWaChoice(idx) {
+      const topic = currentTopic();
+      const isInfinite = Boolean(topic.isCore && topic.generator && state.waMode === 'infinite');
+      const q = isInfinite ? state.waGenCard : state.waDeck[state.waIndex];
+      if (!q || state.waResolved || state.waWrongIndices.includes(idx)) return;
+
+      if (idx === q.correct) {
+        clearQuestionTimer();
+        state.waSelected = idx;
+        state.waResolved = true;
+        state.waMiloTip = null;
+        if (isInfinite) {
+          state.waGenCount += 1;
+        } else {
+          const seenArr = state.seenByTopic[topic.id];
+          if (!seenArr.includes(q.id)) seenArr.push(q.id);
+        }
+        const xpEarned = state.waFirstTryFailed ? 10 : 15;
+        recordAttempt({
+          skillId: q.verb,
+          isCorrect: true,
+          baseXp: xpEarned,
+          topicId: topic.id,
+          countMastery: !state.waFirstTryFailed,
+          countDaily: !state.waFirstTryFailed
+        });
+      } else {
+        if (!state.waFirstTryFailed) {
+          state.waFirstTryFailed = true;
+          state.waWrongIndices.push(idx);
+          state.waMiloTip = getMiloAlltagCoach(topic, q, idx);
+          if (state.turboMode && state.timerInterval) {
+            state.timerPaused = true;
+          }
+          recordAttempt({
+            skillId: q.verb,
+            isCorrect: false,
+            baseXp: 0,
+            topicId: topic.id,
+            countMastery: true,
+            countDaily: true
+          });
+        } else {
+          clearQuestionTimer();
+          state.waSelected = idx;
+          state.waWrongIndices.push(idx);
+          state.waResolved = true;
+          state.waMiloTip = null;
+          if (isInfinite) {
+            state.waGenCount += 1;
+          } else {
+            const seenArr = state.seenByTopic[topic.id];
+            if (!seenArr.includes(q.id)) seenArr.push(q.id);
+          }
+          playChime(false);
+          saveState();
+          renderHeaderStats();
+        }
+      }
+    }
+
+    function revealWaAnswer() {
+      const topic = currentTopic();
+      const isInfinite = Boolean(topic.isCore && topic.generator && state.waMode === 'infinite');
+      const q = isInfinite ? state.waGenCard : state.waDeck[state.waIndex];
+      if (!q || state.waResolved) return;
+      clearQuestionTimer();
+      state.waSelected = -2;
+      state.waResolved = true;
+      state.waMiloTip = null;
+      if (isInfinite) {
+        state.waGenCount += 1;
+      } else {
+        const seenArr = state.seenByTopic[topic.id];
+        if (!seenArr.includes(q.id)) seenArr.push(q.id);
+      }
+      saveState();
+      renderHeaderStats();
+    }
+
     function renderWhatsApp(container) {
       const topic = currentTopic();
       const isInfinite = Boolean(topic.isCore && topic.generator && state.waMode === 'infinite');
 
-      if (!isInfinite && state.waSelected === null) {
+      if (!isInfinite && !state.waResolved && state.waWrongIndices.length === 0) {
         const seenSet = new Set(state.seenByTopic[topic.id] || []);
         state.waDeck = state.waDeck.filter(item => !seenSet.has(item.id));
         if (state.waDeck.length === 0) {
@@ -1731,8 +2131,8 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-              ${state.turboMode && state.waSelected === null && (isInfinite || state.waDeck.length > 0) ? `
-                <span id="turbo-timer-badge" class="px-2.5 py-1 rounded-lg border text-xs font-bold tabular-nums">⏱️ ${state.timerSeconds}s</span>
+              ${state.turboMode && !state.waResolved && (isInfinite || state.waDeck.length > 0) ? `
+                <span id="turbo-timer-badge" class="px-2.5 py-1 rounded-lg border text-xs font-bold tabular-nums">${state.timerPaused ? `⏸️ Pausado (${state.timerSeconds}s)` : `⏱️ ${state.timerSeconds}s`}</span>
                 <button type="button" id="btn-timer-pause"
                   class="px-2.5 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--border)] text-xs font-semibold cursor-pointer">
                   ${state.timerPaused ? '▶️ Reanudar' : '⏸️ Pausar'}
@@ -1762,11 +2162,11 @@
           <div class="space-y-4 anim-pop">
             ${filterBarHtml}
             <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 text-center space-y-4">
+              <div class="flex justify-center">${renderMiloSvg('celebrate', 72)}</div>
               ${remAll === 0 ? `
-                <div class="text-3xl">🏆</div>
                 <h2 class="text-lg sm:text-xl font-bold">¡Increíble, Maite! Completaste las ${topic.alltag.length} situaciones de ${escapeHtml(topic.shortTitle)} sin repetir ninguna.</h2>
                 <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
-                  Tu XP y dominio siguen guardados. ${topic.isCore ? 'Puedes probar el modo 🎲 Infinito para más ejemplos al azar o iniciar otra ronda.' : 'Puedes empezar una nueva ronda mezclada cuando quieras.'}
+                  Milo está súper orgulloso 🐾. Tu XP y dominio siguen guardados. ${topic.isCore ? 'Puedes probar el modo 🎲 Infinito para más ejemplos al azar o iniciar otra ronda.' : 'Puedes empezar una nueva ronda mezclada cuando quieras.'}
                 </p>
                 <div class="flex flex-wrap justify-center gap-2 pt-2">
                   <button type="button" id="btn-wa-replay-round"
@@ -1781,7 +2181,6 @@
                   ` : ''}
                 </div>
               ` : `
-                <div class="text-3xl">✅</div>
                 <h2 class="text-lg font-bold">¡Completaste todas las situaciones de este nivel sin repetir!</h2>
                 <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
                   Todavía te quedan <strong>${remAll}</strong> situaciones nuevas en el otro nivel.
@@ -1802,7 +2201,7 @@
           goInf.addEventListener('click', () => {
             state.waMode = 'infinite';
             state.waGenCard = topic.generator.nextAlltag(state.waInfSubMode, state.seenGenKeys);
-            state.waSelected = null;
+            resetWaCardState();
             renderWhatsApp(container);
           });
         }
@@ -1819,8 +2218,8 @@
 
       const q = isInfinite ? state.waGenCard : state.waDeck[state.waIndex];
       const meta = skillMeta(topic, q.verb);
-      const answered = state.waSelected !== null;
-      const isCorrect = answered && state.waSelected === q.correct;
+      const resolved = state.waResolved;
+      const isCorrect = resolved && state.waSelected === q.correct;
       const filledDe = q.promptDe.replace('___', q.options[q.correct]);
 
       container.innerHTML = `
@@ -1842,7 +2241,7 @@
                   ${state.waShowEs ? '🙈 Ocultar ES' : '🇪🇸 Traducir'}
                 </button>
                 <button type="button" id="btn-wa-hint" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--border)] cursor-pointer">
-                  💡 Pista EN/ES
+                  🐱 Pista de Milo
                 </button>
               </div>
             </div>
@@ -1850,74 +2249,96 @@
             <div class="p-4 rounded-2xl bg-[var(--secondary)] border border-[var(--border)] space-y-2">
               <div class="text-xs font-semibold text-[var(--muted-foreground)]">${escapeHtml(q.speaker)}</div>
               <div class="text-base sm:text-lg font-bold leading-snug">
-                ${answered
+                ${resolved
                   ? escapeHtml(q.promptDe).replace('___', `<span class="px-2 py-0.5 rounded-lg font-extrabold" style="background: var(${meta.colorVar}); color: var(--primary-foreground);">${escapeHtml(q.options[q.correct])}</span>`)
                   : escapeHtml(q.promptDe).replace('___', '<span class="inline-block min-w-[4rem] border-b-2 border-[var(--primary)] text-center text-[var(--primary)]">___</span>')
                 }
               </div>
-              ${state.waShowEs || answered ? `
+              ${state.waShowEs || resolved ? `
                 <div class="text-xs sm:text-sm text-[var(--muted-foreground)] pt-1 border-t border-[var(--card-border)]">
                   ${escapeHtml(q.promptEs)}
                 </div>
               ` : ''}
             </div>
 
-            ${state.waShowHint && !answered ? `
-              <div class="p-3 rounded-xl border border-[var(--border)] text-xs sm:text-sm bg-[var(--background)]">
-                💡 <strong>Pista:</strong> ${escapeHtml(q.hint)}
-              </div>
-            ` : ''}
+            ${state.waShowHint && !resolved && !state.waMiloTip ? renderMiloCoachCard({
+              mood: 'thinking',
+              title: 'Milo te da una pista sin spoilear:',
+              tip: q.hint
+            }) : ''}
+
+            ${state.waMiloTip && !resolved ? renderMiloCoachCard({
+              mood: 'thinking',
+              title: 'Milo analizó tu respuesta · ¡Intentá de nuevo!',
+              tip: state.waMiloTip,
+              revealBtnId: 'btn-wa-reveal',
+              revealLabel: 'Ver respuesta con Milo'
+            }) : ''}
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               ${q.options.map((opt, idx) => {
+                const triedWrong = state.waWrongIndices.includes(idx);
                 let styleAttr = '';
                 let extraClass = 'bg-[var(--secondary)] border-[var(--border)] hover:opacity-90';
-                if (answered) {
+                const isDisabled = resolved || triedWrong;
+
+                if (resolved) {
                   if (idx === q.correct) {
                     styleAttr = 'border-color: var(--success); background: var(--background);';
                     extraClass = 'border-2 font-bold';
-                  } else if (idx === state.waSelected) {
-                    styleAttr = 'border-color: var(--error); opacity: 0.9;';
+                  } else if (triedWrong) {
+                    styleAttr = 'border-color: var(--error); opacity: 0.65;';
                     extraClass = 'border-2';
                   } else {
                     extraClass = 'bg-[var(--secondary)] border-[var(--border)] opacity-50';
                   }
+                } else if (triedWrong) {
+                  styleAttr = 'border-color: var(--error); opacity: 0.55;';
+                  extraClass = 'border-2';
                 }
+
                 return `
-                  <button type="button" data-wa-opt="${idx}" ${answered ? 'disabled' : ''}
+                  <button type="button" data-wa-opt="${idx}" ${isDisabled ? 'disabled' : ''}
                     class="p-3.5 rounded-xl border text-left flex items-center justify-between gap-2 transition cursor-pointer ${extraClass}"
                     style="${styleAttr}">
                     <span class="flex items-center gap-2.5">
                       <span class="w-6 h-6 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
                       <span class="text-sm sm:text-base font-semibold">${escapeHtml(opt)}</span>
                     </span>
-                    ${answered && idx === q.correct ? '<span class="text-xs font-bold" style="color: var(--success);">✓</span>' : ''}
-                    ${answered && idx === state.waSelected && idx !== q.correct ? '<span class="text-xs font-bold" style="color: var(--error);">✕</span>' : ''}
+                    ${resolved && idx === q.correct ? '<span class="text-xs font-bold" style="color: var(--success);">✓</span>' : ''}
+                    ${triedWrong ? '<span class="text-xs font-bold" style="color: var(--error);">✕</span>' : ''}
                   </button>
                 `;
               }).join('')}
             </div>
 
-            ${answered ? `
-              <div class="p-4 rounded-2xl border-2 space-y-2.5 anim-pop"
+            ${resolved ? `
+              <div class="p-4 rounded-2xl border-2 flex items-start gap-3 anim-pop"
                 style="border-color: ${isCorrect ? 'var(--success)' : 'var(--error)'}; background: var(--secondary);">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <div class="text-sm font-bold" style="color: ${isCorrect ? 'var(--success)' : 'var(--error)'};">
-                    ${state.waSelected === -1 ? '⏱️ ¡Se acabó el tiempo!' : isCorrect ? '🎉 ¡Sehr gut, Maite! Respuesta correcta' : `😅 Casi — la forma correcta es "${escapeHtml(q.options[q.correct])}"`}
+                <div class="shrink-0">${renderMiloSvg(isCorrect ? 'celebrate' : 'encourage', 56)}</div>
+                <div class="flex-1 min-w-0 space-y-2.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="text-sm font-bold" style="color: ${isCorrect ? 'var(--success)' : 'var(--error)'};">
+                      ${state.waSelected === -1
+                        ? '⏱️ ¡Se acabó el tiempo!'
+                        : isCorrect
+                          ? (state.waFirstTryFailed ? '🐾 ¡Lo pensaste con Milo y lo lograste! +10 XP' : '🎉 ¡Sehr gut, Maite! A la primera +XP')
+                          : `🐾 Era "${escapeHtml(q.options[q.correct])}" — ¡la próxima sale!`}
+                    </div>
+                    ${ttsSupported ? `
+                      <button type="button" id="btn-wa-speak"
+                        class="px-3 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-semibold cursor-pointer">
+                        🔊 Escuchar frase completa
+                      </button>
+                    ` : ''}
                   </div>
-                  ${ttsSupported ? `
-                    <button type="button" id="btn-wa-speak"
-                      class="px-3 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-semibold cursor-pointer">
-                      🔊 Escuchar frase completa
+                  <p class="text-xs sm:text-sm">${escapeHtml(q.explanation)}</p>
+                  <div class="flex justify-end pt-1">
+                    <button type="button" id="btn-wa-next"
+                      class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer hover:opacity-95">
+                      ${isInfinite ? '🎲 Siguiente ejemplo aleatorio →' : 'Siguiente escenario →'}
                     </button>
-                  ` : ''}
-                </div>
-                <p class="text-xs sm:text-sm">${escapeHtml(q.explanation)}</p>
-                <div class="flex justify-end pt-1">
-                  <button type="button" id="btn-wa-next"
-                    class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer hover:opacity-95">
-                    ${isInfinite ? '🎲 Siguiente ejemplo aleatorio →' : 'Siguiente escenario →'}
-                  </button>
+                  </div>
                 </div>
               </div>
             ` : `
@@ -1939,22 +2360,22 @@
 
       document.getElementById('btn-wa-hint').addEventListener('click', () => {
         state.waShowHint = !state.waShowHint;
+        renderHeaderMilo();
         renderWhatsApp(container);
       });
 
+      const revealBtn = document.getElementById('btn-wa-reveal');
+      if (revealBtn) {
+        revealBtn.addEventListener('click', () => {
+          revealWaAnswer();
+          renderWhatsApp(container);
+        });
+      }
+
       container.querySelectorAll('[data-wa-opt]').forEach(btn => {
         btn.addEventListener('click', () => {
-          if (state.waSelected !== null) return;
-          clearQuestionTimer();
           const idx = Number(btn.dataset.waOpt);
-          state.waSelected = idx;
-          if (isInfinite) {
-            state.waGenCount += 1;
-          } else {
-            const seenArr = state.seenByTopic[topic.id];
-            if (!seenArr.includes(q.id)) seenArr.push(q.id);
-          }
-          recordAnswer(q.verb, idx === q.correct, 15, topic.id);
+          handleWaChoice(idx);
           renderWhatsApp(container);
         });
       });
@@ -1966,21 +2387,31 @@
       if (nextBtn) {
         nextBtn.addEventListener('click', () => {
           advanceWaDeck();
+          renderHeaderMilo();
           renderWhatsApp(container);
         });
       }
 
-      if (!answered && state.turboMode) {
+      if (!resolved && state.turboMode && !state.timerInterval) {
         startQuestionTimer(() => {
-          if (state.waSelected === null) {
+          if (!state.waResolved) {
             state.waSelected = -1;
+            state.waResolved = true;
+            state.waMiloTip = null;
             if (isInfinite) {
               state.waGenCount += 1;
             } else {
               const seenArr = state.seenByTopic[topic.id];
               if (!seenArr.includes(q.id)) seenArr.push(q.id);
             }
-            recordAnswer(q.verb, false, 0, topic.id);
+            recordAttempt({
+              skillId: q.verb,
+              isCorrect: false,
+              baseXp: 0,
+              topicId: topic.id,
+              countMastery: !state.waFirstTryFailed,
+              countDaily: !state.waFirstTryFailed
+            });
             renderWhatsApp(container);
           }
         });
@@ -1993,14 +2424,13 @@
         btn.addEventListener('click', () => {
           clearQuestionTimer();
           state.waMode = btn.dataset.waMode;
-          state.waSelected = null;
-          state.waShowHint = false;
-          state.waShowEs = false;
+          resetWaCardState();
           if (state.waMode === 'infinite' && topic.generator) {
             state.waGenCard = topic.generator.nextAlltag(state.waInfSubMode, state.seenGenKeys);
           } else {
             buildWaDeck(state.waFilter, false);
           }
+          renderHeaderMilo();
           renderWhatsApp(container);
         });
       });
@@ -2009,12 +2439,11 @@
         btn.addEventListener('click', () => {
           clearQuestionTimer();
           state.waInfSubMode = btn.dataset.waInfSub;
-          state.waSelected = null;
-          state.waShowHint = false;
-          state.waShowEs = false;
+          resetWaCardState();
           if (topic.generator) {
             state.waGenCard = topic.generator.nextAlltag(state.waInfSubMode, state.seenGenKeys);
           }
+          renderHeaderMilo();
           renderWhatsApp(container);
         });
       });
@@ -2024,6 +2453,7 @@
           state.waFilter = btn.dataset.waFilter;
           clearQuestionTimer();
           buildWaDeck(state.waFilter, false);
+          renderHeaderMilo();
           renderWhatsApp(container);
         });
       });
@@ -2033,16 +2463,20 @@
         shuffleBtn.addEventListener('click', () => {
           clearQuestionTimer();
           buildWaDeck(state.waFilter, true);
+          renderHeaderMilo();
           renderWhatsApp(container);
         });
       }
     }
 
     // =========================================================================
-    // 6. VIEW 3: DER SATZ-MIXER (CURATED + INFINITE FOR CORE TOPICS)
+    // 6. VIEW 3: DER SATZ-MIXER (WITH MILO POSITIONAL DIAGNOSIS)
     // =========================================================================
     function initMixerSentence(idx) {
       const topic = currentTopic();
+      state.mixAttempts = 0;
+      state.mixFirstTryFailed = false;
+      state.mixMiloTip = null;
       if (topic.isCore && topic.generator && state.mixMode === 'infinite') {
         const item = topic.generator.nextMixer(state.seenGenMixKeys);
         state.mixGenItem = item;
@@ -2068,6 +2502,8 @@
       const item = isInfinite ? state.mixGenItem : topic.mixer[state.mixIndex];
       const meta = skillMeta(topic, item.verb);
       const isSolved = state.mixStatus === 'correct';
+      const isRevealed = state.mixStatus === 'revealed';
+      const isDone = isSolved || isRevealed;
       const isWrong = state.mixStatus === 'wrong';
 
       container.innerHTML = `
@@ -2108,25 +2544,25 @@
               <div class="text-xs sm:text-sm text-[var(--muted-foreground)]">🇬🇧 Referencia: <em>${escapeHtml(item.enHint)}</em></div>
             </div>
 
-            <div class="min-h-[72px] p-3 rounded-2xl bg-[var(--secondary)] border-2 ${isSolved ? '' : isWrong ? '' : 'border-dashed border-[var(--border)]'} flex flex-wrap items-center gap-2"
-              style="${isSolved ? 'border-color: var(--success);' : isWrong ? 'border-color: var(--error);' : ''}">
+            <div class="min-h-[72px] p-3 rounded-2xl bg-[var(--secondary)] border-2 ${isDone ? '' : isWrong ? '' : 'border-dashed border-[var(--border)]'} flex flex-wrap items-center gap-2"
+              style="${isSolved ? 'border-color: var(--success);' : isRevealed ? 'border-color: var(--chart-4);' : isWrong ? 'border-color: var(--error);' : ''}">
               ${state.mixPlaced.length === 0 ? `
                 <span class="text-xs sm:text-sm text-[var(--muted-foreground)]">Toca las palabras de abajo en orden para armar la frase...</span>
               ` : state.mixPlaced.map((tok, i) => {
                 let pillStyle = '';
                 let roleTag = '';
-                if (isSolved && item.modalWord && tok.word === item.modalWord) {
+                if (isDone && item.modalWord && tok.word === item.modalWord) {
                   pillStyle = `border-color: var(${meta.colorVar}); background: var(--card);`;
                   roleTag = '<span class="text-xs font-bold ml-1" style="color: var(' + meta.colorVar + ');">MODAL</span>';
-                } else if (isSolved && item.infinitiveWord && tok.word === item.infinitiveWord) {
+                } else if (isDone && item.infinitiveWord && tok.word === item.infinitiveWord) {
                   pillStyle = 'border-color: var(--chart-3); background: var(--card);';
                   roleTag = '<span class="text-xs font-bold ml-1" style="color: var(--chart-3);">INF.</span>';
-                } else if (isSolved && item.negWord && tok.word === item.negWord) {
+                } else if (isDone && item.negWord && tok.word === item.negWord) {
                   pillStyle = `border-color: var(${meta.colorVar}); background: var(--card);`;
                   roleTag = `<span class="text-xs font-bold ml-1" style="color: var(${meta.colorVar});">NEG.</span>`;
                 }
                 return `
-                  <button type="button" data-placed-idx="${i}" ${isSolved ? 'disabled' : ''}
+                  <button type="button" data-placed-idx="${i}" ${isDone ? 'disabled' : ''}
                     class="tile-btn px-3 py-2 rounded-xl bg-[var(--card)] border-2 border-[var(--border)] text-sm font-semibold shadow-sm cursor-pointer flex items-center"
                     style="${pillStyle}">
                     <span>${escapeHtml(tok.word)}</span>${roleTag}
@@ -2147,17 +2583,17 @@
 
             <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)]">
               <div class="flex items-center gap-2">
-                <button type="button" id="btn-mix-undo" ${state.mixPlaced.length === 0 || isSolved ? 'disabled' : ''}
+                <button type="button" id="btn-mix-undo" ${state.mixPlaced.length === 0 || isDone ? 'disabled' : ''}
                   class="px-3 py-2 rounded-xl text-xs font-semibold bg-[var(--secondary)] border border-[var(--border)] cursor-pointer disabled:opacity-40">
                   ↩️ Deshacer
                 </button>
-                <button type="button" id="btn-mix-clear" ${state.mixPlaced.length === 0 || isSolved ? 'disabled' : ''}
+                <button type="button" id="btn-mix-clear" ${state.mixPlaced.length === 0 || isDone ? 'disabled' : ''}
                   class="px-3 py-2 rounded-xl text-xs font-semibold bg-[var(--secondary)] border border-[var(--border)] cursor-pointer disabled:opacity-40">
                   🗑️ Limpiar
                 </button>
               </div>
 
-              ${!isSolved ? `
+              ${!isDone ? `
                 <button type="button" id="btn-mix-check" ${state.mixAvailable.length > 0 ? 'disabled' : ''}
                   class="px-5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer disabled:opacity-40">
                   Comprobar frase ✓
@@ -2165,30 +2601,37 @@
               ` : ''}
             </div>
 
-            ${isWrong ? `
-              <div class="p-3 rounded-xl border-2 text-xs sm:text-sm anim-pop" style="border-color: var(--error); background: var(--secondary);">
-                <strong style="color: var(--error);">😅 El orden todavía no encaja.</strong>
-                Revisa la posición de las palabras clave y vuelve a intentarlo tocando las fichas.
-              </div>
-            ` : ''}
+            ${isWrong && state.mixMiloTip ? renderMiloCoachCard({
+              mood: 'thinking',
+              title: 'Milo revisó el orden de tus fichas:',
+              tip: state.mixMiloTip,
+              revealBtnId: state.mixAttempts >= 1 ? 'btn-mix-reveal' : null,
+              revealLabel: 'Ver solución con Milo'
+            }) : ''}
 
-            ${isSolved ? `
-              <div class="p-4 rounded-2xl border-2 space-y-2 anim-pop" style="border-color: var(--success); background: var(--secondary);">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="text-sm font-bold" style="color: var(--success);">🎉 ¡Frase perfecta!</span>
-                  ${ttsSupported ? `
-                    <button type="button" id="btn-mix-speak"
-                      class="px-3 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-semibold cursor-pointer">
-                      🔊 Escuchar
+            ${isDone ? `
+              <div class="p-4 rounded-2xl border-2 flex items-start gap-3 anim-pop"
+                style="border-color: ${isSolved ? 'var(--success)' : 'var(--chart-4)'}; background: var(--secondary);">
+                <div class="shrink-0">${renderMiloSvg(isSolved ? 'celebrate' : 'encourage', 56)}</div>
+                <div class="flex-1 min-w-0 space-y-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-sm font-bold" style="color: ${isSolved ? 'var(--success)' : 'var(--foreground)'};">
+                      ${isSolved ? '🎉 ¡Frase perfecta!' : '🐾 Así queda armada la frase:'}
+                    </span>
+                    ${ttsSupported ? `
+                      <button type="button" id="btn-mix-speak"
+                        class="px-3 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-semibold cursor-pointer">
+                        🔊 Escuchar
+                      </button>
+                    ` : ''}
+                  </div>
+                  <p class="text-xs sm:text-sm">${escapeHtml(item.note)}</p>
+                  <div class="flex justify-end">
+                    <button type="button" id="btn-mix-next"
+                      class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+                      ${isInfinite ? '🎲 Siguiente frase aleatoria →' : 'Siguiente frase →'}
                     </button>
-                  ` : ''}
-                </div>
-                <p class="text-xs sm:text-sm">${escapeHtml(item.note)}</p>
-                <div class="flex justify-end">
-                  <button type="button" id="btn-mix-next"
-                    class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
-                    ${isInfinite ? '🎲 Siguiente frase aleatoria →' : 'Siguiente frase →'}
-                  </button>
+                  </div>
                 </div>
               </div>
             ` : ''}
@@ -2200,6 +2643,7 @@
         btn.addEventListener('click', () => {
           state.mixMode = btn.dataset.mixMode;
           initMixerSentence(state.mixIndex);
+          renderHeaderMilo();
           renderMixer(container);
         });
       });
@@ -2216,7 +2660,7 @@
 
       container.querySelectorAll('[data-placed-idx]').forEach(btn => {
         btn.addEventListener('click', () => {
-          if (isSolved) return;
+          if (isDone) return;
           const i = Number(btn.dataset.placedIdx);
           const [tok] = state.mixPlaced.splice(i, 1);
           state.mixAvailable.push(tok);
@@ -2226,14 +2670,14 @@
       });
 
       document.getElementById('btn-mix-undo').addEventListener('click', () => {
-        if (state.mixPlaced.length === 0 || isSolved) return;
+        if (state.mixPlaced.length === 0 || isDone) return;
         state.mixAvailable.push(state.mixPlaced.pop());
         state.mixStatus = null;
         renderMixer(container);
       });
 
       document.getElementById('btn-mix-clear').addEventListener('click', () => {
-        if (isSolved) return;
+        if (isDone) return;
         const all = [...state.mixPlaced, ...state.mixAvailable];
         state.mixPlaced = [];
         state.mixAvailable = all;
@@ -2244,10 +2688,52 @@
       const checkBtn = document.getElementById('btn-mix-check');
       if (checkBtn) {
         checkBtn.addEventListener('click', () => {
-          const built = state.mixPlaced.map(t => t.word).join(' ');
+          const words = state.mixPlaced.map(t => t.word);
+          const built = words.join(' ');
           const ok = item.solutions.includes(built);
-          state.mixStatus = ok ? 'correct' : 'wrong';
-          recordAnswer(item.verb, ok, 20, topic.id);
+          if (ok) {
+            state.mixStatus = 'correct';
+            state.mixMiloTip = null;
+            recordAttempt({
+              skillId: item.verb,
+              isCorrect: true,
+              baseXp: state.mixFirstTryFailed ? 12 : 20,
+              topicId: topic.id,
+              countMastery: !state.mixFirstTryFailed,
+              countDaily: !state.mixFirstTryFailed
+            });
+          } else {
+            state.mixAttempts += 1;
+            state.mixStatus = 'wrong';
+            state.mixMiloTip = getMiloMixerCoach(topic, item, words);
+            if (!state.mixFirstTryFailed) {
+              state.mixFirstTryFailed = true;
+              recordAttempt({
+                skillId: item.verb,
+                isCorrect: false,
+                baseXp: 0,
+                topicId: topic.id,
+                countMastery: true,
+                countDaily: true
+              });
+            } else {
+              playChime(false);
+              renderHeaderMilo();
+            }
+          }
+          renderMixer(container);
+        });
+      }
+
+      const mixRevealBtn = document.getElementById('btn-mix-reveal');
+      if (mixRevealBtn) {
+        mixRevealBtn.addEventListener('click', () => {
+          const solWords = item.solutions[0].split(' ');
+          state.mixPlaced = solWords.map((w, i) => ({ id: i, word: w }));
+          state.mixAvailable = [];
+          state.mixStatus = 'revealed';
+          state.mixMiloTip = null;
+          renderHeaderMilo();
           renderMixer(container);
         });
       }
@@ -2256,12 +2742,14 @@
       if (prevBtn) {
         prevBtn.addEventListener('click', () => {
           initMixerSentence(state.mixIndex - 1);
+          renderHeaderMilo();
           renderMixer(container);
         });
       }
 
       document.getElementById('btn-mix-next-top').addEventListener('click', () => {
         initMixerSentence(state.mixIndex + 1);
+        renderHeaderMilo();
         renderMixer(container);
       });
 
@@ -2269,6 +2757,7 @@
       if (nextBottom) {
         nextBottom.addEventListener('click', () => {
           initMixerSentence(state.mixIndex + 1);
+          renderHeaderMilo();
           renderMixer(container);
         });
       }
@@ -2280,15 +2769,64 @@
     }
 
     // =========================================================================
-    // 7. VIEW 4: BLITZ-RUNDE (FOR EVERY TOPIC)
+    // 7. VIEW 4: BLITZ-RUNDE (2-STEP SOCRATIC MILO COACHING)
     // =========================================================================
+    function handleBlitzChoice(optIdx) {
+      const topic = currentTopic();
+      const deck = topic.blitz;
+      const idx = state.blitzIndexByTopic[topic.id] || 0;
+      const card = deck[idx % deck.length];
+      if (!card || state.blitzResolved || state.blitzWrongIndices.includes(optIdx)) return;
+
+      if (optIdx === card.correct) {
+        clearQuestionTimer();
+        state.blitzSelected = optIdx;
+        state.blitzResolved = true;
+        state.blitzMiloTip = null;
+        recordAttempt({
+          skillId: card.verb,
+          isCorrect: true,
+          baseXp: state.blitzFirstTryFailed ? 10 : 15,
+          topicId: topic.id,
+          countMastery: !state.blitzFirstTryFailed,
+          countDaily: !state.blitzFirstTryFailed
+        });
+      } else {
+        if (!state.blitzFirstTryFailed) {
+          state.blitzFirstTryFailed = true;
+          state.blitzWrongIndices.push(optIdx);
+          state.blitzMiloTip = getMiloBlitzCoach(topic, card, optIdx);
+          if (state.turboMode && state.timerInterval) {
+            state.timerPaused = true;
+          }
+          recordAttempt({
+            skillId: card.verb,
+            isCorrect: false,
+            baseXp: 0,
+            topicId: topic.id,
+            countMastery: true,
+            countDaily: true
+          });
+        } else {
+          clearQuestionTimer();
+          state.blitzSelected = optIdx;
+          state.blitzWrongIndices.push(optIdx);
+          state.blitzResolved = true;
+          state.blitzMiloTip = null;
+          playChime(false);
+          saveState();
+          renderHeaderStats();
+        }
+      }
+    }
+
     function renderBlitz(container) {
       const topic = currentTopic();
       const deck = topic.blitz;
       const idx = state.blitzIndexByTopic[topic.id] || 0;
       const card = deck[idx % deck.length];
-      const answered = state.blitzSelected !== null;
-      const isCorrect = answered && state.blitzSelected === card.correct;
+      const resolved = state.blitzResolved;
+      const isCorrect = resolved && state.blitzSelected === card.correct;
       const mult = state.streak >= 4 ? 'x3 🔥' : state.streak >= 2 ? 'x2 ⚡' : 'x1';
 
       container.innerHTML = `
@@ -2301,8 +2839,8 @@
               <span class="text-xs font-semibold text-[var(--muted-foreground)]">Multiplicador: ${mult}</span>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              ${state.turboMode && !answered ? `
-                <span id="turbo-timer-badge" class="px-2.5 py-1 rounded-lg border text-xs font-bold tabular-nums">⏱️ ${state.timerSeconds}s</span>
+              ${state.turboMode && !resolved ? `
+                <span id="turbo-timer-badge" class="px-2.5 py-1 rounded-lg border text-xs font-bold tabular-nums">${state.timerPaused ? `⏸️ Pausado (${state.timerSeconds}s)` : `⏱️ ${state.timerSeconds}s`}</span>
                 <button type="button" id="btn-timer-pause"
                   class="px-2.5 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--border)] text-xs font-semibold cursor-pointer">
                   ${state.timerPaused ? '▶️ Reanudar' : '⏸️ Pausar'}
@@ -2315,57 +2853,76 @@
           <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 space-y-4">
             <h2 class="text-base sm:text-lg font-bold leading-snug">${escapeHtml(card.question)}</h2>
 
+            ${state.blitzMiloTip && !resolved ? renderMiloCoachCard({
+              mood: 'thinking',
+              title: 'Milo te ayuda a analizar la trampa:',
+              tip: state.blitzMiloTip,
+              revealBtnId: 'btn-blitz-reveal',
+              revealLabel: 'Ver respuesta con Milo'
+            }) : ''}
+
             <div class="space-y-2.5">
               ${card.options.map((opt, optIdx) => {
+                const triedWrong = state.blitzWrongIndices.includes(optIdx);
                 let styleAttr = '';
                 let cls = 'bg-[var(--secondary)] border-[var(--border)] hover:opacity-90';
-                if (answered) {
+                const isDisabled = resolved || triedWrong;
+                if (resolved) {
                   if (optIdx === card.correct) {
                     styleAttr = 'border-color: var(--success); background: var(--background);';
                     cls = 'border-2 font-bold';
-                  } else if (optIdx === state.blitzSelected) {
-                    styleAttr = 'border-color: var(--error);';
+                  } else if (triedWrong) {
+                    styleAttr = 'border-color: var(--error); opacity: 0.65;';
                     cls = 'border-2';
                   } else {
                     cls = 'bg-[var(--secondary)] border-[var(--border)] opacity-50';
                   }
+                } else if (triedWrong) {
+                  styleAttr = 'border-color: var(--error); opacity: 0.55;';
+                  cls = 'border-2';
                 }
                 return `
-                  <button type="button" data-blitz-opt="${optIdx}" ${answered ? 'disabled' : ''}
+                  <button type="button" data-blitz-opt="${optIdx}" ${isDisabled ? 'disabled' : ''}
                     class="w-full p-3.5 rounded-xl border text-left flex items-center justify-between gap-2 transition cursor-pointer ${cls}"
                     style="${styleAttr}">
                     <span class="flex items-center gap-2.5">
                       <span class="w-6 h-6 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-bold flex items-center justify-center shrink-0">${optIdx + 1}</span>
                       <span class="text-sm sm:text-base">${escapeHtml(opt)}</span>
                     </span>
-                    ${answered && optIdx === card.correct && ttsSupported ? `
-                      <span class="text-xs font-bold" style="color: var(--success);">✓</span>
-                    ` : ''}
+                    ${resolved && optIdx === card.correct ? '<span class="text-xs font-bold" style="color: var(--success);">✓</span>' : ''}
+                    ${triedWrong ? '<span class="text-xs font-bold" style="color: var(--error);">✕</span>' : ''}
                   </button>
                 `;
               }).join('')}
             </div>
 
-            ${answered ? `
-              <div class="p-4 rounded-2xl border-2 space-y-2.5 anim-pop"
+            ${resolved ? `
+              <div class="p-4 rounded-2xl border-2 flex items-start gap-3 anim-pop"
                 style="border-color: ${isCorrect ? 'var(--success)' : 'var(--error)'}; background: var(--secondary);">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="text-sm font-bold" style="color: ${isCorrect ? 'var(--success)' : 'var(--error)'};">
-                    ${state.blitzSelected === -1 ? '⏱️ ¡Tiempo agotado!' : isCorrect ? '⚡ ¡Genial! +XP' : '🚨 ¡Ojo con esta trampa!'}
-                  </span>
-                  ${ttsSupported && card.options[card.correct].match(/[äöüß]|ich|wir|sie|darf|kann|soll|wollt|kein|nicht|das|er/i) ? `
-                    <button type="button" id="btn-blitz-speak"
-                      class="px-3 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-semibold cursor-pointer">
-                      🔊 Escuchar
+                <div class="shrink-0">${renderMiloSvg(isCorrect ? 'celebrate' : 'encourage', 56)}</div>
+                <div class="flex-1 min-w-0 space-y-2.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-sm font-bold" style="color: ${isCorrect ? 'var(--success)' : 'var(--error)'};">
+                      ${state.blitzSelected === -1
+                        ? '⏱️ ¡Tiempo agotado!'
+                        : isCorrect
+                          ? (state.blitzFirstTryFailed ? '🐾 ¡Bien analizado con Milo! +10 XP' : '⚡ ¡Genial! +XP')
+                          : '🚨 ¡Ojo con esta trampa — la próxima la cazás!'}
+                    </span>
+                    ${ttsSupported && card.options[card.correct].match(/[äöüß]|ich|wir|sie|darf|kann|soll|wollt|kein|nicht|das|er/i) ? `
+                      <button type="button" id="btn-blitz-speak"
+                        class="px-3 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-semibold cursor-pointer">
+                        🔊 Escuchar
+                      </button>
+                    ` : ''}
+                  </div>
+                  <p class="text-xs sm:text-sm font-medium">📌 <strong>Regla clave:</strong> ${escapeHtml(card.takeaway)}</p>
+                  <div class="flex justify-end">
+                    <button type="button" id="btn-blitz-next"
+                      class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+                      ${(idx % deck.length) + 1 === deck.length ? 'Volver a empezar ↻' : 'Siguiente reto →'}
                     </button>
-                  ` : ''}
-                </div>
-                <p class="text-xs sm:text-sm font-medium">📌 <strong>Regla clave:</strong> ${escapeHtml(card.takeaway)}</p>
-                <div class="flex justify-end">
-                  <button type="button" id="btn-blitz-next"
-                    class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
-                    ${(idx % deck.length) + 1 === deck.length ? 'Volver a empezar ↻' : 'Siguiente reto →'}
-                  </button>
+                  </div>
                 </div>
               </div>
             ` : ''}
@@ -2376,13 +2933,21 @@
       const pauseBtn = document.getElementById('btn-timer-pause');
       if (pauseBtn) pauseBtn.addEventListener('click', toggleTimerPause);
 
+      const revealBtn = document.getElementById('btn-blitz-reveal');
+      if (revealBtn) {
+        revealBtn.addEventListener('click', () => {
+          clearQuestionTimer();
+          state.blitzSelected = -2;
+          state.blitzResolved = true;
+          state.blitzMiloTip = null;
+          renderHeaderMilo();
+          renderBlitz(container);
+        });
+      }
+
       container.querySelectorAll('[data-blitz-opt]').forEach(btn => {
         btn.addEventListener('click', () => {
-          if (state.blitzSelected !== null) return;
-          clearQuestionTimer();
-          const optIdx = Number(btn.dataset.blitzOpt);
-          state.blitzSelected = optIdx;
-          recordAnswer(card.verb, optIdx === card.correct, 15, topic.id);
+          handleBlitzChoice(Number(btn.dataset.blitzOpt));
           renderBlitz(container);
         });
       });
@@ -2394,16 +2959,26 @@
       if (nextBtn) {
         nextBtn.addEventListener('click', () => {
           state.blitzIndexByTopic[topic.id] = (idx + 1) % deck.length;
-          state.blitzSelected = null;
+          resetBlitzCardState();
+          renderHeaderMilo();
           renderBlitz(container);
         });
       }
 
-      if (!answered && state.turboMode) {
+      if (!resolved && state.turboMode && !state.timerInterval) {
         startQuestionTimer(() => {
-          if (state.blitzSelected === null) {
+          if (!state.blitzResolved) {
             state.blitzSelected = -1;
-            recordAnswer(card.verb, false, 0, topic.id);
+            state.blitzResolved = true;
+            state.blitzMiloTip = null;
+            recordAttempt({
+              skillId: card.verb,
+              isCorrect: false,
+              baseXp: 0,
+              topicId: topic.id,
+              countMastery: !state.blitzFirstTryFailed,
+              countDaily: !state.blitzFirstTryFailed
+            });
             renderBlitz(container);
           }
         });
@@ -2462,22 +3037,38 @@
               <div class="text-sm sm:text-base font-semibold italic">${escapeHtml(sc.npcLine)}</div>
             </div>
 
+            ${state.avMiloTip && !state.avAnswered ? renderMiloCoachCard({
+              mood: 'thinking',
+              title: 'Milo te ayuda antes de seguir:',
+              tip: state.avMiloTip,
+              revealBtnId: 'btn-av-reveal',
+              revealLabel: 'Ver respuesta con Milo'
+            }) : ''}
+
             ${sc.type === 'choice' ? `
               <div class="space-y-2.5">
                 <div class="text-xs sm:text-sm font-semibold">${escapeHtml(sc.promptDe)}</div>
                 ${sc.options.map((opt, idx) => {
+                  const triedWrong = state.avWrongIndices.includes(idx);
                   let cls = 'bg-[var(--secondary)] border-[var(--border)] hover:opacity-90';
                   let styleAttr = '';
+                  const isDisabled = state.avAnswered || triedWrong;
                   if (state.avAnswered) {
                     if (idx === sc.correct) {
                       cls = 'border-2 font-bold';
                       styleAttr = 'border-color: var(--success); background: var(--background);';
+                    } else if (triedWrong) {
+                      cls = 'border-2';
+                      styleAttr = 'border-color: var(--error); opacity: 0.65;';
                     } else {
                       cls = 'bg-[var(--secondary)] border-[var(--border)] opacity-60';
                     }
+                  } else if (triedWrong) {
+                    cls = 'border-2';
+                    styleAttr = 'border-color: var(--error); opacity: 0.55;';
                   }
                   return `
-                    <button type="button" data-av-choice="${idx}" ${state.avAnswered ? 'disabled' : ''}
+                    <button type="button" data-av-choice="${idx}" ${isDisabled ? 'disabled' : ''}
                       class="w-full p-3.5 rounded-xl border text-left text-sm sm:text-base transition cursor-pointer ${cls}"
                       style="${styleAttr}">
                       ${escapeHtml(opt)}
@@ -2535,25 +3126,30 @@
             `}
 
             ${state.avAnswered ? `
-              <div class="p-4 rounded-2xl border-2 space-y-2.5 anim-pop"
+              <div class="p-4 rounded-2xl border-2 flex items-start gap-3 anim-pop"
                 style="border-color: ${state.avCorrect ? 'var(--success)' : 'var(--error)'}; background: var(--secondary);">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="text-sm font-bold" style="color: ${state.avCorrect ? 'var(--success)' : 'var(--error)'};">
-                    ${state.avCorrect ? '🌟 ¡Bravo, Maite! Lo dijiste perfecto' : `💡 Era: "${escapeHtml(sc.type === 'choice' ? sc.options[sc.correct] : sc.expected[0])}"`}
-                  </span>
-                  ${ttsSupported ? `
-                    <button type="button" id="btn-av-answer-speak"
-                      class="px-3 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-semibold cursor-pointer">
-                      🔊 Escuchar tu frase
+                <div class="shrink-0">${renderMiloSvg(state.avCorrect ? 'celebrate' : 'encourage', 56)}</div>
+                <div class="flex-1 min-w-0 space-y-2.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-sm font-bold" style="color: ${state.avCorrect ? 'var(--success)' : 'var(--error)'};">
+                      ${state.avCorrect
+                        ? (state.avFirstTryFailed ? '🐾 ¡Lo pensaste con Milo y lo lograste!' : '🌟 ¡Bravo, Maite! Lo dijiste perfecto')
+                        : `💡 Era: "${escapeHtml(sc.type === 'choice' ? sc.options[sc.correct] : sc.expected[0])}"`}
+                    </span>
+                    ${ttsSupported ? `
+                      <button type="button" id="btn-av-answer-speak"
+                        class="px-3 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-semibold cursor-pointer">
+                        🔊 Escuchar tu frase
+                      </button>
+                    ` : ''}
+                  </div>
+                  <p class="text-xs sm:text-sm">${escapeHtml(sc.explanation)}</p>
+                  <div class="flex justify-end">
+                    <button type="button" id="btn-av-next"
+                      class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+                      ${state.avIndex + 1 === AVENTURA_SCENES.length ? 'Ver mi Austausch-Pass 🪪' : 'Siguiente escena →'}
                     </button>
-                  ` : ''}
-                </div>
-                <p class="text-xs sm:text-sm">${escapeHtml(sc.explanation)}</p>
-                <div class="flex justify-end">
-                  <button type="button" id="btn-av-next"
-                    class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
-                    ${state.avIndex + 1 === AVENTURA_SCENES.length ? 'Ver mi Austausch-Pass 🪪' : 'Siguiente escena →'}
-                  </button>
+                  </div>
                 </div>
               </div>
             ` : ''}
@@ -2564,15 +3160,59 @@
       const npcSpeak = document.getElementById('btn-av-npc-speak');
       if (npcSpeak) npcSpeak.addEventListener('click', () => speakDe(sc.npcLine.replace(/[„“"]/g, '')));
 
+      const avRevealBtn = document.getElementById('btn-av-reveal');
+      if (avRevealBtn) {
+        avRevealBtn.addEventListener('click', () => {
+          state.avAnswered = true;
+          state.avCorrect = false;
+          state.avMiloTip = null;
+          state.avResults.push({ verb: sc.verb, ok: false });
+          saveState();
+          renderHeaderMilo();
+          renderAventura(container);
+        });
+      }
+
       container.querySelectorAll('[data-av-choice]').forEach(btn => {
         btn.addEventListener('click', () => {
           if (state.avAnswered) return;
           const idx = Number(btn.dataset.avChoice);
-          const ok = idx === sc.correct;
-          state.avAnswered = true;
-          state.avCorrect = ok;
-          state.avResults.push({ verb: sc.verb, ok });
-          recordAnswer(sc.verb, ok, 25, 'modalverben');
+          if (state.avWrongIndices.includes(idx)) return;
+          if (idx === sc.correct) {
+            state.avAnswered = true;
+            state.avCorrect = true;
+            state.avMiloTip = null;
+            state.avResults.push({ verb: sc.verb, ok: true });
+            recordAttempt({
+              skillId: sc.verb,
+              isCorrect: true,
+              baseXp: state.avFirstTryFailed ? 15 : 25,
+              topicId: 'modalverben',
+              countMastery: !state.avFirstTryFailed,
+              countDaily: !state.avFirstTryFailed
+            });
+          } else if (!state.avFirstTryFailed) {
+            state.avFirstTryFailed = true;
+            state.avWrongIndices.push(idx);
+            state.avMiloTip = getMiloAventuraCoach(sc, idx);
+            recordAttempt({
+              skillId: sc.verb,
+              isCorrect: false,
+              baseXp: 0,
+              topicId: 'modalverben',
+              countMastery: true,
+              countDaily: true
+            });
+          } else {
+            state.avWrongIndices.push(idx);
+            state.avAnswered = true;
+            state.avCorrect = false;
+            state.avMiloTip = null;
+            state.avResults.push({ verb: sc.verb, ok: false });
+            playChime(false);
+            saveState();
+            renderHeaderStats();
+          }
           renderAventura(container);
         });
       });
@@ -2622,10 +3262,39 @@
         const clean = state.avInputValue.trim().toLowerCase();
         if (!clean) return;
         const ok = sc.expected.includes(clean);
-        state.avAnswered = true;
-        state.avCorrect = ok;
-        state.avResults.push({ verb: sc.verb, ok });
-        recordAnswer(sc.verb, ok, 25, 'modalverben');
+        if (ok) {
+          state.avAnswered = true;
+          state.avCorrect = true;
+          state.avMiloTip = null;
+          state.avResults.push({ verb: sc.verb, ok: true });
+          recordAttempt({
+            skillId: sc.verb,
+            isCorrect: true,
+            baseXp: state.avFirstTryFailed ? 15 : 25,
+            topicId: 'modalverben',
+            countMastery: !state.avFirstTryFailed,
+            countDaily: !state.avFirstTryFailed
+          });
+        } else if (!state.avFirstTryFailed) {
+          state.avFirstTryFailed = true;
+          state.avMiloTip = getMiloAventuraCoach(sc, clean);
+          recordAttempt({
+            skillId: sc.verb,
+            isCorrect: false,
+            baseXp: 0,
+            topicId: 'modalverben',
+            countMastery: true,
+            countDaily: true
+          });
+        } else {
+          state.avAnswered = true;
+          state.avCorrect = false;
+          state.avMiloTip = null;
+          state.avResults.push({ verb: sc.verb, ok: false });
+          playChime(false);
+          saveState();
+          renderHeaderStats();
+        }
         renderAventura(container);
       }
 
@@ -2645,11 +3314,9 @@
             saveState();
           } else {
             state.avIndex += 1;
-            state.avAnswered = false;
-            state.avCorrect = false;
-            state.avShowFallback = false;
-            state.avInputValue = '';
+            resetAvSceneState();
           }
+          renderHeaderMilo();
           renderAventura(container);
         });
       }
@@ -2678,9 +3345,12 @@
       container.innerHTML = `
         <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-5 anim-pop">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--card-border)] pb-4">
-            <div>
-              <span class="text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wider">Pasaporte de Intercambio</span>
-              <h2 class="text-xl sm:text-2xl font-bold mt-0.5">🪪 Austausch-Pass · Maite · Deutschland</h2>
+            <div class="flex items-center gap-3">
+              ${renderMiloSvg('celebrate', 60)}
+              <div>
+                <span class="text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wider">Pasaporte de Intercambio</span>
+                <h2 class="text-xl sm:text-2xl font-bold mt-0.5">🪪 Austausch-Pass · Maite · Deutschland</h2>
+              </div>
             </div>
             <div class="px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold">
               ${levelBadge}
@@ -2723,8 +3393,8 @@
 
           <div class="p-3.5 rounded-xl bg-[var(--secondary)] border border-[var(--border)] text-xs sm:text-sm">
             ${weakVerbs.length > 0
-              ? `🎯 <strong>Sugerencia de repaso:</strong> vuelve a practicar especialmente <strong>${weakVerbs.join(', ')}</strong> en <em>WhatsApp &amp; Alltag</em> o en el <em>Modo Infinito</em>.`
-              : '✨ <strong>¡Excelente equilibrio, Maite!</strong> Manejas muy bien los 5 verbos. Prueba ahora el tema <strong>📘 Negación: kein vs. nicht</strong> arriba.'}
+              ? `🐾 <strong>Milo te sugiere repasar:</strong> vuelve a practicar especialmente <strong>${weakVerbs.join(', ')}</strong> en <em>WhatsApp &amp; Alltag</em> o en el <em>Modo Infinito</em>.`
+              : '✨ <strong>¡Milo dice Vollprofi, Maite!</strong> Manejas muy bien los 5 verbos. Prueba ahora el tema <strong>📘 Negación: kein vs. nicht</strong> arriba.'}
           </div>
 
           <div class="flex flex-wrap items-center justify-end gap-2">
@@ -2742,10 +3412,7 @@
 
       document.getElementById('btn-av-replay').addEventListener('click', () => {
         state.avIndex = 0;
-        state.avAnswered = false;
-        state.avCorrect = false;
-        state.avShowFallback = false;
-        state.avInputValue = '';
+        resetAvSceneState();
         state.avResults = [];
         state.avFinished = false;
         saveState();
@@ -2769,6 +3436,12 @@
       else if (state.activeTab === 'blitz') renderBlitz(container);
       else if (state.activeTab === 'aventura') renderAventura(container);
     }
+
+    document.getElementById('btn-milo-mascot').addEventListener('click', () => {
+      const msg = MILO_GREETINGS[state.miloTipCycle % MILO_GREETINGS.length];
+      state.miloTipCycle += 1;
+      showToast('🐱 Milo: ' + msg, 'var(--primary)');
+    });
 
     document.getElementById('btn-mode-toggle').addEventListener('click', () => {
       state.turboMode = !state.turboMode;
