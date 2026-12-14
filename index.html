@@ -83,11 +83,16 @@
     .w-full { width: 100%; }
     .w-2 { width: 0.5rem; }
     .w-6 { width: 1.5rem; }
+    .w-10 { width: 2.5rem; }
+    .w-11 { width: 2.75rem; }
     .w-28 { width: 7rem; }
     .w-px { width: 1px; }
     .h-2 { height: 0.5rem; }
     .h-2\.5 { height: 0.625rem; }
+    .h-3 { height: 0.75rem; }
     .h-6 { height: 1.5rem; }
+    .h-10 { height: 2.5rem; }
+    .h-11 { height: 2.75rem; }
     .h-full { height: 100%; }
     .max-w-5xl { max-width: 64rem; }
     .mx-auto { margin-left: auto; margin-right: auto; }
@@ -118,6 +123,7 @@
     .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
     .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
     .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
     .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
     .pt-1 { padding-top: 0.25rem; }
     .pt-2 { padding-top: 0.5rem; }
@@ -129,6 +135,7 @@
     .gap-2\.5 { gap: 0.625rem; }
     .gap-3 { gap: 0.75rem; }
     .gap-4 { gap: 1rem; }
+    .space-y-0\.5 > * + * { margin-top: 0.125rem; }
     .space-y-1 > * + * { margin-top: 0.25rem; }
     .space-y-1\.5 > * + * { margin-top: 0.375rem; }
     .space-y-2 > * + * { margin-top: 0.5rem; }
@@ -156,8 +163,10 @@
     .tracking-tight { letter-spacing: -0.025em; }
     .tracking-wider { letter-spacing: 0.05em; }
     .leading-snug { line-height: 1.375; }
+    .leading-relaxed { line-height: 1.625; }
     .text-center { text-align: center; }
     .text-left { text-align: left; }
+    .text-right { text-align: right; }
     .tabular-nums { font-variant-numeric: tabular-nums; }
     .whitespace-nowrap { white-space: nowrap; }
     .overflow-x-auto { overflow-x: auto; }
@@ -256,6 +265,9 @@
               <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
                 🇩🇪 A1 · Deutsch-Studio Maite
               </span>
+              <span id="header-rank-pill" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--foreground)]">
+                🎒 Turista Curiosa
+              </span>
               <span id="topic-header-badge" class="text-xs text-[var(--muted-foreground)] font-medium"></span>
             </div>
             <h1 class="text-lg sm:text-2xl font-bold tracking-tight mt-1">
@@ -284,6 +296,11 @@
             </div>
           </div>
 
+          <button id="btn-badges-open" type="button"
+            class="px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--foreground)] hover:opacity-90 transition cursor-pointer"
+            title="Ver tu vitrina de medallas, insignias y rango de intercambio">
+            🏅 <span id="badge-header-count">0/14</span>
+          </button>
           <button id="btn-mode-toggle" type="button"
             class="px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 transition cursor-pointer"
             title="Cambia entre modo relajado para clase y modo turbo con reloj de 18 segundos">
@@ -342,6 +359,29 @@
 
       <!-- Toast / Milo Quick Tip Message -->
       <div id="header-toast" class="hidden px-3 py-2 rounded-xl border text-xs font-semibold anim-pop" style="border-color: var(--success); color: var(--foreground); background: var(--secondary);"></div>
+
+      <div id="badge-unlock-banner" class="hidden px-3.5 py-2.5 rounded-xl border flex flex-wrap items-center justify-between gap-2.5 anim-pop" style="border-color: var(--chart-3); background: var(--secondary); color: var(--foreground);">
+        <div class="flex items-center gap-2.5">
+          <div id="badge-unlock-milo" class="w-10 h-10 shrink-0 flex items-center justify-center"></div>
+          <div class="space-y-0.5">
+            <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--chart-3);">
+              ¡Nueva medalla desbloqueada!
+            </div>
+            <div id="badge-unlock-text" class="text-sm font-bold text-[var(--foreground)]"></div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-banner-vitrina" type="button"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">
+            Ver vitrina 🏅
+          </button>
+          <button id="btn-banner-close" type="button"
+            class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:opacity-90 transition cursor-pointer"
+            aria-label="Cerrar aviso">
+            ✕
+          </button>
+        </div>
+      </div>
 
       <!-- Per-skill mastery pills for current topic -->
       <div class="pt-2 border-t border-[var(--card-border)] flex flex-wrap items-center gap-2">
@@ -1112,6 +1152,180 @@
       return out;
     }
 
+    function createFreshStats() {
+      return {
+        totalCorrect: 0,
+        maxStreak: 0,
+        miloRescues: 0,
+        mixerSolved: 0,
+        blitzSolved: 0,
+        infiniteSolved: 0,
+        turboSolved: 0,
+        daysPracticed: [],
+        aventuraCompleted: false,
+        unlockedBadges: {}
+      };
+    }
+
+    const RANKS = [
+      { minXp: 0, icon: '🎒', title: 'Turista Curiosa', subtitle: 'Primeros pasos con Milo' },
+      { minXp: 80, icon: '🚆', title: 'Viajera en S-Bahn', subtitle: 'Ya te orientas en el día a día' },
+      { minXp: 200, icon: '🥐', title: 'Vecina del Barrio', subtitle: 'Pides y charlas con soltura' },
+      { minXp: 380, icon: '🏫', title: 'Estrella del Gymnasium', subtitle: 'Brillas con tus compañeros' },
+      { minXp: 620, icon: '🏅', title: 'Austausch-As', subtitle: 'Dominas estructuras reales' },
+      { minXp: 900, icon: '👑', title: 'Vollprofi · Alemania', subtitle: '¡Lista para conquistar tu intercambio!' }
+    ];
+
+    function getRankInfo(xp) {
+      let idx = 0;
+      for (let i = 0; i < RANKS.length; i++) {
+        if (xp >= RANKS[i].minXp) idx = i;
+      }
+      const current = RANKS[idx];
+      const next = RANKS[idx + 1] || null;
+      const progressPct = next
+        ? Math.min(100, Math.max(0, Math.round(((xp - current.minXp) / (next.minXp - current.minXp)) * 100)))
+        : 100;
+      const xpToNext = next ? Math.max(0, next.minXp - xp) : 0;
+      return { current, next, progressPct, xpToNext };
+    }
+
+    const BADGE_TIERS = {
+      bronze: { label: 'Bronce', colorVar: '--chart-3' },
+      silver: { label: 'Plata', colorVar: '--chart-1' },
+      gold: { label: 'Oro', colorVar: '--warning' },
+      platinum: { label: 'Platino', colorVar: '--chart-4' }
+    };
+
+    const BADGES = [
+      {
+        id: 'first-step',
+        icon: '🐾',
+        title: 'Primer zarpazo',
+        tier: 'bronze',
+        desc: 'Resuelve tu primer ejercicio correctamente.',
+        goal: 1,
+        getProgress: st => st.totalCorrect
+      },
+      {
+        id: 'milo-friend',
+        icon: '🐱',
+        title: 'Amiga de Milo',
+        tier: 'silver',
+        desc: 'Corrige 3 errores pensando con las pistas de Milo.',
+        goal: 3,
+        getProgress: st => st.miloRescues
+      },
+      {
+        id: 'streak-5',
+        icon: '🔥',
+        title: 'Racha de 5',
+        tier: 'bronze',
+        desc: 'Alcanza una racha de 5 aciertos seguidos.',
+        goal: 5,
+        getProgress: st => Math.max(st.maxStreak, state.streak)
+      },
+      {
+        id: 'streak-12',
+        icon: '⚡',
+        title: 'Imparable (x12)',
+        tier: 'gold',
+        desc: 'Alcanza una racha de 12 aciertos seguidos.',
+        goal: 12,
+        getProgress: st => Math.max(st.maxStreak, state.streak)
+      },
+      {
+        id: 'daily-10',
+        icon: '🎯',
+        title: 'Meta diaria x10',
+        tier: 'silver',
+        desc: 'Completa 10 ejercicios en un mismo día.',
+        goal: 10,
+        getProgress: () => state.dailyCount
+      },
+      {
+        id: 'habit-3days',
+        icon: '📅',
+        title: 'Constancia: 3 días',
+        tier: 'gold',
+        desc: 'Practica en al menos 3 días distintos.',
+        goal: 3,
+        getProgress: st => (st.daysPracticed || []).length
+      },
+      {
+        id: 'sandwich-chef',
+        icon: '🥪',
+        title: 'Chef del Sándwich',
+        tier: 'silver',
+        desc: 'Arma 8 oraciones correctamente en Satz-Mixer.',
+        goal: 8,
+        getProgress: st => st.mixerSolved
+      },
+      {
+        id: 'trap-hunter',
+        icon: '⚡',
+        title: 'Cazadora de trampas',
+        tier: 'silver',
+        desc: 'Supera 10 retos en Schnell-Blitz.',
+        goal: 10,
+        getProgress: st => st.blitzSolved
+      },
+      {
+        id: 'modal-15',
+        icon: '💬',
+        title: 'Experta del Alltag',
+        tier: 'silver',
+        desc: 'Completa 15 situaciones cotidianas de Modalverben.',
+        goal: 15,
+        getProgress: () => (state.seenByTopic['modalverben'] || []).length
+      },
+      {
+        id: 'modal-50',
+        icon: '🏛️',
+        title: 'Maestra de Verbos',
+        tier: 'platinum',
+        desc: 'Acumula 50 aciertos totales en toda la plataforma.',
+        goal: 50,
+        getProgress: st => st.totalCorrect
+      },
+      {
+        id: 'negation-18',
+        icon: '🚫',
+        title: 'Escudo kein/nicht',
+        tier: 'gold',
+        desc: 'Completa las 18 situaciones cotidianas de Negación.',
+        goal: 18,
+        getProgress: () => (state.seenByTopic['negation'] || []).length
+      },
+      {
+        id: 'infinite-10',
+        icon: '∞',
+        title: 'Exploradora Infinita',
+        tier: 'gold',
+        desc: 'Resuelve 10 retos aleatorios del Modo Infinito.',
+        goal: 10,
+        getProgress: st => st.infiniteSolved
+      },
+      {
+        id: 'turbo-5',
+        icon: '⏱️',
+        title: 'Rayo de Berlín',
+        tier: 'silver',
+        desc: 'Resuelve 5 retos en Modo Turbo con reloj.',
+        goal: 5,
+        getProgress: st => st.turboSolved
+      },
+      {
+        id: 'first-day-hero',
+        icon: '✈️',
+        title: 'Lista para Alemania',
+        tier: 'platinum',
+        desc: 'Completa toda la aventura "Mi Primer Día en Alemania".',
+        goal: 1,
+        getProgress: st => (st.aventuraCompleted ? 1 : 0)
+      }
+    ];
+
     const state = {
       activeTopicId: 'modalverben',
       activeTab: 'spickzettel',
@@ -1173,7 +1387,11 @@
       avFinished: false,
       timerSeconds: 18,
       timerPaused: false,
-      timerInterval: null
+      timerInterval: null,
+      stats: createFreshStats(),
+      showBadgesPanel: false,
+      badgeFilter: 'all',
+      recentUnlockedBadges: []
     };
 
     function currentTopic() {
@@ -1196,7 +1414,8 @@
           masteryByTopic: state.masteryByTopic,
           seenByTopic: state.seenByTopic,
           avResults: state.avResults,
-          avFinished: state.avFinished
+          avFinished: state.avFinished,
+          stats: state.stats
         };
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
       } catch (e) {
@@ -1250,6 +1469,32 @@
         }
         if (Array.isArray(data.avResults)) state.avResults = data.avResults;
         if (typeof data.avFinished === 'boolean') state.avFinished = data.avFinished;
+        if (data.stats && typeof data.stats === 'object') {
+          const fresh = createFreshStats();
+          state.stats = {
+            totalCorrect: typeof data.stats.totalCorrect === 'number' ? data.stats.totalCorrect : fresh.totalCorrect,
+            maxStreak: typeof data.stats.maxStreak === 'number' ? data.stats.maxStreak : Math.max(fresh.maxStreak, state.streak),
+            miloRescues: typeof data.stats.miloRescues === 'number' ? data.stats.miloRescues : fresh.miloRescues,
+            mixerSolved: typeof data.stats.mixerSolved === 'number' ? data.stats.mixerSolved : fresh.mixerSolved,
+            blitzSolved: typeof data.stats.blitzSolved === 'number' ? data.stats.blitzSolved : fresh.blitzSolved,
+            infiniteSolved: typeof data.stats.infiniteSolved === 'number' ? data.stats.infiniteSolved : fresh.infiniteSolved,
+            turboSolved: typeof data.stats.turboSolved === 'number' ? data.stats.turboSolved : fresh.turboSolved,
+            daysPracticed: Array.isArray(data.stats.daysPracticed) ? [...new Set(data.stats.daysPracticed.filter(d => typeof d === 'string'))] : [],
+            aventuraCompleted: Boolean(data.stats.aventuraCompleted || state.avFinished),
+            unlockedBadges: data.stats.unlockedBadges && typeof data.stats.unlockedBadges === 'object' ? { ...data.stats.unlockedBadges } : {}
+          };
+        } else {
+          const inferredRight = TOPICS.reduce((acc, t) => {
+            const m = state.masteryByTopic[t.id] || {};
+            return acc + Object.values(m).reduce((s, item) => s + (item.right || 0), 0);
+          }, 0);
+          state.stats = createFreshStats();
+          state.stats.totalCorrect = inferredRight;
+          state.stats.maxStreak = state.streak;
+          state.stats.aventuraCompleted = Boolean(state.avFinished);
+          if (state.dailyCount > 0) state.stats.daysPracticed = [state.dailyDate];
+        }
+        evaluateBadges({ silent: true });
       } catch (e) {
         // Ignore malformed or blocked storage
       }
@@ -1325,6 +1570,11 @@
       resetAvSceneState();
       state.avResults = [];
       state.avFinished = false;
+      state.stats = createFreshStats();
+      state.showBadgesPanel = false;
+      state.badgeFilter = 'all';
+      state.recentUnlockedBadges = [];
+      hideBadgeUnlockBanner();
       saveState();
       renderHeaderStats();
       renderView();
@@ -1369,6 +1619,80 @@
       }
     }
 
+    function playBadgeFanfare() {
+      if (!state.sfxEnabled) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = idx === notes.length - 1 ? 'triangle' : 'sine';
+          const t0 = now + idx * 0.08;
+          osc.frequency.setValueAtTime(freq, t0);
+          gain.gain.setValueAtTime(0.085, t0);
+          gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.28);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(t0);
+          osc.stop(t0 + 0.29);
+        });
+      } catch (e) {
+        // Ignore audio context restrictions
+      }
+    }
+
+    function hideBadgeUnlockBanner() {
+      const banner = document.getElementById('badge-unlock-banner');
+      if (banner) banner.classList.add('hidden');
+    }
+
+    function showBadgeUnlockBanner(newlyUnlocked) {
+      if (!newlyUnlocked || newlyUnlocked.length === 0) return;
+      const banner = document.getElementById('badge-unlock-banner');
+      const miloSlot = document.getElementById('badge-unlock-milo');
+      const textEl = document.getElementById('badge-unlock-text');
+      if (!banner || !textEl) return;
+      if (miloSlot) miloSlot.innerHTML = renderMiloSvg('celebrate', 40);
+      const latest = newlyUnlocked[newlyUnlocked.length - 1];
+      const tier = BADGE_TIERS[latest.tier] || BADGE_TIERS.bronze;
+      const extra = newlyUnlocked.length > 1 ? ` (+${newlyUnlocked.length - 1} más)` : '';
+      textEl.textContent = `${latest.icon} ${latest.title} · ${tier.label}${extra}`;
+      banner.classList.remove('hidden');
+      clearTimeout(showBadgeUnlockBanner._tid);
+      showBadgeUnlockBanner._tid = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 6500);
+    }
+
+    function evaluateBadges({ silent = false } = {}) {
+      if (!state.stats) state.stats = createFreshStats();
+      if (!state.stats.unlockedBadges) state.stats.unlockedBadges = {};
+      const today = todayKey();
+      const newlyUnlocked = [];
+      BADGES.forEach(badge => {
+        if (state.stats.unlockedBadges[badge.id]) return;
+        const val = Number(badge.getProgress(state.stats) || 0);
+        if (val >= badge.goal) {
+          state.stats.unlockedBadges[badge.id] = today;
+          newlyUnlocked.push(badge);
+        }
+      });
+      if (newlyUnlocked.length > 0) {
+        state.recentUnlockedBadges = [...state.recentUnlockedBadges, ...newlyUnlocked.map(b => b.id)];
+        if (!silent) {
+          playBadgeFanfare();
+          showBadgeUnlockBanner(newlyUnlocked);
+        }
+        saveState();
+      }
+      return newlyUnlocked;
+    }
+
     function speakDe(text) {
       if (!ttsSupported || !text) return;
       try {
@@ -1398,13 +1722,29 @@
       return topic.skills.find(s => s.id === skillId) || topic.skills[0];
     }
 
-    function recordAttempt({ skillId, isCorrect, baseXp = 15, topicId = state.activeTopicId, countMastery = true, countDaily = true }) {
+    function recordAttempt({
+      skillId,
+      isCorrect,
+      baseXp = 15,
+      topicId = state.activeTopicId,
+      countMastery = true,
+      countDaily = true,
+      modeType = null,
+      isMiloRescue = false,
+      isInfinite = false
+    }) {
       const today = todayKey();
       if (state.dailyDate !== today) {
         state.dailyDate = today;
         state.dailyCount = 0;
       }
       if (countDaily) state.dailyCount += 1;
+
+      if (!state.stats) state.stats = createFreshStats();
+      if (!Array.isArray(state.stats.daysPracticed)) state.stats.daysPracticed = [];
+      if (!state.stats.daysPracticed.includes(today)) {
+        state.stats.daysPracticed.push(today);
+      }
 
       if (countMastery) {
         const bucket = state.masteryByTopic[topicId];
@@ -1419,11 +1759,21 @@
         const bonus = state.turboMode ? 10 : 0;
         const streakBonus = Math.min(state.streak - 1, 4) * 5;
         state.xp += baseXp + bonus + streakBonus;
+
+        state.stats.totalCorrect += 1;
+        state.stats.maxStreak = Math.max(state.stats.maxStreak || 0, state.streak);
+        if (isMiloRescue) state.stats.miloRescues += 1;
+        if (modeType === 'mixer') state.stats.mixerSolved += 1;
+        if (modeType === 'blitz') state.stats.blitzSolved += 1;
+        if (isInfinite) state.stats.infiniteSolved += 1;
+        if (state.turboMode) state.stats.turboSolved += 1;
+
         playChime(true);
       } else {
         state.streak = 0;
         playChime(false);
       }
+      evaluateBadges();
       saveState();
       renderHeaderStats();
     }
@@ -1510,6 +1860,23 @@
       document.getElementById('stat-streak').textContent = `${state.streak} 🔥`;
       document.getElementById('stat-daily').textContent = state.dailyCount;
 
+      const rank = getRankInfo(state.xp);
+      const rankPill = document.getElementById('header-rank-pill');
+      if (rankPill) {
+        rankPill.textContent = `${rank.current.icon} ${rank.current.title}`;
+      }
+      const unlockedCount = Object.keys((state.stats && state.stats.unlockedBadges) || {}).length;
+      const badgeCountEl = document.getElementById('badge-header-count');
+      if (badgeCountEl) {
+        badgeCountEl.textContent = `${unlockedCount}/${BADGES.length}`;
+      }
+      const badgesBtn = document.getElementById('btn-badges-open');
+      if (badgesBtn) {
+        badgesBtn.style.borderColor = state.showBadgesPanel ? 'var(--primary)' : 'var(--border)';
+        badgesBtn.style.background = state.showBadgesPanel ? 'var(--primary)' : 'var(--secondary)';
+        badgesBtn.style.color = state.showBadgesPanel ? 'var(--primary-foreground)' : 'var(--foreground)';
+      }
+
       const modeBtn = document.getElementById('btn-mode-toggle');
       modeBtn.textContent = state.turboMode ? '⚡ Modo Turbo (18s)' : '🎓 Modo Clase';
       modeBtn.style.borderColor = state.turboMode ? 'var(--warning)' : 'var(--border)';
@@ -1595,7 +1962,13 @@
     }
 
     function switchTopic(topicId) {
-      if (state.activeTopicId === topicId) return;
+      state.showBadgesPanel = false;
+      if (state.activeTopicId === topicId) {
+        renderHeaderStats();
+        renderTabs();
+        renderView();
+        return;
+      }
       clearQuestionTimer();
       state.activeTopicId = topicId;
       const topic = currentTopic();
@@ -1619,8 +1992,9 @@
 
     function switchTab(tabId) {
       clearQuestionTimer();
+      state.showBadgesPanel = false;
       state.activeTab = tabId;
-      renderHeaderMilo();
+      renderHeaderStats();
       renderTabs();
       renderView();
     }
@@ -2007,7 +2381,10 @@
           baseXp: xpEarned,
           topicId: topic.id,
           countMastery: !state.waFirstTryFailed,
-          countDaily: !state.waFirstTryFailed
+          countDaily: !state.waFirstTryFailed,
+          modeType: 'alltag',
+          isMiloRescue: state.waFirstTryFailed,
+          isInfinite
         });
       } else {
         if (!state.waFirstTryFailed) {
@@ -2700,7 +3077,10 @@
               baseXp: state.mixFirstTryFailed ? 12 : 20,
               topicId: topic.id,
               countMastery: !state.mixFirstTryFailed,
-              countDaily: !state.mixFirstTryFailed
+              countDaily: !state.mixFirstTryFailed,
+              modeType: 'mixer',
+              isMiloRescue: state.mixFirstTryFailed,
+              isInfinite
             });
           } else {
             state.mixAttempts += 1;
@@ -2789,7 +3169,9 @@
           baseXp: state.blitzFirstTryFailed ? 10 : 15,
           topicId: topic.id,
           countMastery: !state.blitzFirstTryFailed,
-          countDaily: !state.blitzFirstTryFailed
+          countDaily: !state.blitzFirstTryFailed,
+          modeType: 'blitz',
+          isMiloRescue: state.blitzFirstTryFailed
         });
       } else {
         if (!state.blitzFirstTryFailed) {
@@ -3189,7 +3571,9 @@
               baseXp: state.avFirstTryFailed ? 15 : 25,
               topicId: 'modalverben',
               countMastery: !state.avFirstTryFailed,
-              countDaily: !state.avFirstTryFailed
+              countDaily: !state.avFirstTryFailed,
+              modeType: 'aventura',
+              isMiloRescue: state.avFirstTryFailed
             });
           } else if (!state.avFirstTryFailed) {
             state.avFirstTryFailed = true;
@@ -3273,7 +3657,9 @@
             baseXp: state.avFirstTryFailed ? 15 : 25,
             topicId: 'modalverben',
             countMastery: !state.avFirstTryFailed,
-            countDaily: !state.avFirstTryFailed
+            countDaily: !state.avFirstTryFailed,
+            modeType: 'aventura',
+            isMiloRescue: state.avFirstTryFailed
           });
         } else if (!state.avFirstTryFailed) {
           state.avFirstTryFailed = true;
@@ -3311,7 +3697,11 @@
         nextBtn.addEventListener('click', () => {
           if (state.avIndex + 1 >= AVENTURA_SCENES.length) {
             state.avFinished = true;
+            if (!state.stats) state.stats = createFreshStats();
+            state.stats.aventuraCompleted = true;
+            evaluateBadges();
             saveState();
+            renderHeaderStats();
           } else {
             state.avIndex += 1;
             resetAvSceneState();
@@ -3331,11 +3721,10 @@
       const totalTried = Object.values(modalMastery).reduce((s, m) => s + m.total, 0);
       const totalRight = Object.values(modalMastery).reduce((s, m) => s + m.right, 0);
       const overallPct = totalTried === 0 ? 0 : Math.round((totalRight / totalTried) * 100);
-      const levelBadge = state.xp >= 250 || overallPct >= 85
-        ? '🏆 Vollprofi! Lista para Alemania'
-        : state.xp >= 120 || overallPct >= 65
-          ? '🚀 Austausch-Profi'
-          : '🌱 Starter — ¡gran primer paso!';
+      const rankInfo = getRankInfo(state.xp);
+      const unlockedBadgesMap = (state.stats && state.stats.unlockedBadges) || {};
+      const unlockedCount = Object.keys(unlockedBadgesMap).length;
+      const levelBadge = `${rankInfo.current.icon} ${rankInfo.current.title}`;
 
       const weakVerbs = VERBS.filter(v => {
         const m = modalMastery[v.id];
@@ -3357,7 +3746,7 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
             <div class="p-3.5 rounded-xl bg-[var(--secondary)] border border-[var(--border)]">
               <div class="text-xs text-[var(--muted-foreground)]">XP Totales</div>
               <div class="text-2xl font-bold tabular-nums mt-0.5">${state.xp} XP</div>
@@ -3369,6 +3758,10 @@
             <div class="p-3.5 rounded-xl bg-[var(--secondary)] border border-[var(--border)]">
               <div class="text-xs text-[var(--muted-foreground)]">Precisión Modalverben</div>
               <div class="text-2xl font-bold tabular-nums mt-0.5">${overallPct}%</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[var(--secondary)] border border-[var(--border)]">
+              <div class="text-xs text-[var(--muted-foreground)]">Medallas</div>
+              <div class="text-2xl font-bold tabular-nums mt-0.5">${unlockedCount} / ${BADGES.length} 🏅</div>
             </div>
           </div>
 
@@ -3398,6 +3791,10 @@
           </div>
 
           <div class="flex flex-wrap items-center justify-end gap-2">
+            <button type="button" id="btn-av-open-vitrina"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[var(--secondary)] border border-[var(--border)] cursor-pointer">
+              🏅 Ver Vitrina (${unlockedCount}/${BADGES.length})
+            </button>
             <button type="button" id="btn-av-replay"
               class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[var(--secondary)] border border-[var(--border)] cursor-pointer">
               🎭 Repetir Mi Primer Día
@@ -3409,6 +3806,12 @@
           </div>
         </section>
       `;
+
+      document.getElementById('btn-av-open-vitrina').addEventListener('click', () => {
+        state.showBadgesPanel = true;
+        renderHeaderStats();
+        renderView();
+      });
 
       document.getElementById('btn-av-replay').addEventListener('click', () => {
         state.avIndex = 0;
@@ -3426,16 +3829,210 @@
     }
 
     // =========================================================================
+    // 8B. VITRINA DE MEDALLAS Y RANGOS DE INTERCAMBIO
+    // =========================================================================
+    function renderBadgesGallery(container) {
+      const st = state.stats || createFreshStats();
+      const unlockedMap = st.unlockedBadges || {};
+      const unlockedCount = Object.keys(unlockedMap).length;
+      const rankInfo = getRankInfo(state.xp);
+      const filter = state.badgeFilter || 'all';
+
+      const miloMsg = unlockedCount === 0
+        ? '¡Miau, Maite! Completa tu primer ejercicio y gana tu primera insignia 🐾'
+        : unlockedCount >= BADGES.length
+          ? '¡Miau, Vollprofi! Completaste las 14 medallas de la vitrina 🏆'
+          : `¡Llevas ${unlockedCount} de ${BADGES.length} medallas! ${rankInfo.next ? `Solo te faltan ${rankInfo.xpToNext} XP para ${rankInfo.next.icon} ${rankInfo.next.title}.` : '¡Ya estás en el rango máximo!'}`;
+
+      const filteredBadges = BADGES.filter(b => {
+        const isUnlocked = Boolean(unlockedMap[b.id]);
+        if (filter === 'unlocked') return isUnlocked;
+        if (filter === 'locked') return !isUnlocked;
+        return true;
+      });
+
+      container.innerHTML = `
+        <div class="space-y-4 anim-pop">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--card-border)] pb-4">
+              <div class="flex items-center gap-3">
+                ${renderMiloSvg(unlockedCount > 0 ? 'celebrate' : 'happy', 56)}
+                <div>
+                  <span class="text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wider">Progreso &amp; Recompensas</span>
+                  <h2 class="text-xl sm:text-2xl font-bold mt-0.5">🏅 Vitrina de Medallas de Maite</h2>
+                  <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">${escapeHtml(miloMsg)}</p>
+                </div>
+              </div>
+              <button type="button" id="btn-badges-back"
+                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--foreground)] hover:opacity-90 transition cursor-pointer">
+                ← Volver a practicar
+              </button>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-[var(--secondary)] border border-[var(--border)] space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-3xl">${rankInfo.current.icon}</span>
+                  <div>
+                    <div class="text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wider">Rango Actual de Intercambio</div>
+                    <div class="text-base sm:text-lg font-bold">${escapeHtml(rankInfo.current.title)} · <span class="text-[var(--primary)]">${state.xp} XP</span></div>
+                    <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(rankInfo.current.subtitle)}</div>
+                  </div>
+                </div>
+                <div class="text-right">
+                  ${rankInfo.next ? `
+                    <div class="text-xs font-semibold text-[var(--muted-foreground)]">Próximo rango</div>
+                    <div class="text-sm font-bold">${rankInfo.next.icon} ${escapeHtml(rankInfo.next.title)} (${rankInfo.next.minXp} XP)</div>
+                    <div class="text-xs text-[var(--muted-foreground)]">Faltan ${rankInfo.xpToNext} XP</div>
+                  ` : `
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">
+                      👑 ¡Rango Máximo Alcanzado!
+                    </span>
+                  `}
+                </div>
+              </div>
+              <div class="w-full h-3 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+                <div class="h-full rounded-full transition-all" style="width: ${rankInfo.progressPct}%; background: var(--primary);"></div>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 text-xs">
+                <div class="p-2 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+                  <span class="text-[var(--muted-foreground)]">Aciertos totales:</span>
+                  <strong class="ml-1 tabular-nums">${st.totalCorrect}</strong>
+                </div>
+                <div class="p-2 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+                  <span class="text-[var(--muted-foreground)]">Mejor racha:</span>
+                  <strong class="ml-1 tabular-nums">${Math.max(st.maxStreak || 0, state.streak)} 🔥</strong>
+                </div>
+                <div class="p-2 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+                  <span class="text-[var(--muted-foreground)]">Rescates de Milo:</span>
+                  <strong class="ml-1 tabular-nums">${st.miloRescues} 🐱</strong>
+                </div>
+                <div class="p-2 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+                  <span class="text-[var(--muted-foreground)]">Días practicados:</span>
+                  <strong class="ml-1 tabular-nums">${(st.daysPracticed || []).length} 📅</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" data-badge-filter="all"
+                  class="px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer ${filter === 'all' ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--secondary)] text-[var(--foreground)] border border-[var(--border)]'}">
+                  Todas (${BADGES.length})
+                </button>
+                <button type="button" data-badge-filter="unlocked"
+                  class="px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer ${filter === 'unlocked' ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--secondary)] text-[var(--foreground)] border border-[var(--border)]'}">
+                  Desbloqueadas (${unlockedCount})
+                </button>
+                <button type="button" data-badge-filter="locked"
+                  class="px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer ${filter === 'locked' ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--secondary)] text-[var(--foreground)] border border-[var(--border)]'}">
+                  Por conseguir (${BADGES.length - unlockedCount})
+                </button>
+              </div>
+              <div class="text-xs font-semibold text-[var(--muted-foreground)] tabular-nums">
+                ${unlockedCount} / ${BADGES.length} medallas conseguidas
+              </div>
+            </div>
+
+            ${filteredBadges.length === 0 ? `
+              <div class="p-6 rounded-2xl bg-[var(--secondary)] border border-[var(--border)] text-center text-sm text-[var(--muted-foreground)]">
+                ${filter === 'unlocked'
+                  ? 'Aún no desbloqueaste medallas en esta categoría. ¡Resuelve tu primer reto con Milo!'
+                  : '¡Increíble, Maite! Ya desbloqueaste todas las medallas disponibles 🎉'}
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                ${filteredBadges.map(b => {
+                  const unlockedDate = unlockedMap[b.id];
+                  const isUnlocked = Boolean(unlockedDate);
+                  const rawProgress = Number(b.getProgress(st) || 0);
+                  const clamped = Math.min(b.goal, Math.max(0, rawProgress));
+                  const pct = Math.min(100, Math.round((clamped / b.goal) * 100));
+                  const tier = BADGE_TIERS[b.tier] || BADGE_TIERS.bronze;
+                  const isFresh = state.recentUnlockedBadges.includes(b.id);
+                  return `
+                    <article class="p-4 rounded-2xl border flex flex-col justify-between gap-3 transition ${isUnlocked ? 'bg-[var(--card)] shadow-sm' : 'bg-[var(--secondary)] border-dashed'}"
+                      style="border-color: ${isUnlocked ? `var(${tier.colorVar})` : 'var(--border)'}; opacity: ${isUnlocked ? '1' : '0.82'};">
+                      <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                          <div class="w-11 h-11 rounded-xl flex items-center justify-center text-2xl border shrink-0"
+                            style="border-color: ${isUnlocked ? `var(${tier.colorVar})` : 'var(--border)'}; background: var(--background);">
+                            ${isUnlocked ? b.icon : '🔒'}
+                          </div>
+                          <div>
+                            <div class="flex flex-wrap items-center gap-1.5">
+                              <span class="text-xs font-bold uppercase tracking-wider" style="color: var(${tier.colorVar});">${tier.label}</span>
+                              ${isFresh ? `<span class="px-1.5 py-0.5 rounded-full text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">¡Nueva!</span>` : ''}
+                            </div>
+                            <h3 class="text-sm font-bold leading-snug mt-0.5">${escapeHtml(b.title)}</h3>
+                          </div>
+                        </div>
+                      </div>
+                      <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(b.desc)}</p>
+                      <div class="space-y-1.5">
+                        <div class="flex items-center justify-between text-xs font-semibold">
+                          <span class="text-[var(--muted-foreground)]">${isUnlocked ? `✓ Lograda (${escapeHtml(unlockedDate)})` : 'Progreso'}</span>
+                          <span class="tabular-nums">${clamped} / ${b.goal}</span>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-[var(--background)] overflow-hidden">
+                          <div class="h-full rounded-full transition-all" style="width: ${isUnlocked ? 100 : pct}%; background: var(${isUnlocked ? tier.colorVar : '--primary'});"></div>
+                        </div>
+                      </div>
+                    </article>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('btn-badges-back').addEventListener('click', () => {
+        state.showBadgesPanel = false;
+        renderHeaderStats();
+        renderView();
+      });
+
+      container.querySelectorAll('[data-badge-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.badgeFilter = btn.dataset.badgeFilter;
+          renderBadgesGallery(container);
+        });
+      });
+    }
+
+    // =========================================================================
     // 9. ROUTER & GLOBAL KEYBOARD / CONTROL LISTENERS
     // =========================================================================
     function renderView() {
       const container = document.getElementById('view-container');
+      if (state.showBadgesPanel) {
+        renderBadgesGallery(container);
+        return;
+      }
       if (state.activeTab === 'spickzettel') renderSpickzettel(container);
       else if (state.activeTab === 'whatsapp') renderWhatsApp(container);
       else if (state.activeTab === 'mixer') renderMixer(container);
       else if (state.activeTab === 'blitz') renderBlitz(container);
       else if (state.activeTab === 'aventura') renderAventura(container);
     }
+
+    document.getElementById('btn-badges-open').addEventListener('click', () => {
+      clearQuestionTimer();
+      state.showBadgesPanel = !state.showBadgesPanel;
+      renderHeaderStats();
+      renderView();
+    });
+
+    document.getElementById('btn-banner-vitrina').addEventListener('click', () => {
+      clearQuestionTimer();
+      hideBadgeUnlockBanner();
+      state.showBadgesPanel = true;
+      renderHeaderStats();
+      renderView();
+    });
+
+    document.getElementById('btn-banner-close').addEventListener('click', hideBadgeUnlockBanner);
 
     document.getElementById('btn-milo-mascot').addEventListener('click', () => {
       const msg = MILO_GREETINGS[state.miloTipCycle % MILO_GREETINGS.length];
