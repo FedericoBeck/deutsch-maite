@@ -1,0 +1,2845 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deutsch-Studio · Maite</title>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Deutsch Maite" />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇩🇪</text></svg>" />
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --secondary: #f1f5f9;
+      --secondary-foreground: #0f172a;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #db2777;
+      --chart-3: #0d9488;
+      --chart-4: #d97706;
+      --chart-5: #7c3aed;
+    }
+    html[data-theme="dark"] {
+      --background: #0b1120;
+      --card: #111827;
+      --secondary: #1e293b;
+      --secondary-foreground: #f8fafc;
+      --foreground: #f8fafc;
+      --muted-foreground: #94a3b8;
+      --border: #334155;
+      --card-border: #1e293b;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --chart-1: #60a5fa;
+      --chart-2: #f472b6;
+      --chart-3: #2dd4bf;
+      --chart-4: #fbbf24;
+      --chart-5: #a78bfa;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      background-color: var(--background);
+      color: var(--foreground);
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input { font-family: inherit; color: inherit; }
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .inline-flex { display: inline-flex; }
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .justify-end { justify-content: flex-end; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .min-w-0 { min-width: 0; }
+    .min-w-\[4rem\] { min-width: 4rem; }
+    .min-h-\[72px\] { min-height: 72px; }
+    .w-full { width: 100%; }
+    .w-2 { width: 0.5rem; }
+    .w-6 { width: 1.5rem; }
+    .w-28 { width: 7rem; }
+    .w-px { width: 1px; }
+    .h-2 { height: 0.5rem; }
+    .h-2\.5 { height: 0.625rem; }
+    .h-6 { height: 1.5rem; }
+    .h-full { height: 100%; }
+    .max-w-5xl { max-width: 64rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .m-0 { margin: 0; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mr-1 { margin-right: 0.25rem; }
+    .ml-1 { margin-left: 0.25rem; }
+    .p-0 { padding: 0; }
+    .p-0\.5 { padding: 0.125rem; }
+    .p-1 { padding: 0.25rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pb-0\.5 { padding-bottom: 0.125rem; }
+    .pb-4 { padding-bottom: 1rem; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .space-y-1 > * + * { margin-top: 0.25rem; }
+    .space-y-1\.5 > * + * { margin-top: 0.375rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-2\.5 > * + * { margin-top: 0.625rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-5 > * + * { margin-top: 1.25rem; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .col-span-2 { grid-column: span 2 / span 2; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .italic { font-style: italic; }
+    .uppercase { text-transform: uppercase; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .leading-snug { line-height: 1.375; }
+    .text-center { text-align: center; }
+    .text-left { text-align: left; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-hidden { overflow: hidden; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+    .border { border: 1px solid var(--border); }
+    .border-2 { border: 2px solid var(--border); }
+    .border-t { border-top: 1px solid var(--card-border); }
+    .border-b { border-bottom: 1px solid var(--card-border); }
+    .border-b-2 { border-bottom: 2px solid var(--primary); }
+    .border-dashed { border-style: dashed; }
+    .shadow-sm { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); }
+    .bg-\[var\(--background\)\] { background-color: var(--background); }
+    .bg-\[var\(--card\)\] { background-color: var(--card); }
+    .bg-\[var\(--secondary\)\] { background-color: var(--secondary); }
+    .bg-\[var\(--primary\)\] { background-color: var(--primary); }
+    .bg-\[var\(--border\)\] { background-color: var(--border); }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .text-\[var\(--secondary-foreground\)\] { color: var(--secondary-foreground); }
+    .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); }
+    .text-\[var\(--primary\)\] { color: var(--primary); }
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+    .border-\[var\(--card-border\)\] { border-color: var(--card-border); }
+    .border-\[var\(--primary\)\] { border-color: var(--primary); }
+    .opacity-50 { opacity: 0.5; }
+    .opacity-60 { opacity: 0.6; }
+    .disabled\:opacity-40:disabled { opacity: 0.4; cursor: not-allowed; }
+    .cursor-pointer { cursor: pointer; }
+    .transition { transition: all 0.15s ease; }
+    .transition-all { transition: all 0.25s ease; }
+    .hover\:opacity-90:hover { opacity: 0.9; }
+    .hover\:opacity-95:hover { opacity: 0.95; }
+    .hover\:opacity-80:hover { opacity: 0.8; }
+    .hover\:border-\[var\(--primary\)\]:hover { border-color: var(--primary); }
+    .focus\:outline-none:focus { outline: none; }
+    @media (min-width: 640px) {
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\:py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+      .sm\:p-6 { padding: 1.5rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+      .sm\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+      .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (min-width: 768px) {
+      .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .tab-strip::-webkit-scrollbar { height: 4px; }
+    .tab-strip::-webkit-scrollbar-thumb { background: var(--border); border-radius: 9999px; }
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .anim-pop { animation: popIn 0.2s ease-out; }
+    .tile-btn { transition: transform 0.12s ease, opacity 0.12s ease; }
+    .tile-btn:active { transform: scale(0.96); }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] m-0 p-0">
+  <div id="app" class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 shadow-sm">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
+              🇩🇪 A1 · Deutsch-Studio Maite
+            </span>
+            <span id="topic-header-badge" class="text-xs text-[var(--muted-foreground)] font-medium"></span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-bold tracking-tight mt-1">
+            Mission Austausch: Plataforma de Alemán
+          </h1>
+          <p id="topic-header-subtitle" class="text-xs sm:text-sm text-[var(--muted-foreground)]"></p>
+        </div>
+
+        <!-- Score & Global Controls -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center gap-3 px-3 py-1.5 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
+            <div class="text-center">
+              <div class="text-xs text-[var(--muted-foreground)]">XP</div>
+              <div id="stat-xp" class="text-sm font-bold tabular-nums">0</div>
+            </div>
+            <div class="w-px h-6 bg-[var(--border)]"></div>
+            <div class="text-center">
+              <div class="text-xs text-[var(--muted-foreground)]">Racha</div>
+              <div id="stat-streak" class="text-sm font-bold tabular-nums">0 🔥</div>
+            </div>
+            <div class="w-px h-6 bg-[var(--border)]"></div>
+            <div class="text-center">
+              <div class="text-xs text-[var(--muted-foreground)]">Hoy</div>
+              <div id="stat-daily" class="text-sm font-bold tabular-nums">0</div>
+            </div>
+          </div>
+
+          <button id="btn-mode-toggle" type="button"
+            class="px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 transition cursor-pointer"
+            title="Cambia entre modo relajado para clase y modo turbo con reloj de 18 segundos">
+            🎓 Modo Clase
+          </button>
+
+          <button id="btn-speed-toggle" type="button"
+            class="px-2.5 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 transition cursor-pointer"
+            title="Velocidad de pronunciación en alemán">
+            🔊 1.0x
+          </button>
+
+          <button id="btn-sfx-toggle" type="button"
+            class="px-2.5 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 transition cursor-pointer"
+            title="Activar o silenciar sonidos de respuesta">
+            🔔 SFX ON
+          </button>
+
+          <button id="btn-theme-toggle" type="button"
+            class="px-2.5 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 transition cursor-pointer"
+            title="Cambiar tema claro / oscuro">
+            🌙
+          </button>
+
+          <button id="btn-reset-toggle" type="button"
+            class="px-2.5 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 transition cursor-pointer"
+            title="Borrar todo tu historial y empezar desde cero">
+            🗑️ Resetear historial
+          </button>
+        </div>
+      </div>
+
+      <!-- Extensible Topic Switcher -->
+      <div class="pt-2 border-t border-[var(--card-border)] flex flex-wrap items-center gap-2">
+        <span class="text-xs font-semibold text-[var(--muted-foreground)] mr-1">Tema:</span>
+        <div id="topic-switcher" class="flex flex-wrap items-center gap-2 flex-1 min-w-0"></div>
+      </div>
+
+      <!-- Inline Confirmation Banner for History Reset -->
+      <div id="reset-confirm-bar" class="hidden p-3 rounded-xl border-2 bg-[var(--secondary)] flex flex-wrap items-center justify-between gap-2 anim-pop" style="border-color: var(--error);">
+        <span class="text-xs sm:text-sm font-semibold">
+          ⚠️ ¿Borrar todo el historial, XP, racha y progreso de todos los temas?
+        </span>
+        <div class="flex items-center gap-2">
+          <button id="btn-reset-cancel" type="button"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--card)] border border-[var(--border)] cursor-pointer">
+            Cancelar
+          </button>
+          <button id="btn-reset-confirm" type="button"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold text-[var(--primary-foreground)] cursor-pointer"
+            style="background: var(--error);">
+            Sí, resetear todo
+          </button>
+        </div>
+      </div>
+
+      <!-- Toast Message -->
+      <div id="header-toast" class="hidden px-3 py-2 rounded-xl border text-xs font-semibold anim-pop" style="border-color: var(--success); color: var(--success); background: var(--secondary);"></div>
+
+      <!-- Per-skill mastery pills for current topic -->
+      <div class="pt-2 border-t border-[var(--card-border)] flex flex-wrap items-center gap-2">
+        <span class="text-xs font-medium text-[var(--muted-foreground)] mr-1">Dominio:</span>
+        <div id="mastery-strip" class="flex flex-wrap items-center gap-2 flex-1 min-w-0"></div>
+      </div>
+
+      <!-- Navigation Tabs for current topic -->
+      <nav id="nav-tabs" class="tab-strip flex items-center gap-2 overflow-x-auto whitespace-nowrap pt-1 pb-0.5" aria-label="Modos de juego"></nav>
+    </header>
+
+    <!-- Main Dynamic View Container -->
+    <main id="view-container" class="min-w-0"></main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CURRICULUM DATA & EXTENSIBLE TOPICS REGISTRY
+    // =========================================================================
+    const VERBS = [
+      {
+        id: 'können',
+        infinitive: 'können',
+        colorVar: '--chart-1',
+        esMeaning: 'poder / saber hacer algo (habilidad o posibilidad)',
+        enBridge: 'can / be able to',
+        enTip: 'Igual que en inglés ("I can swim" → sin "-s" en "he can"), en alemán "ich kann" y "er/sie kann" son gemelos.',
+        vowelChange: 'ö → a (en singular)',
+        exampleDe: 'Ich kann schon ein bisschen Deutsch sprechen.',
+        exampleEs: 'Ya sé / puedo hablar un poco de alemán.',
+        forms: { 'ich': 'kann', 'du': 'kannst', 'er/sie/es': 'kann', 'wir': 'können', 'ihr': 'könnt', 'sie/Sie': 'können' }
+      },
+      {
+        id: 'wollen',
+        infinitive: 'wollen',
+        colorVar: '--chart-2',
+        esMeaning: 'querer (deseo firme, plan o intención)',
+        enBridge: 'want to (⚠️ NO es el futuro "will")',
+        enTip: '¡Trampa clásica! "Ich will" suena como "I will", pero significa "I WANT to". Para pedir algo en un café, mejor usa "möchten".',
+        vowelChange: 'o → i (en singular)',
+        exampleDe: 'Wir wollen am Samstag ins Kino gehen.',
+        exampleEs: 'Queremos ir al cine el sábado.',
+        forms: { 'ich': 'will', 'du': 'willst', 'er/sie/es': 'will', 'wir': 'wollen', 'ihr': 'wollt', 'sie/Sie': 'wollen' }
+      },
+      {
+        id: 'möchten',
+        infinitive: 'möchten',
+        colorVar: '--chart-3',
+        esMeaning: 'quisiera / me gustaría (forma educada y amable)',
+        enBridge: 'would like (to)',
+        enTip: 'Tu mejor amigo en panaderías, cafés y con tu Gastfamilie. Como "would like", es suave y súper educado.',
+        vowelChange: 'Sin cambio de vocal (¡fácil!)',
+        exampleDe: 'Ich möchte bitte einen Kakao und ein Brötchen.',
+        exampleEs: 'Quisiera un chocolate caliente y un pancito, por favor.',
+        forms: { 'ich': 'möchte', 'du': 'möchtest', 'er/sie/es': 'möchte', 'wir': 'möchten', 'ihr': 'möchtet', 'sie/Sie': 'möchten' }
+      },
+      {
+        id: 'dürfen',
+        infinitive: 'dürfen',
+        colorVar: '--chart-4',
+        esMeaning: 'tener permiso / poder (con permiso) · negado: prohibido',
+        enBridge: 'may / be allowed to (not allowed = nicht dürfen)',
+        enTip: 'Con profes o en casas ajenas: usa "Darf ich...?" ("May I...?"). "Du darfst nicht..." = "You must not / aren\'t allowed to".',
+        vowelChange: 'ü → a (en singular)',
+        exampleDe: 'Darf ich bitte das Fenster öffnen?',
+        exampleEs: '¿Puedo (tengo permiso para) abrir la ventana, por favor?',
+        forms: { 'ich': 'darf', 'du': 'darfst', 'er/sie/es': 'darf', 'wir': 'dürfen', 'ihr': 'dürft', 'sie/Sie': 'dürfen' }
+      },
+      {
+        id: 'sollen',
+        infinitive: 'sollen',
+        colorVar: '--chart-5',
+        esMeaning: 'deber (consejo, encargo, regla o expectativa de otra persona)',
+        enBridge: 'should / be supposed to',
+        enTip: 'Cuando alguien te pide algo o te da una regla ("Soll ich helfen?" = "Should I help?", "Ich soll um 22 Uhr zu Hause sein").',
+        vowelChange: 'Sin cambio de vocal (¡fácil!)',
+        exampleDe: 'Soll ich Snacks zur Party mitbringen?',
+        exampleEs: '¿Debo / quieres que lleve snacks a la fiesta?',
+        forms: { 'ich': 'soll', 'du': 'sollst', 'er/sie/es': 'soll', 'wir': 'sollen', 'ihr': 'sollt', 'sie/Sie': 'sollen' }
+      }
+    ];
+
+    const WHATSAPP_QUESTIONS = [
+      { id: 'wa-1', level: 1, verb: 'dürfen', tag: '🏫 Gymnasium', speaker: 'Tú (en tu primera clase con Frau Klein)', promptDe: 'Entschuldigung, Frau Klein, ___ ich kurz auf die Toilette gehen?', promptEs: 'Disculpe, señora Klein, ¿puedo ir un momento al baño?', options: ['will', 'darf', 'soll', 'möchte'], correct: 1, hint: 'En inglés dirías "May I go...?" porque estás pidiendo permiso a una profesora.', explanation: 'Con profesores se pide permiso con "dürfen" ("Darf ich...?"). Suena respetuoso y natural.' },
+      { id: 'wa-2', level: 1, verb: 'möchten', tag: '🥐 Bäckerei / Café', speaker: 'Vendedor: "Was bekommen Sie?" · Tú:', promptDe: 'Guten Tag! Ich ___ bitte ein Käsebrötchen und einen Tee.', promptEs: '¡Buenos días! Quisiera un pancito de queso y un té, por favor.', options: ['möchte', 'will', 'darf', 'soll'], correct: 0, hint: 'En inglés: "I would like a cheese roll..." (cortés, nunca "I want" seco).', explanation: 'En tiendas y cafés en Alemania, "Ich möchte..." ("would like") es la regla de oro de cortesía.' },
+      { id: 'wa-3', level: 1, verb: 'können', tag: '💬 Recreo (17 años)', speaker: 'Mia: "Sprichst du auch Englisch?" · Tú:', promptDe: 'Ja, ich ___ sehr gut Englisch sprechen!', promptEs: '¡Sí, sé / puedo hablar muy bien inglés!', options: ['darf', 'soll', 'kann', 'möchte'], correct: 2, hint: 'En inglés: "I can speak English very well" (habilidad).', explanation: 'Para habilidades e idiomas usamos siempre "können" → "ich kann".' },
+      { id: 'wa-4', level: 1, verb: 'wollen', tag: '📱 Klassengruppe', speaker: 'Jonas escribe al grupo de 11. Klasse:', promptDe: 'Am Samstag ist Sonne! Wir ___ an den See fahren. Kommst du mit?', promptEs: '¡El sábado hay sol! Queremos ir al lago. ¿Vienes?', options: ['sollen', 'wollen', 'dürfen', 'können'], correct: 1, hint: 'Es un plan propio del grupo: "We want to go to the lake".', explanation: 'Entre amigos hablando de planes propios o ganas, "wollen" ("want to") es súper natural.' },
+      { id: 'wa-5', level: 1, verb: 'sollen', tag: '🏠 Gastfamilie', speaker: 'Le cuentas a una amiga sobre la regla de tu familia anfitriona:', promptDe: 'Meine Gasteltern sagen, ich ___ unter der Woche um 22 Uhr zu Hause sein.', promptEs: 'Mis padres anfitriones dicen que debo estar en casa a las 22h entre semana.', options: ['kann', 'möchte', 'soll', 'will'], correct: 2, hint: 'Es una expectativa o regla que viene de otra persona: "I am supposed to...".', explanation: 'Cuando transmites una regla, encargo o consejo de otra persona, se usa "sollen".' },
+      { id: 'wa-6', level: 1, verb: 'dürfen', tag: '🏫 Regla del colegio', speaker: 'Cartel en el aula del Gymnasium:', promptDe: 'Im Unterricht ___ man das Handy nicht benutzen.', promptEs: 'En clase no está permitido usar el celular.', options: ['will', 'kann', 'möchte', 'darf'], correct: 3, hint: 'En inglés: "You are not allowed to use your phone".', explanation: 'Prohibición o permiso general con "man" ("uno/se"): "nicht dürfen" = no estar permitido.' },
+      { id: 'wa-7', level: 1, verb: 'sollen', tag: '🎉 Weekend / Party', speaker: 'Le mandas un mensaje a Mia antes de su fiesta:', promptDe: 'Hey Mia! ___ ich noch Chips oder Cola mitbringen?', promptEs: '¡Hola Mia! ¿Quieres que lleve / debo llevar papas fritas o cola?', options: ['Soll', 'Will', 'Darf', 'Kann'], correct: 0, hint: 'Para ofrecerte a ayudar o preguntar qué espera el otro: "Should I bring...?"', explanation: '"Soll ich ... mitbringen?" es la frase estrella para ofrecer ayuda ("Should I...?").' },
+      { id: 'wa-8', level: 1, verb: 'können', tag: '🏊 Deporte', speaker: 'Lukas te pregunta antes de ir al lago:', promptDe: '___ du eigentlich gut schwimmen?', promptEs: '¿De hecho, sabes nadar bien?', options: ['Darfst', 'Kannst', 'Sollst', 'Möchtest'], correct: 1, hint: 'Habilidad física: "Can you swim well?"', explanation: 'Saber hacer una actividad (nadar, tocar guitarra, hablar un idioma) va con "können".' },
+      { id: 'wa-9', level: 1, verb: 'wollen', tag: '🍦 Nach der Schule', speaker: 'Al salir del colegio el viernes:', promptDe: 'Was ___ wir heute Nachmittag machen? Eis essen oder shoppen?', promptEs: '¿Qué queremos hacer hoy a la tarde? ¿Comer helado o ir de compras?', options: ['dürfen', 'sollen', 'wollen', 'können'], correct: 2, hint: 'Preguntando por deseos y planes del grupo: "What do we want to do?"', explanation: 'Con amigos, "Was wollen wir machen?" expresa intención o plan conjunto.' },
+      { id: 'wa-19', level: 1, verb: 'können', tag: '🚲 Transporte', speaker: 'Sales apurada de casa hacia el colegio:', promptDe: 'Mein Fahrrad ist kaputt. Heute ___ ich leider nicht mit dem Rad fahren.', promptEs: 'Mi bicicleta está rota. Hoy lamentablemente no puedo ir en bici.', options: ['kann', 'will', 'darf', 'soll'], correct: 0, hint: 'Posibilidad práctica: "Today I can\'t ride my bike".', explanation: 'Cuando algo es posible o imposible por una situación práctica, se usa "können".' },
+      { id: 'wa-20', level: 1, verb: 'können', tag: '🛒 Supermarkt', speaker: 'No encuentras la leche en el súper y preguntas a una empleada:', promptDe: 'Entschuldigung, ___ Sie mir sagen, wo die Milch steht?', promptEs: 'Disculpe, ¿me puede decir dónde está la leche?', options: ['sollen', 'können', 'wollen', 'dürfen'], correct: 1, hint: 'En inglés: "Could / Can you tell me where the milk is?"', explanation: 'Para pedir información práctica de forma amable se usa "Können Sie mir sagen...?".' },
+      { id: 'wa-21', level: 1, verb: 'können', tag: '📶 En casa', speaker: 'Se cayó internet en la casa de tu Gastfamilie:', promptDe: 'Oh nein, das WLAN geht nicht! Wir ___ gerade keine Videos schauen.', promptEs: '¡Oh no, el Wi-Fi no funciona! Ahora mismo no podemos ver videos.', options: ['wollen', 'dürfen', 'können', 'sollen'], correct: 2, hint: 'Falta de posibilidad técnica: "We can\'t watch videos right now".', explanation: 'Sin conexión no es posible ver videos → "können" negado ("können keine...").' },
+      { id: 'wa-22', level: 1, verb: 'wollen', tag: '🛍️ Shopping con Mia', speaker: 'Hablas con Mia sobre el plan de la tarde:', promptDe: 'Nach der Schule ___ wir in der Stadt eine neue Jacke suchen.', promptEs: 'Después del colegio queremos buscar una campera nueva en el centro.', options: ['sollen', 'dürfen', 'können', 'wollen'], correct: 3, hint: 'Plan decidido por ustedes dos: "We want to look for a new jacket".', explanation: '"wollen" expresa un plan o deseo propio claro entre amigas.' },
+      { id: 'wa-23', level: 1, verb: 'wollen', tag: '🎬 Noche tranquila', speaker: 'Es viernes a la noche y prefieres descansar:', promptDe: 'Heute Abend bleibe ich zu Hause. Ich ___ einen deutschen Film sehen.', promptEs: 'Hoy a la noche me quedo en casa. Quiero ver una película alemana.', options: ['will', 'darf', 'soll', 'kann'], correct: 0, hint: 'Intención personal: "I want to watch a German movie".', explanation: '"Ich will..." (¡recuerda: "want to", nunca futuro!) muestra tu intención para esta noche.' },
+      { id: 'wa-24', level: 1, verb: 'wollen', tag: '📸 Excursión', speaker: 'Están de paseo con el curso en Berlín:', promptDe: 'Komm mit! Wir ___ zusammen ein Selfie vor dem Brandenburger Tor machen.', promptEs: '¡Ven! Queremos sacarnos una selfie juntas frente a la Puerta de Brandeburgo.', options: ['dürfen', 'wollen', 'sollen', 'können'], correct: 1, hint: 'Ganas o plan grupal: "We want to take a selfie together".', explanation: '"Wir wollen ein Selfie machen" transmite entusiasmo e intención.' },
+      { id: 'wa-25', level: 1, verb: 'möchten', tag: '🥙 Dönerladen', speaker: 'Pides comida rápida alemana con tus amigos:', promptDe: 'Hallo! Ich ___ einmal einen Döner ohne Zwiebeln, bitte.', promptEs: '¡Hola! Quisiera un döner sin cebolla, por favor.', options: ['will', 'soll', 'möchte', 'darf'], correct: 2, hint: 'Pedir comida con amabilidad: "I would like a döner without onions".', explanation: 'Incluso en un puesto callejero o Dönerladen, "Ich möchte..., bitte" suena educado y natural.' },
+      { id: 'wa-26', level: 1, verb: 'möchten', tag: '🍨 Eisdiele', speaker: 'Hace 28 grados y entras a una heladería:', promptDe: 'Es ist so warm! Ich ___ gerne zwei Kugeln Erdbeereis im Becher.', promptEs: '¡Hace tanto calor! Me gustaría pedir dos bochas de helado de frutilla en vasito.', options: ['kann', 'will', 'soll', 'möchte'], correct: 3, hint: 'En inglés: "I would like two scoops...". "gerne" refuerza la cortesía.', explanation: '"Ich möchte gerne..." es la fórmula favorita en heladerías y cafés alemanes.' },
+      { id: 'wa-27', level: 1, verb: 'möchten', tag: '☕ Café con amigos', speaker: 'El mozo se acerca a tu mesa:', promptDe: 'Der Kellner fragt dich freundlich: „Was ___ du trinken, Maite?“', promptEs: 'El mozo te pregunta amablemente: "¿Qué te gustaría tomar, Maite?"', options: ['möchtest', 'darfst', 'sollst', 'kannst'], correct: 0, hint: 'En inglés: "What would you like to drink?"', explanation: 'Para ofrecer o preguntar qué desea pedir alguien, se usa "möchten" ("Was möchtest du...?").' },
+      { id: 'wa-28', level: 1, verb: 'möchten', tag: '🍝 Cena en familia', speaker: 'Lena ofrece repetir pasta en la cena:', promptDe: 'Lena fragt: „Noch Nudeln?“ · „Danke, ich ___ gern noch ein bisschen.“', promptEs: 'Lena pregunta: "¿Más fideos?" · "Gracias, me gustaría un poco más."', options: ['will', 'möchte', 'darf', 'soll'], correct: 1, hint: 'Aceptar comida con amabilidad: "I would like a little more".', explanation: 'En la mesa con tu Gastfamilie, "Ich möchte gern..." es cálido y educado.' },
+      { id: 'wa-29', level: 1, verb: 'dürfen', tag: '🖼️ Museo', speaker: 'Llegan a la entrada de una exposición en Múnich:', promptDe: 'Schau mal das Schild! Hier ___ wir leider keinen Rucksack mitnehmen.', promptEs: '¡Mira el cartel! Aquí lamentablemente no podemos entrar con mochila.', options: ['wollen', 'können', 'dürfen', 'sollen'], correct: 2, hint: 'Regla del lugar / prohibición: "We are not allowed to take a backpack in".', explanation: 'Las normas de museos, colegios o parques van siempre con "dürfen" ("nicht / keinen ... dürfen").' },
+      { id: 'wa-30', level: 1, verb: 'dürfen', tag: '🐕 Gastfamilie', speaker: 'Acabas de llegar y ves al perro de la familia:', promptDe: 'Oh, euer Hund ist so süß! ___ ich ihn streicheln?', promptEs: '¡Oh, qué lindo su perro! ¿Puedo acariciarlo?', options: ['Soll', 'Will', 'Kann', 'Darf'], correct: 3, hint: 'Pidiendo permiso al dueño: "May I pet him?"', explanation: 'Siempre que preguntas si tienes permiso para tocar o usar algo de otro, usa "Darf ich...?".' },
+      { id: 'wa-31', level: 1, verb: 'dürfen', tag: '🎧 Horario nocturno', speaker: 'En Alemania respetan mucho el silencio nocturno (Ruhezeit):', promptDe: 'Es ist schon 23 Uhr. Jetzt ___ du keine laute Musik mehr hören.', promptEs: 'Ya son las 23h. Ahora ya no está permitido escuchar música fuerte.', options: ['darfst', 'kannst', 'willst', 'möchtest'], correct: 0, hint: 'En inglés: "You are not allowed to play loud music anymore".', explanation: 'Para prohibiciones o límites de convivencia se usa "dürfen" negado.' },
+      { id: 'wa-32', level: 1, verb: 'sollen', tag: '🩺 Médica / Resfrío', speaker: 'Te resfriaste un poco y fuiste al consultorio:', promptDe: 'Ich bin erkältet. Die Ärztin sagt, ich ___ viel Tee trinken.', promptEs: 'Estoy resfriada. La médica dice que debo tomar mucho té.', options: ['darf', 'soll', 'will', 'möchte'], correct: 1, hint: 'Recomendación o indicación médica: "The doctor says I should drink...".', explanation: 'Consejos o indicaciones de médicos, profes o padres van con "sollen".' },
+      { id: 'wa-33', level: 1, verb: 'sollen', tag: '🏫 Examen de Mate', speaker: 'Anotaste lo que pidió el profesor para mañana:', promptDe: 'Morgen ist der Mathetest. Herr Weber sagt, wir ___ einen Taschenrechner mitbringen.', promptEs: 'Mañana es la prueba de matemática. El Sr. Weber dice que debemos traer calculadora.', options: ['können', 'möchten', 'sollen', 'wollen'], correct: 2, hint: 'Encargo del profesor: "Mr. Weber says we are supposed to bring...".', explanation: 'Cuando repites lo que el profesor pidió que traigan, usas "sollen".' },
+      { id: 'wa-34', level: 1, verb: 'sollen', tag: '📱 WhatsApp de Lena', speaker: 'Tu Gastmutter te escribe desde el supermercado:', promptDe: 'Lena schreibt: „Ich gehe gleich einkaufen. ___ ich dir Schokolade mitbringen?“', promptEs: 'Lena escribe: "Ahora voy de compras. ¿Quieres que te traiga chocolate?"', options: ['Will', 'Kann', 'Darf', 'Soll'], correct: 3, hint: 'Ofrecimiento amable: "Should I bring you chocolate?"', explanation: '"Soll ich dir...?" es la manera más natural de preguntar si el otro quiere que hagas algo por él.' },
+      { id: 'wa-10', level: 2, verb: 'können', tag: '🎸 Tiempo libre', speaker: 'Le hablas de tu nuevo amigo Lukas:', promptDe: 'Das ist Lukas. Er ___ super Gitarre spielen!', promptEs: 'Este es Lukas. ¡Él sabe tocar súper bien la guitarra!', options: ['kannt', 'könnt', 'kann', 'können'], correct: 2, hint: 'Regla gemela: "er" es idéntico a "ich" (sin "-t", igual que "he can").', explanation: '¡Cuidado con ponerle "-t" a "er"! En los modales, "ich" y "er/sie/es" son iguales: "er kann".' },
+      { id: 'wa-11', level: 2, verb: 'wollen', tag: '📱 WhatsApp grupal', speaker: 'Escribes al chat con Mia y Jonas (2 personas = ihr):', promptDe: 'Hey Leute! ___ ihr heute Nachmittag ins Café gehen?', promptEs: '¡Hola chicos! ¿Quieren ir hoy a la tarde al café?', options: ['Wollen', 'Wollt', 'Willst', 'Will'], correct: 1, hint: '"ihr" siempre vuelve a la vocal del infinitivo y termina en "-t".', explanation: 'En plural ("wir", "ihr", "sie") NO cambia la vocal: "wollen" → "ihr wollt".' },
+      { id: 'wa-12', level: 2, verb: 'dürfen', tag: '🏠 Gastfamilie', speaker: 'Le preguntas a tu amiga Mia por las reglas de su casa:', promptDe: '___ du am Freitag bei mir übernachten?', promptEs: '¿Te dejan / puedes quedarte a dormir en mi casa el viernes?', options: ['Dürfst', 'Darf', 'Dürft', 'Darfst'], correct: 3, hint: '"dürfen" cambia "ü → a" en singular: ich darf, du ...', explanation: 'En singular, "dürfen" cambia la vocal "ü" a "a": "ich darf", "du darfst", "er/sie darf".' },
+      { id: 'wa-13', level: 2, verb: 'möchten', tag: '🥤 Pausa en el patio', speaker: 'En el quiosco del colegio con Mia:', promptDe: 'Mia hat großen Durst. Sie ___ eine Apfelschorle trinken.', promptEs: 'Mia tiene mucha sed. Ella quisiera tomar un jugo de manzana con gas.', options: ['möchte', 'möchtet', 'möchtest', 'möchten'], correct: 0, hint: '"sie" (ella) es gemelo de "ich" en todos los modales: sin "-t" extra.', explanation: '"ich möchte" = "sie möchte". La forma "möchtet" solo se usa con "ihr".' },
+      { id: 'wa-14', level: 2, verb: 'sollen', tag: '📚 Tareas', speaker: 'Le cuentas a Jonas lo que mandó la profe:', promptDe: 'Die Lehrerin sagt, wir ___ das Buch bis morgen lesen.', promptEs: 'La profesora dice que debemos leer el libro para mañana.', options: ['sollt', 'sollst', 'sollen', 'soll'], correct: 2, hint: 'Con "wir" (nosotros) el verbo siempre queda en su forma base.', explanation: 'Con "wir" y "sie/Sie", todos los verbos modales mantienen el infinitivo: "wir sollen".' },
+      { id: 'wa-15', level: 2, verb: 'wollen', tag: '🌧️ Sábado lluvioso', speaker: 'Tu hermano anfitrión sale con zapatillas de correr bajo la lluvia:', promptDe: '___ du wirklich bei dem Regen joggen gehen?', promptEs: '¿De verdad quieres salir a correr con esta lluvia?', options: ['Wollst', 'Willst', 'Will', 'Wollt'], correct: 1, hint: '"wollen" cambia "o → i" en singular: ich will, du ...', explanation: 'En singular, "wollen" cambia a "i": "ich will", "du willst", "er/sie will".' },
+      { id: 'wa-16', level: 2, verb: 'dürfen', tag: '🚆 Transporte', speaker: 'La mamá anfitriona te pregunta a ti y a tu amiga (ihr):', promptDe: 'Mädels, ___ ihr schon abends allein mit der U-Bahn fahren?', promptEs: 'Chicas, ¿ya tienen permiso para viajar solas en metro de noche?', options: ['darft', 'dürfen', 'dürft', 'darf'], correct: 2, hint: 'Con "ihr", conserva la "ü" del infinitivo y agrega "-t".', explanation: '"ihr" recupera la diéresis del infinitivo: "ihr dürft" (nunca "darft").' },
+      { id: 'wa-17', level: 2, verb: 'möchten', tag: '🍰 Kaffee und Kuchen', speaker: 'Gastmutter Lena les ofrece torta a ti y a Lukas (ihr):', promptDe: '___ ihr noch ein Stück Schokoladenkuchen?', promptEs: '¿Quieren un trozo más de torta de chocolate?', options: ['Möchtest', 'Möchten', 'Möchte', 'Möchtet'], correct: 3, hint: 'Para "ihr", la raíz "möcht-" lleva la terminación "-et".', explanation: 'Para facilitar la pronunciación tras la "t", "ihr" lleva "-et": "ihr möchtet".' },
+      { id: 'wa-18', level: 2, verb: 'können', tag: '🏫 En secretaría', speaker: 'Hablas de usted (Sie) con la directora:', promptDe: 'Entschuldigung, Frau Becker, ___ Sie mir bitte helfen?', promptEs: 'Disculpe, señora Becker, ¿me puede ayudar por favor?', options: ['könnt', 'kann', 'können', 'kannst'], correct: 2, hint: 'El "Sie" formal (con mayúscula) siempre lleva la misma forma que "wir" y el infinitivo.', explanation: '"Sie" formal siempre usa el infinitivo completo: "können Sie...?".' },
+      { id: 'wa-35', level: 2, verb: 'können', tag: '📖 En clase', speaker: 'No entendiste una palabra nueva y le preguntas a tu compañera:', promptDe: 'Ich verstehe das Wort nicht. ___ du es bitte noch einmal erklären?', promptEs: 'No entiendo la palabra. ¿Puedes explicarla otra vez por favor?', options: ['Kannst', 'Könnst', 'Kann', 'Könnt'], correct: 0, hint: 'Con "du", cambia ö → a y suma "-st".', explanation: 'Singular de "können": "ich kann", "du kannst", "er/sie kann".' },
+      { id: 'wa-36', level: 2, verb: 'können', tag: '🍽️ Antes de cenar', speaker: 'Gastvater Thomas les pide ayuda a ti y a Tim (ihr):', promptDe: 'Leute, ___ ihr mir kurz beim Tischdecken helfen?', promptEs: 'Chicos, ¿me pueden ayudar un momento a poner la mesa?', options: ['kann', 'könnt', 'können', 'kannst'], correct: 1, hint: 'Con "ihr", conserva la "ö" del infinitivo + "-t".', explanation: 'En plural "ihr" nunca cambia la vocal: "ihr könnt".' },
+      { id: 'wa-37', level: 2, verb: 'können', tag: '🏊 Viernes libre', speaker: 'No tienen tarea para el fin de semana:', promptDe: 'Super! Am Freitag ___ wir zusammen ins Schwimmbad gehen.', promptEs: '¡Súper! El viernes podemos ir juntas a la pileta.', options: ['könnt', 'kann', 'können', 'kannst'], correct: 2, hint: 'Con "wir" el verbo se mantiene en infinitivo.', explanation: '"wir können" — igual que el infinitivo.' },
+      { id: 'wa-38', level: 2, verb: 'wollen', tag: '🍕 Noche de amigos', speaker: 'Hablas de Jonas y Mia (sie = ellos):', promptDe: 'Jonas und Mia haben Hunger. Sie ___ jetzt eine Pizza bestellen.', promptEs: 'Jonas y Mia tienen hambre. Ellos quieren pedir una pizza ahora.', options: ['will', 'wollt', 'willst', 'wollen'], correct: 3, hint: 'Aquí "sie" es plural ("ellos"), así que va en forma base.', explanation: 'Para "sie" (ellos/ellas), el verbo modal queda en infinitivo: "sie wollen".' },
+      { id: 'wa-39', level: 2, verb: 'wollen', tag: '🔧 Fin de semana', speaker: 'Cuentas los planes de tu hermano anfitrión Tim (er):', promptDe: 'Mein Gastbruder Tim hat ein Projekt. Er ___ am Wochenende sein Fahrrad reparieren.', promptEs: 'Mi hermano anfitrión Tim tiene un proyecto. Él quiere arreglar su bici el finde.', options: ['will', 'willt', 'wollen', 'wollt'], correct: 0, hint: 'Regla gemela: "er" es idéntico a "ich" ("ich will" = "er will").', explanation: '"er will" (sin "-t" y con "i"). Nunca "willt".' },
+      { id: 'wa-40', level: 2, verb: 'wollen', tag: '🚆 Viaje', speaker: 'Hablas de tu sueño durante el intercambio (ich):', promptDe: 'Nächsten Monat ___ ich unbedingt einmal nach Hamburg fahren!', promptEs: '¡El próximo mes quiero ir sí o sí alguna vez a Hamburgo!', options: ['willst', 'will', 'wollen', 'wollt'], correct: 1, hint: 'Con "ich", "wollen" cambia o → i y no lleva terminación.', explanation: '"ich will" = "I want to".' },
+      { id: 'wa-41', level: 2, verb: 'möchten', tag: '🥨 Recreo', speaker: 'Vas al quiosco y le preguntas a Mia (du):', promptDe: 'Wir gehen gleich zum Kiosk. ___ du auch eine Brezel?', promptEs: 'Ahora vamos al quiosco. ¿Tú también quieres (te gustaría) un pretzel?', options: ['Möchtet', 'Möchte', 'Möchtest', 'Möchten'], correct: 2, hint: 'Para "du", la raíz "möcht-" lleva "-est".', explanation: '"du möchtest" — sin cambio de vocal y con "-est" para pronunciar bien tras la "t".' },
+      { id: 'wa-42', level: 2, verb: 'möchten', tag: '🍽️ Restaurante', speaker: 'Terminaron de cenar con la Gastfamilie y piden la cuenta (wir):', promptDe: 'Entschuldigung, wir ___ bitte zahlen!', promptEs: '¡Disculpe, quisiéramos pagar por favor!', options: ['möchtet', 'möchtest', 'möchte', 'möchten'], correct: 3, hint: 'Con "wir", la forma es el infinitivo.', explanation: '"Wir möchten bitte zahlen" es la frase clásica para pedir la cuenta en Alemania.' },
+      { id: 'wa-43', level: 2, verb: 'möchten', tag: '⚽ Después de entrenar', speaker: 'Tim vuelve cansado del partido (er):', promptDe: 'Tim hat nach dem Fußballtraining Durst. Er ___ ein kaltes Wasser trinken.', promptEs: 'Tim tiene sed después del entrenamiento de fútbol. Él quisiera tomar agua fría.', options: ['möchte', 'möchtet', 'möchtest', 'möchten'], correct: 0, hint: 'Regla gemela: "er" es igual que "ich".', explanation: '"ich möchte" = "er möchte" (nunca "möchtet" para "er").' },
+      { id: 'wa-44', level: 2, verb: 'dürfen', tag: '🚌 Transporte público', speaker: 'Regla básica de los colectivos y trenes (man = 3ª persona singular):', promptDe: 'Im Bus ___ man nicht ohne Ticket fahren.', promptEs: 'En el colectivo no se puede viajar sin boleto.', options: ['darfst', 'darf', 'dürfen', 'dürft'], correct: 1, hint: '"man" (uno/se) se conjuga exactamente igual que "er/sie/es".', explanation: '"man darf" = igual que "er/sie darf".' },
+      { id: 'wa-45', level: 2, verb: 'dürfen', tag: '☀️ Día soleado en clase', speaker: 'Toda la clase (wir) le pide permiso a la profesora:', promptDe: 'Frau Klein, ___ wir heute draußen auf dem Schulhof lernen?', promptEs: 'Frau Klein, ¿podemos estudiar hoy afuera en el patio del colegio?', options: ['darf', 'dürft', 'dürfen', 'darfst'], correct: 2, hint: 'Con "wir" se usa siempre el infinitivo completo.', explanation: '"wir dürfen" conserva la "ü" y termina en "-en".' },
+      { id: 'wa-46', level: 2, verb: 'dürfen', tag: '🎉 Sábado a la noche', speaker: 'Le cuentas feliz a Mia sobre tu permiso (ich):', promptDe: 'Meine Gasteltern sind nett. Ich ___ am Samstag bis 24 Uhr auf der Party bleiben.', promptEs: 'Mis padres anfitriones son re buena onda. El sábado puedo quedarme en la fiesta hasta las 24h.', options: ['dürft', 'darfst', 'dürfen', 'darf'], correct: 3, hint: 'Con "ich", "dürfen" cambia ü → a y no lleva terminación.', explanation: '"ich darf" — ¡nunca "ich dürfe" ni "ich darfe"!' },
+      { id: 'wa-47', level: 2, verb: 'sollen', tag: '😴 En casa', speaker: 'Tu Gastmutter nota que estás cansada (du):', promptDe: 'Du siehst müde aus, Maite! Du ___ heute früh schlafen gehen.', promptEs: '¡Te ves cansada, Maite! Hoy deberías irte a dormir temprano.', options: ['sollst', 'soll', 'sollt', 'sollen'], correct: 0, hint: '"sollen" no cambia de vocal: "du" simplemente agrega "-st".', explanation: '"du sollst" — fácil y regular en la vocal.' },
+      { id: 'wa-48', level: 2, verb: 'sollen', tag: '🚆 Estación de tren', speaker: 'Cancelaron el tren regional de Jonas (er):', promptDe: 'Der Zug fällt aus. Jonas ___ deshalb die S-Bahn nehmen.', promptEs: 'Se canceló el tren. Por eso Jonas debe / tiene que tomar el S-Bahn.', options: ['sollt', 'soll', 'sollst', 'sollen'], correct: 1, hint: '"Jonas" = "er" (gemelo de "ich", sin "-t").', explanation: '"ich soll" = "Jonas soll". Nunca "sollt" para "er".' },
+      { id: 'wa-49', level: 2, verb: 'sollen', tag: '🎥 Proyecto escolar', speaker: 'El profesor les da una consigna a ti y a tus compañeros (ihr):', promptDe: 'Der Lehrer sagt: „Leute, ihr ___ bis Montag ein kurzes Video aufnehmen.“', promptEs: 'El profesor dice: "Chicos, tienen que grabar un video corto para el lunes."', options: ['soll', 'sollen', 'sollt', 'sollst'], correct: 2, hint: 'Con "ihr", agrega "-t" a la raíz "soll-".', explanation: '"ihr sollt" — "ihr" siempre termina en "-t".' },
+      { id: 'wa-50', level: 2, verb: 'sollen', tag: '🤒 Compañeras engripadas', speaker: 'Cuentas por qué faltaron Mia y Lea (sie = ellas):', promptDe: 'Mia und Lea sind krank. Sie ___ heute zu Hause bleiben und sich ausruhen.', promptEs: 'Mia y Lea están enfermas. Deben quedarse hoy en casa y descansar.', options: ['soll', 'sollt', 'sollst', 'sollen'], correct: 3, hint: 'Plural "sie" (ellas) = forma base infinitiva.', explanation: '"sie sollen" — plural siempre mantiene "-en".' }
+    ];
+
+    const MIXER_SENTENCES = [
+      { id: 'mix-1', verb: 'können', context: 'Preséntate el primer día y cuenta cuánto alemán sabes.', enHint: 'I can speak a little German.', tokens: ['sprechen', 'Ich', 'ein', 'Deutsch', 'kann', 'bisschen'], solutions: ['Ich kann ein bisschen Deutsch sprechen'], punctuation: '.', modalWord: 'kann', infinitiveWord: 'sprechen', note: 'Estructura sándwich clásica: Sujeto (Ich) + Modal en Pos. 2 (kann) + complemento + Infinitivo al final (sprechen).' },
+      { id: 'mix-2', verb: 'dürfen', context: 'Hace calor en el aula. Pídele permiso a la profesora para abrir la ventana.', enHint: 'May I open the window, please?', tokens: ['öffnen', 'ich', 'Fenster', 'Darf', 'das', 'bitte'], solutions: ['Darf ich bitte das Fenster öffnen', 'Darf ich das Fenster bitte öffnen'], punctuation: '?', modalWord: 'Darf', infinitiveWord: 'öffnen', note: 'En preguntas de Sí/No, el verbo modal salta a Posición 1 ("Darf") y el infinitivo se queda al final ("öffnen").' },
+      { id: 'mix-3', verb: 'möchten', context: 'Pide el desayuno en una panadería alemana con cortesía.', enHint: 'I would like a hot chocolate and a bread roll.', tokens: ['Kakao', 'Ich', 'ein', 'einen', 'möchte', 'Brötchen', 'und'], solutions: ['Ich möchte einen Kakao und ein Brötchen'], punctuation: '.', modalWord: 'möchte', infinitiveWord: null, note: '¡Truco real! Cuando pides comida o bebida con "möchten", no hace falta segundo verbo al final (se sobreentiende "haben/trinken").' },
+      { id: 'mix-4', verb: 'wollen', context: 'Propón un plan de sábado con tus nuevos amigos.', enHint: 'We want to go to the cinema on Saturday.', tokens: ['gehen', 'am', 'Wir', 'ins', 'wollen', 'Kino', 'Samstag'], solutions: ['Wir wollen am Samstag ins Kino gehen'], punctuation: '.', modalWord: 'wollen', infinitiveWord: 'gehen', note: 'El tiempo ("am Samstag") va en el medio del sándwich, y la acción ("gehen") cierra la frase.' },
+      { id: 'mix-5', verb: 'sollen', context: 'Pregunta por WhatsApp si tienes que llevar algo a la fiesta.', enHint: 'Should I bring snacks to the party?', tokens: ['mitbringen', 'Soll', 'zur', 'Snacks', 'ich', 'Party'], solutions: ['Soll ich Snacks zur Party mitbringen'], punctuation: '?', modalWord: 'Soll', infinitiveWord: 'mitbringen', note: '¡Genial! "mitbringen" (traer consigo) va entero al final como infinitivo después de "Soll".' },
+      { id: 'mix-6', verb: 'dürfen', context: 'Ves un cartel de prohibición en un museo de Berlín.', enHint: 'Here one is not allowed to take photos.', tokens: ['fotografieren', 'man', 'Hier', 'nicht', 'darf'], solutions: ['Hier darf man nicht fotografieren'], punctuation: '.', modalWord: 'darf', infinitiveWord: 'fotografieren', note: 'Si empiezas con "Hier" (Pos. 1), el modal "darf" sigue firme en Posición 2 y el sujeto "man" pasa detrás de él.' },
+      { id: 'mix-7', verb: 'können', context: 'No entiendes un ejercicio de matemáticas y pides ayuda a Jonas.', enHint: 'Can you help me, please?', tokens: ['helfen', 'du', 'Kannst', 'bitte', 'mir'], solutions: ['Kannst du mir bitte helfen'], punctuation: '?', modalWord: 'Kannst', infinitiveWord: 'helfen', note: '"Kannst du mir bitte helfen?" — ¡frase de supervivencia número 1 en el colegio!' },
+      { id: 'mix-8', verb: 'sollen', context: 'Explica la hora límite que te puso tu familia anfitriona.', enHint: 'I am supposed to be home at ten o\'clock.', tokens: ['sein', 'Ich', 'Uhr', 'soll', 'Hause', 'um', 'zu', 'zehn'], solutions: ['Ich soll um zehn Uhr zu Hause sein'], punctuation: '.', modalWord: 'soll', infinitiveWord: 'sein', note: 'El infinitivo "sein" (ser/estar) cierra la frase al final.' },
+      { id: 'mix-9', verb: 'wollen', context: 'Al salir de clase, les preguntas a tus dos amigas si quieren tomar helado.', enHint: 'Do you (guys) want to eat ice cream after school?', tokens: ['essen', 'Schule', 'Wollt', 'Eis', 'der', 'ihr', 'nach'], solutions: ['Wollt ihr nach der Schule Eis essen'], punctuation: '?', modalWord: 'Wollt', infinitiveWord: 'essen', note: 'Con "ihr", el modal es "Wollt" (Pos. 1) y "essen" va al final.' },
+      { id: 'mix-10', verb: 'möchten', context: 'Tu amigo viene a tu casa y le ofreces algo más para tomar.', enHint: 'Would you like to drink something else?', tokens: ['trinken', 'du', 'etwas', 'Möchtest', 'noch'], solutions: ['Möchtest du noch etwas trinken'], punctuation: '?', modalWord: 'Möchtest', infinitiveWord: 'trinken', note: '"Möchtest du noch etwas trinken?" — muy natural y amable cuando recibes visitas.' },
+      { id: 'mix-11', verb: 'dürfen', context: 'Explicas la norma del celular en clase.', enHint: 'In class one is not allowed to use the phone.', tokens: ['benutzen', 'man', 'Im', 'nicht', 'Unterricht', 'darf', 'Handy', 'das'], solutions: ['Im Unterricht darf man das Handy nicht benutzen'], punctuation: '.', modalWord: 'darf', infinitiveWord: 'benutzen', note: '"Im Unterricht" ocupa la Posición 1; por eso el modal "darf" va justo después (Pos. 2) y "benutzen" al final.' },
+      { id: 'mix-12', verb: 'können', context: 'Presumes de lo bien que toca la guitarra tu compañero de intercambio.', enHint: 'He can play the guitar very well.', tokens: ['spielen', 'gut', 'Er', 'Gitarre', 'kann', 'sehr'], solutions: ['Er kann sehr gut Gitarre spielen'], punctuation: '.', modalWord: 'kann', infinitiveWord: 'spielen', note: 'Recuerda: "er kann" (sin "-t"), igual que "he can" en inglés.' }
+    ];
+
+    const BLITZ_CARDS = [
+      { id: 'bl-1', type: 'trampa', verb: 'wollen', badge: '🚨 Trampa del Inglés', question: 'Tu compañera dice: "Ich will morgen nach Köln fahren." ¿Qué significa realmente?', options: ['Irá a Colonia mañana (tiempo futuro).', 'Quiere ir a Colonia mañana (deseo/intención).', 'Tiene permiso para ir a Colonia mañana.'], correct: 1, takeaway: '"wollen" NUNCA es el futuro inglés "will". Siempre significa "querer / want to".' },
+      { id: 'bl-2', type: 'matiz', verb: 'möchten', badge: '🎭 ¿Qué suena mejor en Alemania?', question: 'Estás en la fila de una panadería (Bäckerei) en Múnich. ¿Cómo pides un pretzel?', options: ['Ich will eine Brezel!', 'Ich soll eine Brezel haben.', 'Ich möchte bitte eine Brezel.'], correct: 2, takeaway: '"Ich möchte bitte..." es educado y adulto; "Ich will..." suena exigente en una tienda.' },
+      { id: 'bl-3', type: 'trampa', verb: 'können', badge: '🚨 Caza el Error', question: '¿Cuál de estas frases sobre Jonas está bien escrita?', options: ['Jonas kannt gut kochen.', 'Jonas kann gut kochen.', 'Jonas könnt gut kochen.'], correct: 1, takeaway: 'En singular, "ich" y "er/sie/es" son gemelos sin "-t": "Jonas kann" (como "Jonas can").' },
+      { id: 'bl-4', type: 'matiz', verb: 'dürfen', badge: '🎭 ¿Qué suena mejor en Alemania?', question: 'Necesitas usar el cargador de tu Gastmutter. ¿Cómo le preguntas?', options: ['Darf ich kurz dein Ladegerät benutzen?', 'Soll ich dein Ladegerät benutzen?', 'Willst du mir dein Ladegerät geben?'], correct: 0, takeaway: 'Para pedir permiso usando cosas ajenas, "Darf ich...?" ("May I...?") es perfecto.' },
+      { id: 'bl-5', type: 'trampa', verb: 'wollen', badge: '🚨 Caza el Error (Orden)', question: '¿Cuál frase respeta el "Sándwich Alemán" (Satzklammer)?', options: ['Wir wollen gehen heute ins Kino.', 'Wir wollen heute gehen ins Kino.', 'Wir wollen heute ins Kino gehen.'], correct: 2, takeaway: 'A diferencia del inglés ("We want TO GO today..."), en alemán el infinitivo "gehen" espera al final.' },
+      { id: 'bl-6', type: 'matiz', verb: 'sollen', badge: '🎭 ¿Qué suena mejor en Alemania?', question: 'Tu Gastvater está cocinando y quieres ofrecerle ayuda. ¿Qué dices?', options: ['Darf ich dir helfen?', 'Soll ich dir helfen?', 'Will ich dir helfen?'], correct: 1, takeaway: '"Soll ich dir helfen?" equivale a "Should I help you? / ¿Quieres que te ayude?". Súper atento.' },
+      { id: 'bl-7', type: 'trampa', verb: 'dürfen', badge: '🚨 Trampa del Inglés', question: 'Ves un cartel: "Hier darf man nicht parken." ¿Qué significa?', options: ['Aquí no es necesario estacionar.', 'Aquí no sabes estacionar.', 'Aquí está prohibido estacionar.'], correct: 2, takeaway: '"nicht dürfen" = "not allowed to / must not" (prohibición).' },
+      { id: 'bl-8', type: 'trampa', verb: 'dürfen', badge: '🚨 Caza el Error', question: 'Elige la conjugación correcta para "sie" (ella):', options: ['Sie darf heute länger ausgehen.', 'Sie darft heute länger ausgehen.', 'Sie dürft heute länger ausgehen.'], correct: 0, takeaway: '"ich darf" = "sie darf". Nunca se agrega "-t" a "er/sie/es" en los verbos modales.' },
+      { id: 'bl-9', type: 'trampa', verb: 'möchten', badge: '🚨 Caza el Error', question: '¿Qué frase está MAL por culpa de la conjugación?', options: ['Ich möchte einen Tee.', 'Ihr möchtet ein Eis.', 'Ich möchtet einen Tee.'], correct: 2, takeaway: '"möchtet" es solo para "ihr". Con "ich" y "er/sie" siempre es "möchte".' },
+      { id: 'bl-10', type: 'matiz', verb: 'können', badge: '🎭 ¿Qué suena mejor en Alemania?', question: 'Un compañero habla muy rápido y no entendiste nada. ¿Qué le dices?', options: ['Kannst du bitte langsamer sprechen?', 'Darfst du bitte langsamer sprechen?', 'Sollst du bitte langsamer sprechen?'], correct: 0, takeaway: 'Pedir un favor práctico a alguien de tu edad: "Kannst du bitte...?" ("Could/Can you please...?").' },
+      { id: 'bl-11', type: 'trampa', verb: 'sollen', badge: '🚨 Caza el Error', question: 'Completa mentalmente: "Der Arzt sagt, ich ___ viel Wasser trinken."', options: ['sollt', 'soll', 'solle'], correct: 1, takeaway: '"sollen" NO cambia de vocal: "ich soll", "du sollst", "er/sie soll".' },
+      { id: 'bl-12', type: 'trampa', verb: 'wollen', badge: '🚨 Caza el Error', question: 'Hablas con dos amigos (ihr). ¿Cuál está bien?', options: ['Wollt ihr Musik hören?', 'Willt ihr Musik hören?', 'Wollen ihr Musik hören?'], correct: 0, takeaway: 'En plural ("wir", "ihr", "sie") se recupera la "o" del infinitivo: "Wollt ihr...?".' }
+    ];
+
+    const AVENTURA_SCENES = [
+      { id: 'av-1', time: '07:30 · Gastfamilie Weber', title: 'Desayuno del primer día', storyEs: 'Bajas a la cocina. Tu Gastmutter Lena sonríe y te ofrece algo de tomar antes de salir al colegio.', npcName: 'Lena (Gastmutter)', npcLine: '„Guten Morgen, Maite! Wie hast du geschlafen? Was möchtest du zum Frühstück trinken?“', type: 'choice', verb: 'möchten', promptDe: 'Responde con cortesía que te gustaría un té con leche:', options: ['Ich möchte bitte einen Tee mit Milch.', 'Ich will jetzt einen Tee mit Milch.', 'Ich soll einen Tee mit Milch trinken.'], correct: 0, explanation: '¡Gran comienzo! Con tu Gastfamilie, "Ich möchte bitte..." suena cálido y educado.' },
+      { id: 'av-2', time: '08:15 · Gymnasium (Aula 204)', title: 'Primera clase en alemán', storyEs: 'Hace bastante calor en el salón y estás sentada junto a la ventana. Quieres preguntarle permiso a la profesora, Frau Klein.', npcName: 'Frau Klein', npcLine: '„Also, wir fangen jetzt mit dem Text an...“', type: 'choice', verb: 'dürfen', promptDe: 'Levantas la mano y preguntas educadamente:', options: ['Kann ich vielleicht das Fenster kaputt machen?', 'Darf ich bitte das Fenster öffnen?', 'Will ich das Fenster öffnen?'], correct: 1, explanation: '¡Exacto! "Darf ich bitte...?" pide permiso con respeto, y el infinitivo "öffnen" cierra el sándwich.' },
+      { id: 'av-3', time: '11:00 · Recreo en el patio', title: 'Conociendo a Jonas y Mia (17)', storyEs: 'Jonas y Mia te invitan a sentarte con ellos y te preguntan qué idiomas hablas.', npcName: 'Jonas (17)', npcLine: '„Cool, dass du aus dem Ausland da bist! Welche Sprachen kannst du sprechen?“', type: 'input', verb: 'können', prefixDe: 'Ich ', suffixDe: ' Spanisch, Englisch und ein bisschen Deutsch sprechen.', expected: ['kann'], fallbackOptions: ['kann', 'könne', 'kannst', 'können'], hintEs: 'Conjuga "können" para "ich".', explanation: '"ich kann" — cambio de vocal ö → a y sin terminación.' },
+      { id: 'av-4', time: '14:30 · Bäckerei en el centro', title: 'Merienda después del cole', storyEs: 'Mia te lleva a su panadería favorita después de clases. El panadero te atiende rápido.', npcName: 'Bäcker', npcLine: '„Hallo, die junge Dame! Was darf es sein?“', type: 'choice', verb: 'möchten', promptDe: 'Elige la forma más natural para pedir una torta de manzana:', options: ['Ich will ein Stück Apfelkuchen.', 'Ich möchte ein Stück Apfelkuchen, bitte.', 'Ich darf ein Stück Apfelkuchen.'], correct: 1, explanation: '¡Perfecto! En la Bäckerei siempre brilla "Ich möchte..., bitte".' },
+      { id: 'av-5', time: '17:00 · WhatsApp Klassengruppe', title: 'Plan de fin de semana', storyEs: 'En el chat grupal organizan una salida para el sábado. Quieres confirmar que ustedes (tú y Mia = wir) quieren ir al cine.', npcName: 'Mia (WhatsApp)', npcLine: '„Hey Maite! Gehen wir am Samstag zusammen ins Kino?“', type: 'input', verb: 'wollen', prefixDe: 'Ja, klar! Wir ', suffixDe: ' am Samstag sehr gern ins Kino gehen!', expected: ['wollen'], fallbackOptions: ['wollen', 'will', 'wollt', 'willst'], hintEs: 'Conjuga "wollen" para "wir" (nosotros).', explanation: 'Con "wir", el verbo modal no cambia: "wir wollen".' },
+      { id: 'av-6', time: '19:30 · Cena con Familie Weber', title: 'Reglas para la fiesta del sábado', storyEs: 'Durante la cena, cuentas que hay una fiesta el sábado. Tu Gastvater Thomas te dice la hora de regreso.', npcName: 'Thomas (Gastvater)', npcLine: '„Klar kannst du zur Party gehen! Aber du sollst um Mitternacht zu Hause sein, okay?“', type: 'choice', verb: 'sollen', promptDe: 'Le confirmas a una amiga qué tienes que hacer (regla que te puso Thomas):', options: ['Ich soll um 24 Uhr zu Hause sein.', 'Ich kann um 24 Uhr nicht atmen.', 'Ich will um 24 Uhr nicht gehen.'], correct: 0, explanation: '¡Misión cumplida! "Ich soll..." expresa exactamente una regla o indicación de otra persona.' }
+    ];
+
+    // =========================================================================
+    // 1B. PROCEDURAL INFINITE GENERATOR FOR TOPIC 1 (MODALVERBEN - CORE)
+    // =========================================================================
+    const MODAL_CONJ = {
+      'können': { ich: 'kann', du: 'kannst', er: 'kann', wir: 'können', ihr: 'könnt', sie: 'können' },
+      'wollen': { ich: 'will', du: 'willst', er: 'will', wir: 'wollen', ihr: 'wollt', sie: 'wollen' },
+      'möchten': { ich: 'möchte', du: 'möchtest', er: 'möchte', wir: 'möchten', ihr: 'möchtet', sie: 'möchten' },
+      'dürfen': { ich: 'darf', du: 'darfst', er: 'darf', wir: 'dürfen', ihr: 'dürft', sie: 'dürfen' },
+      'sollen': { ich: 'soll', du: 'sollst', er: 'soll', wir: 'sollen', ihr: 'sollt', sie: 'sollen' }
+    };
+
+    const MODAL_WRONG_FORMS = {
+      'können': ['kannt', 'könnst', 'könne'],
+      'wollen': ['willt', 'wollst', 'wolle'],
+      'möchten': ['möchte', 'möchtet', 'möchtest', 'möchten'],
+      'dürfen': ['darft', 'dürfst', 'dürfe'],
+      'sollen': ['sollt', 'solle', 'sollen']
+    };
+
+    const GEN_SUBJECTS = [
+      { label: 'ich', person: 'ich', speaker: 'Tú hablando de ti', pronEs: 'yo' },
+      { label: 'du', person: 'du', speaker: 'Hablas con tu amigo/a', pronEs: 'tú' },
+      { label: 'er', person: 'er', speaker: 'Sobre tu compañero', pronEs: 'él' },
+      { label: 'sie', person: 'er', speaker: 'Sobre tu amiga', pronEs: 'ella' },
+      { label: 'Lukas', person: 'er', speaker: 'Sobre Lukas (17)', pronEs: 'Lukas' },
+      { label: 'Mia', person: 'er', speaker: 'Sobre Mia (17)', pronEs: 'Mia' },
+      { label: 'Tim', person: 'er', speaker: 'Sobre tu Gastbruder Tim', pronEs: 'Tim' },
+      { label: 'wir', person: 'wir', speaker: 'Tú y tus amigos', pronEs: 'nosotros' },
+      { label: 'ihr', person: 'ihr', speaker: 'Hablando a dos amigos', pronEs: 'ustedes / vosotros' },
+      { label: 'Jonas und Mia', person: 'sie', speaker: 'Sobre Jonas y Mia', pronEs: 'Jonas y Mia' }
+    ];
+
+    const GEN_FRAMES = [
+      { id: 'k1', verb: 'können', tag: '🎸 Habilidad', mid: ['sehr', 'gut', 'Gitarre'], inf: 'spielen', esAct: 'tocar muy bien la guitarra', allowQ: true, hintUso: 'Habilidad artística: "can play guitar".' },
+      { id: 'k2', verb: 'können', tag: '🗣️ Idiomas', mid: ['schon', 'ein', 'bisschen', 'Deutsch'], inf: 'sprechen', esAct: 'hablar ya un poco de alemán', allowQ: true, hintUso: 'Habilidad de idiomas: "can speak German".' },
+      { id: 'k3', verb: 'können', tag: '🏊 Deporte', mid: ['wirklich', 'schnell'], inf: 'schwimmen', esAct: 'nadar muy rápido', allowQ: true, hintUso: 'Habilidad física: "can swim fast".' },
+      { id: 'k4', verb: 'können', tag: '🍝 Cocina', mid: ['heute', 'zusammen', 'Nudeln'], inf: 'kochen', esAct: 'cocinar fideos juntos hoy', allowQ: true, hintUso: 'Posibilidad práctica: "can cook pasta together".' },
+      { id: 'k5', verb: 'können', tag: '🚲 Transporte', mid: ['leider', 'nicht', 'mit', 'dem', 'Rad'], inf: 'fahren', esAct: 'lamentablemente no ir en bici', allowQ: false, hintUso: 'Posibilidad física/práctica: "cannot go by bike".' },
+      { id: 'k6', verb: 'können', tag: '🎹 Música', mid: ['auch', 'gut', 'Klavier'], inf: 'spielen', esAct: 'tocar bien el piano también', allowQ: true, hintUso: 'Habilidad musical: "can play piano".' },
+      { id: 'k7', verb: 'können', tag: '🤝 Ayuda', mid: ['morgen', 'beim', 'Aufräumen'], inf: 'helfen', esAct: 'ayudar mañana a ordenar', allowQ: true, hintUso: 'Capacidad/disponibilidad para ayudar: "can help".' },
+      { id: 'w1', verb: 'wollen', tag: '🎬 Fin de semana', mid: ['am', 'Samstag', 'ins', 'Kino'], inf: 'gehen', esAct: 'ir al cine el sábado', allowQ: true, hintUso: 'Plan o deseo propio: "want to go to the cinema".' },
+      { id: 'w2', verb: 'wollen', tag: '🍦 Tarde libre', mid: ['nach', 'der', 'Schule', 'Eis'], inf: 'essen', esAct: 'comer helado después del colegio', allowQ: true, hintUso: 'Ganas o intención grupal: "want to eat ice cream".' },
+      { id: 'w3', verb: 'wollen', tag: '🌊 Excursión', mid: ['am', 'Sonntag', 'an', 'den', 'See'], inf: 'fahren', esAct: 'ir al lago el domingo', allowQ: true, hintUso: 'Plan elegido: "want to drive to the lake".' },
+      { id: 'w4', verb: 'wollen', tag: '🍕 Cena', mid: ['heute', 'Abend', 'eine', 'Pizza'], inf: 'bestellen', esAct: 'pedir una pizza hoy a la noche', allowQ: true, hintUso: 'Deseo firme / plan: "want to order a pizza".' },
+      { id: 'w5', verb: 'wollen', tag: '🛍️ Centro', mid: ['heute', 'Nachmittag', 'in', 'die', 'Stadt'], inf: 'gehen', esAct: 'ir al centro hoy a la tarde', allowQ: true, hintUso: 'Intención o plan: "want to go downtown".' },
+      { id: 'w6', verb: 'wollen', tag: '🏃 Deporte', mid: ['morgen', 'früh', 'im', 'Park'], inf: 'joggen', esAct: 'salir a correr mañana temprano en el parque', allowQ: true, hintUso: 'Plan personal: "want to jog".' },
+      { id: 'm1', verb: 'möchten', tag: '🥐 Bäckerei', mid: ['bitte', 'ein', 'Käsebrötchen'], inf: 'bestellen', esAct: 'pedir con cortesía un pancito de queso', allowQ: false, hintUso: 'Pedido amable: "would like to order".' },
+      { id: 'm2', verb: 'möchten', tag: '🥤 Café', mid: ['jetzt', 'eine', 'kalte', 'Apfelschorle'], inf: 'trinken', esAct: 'tomar un jugo de manzana con gas (cortés)', allowQ: true, qPersons: ['du', 'ihr', 'wir'], hintUso: 'Deseo educado: "would like to drink".' },
+      { id: 'm3', verb: 'möchten', tag: '🍰 Merienda', mid: ['heute', 'ein', 'Stück', 'Apfelkuchen'], inf: 'essen', esAct: 'comer un trozo de torta de manzana (cortés)', allowQ: true, qPersons: ['du', 'ihr'], hintUso: 'Ofrecimiento o pedido amable: "would like to eat".' },
+      { id: 'm4', verb: 'möchten', tag: '🍵 Gastfamilie', mid: ['gerne', 'eine', 'Tasse', 'Tee'], inf: 'trinken', esAct: 'tomar con gusto una taza de té', allowQ: true, qPersons: ['du', 'ihr'], hintUso: 'Cortesía en casa: "would like a cup of tea".' },
+      { id: 'm5', verb: 'möchten', tag: '🖼️ Cultura', mid: ['am', 'Freitag', 'das', 'Museum'], inf: 'besuchen', esAct: 'visitar el museo el viernes (con interés)', allowQ: true, qPersons: ['du', 'ihr', 'wir'], hintUso: 'Deseo suave: "would like to visit".' },
+      { id: 'd1', verb: 'dürfen', tag: '🎉 Permiso', mid: ['am', 'Samstag', 'bis', 'Mitternacht'], inf: 'bleiben', esAct: 'tener permiso de quedarse hasta medianoche el sábado', allowQ: true, hintUso: 'Permiso: "be allowed to stay".' },
+      { id: 'd2', verb: 'dürfen', tag: '🏫 Regla', mid: ['im', 'Unterricht', 'das', 'Handy', 'nicht'], inf: 'benutzen', esAct: 'no tener permiso de usar el celular en clase', allowQ: false, hintUso: 'Prohibición: "not allowed to use".' },
+      { id: 'd3', verb: 'dürfen', tag: '🪟 Aula', mid: ['bitte', 'kurz', 'das', 'Fenster'], inf: 'öffnen', esAct: 'tener permiso para abrir un momento la ventana', allowQ: true, qPersons: ['ich', 'wir'], hintUso: 'Pedir permiso: "May I/we open the window?".' },
+      { id: 'd4', verb: 'dürfen', tag: '🏠 Gastfamilie', mid: ['am', 'Freitag', 'bei', 'Mia'], inf: 'übernachten', esAct: 'tener permiso de dormir en casa de Mia el viernes', allowQ: true, excludeSubj: ['Mia'], hintUso: 'Permiso familiar: "allowed to sleep over".' },
+      { id: 'd5', verb: 'dürfen', tag: '📸 Museo', mid: ['hier', 'leider', 'nicht'], inf: 'fotografieren', esAct: 'no tener permiso de sacar fotos aquí', allowQ: false, hintUso: 'Prohibición en un lugar: "not allowed to take photos".' },
+      { id: 's1', verb: 'sollen', tag: '🏠 Horario', mid: ['um', '22', 'Uhr', 'zu', 'Hause'], inf: 'sein', esAct: 'deber (por regla familiar) estar en casa a las 22h', allowQ: true, hintUso: 'Regla de otra persona: "supposed to be home".' },
+      { id: 's2', verb: 'sollen', tag: '📚 Colegio', mid: ['das', 'Buch', 'bis', 'Montag'], inf: 'lesen', esAct: 'deber (consigna del profe) leer el libro para el lunes', allowQ: true, hintUso: 'Encargo escolar: "supposed to read".' },
+      { id: 's3', verb: 'sollen', tag: '🩺 Salud', mid: ['bei', 'Erkältung', 'viel', 'Tee'], inf: 'trinken', esAct: 'deber (consejo médico) tomar mucho té si hay resfrío', allowQ: false, hintUso: 'Consejo médico: "should drink tea".' },
+      { id: 's4', verb: 'sollen', tag: '📝 Examen', mid: ['für', 'den', 'Mathetest', 'viel'], inf: 'lernen', esAct: 'deber (consejo/regla) estudiar mucho para mate', allowQ: false, hintUso: 'Recomendación: "should study".' },
+      { id: 's5', verb: 'sollen', tag: '🎉 Fiesta', mid: ['Snacks', 'zur', 'Party'], inf: 'mitbringen', esAct: 'deber / llevar snacks a la fiesta si se espera eso', allowQ: true, qPersons: ['ich', 'wir'], hintUso: 'Ofrecimiento o encargo: "Should I/we bring snacks?".' }
+    ];
+
+    function capFirst(str) {
+      return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+
+    function generateModalAlltag(subMode, seenSet) {
+      const candidates = [];
+      for (const subj of GEN_SUBJECTS) {
+        for (const frame of GEN_FRAMES) {
+          if (frame.excludeSubj && frame.excludeSubj.includes(subj.label)) continue;
+          candidates.push({ subj, frame, isQ: false });
+          if (frame.allowQ && (!frame.qPersons || frame.qPersons.includes(subj.label))) {
+            candidates.push({ subj, frame, isQ: true });
+          }
+        }
+      }
+      const shuffled = [...candidates].sort(() => Math.random() - 0.5);
+      let chosen = shuffled.find(c => !seenSet.has(`${c.subj.label}|${c.frame.id}|${c.isQ ? 'q' : 's'}|${subMode}`));
+      if (!chosen) chosen = shuffled[0];
+
+      const key = `${chosen.subj.label}|${chosen.frame.id}|${chosen.isQ ? 'q' : 's'}|${subMode}`;
+      seenSet.add(key);
+
+      const { subj, frame, isQ } = chosen;
+      const effectiveMode = subMode === 'mix' ? (Math.random() < 0.5 ? 'uso' : 'conjugacion') : subMode;
+      const rawAns = MODAL_CONJ[frame.verb][subj.person];
+      const answerWord = isQ ? capFirst(rawAns) : rawAns;
+
+      let options = [];
+      if (effectiveMode === 'uso') {
+        const otherVerbs = VERBS.map(v => v.id).filter(v => v !== frame.verb).sort(() => Math.random() - 0.5);
+        const distractors = [];
+        for (const ov of otherVerbs) {
+          const dRaw = MODAL_CONJ[ov][subj.person];
+          const dWord = isQ ? capFirst(dRaw) : dRaw;
+          if (dWord !== answerWord && !distractors.includes(dWord)) distractors.push(dWord);
+          if (distractors.length === 3) break;
+        }
+        options = [answerWord, ...distractors];
+      } else {
+        const pool = [
+          ...Object.values(MODAL_CONJ[frame.verb]),
+          ...(MODAL_WRONG_FORMS[frame.verb] || [])
+        ];
+        const distractors = [];
+        for (const p of [...new Set(pool)].sort(() => Math.random() - 0.5)) {
+          const dWord = isQ ? capFirst(p) : p;
+          if (dWord !== answerWord && !distractors.includes(dWord)) distractors.push(dWord);
+          if (distractors.length === 3) break;
+        }
+        options = [answerWord, ...distractors];
+      }
+
+      const shuffledOpts = [...options].sort(() => Math.random() - 0.5);
+      const correctIdx = shuffledOpts.indexOf(answerWord);
+
+      const subjPrint = isQ ? subj.label : capFirst(subj.label);
+      const midStr = frame.mid.join(' ');
+      const promptDe = isQ
+        ? `___ ${subjPrint} ${midStr} ${frame.inf}?`
+        : `${subjPrint} ___ ${midStr} ${frame.inf}.`;
+
+      const promptEs = isQ
+        ? `(Pregunta · ${subj.pronEs}) ¿... ${frame.esAct}?`
+        : `(${subj.pronEs}) ... ${frame.esAct}.`;
+
+      const hint = effectiveMode === 'uso'
+        ? frame.hintUso
+        : `Verbo "${frame.verb}" conjugado para "${subj.label}". Recuerda la regla gemela (ich = er/sie/es) y que en plural no cambia la vocal.`;
+
+      const explanation = effectiveMode === 'uso'
+        ? `Aquí encaja "${frame.verb}" (${answerWord}) con sujeto "${subj.label}", y el infinitivo "${frame.inf}" cierra el sándwich.`
+        : `Con "${subj.label}", el verbo "${frame.verb}" se conjuga como "${answerWord}".`;
+
+      return {
+        id: 'gen-' + key,
+        level: effectiveMode === 'uso' ? 1 : 2,
+        verb: frame.verb,
+        tag: `🎲 ${frame.tag}`,
+        speaker: `${subj.speaker} · Ejemplo aleatorio`,
+        promptDe,
+        promptEs,
+        options: shuffledOpts,
+        correct: correctIdx,
+        hint,
+        explanation
+      };
+    }
+
+    function generateModalMixer(seenSet) {
+      const candidates = [];
+      for (const subj of GEN_SUBJECTS) {
+        for (const frame of GEN_FRAMES) {
+          if (frame.excludeSubj && frame.excludeSubj.includes(subj.label)) continue;
+          candidates.push({ subj, frame, isQ: false });
+          if (frame.allowQ && (!frame.qPersons || frame.qPersons.includes(subj.label))) {
+            candidates.push({ subj, frame, isQ: true });
+          }
+        }
+      }
+      const shuffled = [...candidates].sort(() => Math.random() - 0.5);
+      let chosen = shuffled.find(c => !seenSet.has(`mix|${c.subj.label}|${c.frame.id}|${c.isQ ? 'q' : 's'}`));
+      if (!chosen) chosen = shuffled[0];
+      seenSet.add(`mix|${chosen.subj.label}|${chosen.frame.id}|${chosen.isQ ? 'q' : 's'}`);
+
+      const { subj, frame, isQ } = chosen;
+      const rawModal = MODAL_CONJ[frame.verb][subj.person];
+      const modalWord = isQ ? capFirst(rawModal) : rawModal;
+      const subjWord = isQ ? subj.label : capFirst(subj.label);
+
+      const subjTokens = subjWord.split(' ');
+      const orderedWords = isQ
+        ? [modalWord, ...subjTokens, ...frame.mid, frame.inf]
+        : [...subjTokens, modalWord, ...frame.mid, frame.inf];
+
+      const solution = orderedWords.join(' ');
+      let tokens = [...orderedWords].sort(() => Math.random() - 0.5);
+      if (tokens.join(' ') === solution && tokens.length >= 2) {
+        [tokens[0], tokens[tokens.length - 1]] = [tokens[tokens.length - 1], tokens[0]];
+      }
+
+      return {
+        id: `gen-mix-${subj.label}-${frame.id}-${isQ ? 'q' : 's'}`,
+        verb: frame.verb,
+        context: `${subj.speaker}: arma esta ${isQ ? 'pregunta' : 'oración'} aleatoria.`,
+        enHint: `(${subj.pronEs}) ${isQ ? '¿' : ''}${frame.esAct}${isQ ? '?' : '.'}`,
+        tokens,
+        solutions: [solution],
+        punctuation: isQ ? '?' : '.',
+        modalWord,
+        infinitiveWord: frame.inf,
+        note: `Sándwich perfecto: "${modalWord}" en Posición ${isQ ? '1' : '2'} y "${frame.inf}" al final.`
+      };
+    }
+
+    // =========================================================================
+    // 1C. TOPIC 2 DATA: NEGACIÓN (kein vs. nicht) — 18 EXERCISES PER GAME
+    // =========================================================================
+    const NEGATION_ALLTAG = [
+      { id: 'neg-wa-1', level: 1, verb: 'kein', tag: '⏰ Tiempo', speaker: 'Mia te invita a salir justo antes de un examen:', promptDe: 'Tut mir leid, heute habe ich leider ___ Zeit.', promptEs: 'Lo siento, hoy lamentablemente no tengo tiempo.', options: ['nicht', 'keine', 'kein', 'keinen'], correct: 1, hint: '"Zeit" es un sustantivo (die Zeit) sin artículo: "no time".', explanation: 'Para negar sustantivos sin artículo o con "ein/eine", usamos "kein" ("die Zeit" → "keine Zeit").' },
+      { id: 'neg-wa-2', level: 1, verb: 'nicht-uso', tag: '😴 Cansancio', speaker: 'Después de un día largo en el colegio:', promptDe: 'Ich gehe schlafen. Ich bin heute Abend ___ fit.', promptEs: 'Me voy a dormir. Hoy a la noche no estoy con energía.', options: ['nicht', 'kein', 'keine', 'keinen'], correct: 0, hint: '"fit" es un adjetivo, NO un sustantivo ("not fit").', explanation: 'Los adjetivos y adverbios ("fit, müde, warm, gut") siempre se niegan con "nicht".' },
+      { id: 'neg-wa-3', level: 1, verb: 'kein', tag: '🥐 Bäckerei', speaker: 'Revisas tu billetera antes de pagar:', promptDe: 'Oh nein, wir haben ___ Bargeld dabei! Nur Karte.', promptEs: '¡Oh no, no tenemos efectivo encima! Solo tarjeta.', options: ['nicht', 'keine', 'kein', 'keinen'], correct: 2, hint: '"das Bargeld" (efectivo) es un sustantivo neutro sin artículo.', explanation: 'Sustantivo neutro ("das Bargeld") sin "der/mein" → "kein Bargeld".' },
+      { id: 'neg-wa-4', level: 1, verb: 'nicht-uso', tag: '🏫 Gymnasium', speaker: 'No entendiste un ejercicio en clase de historia:', promptDe: 'Entschuldigung, Frau Klein, ich verstehe diese Aufgabe ___.', promptEs: 'Disculpe, Frau Klein, no entiendo esta tarea.', options: ['kein', 'keine', 'keinen', 'nicht'], correct: 3, hint: 'Aquí niegas el verbo "verstehen" (entender) y el objeto tiene "diese".', explanation: 'Para negar un verbo o un sustantivo con "der/die/das/dies-", se usa "nicht" al final.' },
+      { id: 'neg-wa-5', level: 1, verb: 'kein', tag: '👨‍👩‍👧 Familia', speaker: 'Hablas de tu compañero de banco Lukas:', promptDe: 'Lukas ist Einzelkind. Er hat ___ Geschwister.', promptEs: 'Lukas es hijo único. No tiene hermanos.', options: ['keine', 'nicht', 'kein', 'keinen'], correct: 0, hint: '"Geschwister" (hermanos) es plural sin artículo.', explanation: 'En plural ("die Geschwister"), el negativo de sustantivo siempre es "keine".' },
+      { id: 'neg-wa-6', level: 1, verb: 'nicht-uso', tag: '🎒 En el pasillo', speaker: 'Jonas agarró una mochila parecida a la tuya:', promptDe: 'Hey Jonas, warte! Das ist ___ mein Rucksack!', promptEs: '¡Ey Jonas, espera! ¡Esa no es mi mochila!', options: ['kein', 'nicht', 'keine', 'keinen'], correct: 1, hint: 'Aparece el posesivo "mein". ¡"kein" nunca va junto a "mein"!', explanation: 'Cuando el sustantivo lleva posesivo ("mein/dein") o artículo definido ("der/die/das"), usamos "nicht" delante.' },
+      { id: 'neg-wa-7', level: 1, verb: 'kein', tag: '☕ Gastfamilie', speaker: 'Thomas te ofrece azúcar para el té:', promptDe: 'Danke, ich möchte ___ Zucker in meinem Tee.', promptEs: 'Gracias, no quiero azúcar en mi té.', options: ['nicht', 'keine', 'keinen', 'kein'], correct: 2, hint: '"der Zucker" es un sustantivo masculino en Akkusativ (objeto directo de "möchte").', explanation: 'Sustantivo sin artículo ("der Zucker") → usa "kein". Al ser masculino tras "möchte", va como "keinen Zucker".' },
+      { id: 'neg-wa-8', level: 1, verb: 'nicht-uso', tag: '🗺️ Presentación', speaker: 'Un chico nuevo te pregunta de dónde eres:', promptDe: 'Ich bin Austauschschülerin. Ich komme ___ aus Deutschland.', promptEs: 'Soy alumna de intercambio. No vengo de Alemania.', options: ['kein', 'keine', 'keinen', 'nicht'], correct: 3, hint: 'Niegas una preposición de lugar ("aus Deutschland").', explanation: 'Las frases con preposición ("aus Deutschland, in Berlin, ins Kino") se niegan con "nicht" delante.' },
+      { id: 'neg-wa-9', level: 1, verb: 'kein', tag: '🏫 Feriado', speaker: 'Mirando el calendario escolar con Mia:', promptDe: 'Juhu! Morgen ist Feiertag, wir haben ___ Schule.', promptEs: '¡Yuju! Mañana es feriado, no tenemos clases.', options: ['keine', 'nicht', 'kein', 'keinen'], correct: 0, hint: '"die Schule" es sustantivo femenino sin artículo.', explanation: 'Sustantivo femenino ("die Schule") → "keine Schule".' },
+      { id: 'neg-wa-10', level: 2, verb: 'kein', tag: '☕ Desayuno', speaker: 'Lena prepara el desayuno y pregunta si quieres café:', promptDe: 'Tim trinkt morgens ___ Kaffee, lieber Kakao.', promptEs: 'Tim no toma café a la mañana, prefiere chocolate caliente.', options: ['kein', 'keinen', 'keine', 'nicht'], correct: 1, hint: '"der Kaffee" (masculino) como objeto directo de "trinkt" (Akkusativ).', explanation: '¡Clave de A1! Solo el masculino en Akkusativ cambia a "-en": "der Kaffee" → "keinen Kaffee".' },
+      { id: 'neg-wa-11', level: 2, verb: 'kein', tag: '🍎 Merienda', speaker: 'Te ofrecen otro sándwich pero ya estás llena:', promptDe: 'Danke, Lena! Ich habe jetzt ___ Hunger mehr.', promptEs: '¡Gracias, Lena! Ya no tengo más hambre.', options: ['kein', 'keine', 'keinen', 'nicht'], correct: 2, hint: '"der Hunger" es masculino y va después de "haben" (Akkusativ).', explanation: '"haben" siempre pide Akkusativ, y "Hunger" es masculino ("der Hunger") → "keinen Hunger".' },
+      { id: 'neg-wa-12', level: 2, verb: 'kein', tag: '🐶 Gastfamilie', speaker: 'Hablan sobre animales en casa:', promptDe: 'Leider haben wir zu Hause ___ Haustier.', promptEs: 'Lamentablemente en casa no tenemos mascota.', options: ['keine', 'keinen', 'nicht', 'kein'], correct: 3, hint: '"das Haustier" es neutro (das). En Akkusativ no cambia.', explanation: 'Neutro ("das Haustier") sigue igual en Nominativ y Akkusativ: "kein Haustier".' },
+      { id: 'neg-wa-13', level: 2, verb: 'kein', tag: '💡 Frase de oro', speaker: 'Mia se disculpa por llegar 5 minutos tarde:', promptDe: 'Mach dir keine Sorgen! Das ist ___ Problem.', promptEs: '¡No te preocupes! No es ningún problema.', options: ['kein', 'keine', 'keinen', 'nicht'], correct: 0, hint: '"das Problem" es neutro.', explanation: '"Das ist kein Problem" — frase de uso diario con neutro ("kein").' },
+      { id: 'neg-wa-14', level: 2, verb: 'kein', tag: '🎒 Excursión', speaker: 'Salen de paseo y solo llevan una botellita de agua:', promptDe: 'Brauchst du heute ___ Rucksack für den Ausflug?', promptEs: '¿Hoy no necesitas mochila para la excursión?', options: ['kein', 'keinen', 'keine', 'nicht'], correct: 1, hint: '"der Rucksack" es masculino tras "brauchen" (Akkusativ).', explanation: 'Tras "brauchen", el objeto masculino toma "-en": "keinen Rucksack".' },
+      { id: 'neg-wa-15', level: 2, verb: 'nicht-pos', tag: '🎬 Plan de cine', speaker: 'Llueve fuerte y cambian de plan:', promptDe: 'Es regnet stark. Wir gehen heute ___.', promptEs: 'Llueve fuerte. Hoy no vamos al cine.', options: ['ins Kino nicht', 'nicht ins Kino', 'kein ins Kino', 'ins nicht Kino'], correct: 1, hint: '"ins Kino" indica dirección/lugar con preposición: ¿dónde va "nicht"?', explanation: '"nicht" se coloca JUSTO DELANTE del lugar o preposición: "Wir gehen heute nicht ins Kino."' },
+      { id: 'neg-wa-16', level: 2, verb: 'nicht-pos', tag: '🌧️ Clima', speaker: 'Sales sin abrigo y Lena te avisa:', promptDe: 'Nimm eine Jacke mit! Das Wetter ist heute ___.', promptEs: '¡Lleva campera! Hoy el clima no está cálido.', options: ['kein warm', 'warm nicht', 'nicht warm', 'keine warm'], correct: 2, hint: '"warm" es adjetivo. "nicht" va antes del adjetivo que niega.', explanation: 'Con adjetivos ("warm, kalt, gut, schwer"), "nicht" va siempre delante: "nicht warm".' },
+      { id: 'neg-wa-17', level: 2, verb: 'nicht-pos', tag: '📱 WhatsApp', speaker: 'No puedes ir a la reunión de grupo:', promptDe: 'Tut mir leid, ich kann heute Abend ___.', promptEs: 'Lo siento, hoy a la noche no puedo ir/venir.', options: ['kommen nicht', 'kein kommen', 'keine kommen', 'nicht kommen'], correct: 3, hint: 'Sándwich Modal: el infinitivo "kommen" va último, y "nicht" va justo antes de él.', explanation: 'En oraciones con verbos modales, "nicht" se ubica delante del infinitivo final: "...nicht kommen".' },
+      { id: 'neg-wa-18', level: 2, verb: 'nicht-pos', tag: '🚌 Parada de bus', speaker: 'Por suerte Jonas frena antes de que subas al colectivo equivocado:', promptDe: 'Warte, Maite! Steig nicht ein, das ist ___.', promptEs: '¡Espera, Maite! No subas, ese no es el colectivo correcto.', options: ['nicht der richtige Bus', 'kein der richtige Bus', 'der richtige Bus nicht', 'nicht kein Bus'], correct: 0, hint: 'Como está el artículo definido "der", va "nicht" delante.', explanation: 'Nunca se mezcla "kein" con "der/die/das". Se usa "nicht der richtige Bus".' }
+    ];
+
+    const NEGATION_MIXER = [
+      { id: 'nm-1', verb: 'kein', context: 'Dile a tu amiga que hoy estás ocupada.', enHint: 'I have no time today.', tokens: ['Zeit', 'Ich', 'keine', 'heute', 'habe'], solutions: ['Ich habe heute keine Zeit'], punctuation: '.', negWord: 'keine', note: '"die Zeit" es femenino sin artículo → "keine Zeit" justo antes del sustantivo.' },
+      { id: 'nm-2', verb: 'nicht-pos', context: 'Avisa en clase que no entiendes una palabra.', enHint: 'I do not understand the word.', tokens: ['nicht', 'Ich', 'Wort', 'verstehe', 'das'], solutions: ['Ich verstehe das Wort nicht'], punctuation: '.', negWord: 'nicht', note: 'Cuando niegas toda la acción (y el objeto ya tiene "das"), "nicht" va al final de la frase.' },
+      { id: 'nm-3', verb: 'kein', context: 'Explica que no tomas café.', enHint: 'I do not drink coffee.', tokens: ['Kaffee', 'Ich', 'keinen', 'trinke'], solutions: ['Ich trinke keinen Kaffee'], punctuation: '.', negWord: 'keinen', note: '"der Kaffee" es masculino en Akkusativ → "keinen Kaffee".' },
+      { id: 'nm-4', verb: 'nicht-pos', context: 'Comenta sobre el clima de hoy.', enHint: 'The weather is not warm today.', tokens: ['warm', 'Wetter', 'heute', 'Das', 'ist', 'nicht'], solutions: ['Das Wetter ist heute nicht warm'], punctuation: '.', negWord: 'nicht', note: '"nicht" siempre se coloca delante del adjetivo que niega ("nicht warm").' },
+      { id: 'nm-5', verb: 'nicht-pos', context: 'Cancela la salida al cine de hoy.', enHint: 'We are not going to the cinema today.', tokens: ['Kino', 'Wir', 'nicht', 'heute', 'gehen', 'ins'], solutions: ['Wir gehen heute nicht ins Kino'], punctuation: '.', negWord: 'nicht', note: '"nicht" va justo delante del complemento de lugar con preposición ("nicht ins Kino").' },
+      { id: 'nm-6', verb: 'nicht-uso', context: 'Aclara que ese celular no es tuyo.', enHint: 'That is not my phone.', tokens: ['Handy', 'Das', 'mein', 'nicht', 'ist'], solutions: ['Das ist nicht mein Handy'], punctuation: '.', negWord: 'nicht', note: 'Con posesivos ("mein, dein, sein"), nunca uses "kein": siempre "nicht mein Handy".' },
+      { id: 'nm-7', verb: 'kein', context: 'Explica que lamentablemente no tienes efectivo.', enHint: 'Unfortunately I have no cash.', tokens: ['Bargeld', 'Ich', 'kein', 'leider', 'habe'], solutions: ['Ich habe leider kein Bargeld'], punctuation: '.', negWord: 'kein', note: '"das Bargeld" es neutro → "kein Bargeld".' },
+      { id: 'nm-8', verb: 'nicht-pos', context: 'Cuenta de dónde NO eres.', enHint: 'I do not come from Germany.', tokens: ['Deutschland', 'Ich', 'aus', 'nicht', 'komme'], solutions: ['Ich komme nicht aus Deutschland'], punctuation: '.', negWord: 'nicht', note: '"nicht" precede a la frase preposicional "aus Deutschland".' },
+      { id: 'nm-9', verb: 'nicht-pos', context: 'Di que tu amigo no vive en Berlín.', enHint: 'He does not live in Berlin.', tokens: ['Berlin', 'Er', 'in', 'nicht', 'wohnt'], solutions: ['Er wohnt nicht in Berlin'], punctuation: '.', negWord: 'nicht', note: '"nicht" se ubica delante de "in Berlin".' },
+      { id: 'nm-10', verb: 'nicht-pos', context: 'Conecta Modalverben + Negación: di que no puedes ir hoy.', enHint: 'Unfortunately I cannot come today.', tokens: ['kommen', 'Ich', 'heute', 'kann', 'nicht', 'leider'], solutions: ['Ich kann heute leider nicht kommen', 'Ich kann leider heute nicht kommen'], punctuation: '.', negWord: 'nicht', note: 'En el Sándwich Modal, "nicht" va justo delante del infinitivo final ("nicht kommen").' },
+      { id: 'nm-11', verb: 'kein', context: 'Tranquiliza a alguien: no hay problema.', enHint: 'That is no problem.', tokens: ['Problem', 'Das', 'kein', 'ist'], solutions: ['Das ist kein Problem'], punctuation: '.', negWord: 'kein', note: '"das Problem" es neutro → "kein Problem".' },
+      { id: 'nm-12', verb: 'kein', context: 'Celebra que mañana no hay clases.', enHint: 'Tomorrow we have no school.', tokens: ['Schule', 'Wir', 'keine', 'morgen', 'haben'], solutions: ['Wir haben morgen keine Schule'], punctuation: '.', negWord: 'keine', note: '"die Schule" es femenino → "keine Schule".' },
+      { id: 'nm-13', verb: 'kein', context: 'Cuenta que Mia es hija única.', enHint: 'She has no siblings.', tokens: ['Geschwister', 'Sie', 'keine', 'hat'], solutions: ['Sie hat keine Geschwister'], punctuation: '.', negWord: 'keine', note: 'Plural "Geschwister" siempre lleva "keine".' },
+      { id: 'nm-14', verb: 'nicht-pos', context: 'Di que todavía no tienes sueño.', enHint: 'I am not tired yet.', tokens: ['müde', 'Ich', 'noch', 'bin', 'nicht'], solutions: ['Ich bin noch nicht müde'], punctuation: '.', negWord: 'nicht', note: '"noch nicht" ("not yet") va justo delante del adjetivo "müde".' },
+      { id: 'nm-15', verb: 'kein', context: 'Pide tu té sin azúcar.', enHint: 'I would like no sugar in my tea.', tokens: ['Tee', 'Ich', 'keinen', 'im', 'möchte', 'Zucker'], solutions: ['Ich möchte keinen Zucker im Tee'], punctuation: '.', negWord: 'keinen', note: 'Masculino Akkusativ ("der Zucker") → "keinen Zucker".' },
+      { id: 'nm-16', verb: 'nicht-uso', context: 'Avisa que ese no es el colectivo correcto.', enHint: 'That is not the right bus.', tokens: ['Bus', 'Das', 'richtige', 'nicht', 'ist', 'der'], solutions: ['Das ist nicht der richtige Bus'], punctuation: '.', negWord: 'nicht', note: 'Con artículo definido "der", siempre se usa "nicht" delante.' },
+      { id: 'nm-17', verb: 'kein', context: 'Di que hoy Tim no tiene hambre.', enHint: 'He has no hunger today.', tokens: ['Hunger', 'Er', 'keinen', 'heute', 'hat'], solutions: ['Er hat heute keinen Hunger'], punctuation: '.', negWord: 'keinen', note: '"der Hunger" es masculino tras "hat" → "keinen Hunger".' },
+      { id: 'nm-18', verb: 'nicht-pos', context: 'Recuerda la norma del aula usando dürfen + nicht.', enHint: 'In class one is not allowed to phone.', tokens: ['telefonieren', 'man', 'Im', 'nicht', 'Unterricht', 'darf'], solutions: ['Im Unterricht darf man nicht telefonieren'], punctuation: '.', negWord: 'nicht', note: '"nicht" precede al infinitivo "telefonieren" al final de la oración.' }
+    ];
+
+    const NEGATION_BLITZ = [
+      { id: 'nb-1', verb: 'kein', badge: '🚨 Caza el Error', question: '¿Cuál frase está bien escrita para decir "No tengo tiempo"?', options: ['Ich habe nicht Zeit.', 'Ich habe keine Zeit.', 'Ich habe kein Zeit.'], correct: 1, takeaway: 'Sustantivo femenino sin artículo ("die Zeit") → "keine Zeit" (nunca "nicht Zeit").' },
+      { id: 'nb-2', verb: 'nicht-uso', badge: '🚨 Caza el Error', question: '¿Cómo dices correctamente "No estoy cansada"?', options: ['Ich bin kein müde.', 'Ich bin keine müde.', 'Ich bin nicht müde.'], correct: 2, takeaway: '"müde" es un adjetivo: los adjetivos siempre se niegan con "nicht".' },
+      { id: 'nb-3', verb: 'kein', badge: '🎯 Akkusativ Masculino', question: 'Elige la opción correcta en el desayuno:', options: ['Ich trinke keinen Kaffee.', 'Ich trinke kein Kaffee.', 'Ich trinke nicht Kaffee.'], correct: 0, takeaway: '"der Kaffee" (masculino) tras "trinke" (Akkusativ) toma "-en": "keinen Kaffee".' },
+      { id: 'nb-4', verb: 'nicht-uso', badge: '🚨 Trampa Clásica', question: '¿Cómo aclaras que ese libro NO es tuyo?', options: ['Das ist kein mein Buch.', 'Das ist nicht mein Buch.', 'Das ist keine mein Buch.'], correct: 1, takeaway: 'Con posesivos ("mein, dein") o "der/die/das" NUNCA va "kein"; siempre "nicht".' },
+      { id: 'nb-5', verb: 'kein', badge: '🎭 Matiz: Sustantivo vs Adverbio', question: '¿Cuál significa "No hablo nada de alemán" (sustantivo)?', options: ['Ich spreche nicht Deutsch.', 'Ich spreche keinen Deutsch.', 'Ich spreche kein Deutsch.'], correct: 2, takeaway: '"das Deutsch" es neutro sin artículo → "Ich spreche kein Deutsch". Si agregas adverbio ("gut"), va "nicht gut Deutsch".' },
+      { id: 'nb-6', verb: 'nicht-pos', badge: '📐 Posición de nicht', question: '¿Cuál frase tiene el orden correcto en alemán?', options: ['Er wohnt nicht in Berlin.', 'Er nicht wohnt in Berlin.', 'Er wohnt in Berlin kein.'], correct: 0, takeaway: 'El verbo conjugado va en Posición 2 ("wohnt") y "nicht" va delante de "in Berlin".' },
+      { id: 'nb-7', verb: 'nicht-pos', badge: '📐 Posición con Modal', question: 'Combina Modal + Negación: ¿cuál está perfecta?', options: ['Ich kann kommen heute nicht.', 'Ich kann heute nicht kommen.', 'Ich nicht kann heute kommen.'], correct: 1, takeaway: 'En el Sándwich Modal, "nicht" va justo delante del infinitivo al final ("nicht kommen").' },
+      { id: 'nb-8', verb: 'kein', badge: '🎯 Género de Sustantivos', question: '¿Cómo dices "Eso no es ningún problema"?', options: ['Das ist nicht Problem.', 'Das ist keine Problem.', 'Das ist kein Problem.'], correct: 2, takeaway: '"das Problem" es neutro → "kein Problem".' },
+      { id: 'nb-9', verb: 'kein', badge: '🎯 Plural', question: '¿Cómo dices "No tengo hermanos"?', options: ['Ich habe keine Geschwister.', 'Ich habe kein Geschwister.', 'Ich habe nicht Geschwister.'], correct: 0, takeaway: 'Cualquier sustantivo en plural lleva "keine" ("keine Geschwister, keine Freunde").' },
+      { id: 'nb-10', verb: 'nicht-pos', badge: '📐 Posición al final', question: 'Quieres decir "No conozco la película":', options: ['Ich kenne nicht den Film.', 'Ich kenne den Film nicht.', 'Ich kenne kein den Film.'], correct: 1, takeaway: 'Cuando niegas toda la frase y el objeto tiene "der/die/das" ("den Film"), "nicht" va al final.' },
+      { id: 'nb-11', verb: 'nicht-uso', badge: '🚨 Caza el Error', question: '¿Qué frase está bien escrita?', options: ['Sie kommt kein aus Spanien.', 'Sie kommt keine aus Spanien.', 'Sie kommt nicht aus Spanien.'], correct: 2, takeaway: 'Preposiciones ("aus Spanien") siempre se niegan con "nicht".' },
+      { id: 'nb-12', verb: 'kein', badge: '🎯 Akkusativ Masculino', question: 'En la fiesta te ofrecen torta, pero estás llena:', options: ['Ich habe keinen Hunger.', 'Ich habe kein Hunger.', 'Ich habe nicht Hunger.'], correct: 0, takeaway: '"der Hunger" es masculino tras "habe" → "keinen Hunger".' },
+      { id: 'nb-13', verb: 'nicht-pos', badge: '📐 Adjetivo vs Sustantivo', question: '¿Cuál frase está correcta?', options: ['Das Handy ist kein teuer.', 'Das Handy ist nicht teuer.', 'Das Handy ist teuer nicht.'], correct: 1, takeaway: '"teuer" (caro) es adjetivo → "nicht" va justo antes: "nicht teuer".' },
+      { id: 'nb-14', verb: 'nicht-uso', badge: '🚨 Nombres propios', question: '¿Cómo dices "No me llamo Laura, me llamo Maite"?', options: ['Ich heiße kein Laura.', 'Ich heiße keine Laura.', 'Ich heiße nicht Laura.'], correct: 2, takeaway: 'Los nombres propios (Laura, Berlin, Jonas) siempre se niegan con "nicht".' },
+      { id: 'nb-15', verb: 'kein', badge: '🎯 Neutro', question: '¿Cómo dices "No tenemos dinero en efectivo"?', options: ['Wir haben kein Geld.', 'Wir haben keinen Geld.', 'Wir haben nicht Geld.'], correct: 0, takeaway: '"das Geld" es neutro → "kein Geld".' },
+      { id: 'nb-16', verb: 'nicht-pos', badge: '📐 Dirección / Lugar', question: 'Elige el orden natural para "Hoy no vamos al colegio":', options: ['Wir gehen in die Schule heute nicht.', 'Wir gehen heute nicht in die Schule.', 'Wir nicht gehen heute in die Schule.'], correct: 1, takeaway: '"nicht" va delante de "in die Schule".' },
+      { id: 'nb-17', verb: 'kein', badge: '🎯 Femenino', question: '¿Cómo dices "No tengo ninguna idea"?', options: ['Ich habe nicht Ahnung.', 'Ich habe kein Ahnung.', 'Ich habe keine Ahnung.'], correct: 2, takeaway: '"die Ahnung" (idea) es femenino → "Ich habe keine Ahnung" (¡frase súper común entre teens!).' },
+      { id: 'nb-18', verb: 'nicht-uso', badge: '🎭 Matiz con "nicht gut"', question: '¿Cómo dices "No hablo muy bien alemán todavía"?', options: ['Ich spreche noch nicht so gut Deutsch.', 'Ich spreche noch kein so gut Deutsch.', 'Ich spreche noch keine gut Deutsch.'], correct: 0, takeaway: 'Cuando niegas el adverbio "so gut", se usa "nicht" ("noch nicht so gut Deutsch").' }
+    ];
+
+    // =========================================================================
+    // 1D. EXTENSIBLE TOPICS REGISTRY
+    // =========================================================================
+    const TOPICS = [
+      {
+        id: 'modalverben',
+        title: '1. Modalverben',
+        shortTitle: 'Modalverben',
+        icon: '⭐',
+        isCore: true,
+        badge: 'Tema Central · 50 Alltag + ∞ Aleatorio',
+        subtitle: '¡Hola Maite! Practica los 5 verbos clave (können, wollen, möchten, dürfen, sollen) con 50 escenarios y ejemplos infinitos.',
+        skills: VERBS.map(v => ({ id: v.id, label: v.infinitive, colorVar: v.colorVar })),
+        tabs: [
+          { id: 'spickzettel', label: '📖 Spickzettel' },
+          { id: 'whatsapp', label: '💬 WhatsApp & Alltag' },
+          { id: 'mixer', label: '🥪 Der Satz-Mixer' },
+          { id: 'blitz', label: '⚡ Blitz-Runde' },
+          { id: 'aventura', label: '🎭 Mi Primer Día' }
+        ],
+        alltag: WHATSAPP_QUESTIONS,
+        mixer: MIXER_SENTENCES,
+        blitz: BLITZ_CARDS,
+        aventura: AVENTURA_SCENES,
+        generator: {
+          nextAlltag: generateModalAlltag,
+          nextMixer: generateModalMixer
+        }
+      },
+      {
+        id: 'negation',
+        title: '2. Negación: kein vs. nicht',
+        shortTitle: 'kein vs. nicht',
+        icon: '📘',
+        isCore: false,
+        badge: 'Negación A1 · 18 ejercicios por juego',
+        subtitle: 'Aprende cuándo usar kein/keine/keinen vs. nicht y dónde colocar nicht en la frase con situaciones reales.',
+        skills: [
+          { id: 'kein', label: 'kein / keine / keinen', colorVar: '--chart-1' },
+          { id: 'nicht-uso', label: 'nicht (uso)', colorVar: '--chart-2' },
+          { id: 'nicht-pos', label: 'nicht (posición)', colorVar: '--chart-3' }
+        ],
+        tabs: [
+          { id: 'spickzettel', label: '📖 Spickzettel' },
+          { id: 'whatsapp', label: '💬 Alltag (18)' },
+          { id: 'mixer', label: '🥪 Satz-Mixer (18)' },
+          { id: 'blitz', label: '⚡ Blitz-Runde (18)' }
+        ],
+        alltag: NEGATION_ALLTAG,
+        mixer: NEGATION_MIXER,
+        blitz: NEGATION_BLITZ
+      }
+    ];
+
+    // =========================================================================
+    // 2. PERSISTENCE, GAME STATE & AUDIO / TTS HELPERS
+    // =========================================================================
+    const STORAGE_KEY = 'deutsch_studio_maite_v2';
+
+    function todayKey() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    function createFreshMasteryByTopic() {
+      const out = {};
+      TOPICS.forEach(t => {
+        out[t.id] = {};
+        t.skills.forEach(s => {
+          out[t.id][s.id] = { right: 0, total: 0 };
+        });
+      });
+      return out;
+    }
+
+    function createFreshSeenByTopic() {
+      const out = {};
+      TOPICS.forEach(t => {
+        out[t.id] = [];
+      });
+      return out;
+    }
+
+    const state = {
+      activeTopicId: 'modalverben',
+      activeTab: 'spickzettel',
+      xp: 0,
+      streak: 0,
+      dailyDate: todayKey(),
+      dailyCount: 0,
+      turboMode: false,
+      ttsRate: 1.0,
+      sfxEnabled: true,
+      darkMode: false,
+      confirmReset: false,
+      sandwichMode: 'statement',
+      expandedVerb: 'können',
+      negTreeChoice: 'noun',
+      masteryByTopic: createFreshMasteryByTopic(),
+      seenByTopic: createFreshSeenByTopic(),
+      waFilter: 'all',
+      waMode: 'curated',
+      waInfSubMode: 'mix',
+      waDeck: [],
+      waIndex: 0,
+      waGenCard: null,
+      waGenCount: 0,
+      waSelected: null,
+      waShowHint: false,
+      waShowEs: false,
+      seenGenKeys: new Set(),
+      mixMode: 'curated',
+      mixIndex: 0,
+      mixGenItem: null,
+      mixAvailable: [],
+      mixPlaced: [],
+      mixStatus: null,
+      seenGenMixKeys: new Set(),
+      blitzIndexByTopic: { modalverben: 0, negation: 0 },
+      blitzSelected: null,
+      avIndex: 0,
+      avAnswered: false,
+      avCorrect: false,
+      avShowFallback: false,
+      avInputValue: '',
+      avResults: [],
+      avFinished: false,
+      timerSeconds: 18,
+      timerPaused: false,
+      timerInterval: null
+    };
+
+    function currentTopic() {
+      return TOPICS.find(t => t.id === state.activeTopicId) || TOPICS[0];
+    }
+
+    function saveState() {
+      try {
+        if (typeof window === 'undefined' || !window.localStorage) return;
+        const payload = {
+          activeTopicId: state.activeTopicId,
+          xp: state.xp,
+          streak: state.streak,
+          dailyDate: state.dailyDate,
+          dailyCount: state.dailyCount,
+          turboMode: state.turboMode,
+          ttsRate: state.ttsRate,
+          sfxEnabled: state.sfxEnabled,
+          darkMode: state.darkMode,
+          masteryByTopic: state.masteryByTopic,
+          seenByTopic: state.seenByTopic,
+          avResults: state.avResults,
+          avFinished: state.avFinished
+        };
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+    }
+
+    function loadState() {
+      const today = todayKey();
+      try {
+        if (typeof window === 'undefined' || !window.localStorage) return;
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (data.activeTopicId && TOPICS.some(t => t.id === data.activeTopicId)) {
+          state.activeTopicId = data.activeTopicId;
+        }
+        if (typeof data.xp === 'number') state.xp = data.xp;
+        if (typeof data.streak === 'number') state.streak = data.streak;
+        if (data.dailyDate === today && typeof data.dailyCount === 'number') {
+          state.dailyDate = today;
+          state.dailyCount = data.dailyCount;
+        } else {
+          state.dailyDate = today;
+          state.dailyCount = 0;
+        }
+        if (typeof data.turboMode === 'boolean') state.turboMode = data.turboMode;
+        if (typeof data.ttsRate === 'number') state.ttsRate = data.ttsRate;
+        if (typeof data.sfxEnabled === 'boolean') state.sfxEnabled = data.sfxEnabled;
+        if (typeof data.darkMode === 'boolean') state.darkMode = data.darkMode;
+
+        if (data.masteryByTopic && typeof data.masteryByTopic === 'object') {
+          TOPICS.forEach(t => {
+            if (data.masteryByTopic[t.id]) {
+              t.skills.forEach(s => {
+                const m = data.masteryByTopic[t.id][s.id];
+                if (m && typeof m.right === 'number' && typeof m.total === 'number') {
+                  state.masteryByTopic[t.id][s.id] = { right: m.right, total: m.total };
+                }
+              });
+            }
+          });
+        }
+        if (data.seenByTopic && typeof data.seenByTopic === 'object') {
+          TOPICS.forEach(t => {
+            if (Array.isArray(data.seenByTopic[t.id])) {
+              const valid = new Set(t.alltag.map(q => q.id));
+              state.seenByTopic[t.id] = [...new Set(data.seenByTopic[t.id].filter(id => valid.has(id)))];
+            }
+          });
+        }
+        if (Array.isArray(data.avResults)) state.avResults = data.avResults;
+        if (typeof data.avFinished === 'boolean') state.avFinished = data.avFinished;
+      } catch (e) {
+        // Ignore malformed or blocked storage
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('header-toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._tid);
+      showToast._tid = setTimeout(() => {
+        el.classList.add('hidden');
+      }, 3000);
+    }
+
+    function resetAllHistory() {
+      clearQuestionTimer();
+      try {
+        if (typeof window !== 'undefined' && window.localStorage) {
+          window.localStorage.removeItem(STORAGE_KEY);
+        }
+      } catch (e) {
+        // Ignore
+      }
+      state.xp = 0;
+      state.streak = 0;
+      state.dailyDate = todayKey();
+      state.dailyCount = 0;
+      state.confirmReset = false;
+      state.masteryByTopic = createFreshMasteryByTopic();
+      state.seenByTopic = createFreshSeenByTopic();
+      state.seenGenKeys = new Set();
+      state.seenGenMixKeys = new Set();
+      state.waSelected = null;
+      state.waShowHint = false;
+      state.waShowEs = false;
+      state.waGenCard = null;
+      state.waGenCount = 0;
+      buildWaDeck(state.waFilter, false);
+      state.mixGenItem = null;
+      initMixerSentence(0);
+      TOPICS.forEach(t => { state.blitzIndexByTopic[t.id] = 0; });
+      state.blitzSelected = null;
+      state.avIndex = 0;
+      state.avAnswered = false;
+      state.avCorrect = false;
+      state.avShowFallback = false;
+      state.avInputValue = '';
+      state.avResults = [];
+      state.avFinished = false;
+      saveState();
+      renderHeaderStats();
+      renderView();
+      showToast('✓ Historial reseteado por completo en todos los temas.');
+    }
+
+    const ttsSupported = typeof window !== 'undefined' && 'speechSynthesis' in window;
+    let audioCtx = null;
+
+    function playChime(isSuccess) {
+      if (!state.sfxEnabled) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (isSuccess) {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } else {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.setValueAtTime(190, now + 0.1);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        }
+      } catch (e) {
+        // Ignore audio context restrictions
+      }
+    }
+
+    function speakDe(text) {
+      if (!ttsSupported || !text) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'de-DE';
+        utter.rate = state.ttsRate;
+        const voices = window.speechSynthesis.getVoices();
+        const deVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('de'));
+        if (deVoice) utter.voice = deVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        // Ignore speech synthesis errors
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function skillMeta(topic, skillId) {
+      return topic.skills.find(s => s.id === skillId) || topic.skills[0];
+    }
+
+    function recordAnswer(skillId, isCorrect, baseXp = 15, topicId = state.activeTopicId) {
+      const today = todayKey();
+      if (state.dailyDate !== today) {
+        state.dailyDate = today;
+        state.dailyCount = 0;
+      }
+      state.dailyCount += 1;
+
+      const bucket = state.masteryByTopic[topicId];
+      if (bucket && bucket[skillId]) {
+        bucket[skillId].total += 1;
+        if (isCorrect) bucket[skillId].right += 1;
+      }
+      if (isCorrect) {
+        state.streak += 1;
+        const bonus = state.turboMode ? 10 : 0;
+        const streakBonus = Math.min(state.streak - 1, 4) * 5;
+        state.xp += baseXp + bonus + streakBonus;
+        playChime(true);
+      } else {
+        state.streak = 0;
+        playChime(false);
+      }
+      saveState();
+      renderHeaderStats();
+    }
+
+    function clearQuestionTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+      state.timerPaused = false;
+    }
+
+    function startQuestionTimer(onTimeout) {
+      clearQuestionTimer();
+      if (!state.turboMode) return;
+      state.timerSeconds = 18;
+      state.timerPaused = false;
+      updateTimerUi();
+      state.timerInterval = setInterval(() => {
+        if (state.timerPaused) return;
+        state.timerSeconds -= 1;
+        updateTimerUi();
+        if (state.timerSeconds <= 0) {
+          clearQuestionTimer();
+          if (typeof onTimeout === 'function') onTimeout();
+        }
+      }, 1000);
+    }
+
+    function toggleTimerPause() {
+      if (!state.turboMode || !state.timerInterval) return;
+      state.timerPaused = !state.timerPaused;
+      updateTimerUi();
+    }
+
+    function updateTimerUi() {
+      const badge = document.getElementById('turbo-timer-badge');
+      if (badge) {
+        if (state.timerPaused) {
+          badge.textContent = `⏸️ Pausado (${state.timerSeconds}s)`;
+          badge.style.borderColor = 'var(--muted-foreground)';
+          badge.style.color = 'var(--muted-foreground)';
+        } else {
+          badge.textContent = `⏱️ ${state.timerSeconds}s`;
+          if (state.timerSeconds <= 5) {
+            badge.style.borderColor = 'var(--error)';
+            badge.style.color = 'var(--error)';
+          } else {
+            badge.style.borderColor = 'var(--warning)';
+            badge.style.color = 'var(--warning)';
+          }
+        }
+      }
+      const pauseBtn = document.getElementById('btn-timer-pause');
+      if (pauseBtn) {
+        pauseBtn.textContent = state.timerPaused ? '▶️ Reanudar' : '⏸️ Pausar';
+      }
+    }
+
+    // =========================================================================
+    // 3. HEADER, TOPIC SWITCHER & NAVIGATION RENDERING
+    // =========================================================================
+    function renderHeaderStats() {
+      const topic = currentTopic();
+      document.getElementById('topic-header-badge').textContent = topic.badge;
+      document.getElementById('topic-header-subtitle').textContent = topic.subtitle;
+
+      document.getElementById('stat-xp').textContent = state.xp;
+      document.getElementById('stat-streak').textContent = `${state.streak} 🔥`;
+      document.getElementById('stat-daily').textContent = state.dailyCount;
+
+      const modeBtn = document.getElementById('btn-mode-toggle');
+      modeBtn.textContent = state.turboMode ? '⚡ Modo Turbo (18s)' : '🎓 Modo Clase';
+      modeBtn.style.borderColor = state.turboMode ? 'var(--warning)' : 'var(--border)';
+
+      const speedBtn = document.getElementById('btn-speed-toggle');
+      if (!ttsSupported) {
+        speedBtn.classList.add('hidden');
+      } else {
+        speedBtn.classList.remove('hidden');
+        speedBtn.textContent = state.ttsRate < 1 ? '🔊 0.75x 🐢' : '🔊 1.0x';
+      }
+
+      const sfxBtn = document.getElementById('btn-sfx-toggle');
+      sfxBtn.textContent = state.sfxEnabled ? '🔔 SFX ON' : '🔕 SFX OFF';
+
+      const themeBtn = document.getElementById('btn-theme-toggle');
+      themeBtn.textContent = state.darkMode ? '☀️' : '🌙';
+      if (state.darkMode) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+
+      const confirmBar = document.getElementById('reset-confirm-bar');
+      if (confirmBar) {
+        if (state.confirmReset) confirmBar.classList.remove('hidden');
+        else confirmBar.classList.add('hidden');
+      }
+
+      const switcher = document.getElementById('topic-switcher');
+      switcher.innerHTML = TOPICS.map(t => {
+        const active = t.id === state.activeTopicId;
+        const done = (state.seenByTopic[t.id] || []).length;
+        const total = t.alltag.length;
+        return `
+          <button type="button" data-topic-id="${t.id}"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer inline-flex items-center gap-1.5 ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm' : 'bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90'}">
+            <span>${t.icon} ${escapeHtml(t.title)}</span>
+            <span class="px-1.5 py-0.5 rounded-md text-xs tabular-nums ${active ? 'bg-[var(--card)] text-[var(--foreground)]' : 'bg-[var(--background)] text-[var(--muted-foreground)]'}">
+              ${done}/${total}${t.isCore ? ' · ∞' : ''}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      switcher.querySelectorAll('[data-topic-id]').forEach(btn => {
+        btn.addEventListener('click', () => switchTopic(btn.dataset.topicId));
+      });
+
+      const strip = document.getElementById('mastery-strip');
+      const topicMastery = state.masteryByTopic[topic.id] || {};
+      strip.innerHTML = topic.skills.map(s => {
+        const m = topicMastery[s.id] || { right: 0, total: 0 };
+        const pct = m.total === 0 ? 0 : Math.round((m.right / m.total) * 100);
+        const label = m.total === 0 ? '—' : `${m.right}/${m.total}`;
+        return `
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--secondary)] border border-[var(--border)] text-xs">
+            <span class="w-2 h-2 rounded-full shrink-0" style="background: var(${s.colorVar})"></span>
+            <span class="font-semibold">${escapeHtml(s.label)}</span>
+            <span class="text-[var(--muted-foreground)] tabular-nums">${label}${m.total > 0 ? ` (${pct}%)` : ''}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTabs() {
+      const topic = currentTopic();
+      const nav = document.getElementById('nav-tabs');
+      if (!topic.tabs.some(t => t.id === state.activeTab)) {
+        state.activeTab = topic.tabs[0].id;
+      }
+      nav.innerHTML = topic.tabs.map(tab => {
+        const isActive = tab.id === state.activeTab;
+        const cls = isActive
+          ? 'nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm'
+          : 'nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 border border-[var(--border)]';
+        return `<button type="button" data-tab="${tab.id}" class="${cls}">${tab.label}</button>`;
+      }).join('');
+
+      nav.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+    }
+
+    function switchTopic(topicId) {
+      if (state.activeTopicId === topicId) return;
+      clearQuestionTimer();
+      state.activeTopicId = topicId;
+      const topic = currentTopic();
+      if (!topic.tabs.some(t => t.id === state.activeTab)) {
+        state.activeTab = topic.tabs[0].id;
+      }
+      state.waFilter = 'all';
+      state.waMode = 'curated';
+      state.waSelected = null;
+      state.waShowHint = false;
+      state.waShowEs = false;
+      state.waGenCard = null;
+      buildWaDeck('all', false);
+      state.mixMode = 'curated';
+      state.mixGenItem = null;
+      initMixerSentence(0);
+      state.blitzSelected = null;
+      saveState();
+      renderHeaderStats();
+      renderTabs();
+      renderView();
+    }
+
+    function switchTab(tabId) {
+      clearQuestionTimer();
+      state.activeTab = tabId;
+      renderTabs();
+      renderView();
+    }
+
+    // =========================================================================
+    // 4. VIEW 1: SPICKZETTEL (DISPATCHES BY TOPIC)
+    // =========================================================================
+    function renderSpickzettel(container) {
+      if (state.activeTopicId === 'negation') {
+        renderNegationSpickzettel(container);
+      } else {
+        renderModalSpickzettel(container);
+      }
+    }
+
+    function renderModalSpickzettel(container) {
+      const isStmt = state.sandwichMode === 'statement';
+      container.innerHTML = `
+        <div class="space-y-4 anim-pop">
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base sm:text-lg font-bold">🥪 La Regla del Sándwich (Satzklammer)</h2>
+                <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+                  En alemán, el verbo modal y el verbo de acción abrazan el resto de la frase.
+                </p>
+              </div>
+              <div class="inline-flex rounded-xl p-1 bg-[var(--secondary)] border border-[var(--border)] gap-1">
+                <button type="button" data-sandwich="statement"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${isStmt ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}">
+                  Oración normal
+                </button>
+                <button type="button" data-sandwich="question"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${!isStmt ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}">
+                  Pregunta (Sí / No)
+                </button>
+              </div>
+            </div>
+
+            ${isStmt ? `
+              <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 pt-1">
+                <div class="p-3 rounded-xl bg-[var(--secondary)] border border-[var(--border)]">
+                  <div class="text-xs font-semibold text-[var(--muted-foreground)]">Pos. 1 · Sujeto</div>
+                  <div class="text-sm sm:text-base font-bold mt-0.5">Ich</div>
+                </div>
+                <div class="p-3 rounded-xl border-2" style="border-color: var(--chart-1); background: var(--secondary);">
+                  <div class="text-xs font-bold" style="color: var(--chart-1);">Pos. 2 · MODAL (conjugado)</div>
+                  <div class="text-sm sm:text-base font-bold mt-0.5">kann</div>
+                </div>
+                <div class="p-3 rounded-xl bg-[var(--secondary)] border border-[var(--border)]">
+                  <div class="text-xs font-semibold text-[var(--muted-foreground)]">Relleno</div>
+                  <div class="text-sm sm:text-base font-bold mt-0.5">ein bisschen Deutsch</div>
+                </div>
+                <div class="p-3 rounded-xl border-2" style="border-color: var(--chart-3); background: var(--secondary);">
+                  <div class="text-xs font-bold" style="color: var(--chart-3);">Final · INFINITIVO</div>
+                  <div class="text-sm sm:text-base font-bold mt-0.5">sprechen.</div>
+                </div>
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 pt-1">
+                <div class="p-3 rounded-xl border-2" style="border-color: var(--chart-4); background: var(--secondary);">
+                  <div class="text-xs font-bold" style="color: var(--chart-4);">Pos. 1 · MODAL (conjugado)</div>
+                  <div class="text-sm sm:text-base font-bold mt-0.5">Darf</div>
+                </div>
+                <div class="p-3 rounded-xl bg-[var(--secondary)] border border-[var(--border)]">
+                  <div class="text-xs font-semibold text-[var(--muted-foreground)]">Pos. 2 · Sujeto</div>
+                  <div class="text-sm sm:text-base font-bold mt-0.5">ich</div>
+                </div>
+                <div class="p-3 rounded-xl bg-[var(--secondary)] border border-[var(--border)]">
+                  <div class="text-xs font-semibold text-[var(--muted-foreground)]">Relleno</div>
+                  <div class="text-sm sm:text-base font-bold mt-0.5">bitte das Fenster</div>
+                </div>
+                <div class="p-3 rounded-xl border-2" style="border-color: var(--chart-3); background: var(--secondary);">
+                  <div class="text-xs font-bold" style="color: var(--chart-3);">Final · INFINITIVO</div>
+                  <div class="text-sm sm:text-base font-bold mt-0.5">öffnen?</div>
+                </div>
+              </div>
+            `}
+
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] pt-1">
+              <span>💡 <strong>Truco inglés vs. alemán:</strong> En inglés dices <em>"I can <u>speak</u> German"</em> (juntos). En alemán mandas <em>"sprechen"</em> al último lugar.</span>
+              ${ttsSupported ? `
+                <button type="button" data-speak="${isStmt ? 'Ich kann ein bisschen Deutsch sprechen.' : 'Darf ich bitte das Fenster öffnen?'}"
+                  class="px-2.5 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--border)] font-semibold text-[var(--foreground)] cursor-pointer hover:opacity-90">
+                  🔊 Escuchar ejemplo
+                </button>
+              ` : ''}
+            </div>
+          </section>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+            <div>
+              <strong>👯 Regla Gemela (<code class="font-mono">ich = er/sie/es</code>, sin <code class="font-mono">-t</code>):</strong>
+              igual que en inglés dices <em>"he <u>can</u>"</em> (y NO <em>"he cans"</em>), en alemán dices <em>er kann, sie will, er darf, sie soll, er möchte</em>.
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            ${VERBS.map(v => {
+              const isExpanded = state.expandedVerb === v.id;
+              return `
+                <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex flex-col justify-between gap-3"
+                  style="border-top: 4px solid var(${v.colorVar});">
+                  <div class="space-y-2">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <h3 class="text-lg font-bold">${v.infinitive}</h3>
+                        <p class="text-xs font-semibold" style="color: var(${v.colorVar});">🇬🇧 Puente EN: ${escapeHtml(v.enBridge)}</p>
+                      </div>
+                      ${ttsSupported ? `
+                        <button type="button" data-speak="${escapeHtml(v.exampleDe)}"
+                          class="px-2.5 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--border)] text-xs font-semibold cursor-pointer shrink-0">
+                          🔊 Escuchar
+                        </button>
+                      ` : ''}
+                    </div>
+                    <p class="text-xs sm:text-sm">${escapeHtml(v.esMeaning)}</p>
+                    <div class="p-2.5 rounded-xl bg-[var(--secondary)] border border-[var(--border)] text-xs space-y-1">
+                      <div class="font-semibold">„${escapeHtml(v.exampleDe)}“</div>
+                      <div class="text-[var(--muted-foreground)]">${escapeHtml(v.exampleEs)}</div>
+                    </div>
+                    <p class="text-xs text-[var(--muted-foreground)]">💡 ${escapeHtml(v.enTip)}</p>
+                  </div>
+
+                  <div class="pt-2 border-t border-[var(--card-border)] space-y-2">
+                    <button type="button" data-expand-verb="${v.id}"
+                      class="w-full flex items-center justify-between text-xs font-semibold py-1 cursor-pointer text-[var(--foreground)]">
+                      <span>Conjugación (${escapeHtml(v.vowelChange)})</span>
+                      <span>${isExpanded ? '▲ Ocultar' : '▼ Ver tabla'}</span>
+                    </button>
+                    ${isExpanded ? `
+                      <div class="grid grid-cols-2 gap-1.5 text-xs">
+                        ${Object.entries(v.forms).map(([pron, form]) => {
+                          const isTwin = pron === 'ich' || pron === 'er/sie/es';
+                          return `
+                            <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-[var(--secondary)] border ${isTwin ? 'border-[var(--primary)]' : 'border-[var(--border)]'}">
+                              <span class="text-[var(--muted-foreground)]">${pron}</span>
+                              <span class="font-bold">${form}</span>
+                            </div>
+                          `;
+                        }).join('')}
+                      </div>
+                    ` : ''}
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+
+      container.querySelectorAll('[data-sandwich]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.sandwichMode = btn.dataset.sandwich;
+          renderModalSpickzettel(container);
+        });
+      });
+
+      container.querySelectorAll('[data-expand-verb]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.expandedVerb = state.expandedVerb === btn.dataset.expandVerb ? null : btn.dataset.expandVerb;
+          renderModalSpickzettel(container);
+        });
+      });
+
+      container.querySelectorAll('[data-speak]').forEach(btn => {
+        btn.addEventListener('click', () => speakDe(btn.dataset.speak));
+      });
+    }
+
+    function renderNegationSpickzettel(container) {
+      const isNoun = state.negTreeChoice === 'noun';
+      container.innerHTML = `
+        <div class="space-y-4 anim-pop">
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base sm:text-lg font-bold">🌳 ¿kein o nicht? (Decisión en 2 segundos)</h2>
+                <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+                  El alemán tiene dos palabras para negar según <strong>qué</strong> estás negando.
+                </p>
+              </div>
+              <div class="inline-flex rounded-xl p-1 bg-[var(--secondary)] border border-[var(--border)] gap-1">
+                <button type="button" data-neg-tree="noun"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${isNoun ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}">
+                  Sustantivo (sin der/mein)
+                </button>
+                <button type="button" data-neg-tree="other"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${!isNoun ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}">
+                  Verbo / Adjetivo / Lugar / mein
+                </button>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-[var(--secondary)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+              ${isNoun ? `
+                <div>
+                  <span class="font-bold" style="color: var(--chart-1);">→ Usa KEIN / KEINE / KEINEN</span> ·
+                  Niega sustantivos con <em>ein / eine / einen</em> o sin artículo. Ej.: <em>Ich habe <strong>keine</strong> Zeit.</em>
+                </div>
+                ${ttsSupported ? `<button type="button" data-speak="Ich habe heute keine Zeit." class="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-semibold cursor-pointer">🔊 Escuchar</button>` : ''}
+              ` : `
+                <div>
+                  <span class="font-bold" style="color: var(--chart-2);">→ Usa NICHT</span> ·
+                  Niega todo lo demás: verbos, adjetivos, lugares, nombres propios y sustantivos con <em>der/die/das</em> o <em>mein/dein</em>. Ej.: <em>Das ist <strong>nicht</strong> mein Handy.</em>
+                </div>
+                ${ttsSupported ? `<button type="button" data-speak="Das ist nicht mein Handy." class="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-semibold cursor-pointer">🔊 Escuchar</button>` : ''}
+              `}
+            </div>
+          </section>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3" style="border-top: 4px solid var(--chart-1);">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="text-lg font-bold">kein / keine / keinen</h3>
+                  <p class="text-xs font-semibold" style="color: var(--chart-1);">🇬🇧 Puente EN: no / not a / not any</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-[var(--secondary)] border border-[var(--border)] text-xs font-semibold">Sustantivos</span>
+              </div>
+              <p class="text-xs sm:text-sm">
+                Reemplaza a <strong>ein / eine / einen</strong> o niega sustantivos que van sin artículo (tiempo, dinero, hambre, plurales).
+              </p>
+
+              <div class="space-y-1.5">
+                <div class="text-xs font-bold text-[var(--muted-foreground)]">Tabla rápida (solo cambia el masculino en Akkusativ):</div>
+                <div class="grid grid-cols-2 gap-1.5 text-xs">
+                  <div class="p-2 rounded-lg bg-[var(--secondary)] border border-[var(--border)] flex justify-between">
+                    <span class="text-[var(--muted-foreground)]">der (Nom.) / das</span>
+                    <span class="font-bold">kein</span>
+                  </div>
+                  <div class="p-2 rounded-lg bg-[var(--secondary)] border border-[var(--border)] flex justify-between">
+                    <span class="text-[var(--muted-foreground)]">die / Plural</span>
+                    <span class="font-bold">keine</span>
+                  </div>
+                  <div class="p-2 rounded-lg bg-[var(--secondary)] border-2 col-span-2 flex justify-between" style="border-color: var(--chart-1);">
+                    <span class="font-semibold">der en Akkusativ (tras haben / trinken / möchten)</span>
+                    <span class="font-extrabold" style="color: var(--chart-1);">keinen</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-1.5 text-xs">
+                ${[
+                  { de: 'Ich habe leider kein Geld.', es: 'Lamentablemente no tengo dinero (das Geld).' },
+                  { de: 'Wir haben morgen keine Schule.', es: 'Mañana no tenemos colegio (die Schule).' },
+                  { de: 'Ich trinke keinen Kaffee.', es: 'No tomo café (der Kaffee, Akkusativ).' }
+                ].map(ex => `
+                  <div class="p-2 rounded-xl bg-[var(--secondary)] border border-[var(--border)] flex items-center justify-between gap-2">
+                    <div>
+                      <div class="font-semibold">${escapeHtml(ex.de)}</div>
+                      <div class="text-[var(--muted-foreground)]">${escapeHtml(ex.es)}</div>
+                    </div>
+                    ${ttsSupported ? `<button type="button" data-speak="${escapeHtml(ex.de)}" class="px-2 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs cursor-pointer shrink-0">🔊</button>` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            </article>
+
+            <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3" style="border-top: 4px solid var(--chart-2);">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="text-lg font-bold">nicht</h3>
+                  <p class="text-xs font-semibold" style="color: var(--chart-2);">🇬🇧 Puente EN: not / don't</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-[var(--secondary)] border border-[var(--border)] text-xs font-semibold">Todo lo demás</span>
+              </div>
+              <p class="text-xs sm:text-sm">
+                Niega verbos, adjetivos, lugares/preposiciones, nombres y sustantivos con <em>der/die/das</em> o <em>mein/dein</em>.
+              </p>
+
+              <div class="space-y-1.5">
+                <div class="text-xs font-bold text-[var(--muted-foreground)]">3 Reglas de Oro de Posición:</div>
+                <div class="space-y-1.5 text-xs">
+                  <div class="p-2 rounded-lg bg-[var(--secondary)] border border-[var(--border)]">
+                    <strong>1. Al final:</strong> si niegas solo el verbo → <em>Ich verstehe das Wort <strong>nicht</strong>.</em>
+                  </div>
+                  <div class="p-2 rounded-lg bg-[var(--secondary)] border border-[var(--border)]">
+                    <strong>2. Delante del dato negado:</strong> adjetivo, lugar o <em>mein/der</em> → <em><strong>nicht</strong> warm · <strong>nicht</strong> ins Kino · <strong>nicht</strong> mein Handy.</em>
+                  </div>
+                  <div class="p-2 rounded-lg bg-[var(--secondary)] border-2" style="border-color: var(--chart-3);">
+                    <strong>3. Con Modalverben:</strong> justo delante del infinitivo final → <em>Ich kann heute <strong>nicht</strong> kommen.</em>
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-1.5 text-xs">
+                ${[
+                  { de: 'Das Wetter ist heute nicht warm.', es: 'Hoy el clima no está cálido (adjetivo).' },
+                  { de: 'Ich komme nicht aus Deutschland.', es: 'No vengo de Alemania (preposición).' },
+                  { de: 'Ich kann heute leider nicht kommen.', es: 'Hoy lamentablemente no puedo ir (modal).' }
+                ].map(ex => `
+                  <div class="p-2 rounded-xl bg-[var(--secondary)] border border-[var(--border)] flex items-center justify-between gap-2">
+                    <div>
+                      <div class="font-semibold">${escapeHtml(ex.de)}</div>
+                      <div class="text-[var(--muted-foreground)]">${escapeHtml(ex.es)}</div>
+                    </div>
+                    ${ttsSupported ? `<button type="button" data-speak="${escapeHtml(ex.de)}" class="px-2 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs cursor-pointer shrink-0">🔊</button>` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            </article>
+          </div>
+        </div>
+      `;
+
+      container.querySelectorAll('[data-neg-tree]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.negTreeChoice = btn.dataset.negTree;
+          renderNegationSpickzettel(container);
+        });
+      });
+
+      container.querySelectorAll('[data-speak]').forEach(btn => {
+        btn.addEventListener('click', () => speakDe(btn.dataset.speak));
+      });
+    }
+
+    // =========================================================================
+    // 5. VIEW 2: WHATSAPP & ALLTAG (NON-REPEATING + INFINITE GENERATOR FOR CORE)
+    // =========================================================================
+    function getUnseenWa(filter, topicId = state.activeTopicId) {
+      const topic = TOPICS.find(t => t.id === topicId) || currentTopic();
+      const seenSet = new Set(state.seenByTopic[topic.id] || []);
+      return topic.alltag.filter(q =>
+        (filter === 'all' || String(q.level) === String(filter)) && !seenSet.has(q.id)
+      );
+    }
+
+    function buildWaDeck(filter, shuffle = false) {
+      let list = getUnseenWa(filter);
+      if (shuffle) {
+        list = [...list].sort(() => Math.random() - 0.5);
+      }
+      state.waDeck = list;
+      state.waIndex = 0;
+      state.waSelected = null;
+      state.waShowHint = false;
+      state.waShowEs = false;
+    }
+
+    function advanceWaDeck() {
+      const topic = currentTopic();
+      if (topic.isCore && state.waMode === 'infinite') {
+        state.waGenCard = topic.generator.nextAlltag(state.waInfSubMode, state.seenGenKeys);
+        state.waSelected = null;
+        state.waShowHint = false;
+        state.waShowEs = false;
+        return;
+      }
+      const seenSet = new Set(state.seenByTopic[topic.id] || []);
+      state.waDeck = state.waDeck.filter(item => !seenSet.has(item.id));
+      state.waIndex = 0;
+      state.waSelected = null;
+      state.waShowHint = false;
+      state.waShowEs = false;
+    }
+
+    function replayWaRound() {
+      const topic = currentTopic();
+      state.seenByTopic[topic.id] = [];
+      saveState();
+      buildWaDeck(state.waFilter, true);
+      renderHeaderStats();
+      renderView();
+      showToast(`🔄 ¡Nueva ronda lista para ${topic.shortTitle} sin repetir!`);
+    }
+
+    function renderWhatsApp(container) {
+      const topic = currentTopic();
+      const isInfinite = Boolean(topic.isCore && topic.generator && state.waMode === 'infinite');
+
+      if (!isInfinite && state.waSelected === null) {
+        const seenSet = new Set(state.seenByTopic[topic.id] || []);
+        state.waDeck = state.waDeck.filter(item => !seenSet.has(item.id));
+        if (state.waDeck.length === 0) {
+          state.waDeck = getUnseenWa(state.waFilter);
+        }
+        state.waIndex = 0;
+      }
+
+      if (isInfinite && !state.waGenCard) {
+        state.waGenCard = topic.generator.nextAlltag(state.waInfSubMode, state.seenGenKeys);
+      }
+
+      const remAll = getUnseenWa('all').length;
+      const rem1 = getUnseenWa('1').length;
+      const rem2 = getUnseenWa('2').length;
+      const completedCount = topic.alltag.length - remAll;
+
+      const lvl1Label = topic.id === 'negation' ? 'Nivel 1: ¿kein o nicht?' : 'Nivel 1: ¿Cuál verbo?';
+      const lvl2Label = topic.id === 'negation' ? 'Nivel 2: Forma y posición' : 'Nivel 2: Conjuga';
+
+      const filterBarHtml = `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${topic.isCore && topic.generator ? `
+                <div class="inline-flex rounded-xl p-0.5 bg-[var(--secondary)] border border-[var(--border)] mr-1">
+                  <button type="button" data-wa-mode="curated"
+                    class="px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer ${!isInfinite ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}">
+                    📚 Colección (${topic.alltag.length})
+                  </button>
+                  <button type="button" data-wa-mode="infinite"
+                    class="px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer ${isInfinite ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}">
+                    🎲 Infinito (∞)
+                  </button>
+                </div>
+              ` : ''}
+
+              ${!isInfinite ? `
+                ${[
+                  { id: 'all', label: `Todas (${remAll} restantes)` },
+                  { id: '1', label: `${lvl1Label} (${rem1})` },
+                  { id: '2', label: `${lvl2Label} (${rem2})` }
+                ].map(f => `
+                  <button type="button" data-wa-filter="${f.id}"
+                    class="px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer ${state.waFilter === f.id ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]'}">
+                    ${f.label}
+                  </button>
+                `).join('')}
+              ` : `
+                ${[
+                  { id: 'mix', label: '🎲 Mezclado' },
+                  { id: 'uso', label: '¿Cuál verbo?' },
+                  { id: 'conjugacion', label: 'Conjugación' }
+                ].map(sm => `
+                  <button type="button" data-wa-inf-sub="${sm.id}"
+                    class="px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer ${state.waInfSubMode === sm.id ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]'}">
+                    ${sm.label}
+                  </button>
+                `).join('')}
+              `}
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              ${state.turboMode && state.waSelected === null && (isInfinite || state.waDeck.length > 0) ? `
+                <span id="turbo-timer-badge" class="px-2.5 py-1 rounded-lg border text-xs font-bold tabular-nums">⏱️ ${state.timerSeconds}s</span>
+                <button type="button" id="btn-timer-pause"
+                  class="px-2.5 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--border)] text-xs font-semibold cursor-pointer">
+                  ${state.timerPaused ? '▶️ Reanudar' : '⏸️ Pausar'}
+                </button>
+              ` : ''}
+              ${!isInfinite && state.waDeck.length > 1 ? `
+                <button type="button" id="btn-wa-shuffle"
+                  class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-[var(--secondary)] border border-[var(--border)] cursor-pointer hover:opacity-90">
+                  🔀 Mezclar restantes
+                </button>
+              ` : ''}
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--card-border)]">
+            ${isInfinite
+              ? `<span>🎲 <strong>Modo Infinito:</strong> nuevos ejemplos generados al instante · Resueltos en sesión: <strong class="text-[var(--foreground)] tabular-nums">${state.waGenCount}</strong></span>`
+              : `<span>🚫 Sin repeticiones · Completadas: <strong class="text-[var(--foreground)] tabular-nums">${completedCount} / ${topic.alltag.length}</strong></span>`
+            }
+            <span>📅 Práctica de hoy: <strong class="text-[var(--foreground)] tabular-nums">${state.dailyCount}</strong> respuestas</span>
+          </div>
+        </div>
+      `;
+
+      if (!isInfinite && state.waDeck.length === 0) {
+        container.innerHTML = `
+          <div class="space-y-4 anim-pop">
+            ${filterBarHtml}
+            <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 text-center space-y-4">
+              ${remAll === 0 ? `
+                <div class="text-3xl">🏆</div>
+                <h2 class="text-lg sm:text-xl font-bold">¡Increíble, Maite! Completaste las ${topic.alltag.length} situaciones de ${escapeHtml(topic.shortTitle)} sin repetir ninguna.</h2>
+                <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+                  Tu XP y dominio siguen guardados. ${topic.isCore ? 'Puedes probar el modo 🎲 Infinito para más ejemplos al azar o iniciar otra ronda.' : 'Puedes empezar una nueva ronda mezclada cuando quieras.'}
+                </p>
+                <div class="flex flex-wrap justify-center gap-2 pt-2">
+                  <button type="button" id="btn-wa-replay-round"
+                    class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+                    🔄 Empezar nueva ronda
+                  </button>
+                  ${topic.isCore && topic.generator ? `
+                    <button type="button" id="btn-wa-go-infinite"
+                      class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[var(--secondary)] border border-[var(--border)] cursor-pointer">
+                      🎲 Ir a Modo Infinito (∞)
+                    </button>
+                  ` : ''}
+                </div>
+              ` : `
+                <div class="text-3xl">✅</div>
+                <h2 class="text-lg font-bold">¡Completaste todas las situaciones de este nivel sin repetir!</h2>
+                <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+                  Todavía te quedan <strong>${remAll}</strong> situaciones nuevas en el otro nivel.
+                </p>
+                <button type="button" id="btn-wa-switch-all"
+                  class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+                  Ver las ${remAll} situaciones restantes →
+                </button>
+              `}
+            </section>
+          </div>
+        `;
+        bindWaControls(container);
+        const replayBtn = document.getElementById('btn-wa-replay-round');
+        if (replayBtn) replayBtn.addEventListener('click', replayWaRound);
+        const goInf = document.getElementById('btn-wa-go-infinite');
+        if (goInf) {
+          goInf.addEventListener('click', () => {
+            state.waMode = 'infinite';
+            state.waGenCard = topic.generator.nextAlltag(state.waInfSubMode, state.seenGenKeys);
+            state.waSelected = null;
+            renderWhatsApp(container);
+          });
+        }
+        const switchAllBtn = document.getElementById('btn-wa-switch-all');
+        if (switchAllBtn) {
+          switchAllBtn.addEventListener('click', () => {
+            state.waFilter = 'all';
+            buildWaDeck('all', false);
+            renderWhatsApp(container);
+          });
+        }
+        return;
+      }
+
+      const q = isInfinite ? state.waGenCard : state.waDeck[state.waIndex];
+      const meta = skillMeta(topic, q.verb);
+      const answered = state.waSelected !== null;
+      const isCorrect = answered && state.waSelected === q.correct;
+      const filledDe = q.promptDe.replace('___', q.options[q.correct]);
+
+      container.innerHTML = `
+        <div class="space-y-4 anim-pop">
+          ${filterBarHtml}
+
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-[var(--secondary)] border border-[var(--border)]">
+                  ${escapeHtml(q.tag)}
+                </span>
+                <span class="text-xs text-[var(--muted-foreground)]">
+                  ${q.level === 1 ? lvl1Label : lvl2Label}
+                </span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" id="btn-wa-es" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--border)] cursor-pointer">
+                  ${state.waShowEs ? '🙈 Ocultar ES' : '🇪🇸 Traducir'}
+                </button>
+                <button type="button" id="btn-wa-hint" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--border)] cursor-pointer">
+                  💡 Pista EN/ES
+                </button>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-[var(--secondary)] border border-[var(--border)] space-y-2">
+              <div class="text-xs font-semibold text-[var(--muted-foreground)]">${escapeHtml(q.speaker)}</div>
+              <div class="text-base sm:text-lg font-bold leading-snug">
+                ${answered
+                  ? escapeHtml(q.promptDe).replace('___', `<span class="px-2 py-0.5 rounded-lg font-extrabold" style="background: var(${meta.colorVar}); color: var(--primary-foreground);">${escapeHtml(q.options[q.correct])}</span>`)
+                  : escapeHtml(q.promptDe).replace('___', '<span class="inline-block min-w-[4rem] border-b-2 border-[var(--primary)] text-center text-[var(--primary)]">___</span>')
+                }
+              </div>
+              ${state.waShowEs || answered ? `
+                <div class="text-xs sm:text-sm text-[var(--muted-foreground)] pt-1 border-t border-[var(--card-border)]">
+                  ${escapeHtml(q.promptEs)}
+                </div>
+              ` : ''}
+            </div>
+
+            ${state.waShowHint && !answered ? `
+              <div class="p-3 rounded-xl border border-[var(--border)] text-xs sm:text-sm bg-[var(--background)]">
+                💡 <strong>Pista:</strong> ${escapeHtml(q.hint)}
+              </div>
+            ` : ''}
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${q.options.map((opt, idx) => {
+                let styleAttr = '';
+                let extraClass = 'bg-[var(--secondary)] border-[var(--border)] hover:opacity-90';
+                if (answered) {
+                  if (idx === q.correct) {
+                    styleAttr = 'border-color: var(--success); background: var(--background);';
+                    extraClass = 'border-2 font-bold';
+                  } else if (idx === state.waSelected) {
+                    styleAttr = 'border-color: var(--error); opacity: 0.9;';
+                    extraClass = 'border-2';
+                  } else {
+                    extraClass = 'bg-[var(--secondary)] border-[var(--border)] opacity-50';
+                  }
+                }
+                return `
+                  <button type="button" data-wa-opt="${idx}" ${answered ? 'disabled' : ''}
+                    class="p-3.5 rounded-xl border text-left flex items-center justify-between gap-2 transition cursor-pointer ${extraClass}"
+                    style="${styleAttr}">
+                    <span class="flex items-center gap-2.5">
+                      <span class="w-6 h-6 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+                      <span class="text-sm sm:text-base font-semibold">${escapeHtml(opt)}</span>
+                    </span>
+                    ${answered && idx === q.correct ? '<span class="text-xs font-bold" style="color: var(--success);">✓</span>' : ''}
+                    ${answered && idx === state.waSelected && idx !== q.correct ? '<span class="text-xs font-bold" style="color: var(--error);">✕</span>' : ''}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            ${answered ? `
+              <div class="p-4 rounded-2xl border-2 space-y-2.5 anim-pop"
+                style="border-color: ${isCorrect ? 'var(--success)' : 'var(--error)'}; background: var(--secondary);">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="text-sm font-bold" style="color: ${isCorrect ? 'var(--success)' : 'var(--error)'};">
+                    ${state.waSelected === -1 ? '⏱️ ¡Se acabó el tiempo!' : isCorrect ? '🎉 ¡Sehr gut, Maite! Respuesta correcta' : `😅 Casi — la forma correcta es "${escapeHtml(q.options[q.correct])}"`}
+                  </div>
+                  ${ttsSupported ? `
+                    <button type="button" id="btn-wa-speak"
+                      class="px-3 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-semibold cursor-pointer">
+                      🔊 Escuchar frase completa
+                    </button>
+                  ` : ''}
+                </div>
+                <p class="text-xs sm:text-sm">${escapeHtml(q.explanation)}</p>
+                <div class="flex justify-end pt-1">
+                  <button type="button" id="btn-wa-next"
+                    class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer hover:opacity-95">
+                    ${isInfinite ? '🎲 Siguiente ejemplo aleatorio →' : 'Siguiente escenario →'}
+                  </button>
+                </div>
+              </div>
+            ` : `
+              <p class="text-xs text-[var(--muted-foreground)]">Atajos: teclas <code class="font-mono">1–4</code> para responder, <code class="font-mono">Enter</code> para avanzar${state.turboMode ? ', <code class="font-mono">P</code> para pausar el reloj' : ''}.</p>
+            `}
+          </section>
+        </div>
+      `;
+
+      bindWaControls(container);
+
+      const pauseBtn = document.getElementById('btn-timer-pause');
+      if (pauseBtn) pauseBtn.addEventListener('click', toggleTimerPause);
+
+      document.getElementById('btn-wa-es').addEventListener('click', () => {
+        state.waShowEs = !state.waShowEs;
+        renderWhatsApp(container);
+      });
+
+      document.getElementById('btn-wa-hint').addEventListener('click', () => {
+        state.waShowHint = !state.waShowHint;
+        renderWhatsApp(container);
+      });
+
+      container.querySelectorAll('[data-wa-opt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.waSelected !== null) return;
+          clearQuestionTimer();
+          const idx = Number(btn.dataset.waOpt);
+          state.waSelected = idx;
+          if (isInfinite) {
+            state.waGenCount += 1;
+          } else {
+            const seenArr = state.seenByTopic[topic.id];
+            if (!seenArr.includes(q.id)) seenArr.push(q.id);
+          }
+          recordAnswer(q.verb, idx === q.correct, 15, topic.id);
+          renderWhatsApp(container);
+        });
+      });
+
+      const speakBtn = document.getElementById('btn-wa-speak');
+      if (speakBtn) speakBtn.addEventListener('click', () => speakDe(filledDe));
+
+      const nextBtn = document.getElementById('btn-wa-next');
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          advanceWaDeck();
+          renderWhatsApp(container);
+        });
+      }
+
+      if (!answered && state.turboMode) {
+        startQuestionTimer(() => {
+          if (state.waSelected === null) {
+            state.waSelected = -1;
+            if (isInfinite) {
+              state.waGenCount += 1;
+            } else {
+              const seenArr = state.seenByTopic[topic.id];
+              if (!seenArr.includes(q.id)) seenArr.push(q.id);
+            }
+            recordAnswer(q.verb, false, 0, topic.id);
+            renderWhatsApp(container);
+          }
+        });
+      }
+    }
+
+    function bindWaControls(container) {
+      const topic = currentTopic();
+      container.querySelectorAll('[data-wa-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          clearQuestionTimer();
+          state.waMode = btn.dataset.waMode;
+          state.waSelected = null;
+          state.waShowHint = false;
+          state.waShowEs = false;
+          if (state.waMode === 'infinite' && topic.generator) {
+            state.waGenCard = topic.generator.nextAlltag(state.waInfSubMode, state.seenGenKeys);
+          } else {
+            buildWaDeck(state.waFilter, false);
+          }
+          renderWhatsApp(container);
+        });
+      });
+
+      container.querySelectorAll('[data-wa-inf-sub]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          clearQuestionTimer();
+          state.waInfSubMode = btn.dataset.waInfSub;
+          state.waSelected = null;
+          state.waShowHint = false;
+          state.waShowEs = false;
+          if (topic.generator) {
+            state.waGenCard = topic.generator.nextAlltag(state.waInfSubMode, state.seenGenKeys);
+          }
+          renderWhatsApp(container);
+        });
+      });
+
+      container.querySelectorAll('[data-wa-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.waFilter = btn.dataset.waFilter;
+          clearQuestionTimer();
+          buildWaDeck(state.waFilter, false);
+          renderWhatsApp(container);
+        });
+      });
+
+      const shuffleBtn = document.getElementById('btn-wa-shuffle');
+      if (shuffleBtn) {
+        shuffleBtn.addEventListener('click', () => {
+          clearQuestionTimer();
+          buildWaDeck(state.waFilter, true);
+          renderWhatsApp(container);
+        });
+      }
+    }
+
+    // =========================================================================
+    // 6. VIEW 3: DER SATZ-MIXER (CURATED + INFINITE FOR CORE TOPICS)
+    // =========================================================================
+    function initMixerSentence(idx) {
+      const topic = currentTopic();
+      if (topic.isCore && topic.generator && state.mixMode === 'infinite') {
+        const item = topic.generator.nextMixer(state.seenGenMixKeys);
+        state.mixGenItem = item;
+        state.mixAvailable = item.tokens.map((word, i) => ({ id: i, word }));
+        state.mixPlaced = [];
+        state.mixStatus = null;
+        return;
+      }
+      const list = topic.mixer;
+      state.mixIndex = (idx + list.length) % list.length;
+      const item = list[state.mixIndex];
+      state.mixAvailable = item.tokens.map((word, i) => ({ id: i, word }));
+      state.mixPlaced = [];
+      state.mixStatus = null;
+    }
+
+    function renderMixer(container) {
+      const topic = currentTopic();
+      const isInfinite = Boolean(topic.isCore && topic.generator && state.mixMode === 'infinite');
+      if (state.mixAvailable.length === 0 && state.mixPlaced.length === 0) {
+        initMixerSentence(state.mixIndex);
+      }
+      const item = isInfinite ? state.mixGenItem : topic.mixer[state.mixIndex];
+      const meta = skillMeta(topic, item.verb);
+      const isSolved = state.mixStatus === 'correct';
+      const isWrong = state.mixStatus === 'wrong';
+
+      container.innerHTML = `
+        <div class="space-y-4 anim-pop">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              ${topic.isCore && topic.generator ? `
+                <div class="inline-flex rounded-xl p-0.5 bg-[var(--secondary)] border border-[var(--border)]">
+                  <button type="button" data-mix-mode="curated"
+                    class="px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer ${!isInfinite ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}">
+                    📚 Colección (${topic.mixer.length})
+                  </button>
+                  <button type="button" data-mix-mode="infinite"
+                    class="px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer ${isInfinite ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}">
+                    🎲 Infinito (∞)
+                  </button>
+                </div>
+              ` : ''}
+              <span class="px-2.5 py-1 rounded-full text-xs font-semibold text-[var(--primary-foreground)]" style="background: var(${meta.colorVar});">
+                ${escapeHtml(meta.label)}
+              </span>
+              <span class="text-xs sm:text-sm font-semibold">Ordena las fichas correctamente</span>
+            </div>
+            <div class="flex items-center gap-2">
+              ${!isInfinite ? `
+                <button type="button" id="btn-mix-prev" class="px-2.5 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--border)] text-xs font-semibold cursor-pointer">← Anterior</button>
+                <span class="text-xs font-bold tabular-nums text-[var(--muted-foreground)]">${state.mixIndex + 1} / ${topic.mixer.length}</span>
+                <button type="button" id="btn-mix-next-top" class="px-2.5 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--border)] text-xs font-semibold cursor-pointer">Siguiente →</button>
+              ` : `
+                <button type="button" id="btn-mix-next-top" class="px-3 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--border)] text-xs font-semibold cursor-pointer">🎲 Otra frase →</button>
+              `}
+            </div>
+          </div>
+
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 space-y-4">
+            <div class="space-y-1">
+              <div class="text-sm sm:text-base font-bold">${escapeHtml(item.context)}</div>
+              <div class="text-xs sm:text-sm text-[var(--muted-foreground)]">🇬🇧 Referencia: <em>${escapeHtml(item.enHint)}</em></div>
+            </div>
+
+            <div class="min-h-[72px] p-3 rounded-2xl bg-[var(--secondary)] border-2 ${isSolved ? '' : isWrong ? '' : 'border-dashed border-[var(--border)]'} flex flex-wrap items-center gap-2"
+              style="${isSolved ? 'border-color: var(--success);' : isWrong ? 'border-color: var(--error);' : ''}">
+              ${state.mixPlaced.length === 0 ? `
+                <span class="text-xs sm:text-sm text-[var(--muted-foreground)]">Toca las palabras de abajo en orden para armar la frase...</span>
+              ` : state.mixPlaced.map((tok, i) => {
+                let pillStyle = '';
+                let roleTag = '';
+                if (isSolved && item.modalWord && tok.word === item.modalWord) {
+                  pillStyle = `border-color: var(${meta.colorVar}); background: var(--card);`;
+                  roleTag = '<span class="text-xs font-bold ml-1" style="color: var(' + meta.colorVar + ');">MODAL</span>';
+                } else if (isSolved && item.infinitiveWord && tok.word === item.infinitiveWord) {
+                  pillStyle = 'border-color: var(--chart-3); background: var(--card);';
+                  roleTag = '<span class="text-xs font-bold ml-1" style="color: var(--chart-3);">INF.</span>';
+                } else if (isSolved && item.negWord && tok.word === item.negWord) {
+                  pillStyle = `border-color: var(${meta.colorVar}); background: var(--card);`;
+                  roleTag = `<span class="text-xs font-bold ml-1" style="color: var(${meta.colorVar});">NEG.</span>`;
+                }
+                return `
+                  <button type="button" data-placed-idx="${i}" ${isSolved ? 'disabled' : ''}
+                    class="tile-btn px-3 py-2 rounded-xl bg-[var(--card)] border-2 border-[var(--border)] text-sm font-semibold shadow-sm cursor-pointer flex items-center"
+                    style="${pillStyle}">
+                    <span>${escapeHtml(tok.word)}</span>${roleTag}
+                  </button>
+                `;
+              }).join('')}
+              <span class="text-lg font-bold text-[var(--muted-foreground)] ml-1">${item.punctuation}</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              ${state.mixAvailable.map((tok, i) => `
+                <button type="button" data-bank-idx="${i}"
+                  class="tile-btn px-3.5 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm font-semibold hover:border-[var(--primary)] cursor-pointer shadow-sm">
+                  ${escapeHtml(tok.word)}
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)]">
+              <div class="flex items-center gap-2">
+                <button type="button" id="btn-mix-undo" ${state.mixPlaced.length === 0 || isSolved ? 'disabled' : ''}
+                  class="px-3 py-2 rounded-xl text-xs font-semibold bg-[var(--secondary)] border border-[var(--border)] cursor-pointer disabled:opacity-40">
+                  ↩️ Deshacer
+                </button>
+                <button type="button" id="btn-mix-clear" ${state.mixPlaced.length === 0 || isSolved ? 'disabled' : ''}
+                  class="px-3 py-2 rounded-xl text-xs font-semibold bg-[var(--secondary)] border border-[var(--border)] cursor-pointer disabled:opacity-40">
+                  🗑️ Limpiar
+                </button>
+              </div>
+
+              ${!isSolved ? `
+                <button type="button" id="btn-mix-check" ${state.mixAvailable.length > 0 ? 'disabled' : ''}
+                  class="px-5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer disabled:opacity-40">
+                  Comprobar frase ✓
+                </button>
+              ` : ''}
+            </div>
+
+            ${isWrong ? `
+              <div class="p-3 rounded-xl border-2 text-xs sm:text-sm anim-pop" style="border-color: var(--error); background: var(--secondary);">
+                <strong style="color: var(--error);">😅 El orden todavía no encaja.</strong>
+                Revisa la posición de las palabras clave y vuelve a intentarlo tocando las fichas.
+              </div>
+            ` : ''}
+
+            ${isSolved ? `
+              <div class="p-4 rounded-2xl border-2 space-y-2 anim-pop" style="border-color: var(--success); background: var(--secondary);">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-sm font-bold" style="color: var(--success);">🎉 ¡Frase perfecta!</span>
+                  ${ttsSupported ? `
+                    <button type="button" id="btn-mix-speak"
+                      class="px-3 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-semibold cursor-pointer">
+                      🔊 Escuchar
+                    </button>
+                  ` : ''}
+                </div>
+                <p class="text-xs sm:text-sm">${escapeHtml(item.note)}</p>
+                <div class="flex justify-end">
+                  <button type="button" id="btn-mix-next"
+                    class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+                    ${isInfinite ? '🎲 Siguiente frase aleatoria →' : 'Siguiente frase →'}
+                  </button>
+                </div>
+              </div>
+            ` : ''}
+          </section>
+        </div>
+      `;
+
+      container.querySelectorAll('[data-mix-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.mixMode = btn.dataset.mixMode;
+          initMixerSentence(state.mixIndex);
+          renderMixer(container);
+        });
+      });
+
+      container.querySelectorAll('[data-bank-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.bankIdx);
+          const [tok] = state.mixAvailable.splice(i, 1);
+          state.mixPlaced.push(tok);
+          state.mixStatus = null;
+          renderMixer(container);
+        });
+      });
+
+      container.querySelectorAll('[data-placed-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (isSolved) return;
+          const i = Number(btn.dataset.placedIdx);
+          const [tok] = state.mixPlaced.splice(i, 1);
+          state.mixAvailable.push(tok);
+          state.mixStatus = null;
+          renderMixer(container);
+        });
+      });
+
+      document.getElementById('btn-mix-undo').addEventListener('click', () => {
+        if (state.mixPlaced.length === 0 || isSolved) return;
+        state.mixAvailable.push(state.mixPlaced.pop());
+        state.mixStatus = null;
+        renderMixer(container);
+      });
+
+      document.getElementById('btn-mix-clear').addEventListener('click', () => {
+        if (isSolved) return;
+        const all = [...state.mixPlaced, ...state.mixAvailable];
+        state.mixPlaced = [];
+        state.mixAvailable = all;
+        state.mixStatus = null;
+        renderMixer(container);
+      });
+
+      const checkBtn = document.getElementById('btn-mix-check');
+      if (checkBtn) {
+        checkBtn.addEventListener('click', () => {
+          const built = state.mixPlaced.map(t => t.word).join(' ');
+          const ok = item.solutions.includes(built);
+          state.mixStatus = ok ? 'correct' : 'wrong';
+          recordAnswer(item.verb, ok, 20, topic.id);
+          renderMixer(container);
+        });
+      }
+
+      const prevBtn = document.getElementById('btn-mix-prev');
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          initMixerSentence(state.mixIndex - 1);
+          renderMixer(container);
+        });
+      }
+
+      document.getElementById('btn-mix-next-top').addEventListener('click', () => {
+        initMixerSentence(state.mixIndex + 1);
+        renderMixer(container);
+      });
+
+      const nextBottom = document.getElementById('btn-mix-next');
+      if (nextBottom) {
+        nextBottom.addEventListener('click', () => {
+          initMixerSentence(state.mixIndex + 1);
+          renderMixer(container);
+        });
+      }
+
+      const speakBtn = document.getElementById('btn-mix-speak');
+      if (speakBtn) {
+        speakBtn.addEventListener('click', () => speakDe(item.solutions[0] + item.punctuation));
+      }
+    }
+
+    // =========================================================================
+    // 7. VIEW 4: BLITZ-RUNDE (FOR EVERY TOPIC)
+    // =========================================================================
+    function renderBlitz(container) {
+      const topic = currentTopic();
+      const deck = topic.blitz;
+      const idx = state.blitzIndexByTopic[topic.id] || 0;
+      const card = deck[idx % deck.length];
+      const answered = state.blitzSelected !== null;
+      const isCorrect = answered && state.blitzSelected === card.correct;
+      const mult = state.streak >= 4 ? 'x3 🔥' : state.streak >= 2 ? 'x2 ⚡' : 'x1';
+
+      container.innerHTML = `
+        <div class="space-y-4 anim-pop">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-[var(--secondary)] border border-[var(--border)]">
+                ${escapeHtml(card.badge)}
+              </span>
+              <span class="text-xs font-semibold text-[var(--muted-foreground)]">Multiplicador: ${mult}</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              ${state.turboMode && !answered ? `
+                <span id="turbo-timer-badge" class="px-2.5 py-1 rounded-lg border text-xs font-bold tabular-nums">⏱️ ${state.timerSeconds}s</span>
+                <button type="button" id="btn-timer-pause"
+                  class="px-2.5 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--border)] text-xs font-semibold cursor-pointer">
+                  ${state.timerPaused ? '▶️ Reanudar' : '⏸️ Pausar'}
+                </button>
+              ` : ''}
+              <span class="text-xs font-bold tabular-nums text-[var(--muted-foreground)]">${(idx % deck.length) + 1} / ${deck.length}</span>
+            </div>
+          </div>
+
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 space-y-4">
+            <h2 class="text-base sm:text-lg font-bold leading-snug">${escapeHtml(card.question)}</h2>
+
+            <div class="space-y-2.5">
+              ${card.options.map((opt, optIdx) => {
+                let styleAttr = '';
+                let cls = 'bg-[var(--secondary)] border-[var(--border)] hover:opacity-90';
+                if (answered) {
+                  if (optIdx === card.correct) {
+                    styleAttr = 'border-color: var(--success); background: var(--background);';
+                    cls = 'border-2 font-bold';
+                  } else if (optIdx === state.blitzSelected) {
+                    styleAttr = 'border-color: var(--error);';
+                    cls = 'border-2';
+                  } else {
+                    cls = 'bg-[var(--secondary)] border-[var(--border)] opacity-50';
+                  }
+                }
+                return `
+                  <button type="button" data-blitz-opt="${optIdx}" ${answered ? 'disabled' : ''}
+                    class="w-full p-3.5 rounded-xl border text-left flex items-center justify-between gap-2 transition cursor-pointer ${cls}"
+                    style="${styleAttr}">
+                    <span class="flex items-center gap-2.5">
+                      <span class="w-6 h-6 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-bold flex items-center justify-center shrink-0">${optIdx + 1}</span>
+                      <span class="text-sm sm:text-base">${escapeHtml(opt)}</span>
+                    </span>
+                    ${answered && optIdx === card.correct && ttsSupported ? `
+                      <span class="text-xs font-bold" style="color: var(--success);">✓</span>
+                    ` : ''}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            ${answered ? `
+              <div class="p-4 rounded-2xl border-2 space-y-2.5 anim-pop"
+                style="border-color: ${isCorrect ? 'var(--success)' : 'var(--error)'}; background: var(--secondary);">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-sm font-bold" style="color: ${isCorrect ? 'var(--success)' : 'var(--error)'};">
+                    ${state.blitzSelected === -1 ? '⏱️ ¡Tiempo agotado!' : isCorrect ? '⚡ ¡Genial! +XP' : '🚨 ¡Ojo con esta trampa!'}
+                  </span>
+                  ${ttsSupported && card.options[card.correct].match(/[äöüß]|ich|wir|sie|darf|kann|soll|wollt|kein|nicht|das|er/i) ? `
+                    <button type="button" id="btn-blitz-speak"
+                      class="px-3 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-semibold cursor-pointer">
+                      🔊 Escuchar
+                    </button>
+                  ` : ''}
+                </div>
+                <p class="text-xs sm:text-sm font-medium">📌 <strong>Regla clave:</strong> ${escapeHtml(card.takeaway)}</p>
+                <div class="flex justify-end">
+                  <button type="button" id="btn-blitz-next"
+                    class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+                    ${(idx % deck.length) + 1 === deck.length ? 'Volver a empezar ↻' : 'Siguiente reto →'}
+                  </button>
+                </div>
+              </div>
+            ` : ''}
+          </section>
+        </div>
+      `;
+
+      const pauseBtn = document.getElementById('btn-timer-pause');
+      if (pauseBtn) pauseBtn.addEventListener('click', toggleTimerPause);
+
+      container.querySelectorAll('[data-blitz-opt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.blitzSelected !== null) return;
+          clearQuestionTimer();
+          const optIdx = Number(btn.dataset.blitzOpt);
+          state.blitzSelected = optIdx;
+          recordAnswer(card.verb, optIdx === card.correct, 15, topic.id);
+          renderBlitz(container);
+        });
+      });
+
+      const speakBtn = document.getElementById('btn-blitz-speak');
+      if (speakBtn) speakBtn.addEventListener('click', () => speakDe(card.options[card.correct]));
+
+      const nextBtn = document.getElementById('btn-blitz-next');
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          state.blitzIndexByTopic[topic.id] = (idx + 1) % deck.length;
+          state.blitzSelected = null;
+          renderBlitz(container);
+        });
+      }
+
+      if (!answered && state.turboMode) {
+        startQuestionTimer(() => {
+          if (state.blitzSelected === null) {
+            state.blitzSelected = -1;
+            recordAnswer(card.verb, false, 0, topic.id);
+            renderBlitz(container);
+          }
+        });
+      }
+    }
+
+    // =========================================================================
+    // 8. VIEW 5: MI PRIMER DÍA EN ALEMANIA + AUSTAUSCH-PASS
+    // =========================================================================
+    function renderAventura(container) {
+      if (state.avFinished) {
+        renderAustauschPass(container);
+        return;
+      }
+      const sc = AVENTURA_SCENES[state.avIndex];
+      const meta = verbMeta(sc.verb);
+      const pct = Math.round(((state.avIndex + (state.avAnswered ? 1 : 0)) / AVENTURA_SCENES.length) * 100);
+
+      container.innerHTML = `
+        <div class="space-y-4 anim-pop">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 space-y-2">
+            <div class="flex items-center justify-between text-xs font-semibold">
+              <span>🎭 Historia interactiva · Escena ${state.avIndex + 1} de ${AVENTURA_SCENES.length}</span>
+              <span class="text-[var(--muted-foreground)] tabular-nums">${pct}% completado</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
+              <div class="h-full rounded-full transition-all" style="width: ${pct}%; background: var(--primary);"></div>
+            </div>
+          </div>
+
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-[var(--secondary)] border border-[var(--border)]">
+                🕒 ${escapeHtml(sc.time)}
+              </span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-semibold text-[var(--primary-foreground)]" style="background: var(${meta.colorVar});">
+                Foco: ${sc.verb}
+              </span>
+            </div>
+
+            <div class="space-y-1">
+              <h2 class="text-lg sm:text-xl font-bold">${escapeHtml(sc.title)}</h2>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">${escapeHtml(sc.storyEs)}</p>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-[var(--secondary)] border border-[var(--border)] space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold">${escapeHtml(sc.npcName)} dice:</span>
+                ${ttsSupported ? `
+                  <button type="button" id="btn-av-npc-speak"
+                    class="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-semibold cursor-pointer">
+                    🔊 Escuchar
+                  </button>
+                ` : ''}
+              </div>
+              <div class="text-sm sm:text-base font-semibold italic">${escapeHtml(sc.npcLine)}</div>
+            </div>
+
+            ${sc.type === 'choice' ? `
+              <div class="space-y-2.5">
+                <div class="text-xs sm:text-sm font-semibold">${escapeHtml(sc.promptDe)}</div>
+                ${sc.options.map((opt, idx) => {
+                  let cls = 'bg-[var(--secondary)] border-[var(--border)] hover:opacity-90';
+                  let styleAttr = '';
+                  if (state.avAnswered) {
+                    if (idx === sc.correct) {
+                      cls = 'border-2 font-bold';
+                      styleAttr = 'border-color: var(--success); background: var(--background);';
+                    } else {
+                      cls = 'bg-[var(--secondary)] border-[var(--border)] opacity-60';
+                    }
+                  }
+                  return `
+                    <button type="button" data-av-choice="${idx}" ${state.avAnswered ? 'disabled' : ''}
+                      class="w-full p-3.5 rounded-xl border text-left text-sm sm:text-base transition cursor-pointer ${cls}"
+                      style="${styleAttr}">
+                      ${escapeHtml(opt)}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            ` : `
+              <div class="space-y-3">
+                <div class="text-xs sm:text-sm font-semibold">Completa tu respuesta (${escapeHtml(sc.hintEs)}):</div>
+                <div class="p-3.5 rounded-xl bg-[var(--secondary)] border border-[var(--border)] flex flex-wrap items-center gap-2 text-sm sm:text-base font-semibold">
+                  <span>${escapeHtml(sc.prefixDe)}</span>
+                  <input id="av-text-input" type="text" value="${escapeHtml(state.avInputValue)}" ${state.avAnswered ? 'disabled' : ''}
+                    placeholder="..."
+                    class="w-28 px-2.5 py-1 rounded-lg bg-[var(--card)] border-2 border-[var(--primary)] text-center font-bold focus:outline-none" />
+                  <span>${escapeHtml(sc.suffixDe)}</span>
+                </div>
+
+                ${!state.avAnswered ? `
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-1.5">
+                      <span class="text-xs text-[var(--muted-foreground)] mr-1">Teclado alemán:</span>
+                      ${['ä', 'ö', 'ü', 'ß'].map(ch => `
+                        <button type="button" data-umlaut="${ch}"
+                          class="px-2.5 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--border)] text-xs font-bold cursor-pointer hover:opacity-80">
+                          ${ch}
+                        </button>
+                      `).join('')}
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                      <button type="button" id="btn-av-fallback"
+                        class="px-3 py-1.5 rounded-xl bg-[var(--secondary)] border border-[var(--border)] text-xs font-semibold cursor-pointer">
+                        ${state.avShowFallback ? 'Ocultar opciones' : 'Mostrar opciones'}
+                      </button>
+                      <button type="button" id="btn-av-submit"
+                        class="px-4 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold cursor-pointer">
+                        Enviar ✓
+                      </button>
+                    </div>
+                  </div>
+                ` : ''}
+
+                ${state.avShowFallback && !state.avAnswered ? `
+                  <div class="flex flex-wrap gap-2 pt-1">
+                    ${sc.fallbackOptions.map(opt => `
+                      <button type="button" data-av-pick="${escapeHtml(opt)}"
+                        class="px-3 py-1.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs sm:text-sm font-semibold cursor-pointer hover:border-[var(--primary)]">
+                        ${escapeHtml(opt)}
+                      </button>
+                    `).join('')}
+                  </div>
+                ` : ''}
+              </div>
+            `}
+
+            ${state.avAnswered ? `
+              <div class="p-4 rounded-2xl border-2 space-y-2.5 anim-pop"
+                style="border-color: ${state.avCorrect ? 'var(--success)' : 'var(--error)'}; background: var(--secondary);">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-sm font-bold" style="color: ${state.avCorrect ? 'var(--success)' : 'var(--error)'};">
+                    ${state.avCorrect ? '🌟 ¡Bravo, Maite! Lo dijiste perfecto' : `💡 Era: "${escapeHtml(sc.type === 'choice' ? sc.options[sc.correct] : sc.expected[0])}"`}
+                  </span>
+                  ${ttsSupported ? `
+                    <button type="button" id="btn-av-answer-speak"
+                      class="px-3 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-semibold cursor-pointer">
+                      🔊 Escuchar tu frase
+                    </button>
+                  ` : ''}
+                </div>
+                <p class="text-xs sm:text-sm">${escapeHtml(sc.explanation)}</p>
+                <div class="flex justify-end">
+                  <button type="button" id="btn-av-next"
+                    class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+                    ${state.avIndex + 1 === AVENTURA_SCENES.length ? 'Ver mi Austausch-Pass 🪪' : 'Siguiente escena →'}
+                  </button>
+                </div>
+              </div>
+            ` : ''}
+          </section>
+        </div>
+      `;
+
+      const npcSpeak = document.getElementById('btn-av-npc-speak');
+      if (npcSpeak) npcSpeak.addEventListener('click', () => speakDe(sc.npcLine.replace(/[„“"]/g, '')));
+
+      container.querySelectorAll('[data-av-choice]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.avAnswered) return;
+          const idx = Number(btn.dataset.avChoice);
+          const ok = idx === sc.correct;
+          state.avAnswered = true;
+          state.avCorrect = ok;
+          state.avResults.push({ verb: sc.verb, ok });
+          recordAnswer(sc.verb, ok, 25, 'modalverben');
+          renderAventura(container);
+        });
+      });
+
+      const inputEl = document.getElementById('av-text-input');
+      if (inputEl) {
+        inputEl.addEventListener('input', e => {
+          state.avInputValue = e.target.value;
+        });
+        inputEl.addEventListener('keydown', e => {
+          if (e.key === 'Enter' && !state.avAnswered) {
+            document.getElementById('btn-av-submit').click();
+          }
+        });
+      }
+
+      container.querySelectorAll('[data-umlaut]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.avInputValue += btn.dataset.umlaut;
+          if (inputEl) {
+            inputEl.value = state.avInputValue;
+            inputEl.focus();
+          }
+        });
+      });
+
+      const fallbackBtn = document.getElementById('btn-av-fallback');
+      if (fallbackBtn) {
+        fallbackBtn.addEventListener('click', () => {
+          state.avShowFallback = !state.avShowFallback;
+          renderAventura(container);
+        });
+      }
+
+      container.querySelectorAll('[data-av-pick]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.avInputValue = btn.dataset.avPick;
+          submitInputScene();
+        });
+      });
+
+      const submitBtn = document.getElementById('btn-av-submit');
+      if (submitBtn) submitBtn.addEventListener('click', submitInputScene);
+
+      function submitInputScene() {
+        if (state.avAnswered) return;
+        const clean = state.avInputValue.trim().toLowerCase();
+        if (!clean) return;
+        const ok = sc.expected.includes(clean);
+        state.avAnswered = true;
+        state.avCorrect = ok;
+        state.avResults.push({ verb: sc.verb, ok });
+        recordAnswer(sc.verb, ok, 25, 'modalverben');
+        renderAventura(container);
+      }
+
+      const ansSpeak = document.getElementById('btn-av-answer-speak');
+      if (ansSpeak) {
+        const sentence = sc.type === 'choice'
+          ? sc.options[sc.correct]
+          : `${sc.prefixDe}${sc.expected[0]}${sc.suffixDe}`;
+        ansSpeak.addEventListener('click', () => speakDe(sentence));
+      }
+
+      const nextBtn = document.getElementById('btn-av-next');
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          if (state.avIndex + 1 >= AVENTURA_SCENES.length) {
+            state.avFinished = true;
+            saveState();
+          } else {
+            state.avIndex += 1;
+            state.avAnswered = false;
+            state.avCorrect = false;
+            state.avShowFallback = false;
+            state.avInputValue = '';
+          }
+          renderAventura(container);
+        });
+      }
+    }
+
+    function verbMeta(verbId) {
+      return VERBS.find(v => v.id === verbId) || VERBS[0];
+    }
+
+    function renderAustauschPass(container) {
+      const modalMastery = state.masteryByTopic['modalverben'] || {};
+      const totalTried = Object.values(modalMastery).reduce((s, m) => s + m.total, 0);
+      const totalRight = Object.values(modalMastery).reduce((s, m) => s + m.right, 0);
+      const overallPct = totalTried === 0 ? 0 : Math.round((totalRight / totalTried) * 100);
+      const levelBadge = state.xp >= 250 || overallPct >= 85
+        ? '🏆 Vollprofi! Lista para Alemania'
+        : state.xp >= 120 || overallPct >= 65
+          ? '🚀 Austausch-Profi'
+          : '🌱 Starter — ¡gran primer paso!';
+
+      const weakVerbs = VERBS.filter(v => {
+        const m = modalMastery[v.id];
+        return m && m.total > 0 && (m.right / m.total) < 0.7;
+      }).map(v => v.infinitive);
+
+      container.innerHTML = `
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-5 anim-pop">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--card-border)] pb-4">
+            <div>
+              <span class="text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wider">Pasaporte de Intercambio</span>
+              <h2 class="text-xl sm:text-2xl font-bold mt-0.5">🪪 Austausch-Pass · Maite · Deutschland</h2>
+            </div>
+            <div class="px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold">
+              ${levelBadge}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="p-3.5 rounded-xl bg-[var(--secondary)] border border-[var(--border)]">
+              <div class="text-xs text-[var(--muted-foreground)]">XP Totales</div>
+              <div class="text-2xl font-bold tabular-nums mt-0.5">${state.xp} XP</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[var(--secondary)] border border-[var(--border)]">
+              <div class="text-xs text-[var(--muted-foreground)]">Alltag Modalverben</div>
+              <div class="text-2xl font-bold tabular-nums mt-0.5">${(state.seenByTopic['modalverben'] || []).length} / ${WHATSAPP_QUESTIONS.length}</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[var(--secondary)] border border-[var(--border)]">
+              <div class="text-xs text-[var(--muted-foreground)]">Precisión Modalverben</div>
+              <div class="text-2xl font-bold tabular-nums mt-0.5">${overallPct}%</div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <h3 class="text-sm font-bold">Rendimiento por verbo modal</h3>
+            ${VERBS.map(v => {
+              const m = modalMastery[v.id] || { right: 0, total: 0 };
+              const pct = m.total === 0 ? 0 : Math.round((m.right / m.total) * 100);
+              return `
+                <div class="space-y-1">
+                  <div class="flex items-center justify-between text-xs font-semibold">
+                    <span>${v.infinitive}</span>
+                    <span class="text-[var(--muted-foreground)] tabular-nums">${m.total === 0 ? 'Sin practicar aún' : `${m.right}/${m.total} (${pct}%)`}</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-[var(--secondary)] overflow-hidden">
+                    <div class="h-full rounded-full transition-all" style="width: ${pct}%; background: var(${v.colorVar});"></div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-[var(--secondary)] border border-[var(--border)] text-xs sm:text-sm">
+            ${weakVerbs.length > 0
+              ? `🎯 <strong>Sugerencia de repaso:</strong> vuelve a practicar especialmente <strong>${weakVerbs.join(', ')}</strong> en <em>WhatsApp &amp; Alltag</em> o en el <em>Modo Infinito</em>.`
+              : '✨ <strong>¡Excelente equilibrio, Maite!</strong> Manejas muy bien los 5 verbos. Prueba ahora el tema <strong>📘 Negación: kein vs. nicht</strong> arriba.'}
+          </div>
+
+          <div class="flex flex-wrap items-center justify-end gap-2">
+            <button type="button" id="btn-av-replay"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[var(--secondary)] border border-[var(--border)] cursor-pointer">
+              🎭 Repetir Mi Primer Día
+            </button>
+            <button type="button" id="btn-av-reset-all"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+              🗑️ Resetear todo el historial
+            </button>
+          </div>
+        </section>
+      `;
+
+      document.getElementById('btn-av-replay').addEventListener('click', () => {
+        state.avIndex = 0;
+        state.avAnswered = false;
+        state.avCorrect = false;
+        state.avShowFallback = false;
+        state.avInputValue = '';
+        state.avResults = [];
+        state.avFinished = false;
+        saveState();
+        renderAventura(container);
+      });
+
+      document.getElementById('btn-av-reset-all').addEventListener('click', () => {
+        resetAllHistory();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    // =========================================================================
+    // 9. ROUTER & GLOBAL KEYBOARD / CONTROL LISTENERS
+    // =========================================================================
+    function renderView() {
+      const container = document.getElementById('view-container');
+      if (state.activeTab === 'spickzettel') renderSpickzettel(container);
+      else if (state.activeTab === 'whatsapp') renderWhatsApp(container);
+      else if (state.activeTab === 'mixer') renderMixer(container);
+      else if (state.activeTab === 'blitz') renderBlitz(container);
+      else if (state.activeTab === 'aventura') renderAventura(container);
+    }
+
+    document.getElementById('btn-mode-toggle').addEventListener('click', () => {
+      state.turboMode = !state.turboMode;
+      clearQuestionTimer();
+      saveState();
+      renderHeaderStats();
+      renderView();
+    });
+
+    document.getElementById('btn-speed-toggle').addEventListener('click', () => {
+      state.ttsRate = state.ttsRate < 1 ? 1.0 : 0.75;
+      saveState();
+      renderHeaderStats();
+    });
+
+    document.getElementById('btn-sfx-toggle').addEventListener('click', () => {
+      state.sfxEnabled = !state.sfxEnabled;
+      saveState();
+      renderHeaderStats();
+    });
+
+    document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+      state.darkMode = !state.darkMode;
+      saveState();
+      renderHeaderStats();
+    });
+
+    document.getElementById('btn-reset-toggle').addEventListener('click', () => {
+      state.confirmReset = !state.confirmReset;
+      renderHeaderStats();
+    });
+
+    document.getElementById('btn-reset-cancel').addEventListener('click', () => {
+      state.confirmReset = false;
+      renderHeaderStats();
+    });
+
+    document.getElementById('btn-reset-confirm').addEventListener('click', resetAllHistory);
+
+    document.addEventListener('keydown', e => {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+      if ((e.key === 'p' || e.key === 'P') && state.turboMode && state.timerInterval) {
+        toggleTimerPause();
+        return;
+      }
+      if (state.activeTab === 'whatsapp') {
+        if (['1', '2', '3', '4'].includes(e.key)) {
+          const btn = document.querySelector(`[data-wa-opt="${Number(e.key) - 1}"]`);
+          if (btn && !btn.disabled) btn.click();
+        } else if (e.key === 'Enter') {
+          const next = document.getElementById('btn-wa-next');
+          if (next) next.click();
+        }
+      } else if (state.activeTab === 'blitz') {
+        if (['1', '2', '3'].includes(e.key)) {
+          const btn = document.querySelector(`[data-blitz-opt="${Number(e.key) - 1}"]`);
+          if (btn && !btn.disabled) btn.click();
+        } else if (e.key === 'Enter') {
+          const next = document.getElementById('btn-blitz-next');
+          if (next) next.click();
+        }
+      }
+    });
+
+    // Init
+    loadState();
+    buildWaDeck('all', false);
+    initMixerSentence(0);
+    renderHeaderStats();
+    renderTabs();
+    renderView();
+  </script>
+</body>
+</html>
