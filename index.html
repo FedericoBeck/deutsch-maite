@@ -240,8 +240,15 @@
       0%, 92%, 100% { transform: scaleY(1); }
       96% { transform: scaleY(0.1); }
     }
+    @keyframes miloJump {
+      0% { transform: translateY(0px) scale(1) rotate(0deg); }
+      30% { transform: translateY(-7px) scale(1.08) rotate(-5deg); }
+      65% { transform: translateY(-3px) scale(1.04) rotate(4deg); }
+      100% { transform: translateY(0px) scale(1) rotate(0deg); }
+    }
     .anim-pop { animation: popIn 0.2s ease-out; }
-    .milo-bob { animation: miloBob 2.8s ease-in-out infinite; }
+    .milo-bob { animation: miloBob 2.8s ease-in-out infinite; cursor: pointer; }
+    .milo-jump { animation: miloJump 0.38s ease-out !important; }
     .milo-eye { transform-box: fill-box; transform-origin: center; animation: miloBlink 4.2s infinite; }
     .tile-btn { transition: transform 0.12s ease, opacity 0.12s ease; }
     .tile-btn:active { transform: scale(0.96); }
@@ -1680,7 +1687,7 @@
       }
 
       return `
-        <svg class="milo-bob" width="${s}" height="${s}" viewBox="0 0 64 64" role="img" aria-label="Milo el gatito tutor">
+        <svg class="milo-bob" data-milo-cat="1" title="¡Tócame para escuchar a Milo!" width="${s}" height="${s}" viewBox="0 0 64 64" role="img" aria-label="Milo el gatito tutor">
           <!-- Ears -->
           <polygon points="14,28 17,11 29,21" fill="var(--card)" stroke="var(--foreground)" stroke-width="2.2" stroke-linejoin="round" />
           <polygon points="50,28 47,11 35,21" fill="var(--card)" stroke="var(--foreground)" stroke-width="2.2" stroke-linejoin="round" />
@@ -2310,6 +2317,7 @@
       darkMode: false,
       confirmReset: false,
       miloTipCycle: 0,
+      miloSoundCycle: 0,
       // Spickzettel toggles
       sandwichMode: 'statement',
       expandedVerb: 'können',
@@ -2691,6 +2699,191 @@
       } catch (e) {
         // Ignore audio context restrictions
       }
+    }
+
+    const MILO_CAT_SOUNDS = [
+      { kind: 'meow-sweet', label: 'Miau~' },
+      { kind: 'trill-mrrp', label: 'Mrrp!' },
+      { kind: 'meow-curious', label: 'Miau?' },
+      { kind: 'purr-cozy', label: 'Prrr...' }
+    ];
+
+    function animateMiloEl(el) {
+      if (!el || !el.classList) return;
+      try {
+        el.classList.remove('milo-jump');
+        if (typeof el.offsetWidth === 'number') void el.offsetWidth;
+        el.classList.add('milo-jump');
+        clearTimeout(el._jumpTid);
+        el._jumpTid = setTimeout(() => {
+          if (el.classList) el.classList.remove('milo-jump');
+        }, 390);
+      } catch (e) {}
+    }
+
+    function playMiloCatSound(explicitKind = null) {
+      const idx = state.miloSoundCycle % MILO_CAT_SOUNDS.length;
+      const spec = explicitKind
+        ? (MILO_CAT_SOUNDS.find(s => s.kind === explicitKind) || MILO_CAT_SOUNDS[0])
+        : MILO_CAT_SOUNDS[idx];
+      if (!explicitKind) state.miloSoundCycle = (state.miloSoundCycle + 1) % MILO_CAT_SOUNDS.length;
+
+      if (!state.sfxEnabled) {
+        return { kind: spec.kind, label: spec.label, muted: true };
+      }
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return { kind: spec.kind, label: spec.label, muted: false };
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended' && typeof audioCtx.resume === 'function') audioCtx.resume();
+        const now = audioCtx.currentTime || 0;
+
+        if (spec.kind === 'meow-sweet' || spec.kind === 'meow-curious') {
+          const isCurious = spec.kind === 'meow-curious';
+          const dur = isCurious ? 0.48 : 0.56;
+          const osc1 = audioCtx.createOscillator();
+          const osc2 = audioCtx.createOscillator();
+          const vib = audioCtx.createOscillator();
+          const vibGain = audioCtx.createGain();
+          const f1 = audioCtx.createBiquadFilter();
+          const f2 = audioCtx.createBiquadFilter();
+          const master = audioCtx.createGain();
+
+          osc1.type = 'sawtooth';
+          osc2.type = 'triangle';
+          if (isCurious) {
+            osc1.frequency.setValueAtTime(450, now);
+            osc1.frequency.exponentialRampToValueAtTime(640, now + 0.16);
+            osc1.frequency.exponentialRampToValueAtTime(770, now + dur);
+          } else {
+            osc1.frequency.setValueAtTime(470, now);
+            osc1.frequency.exponentialRampToValueAtTime(700, now + 0.16);
+            osc1.frequency.exponentialRampToValueAtTime(420, now + dur);
+          }
+          osc2.frequency.setValueAtTime(isCurious ? 452 : 472, now);
+          if (isCurious) {
+            osc2.frequency.exponentialRampToValueAtTime(773, now + dur);
+          } else {
+            osc2.frequency.exponentialRampToValueAtTime(703, now + 0.16);
+            osc2.frequency.exponentialRampToValueAtTime(422, now + dur);
+          }
+
+          vib.type = 'sine';
+          vib.frequency.setValueAtTime(6.5, now);
+          vibGain.gain.setValueAtTime(11, now);
+          vib.connect(vibGain);
+          vibGain.connect(osc1.frequency);
+          vibGain.connect(osc2.frequency);
+
+          // Parallel feline "m-i-a-u" formant bandpass filters
+          f1.type = 'bandpass';
+          f1.Q.setValueAtTime(4.2, now);
+          f1.frequency.setValueAtTime(580, now);
+          f1.frequency.exponentialRampToValueAtTime(1060, now + 0.18);
+          f1.frequency.exponentialRampToValueAtTime(isCurious ? 920 : 660, now + dur);
+
+          f2.type = 'bandpass';
+          f2.Q.setValueAtTime(5.2, now);
+          f2.frequency.setValueAtTime(1200, now);
+          f2.frequency.exponentialRampToValueAtTime(2350, now + 0.18);
+          f2.frequency.exponentialRampToValueAtTime(isCurious ? 2050 : 1400, now + dur);
+
+          master.gain.setValueAtTime(0.001, now);
+          master.gain.linearRampToValueAtTime(0.24, now + 0.055);
+          master.gain.exponentialRampToValueAtTime(0.18, now + dur * 0.65);
+          master.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+          osc1.connect(f1);
+          osc2.connect(f1);
+          osc1.connect(f2);
+          osc2.connect(f2);
+          f1.connect(master);
+          f2.connect(master);
+          master.connect(audioCtx.destination);
+
+          osc1.start(now);
+          osc2.start(now);
+          vib.start(now);
+          osc1.stop(now + dur + 0.02);
+          osc2.stop(now + dur + 0.02);
+          vib.stop(now + dur + 0.02);
+        } else if (spec.kind === 'trill-mrrp') {
+          const dur = 0.28;
+          const osc = audioCtx.createOscillator();
+          const trill = audioCtx.createOscillator();
+          const trillGain = audioCtx.createGain();
+          const bp = audioCtx.createBiquadFilter();
+          const gain = audioCtx.createGain();
+
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(430, now);
+          osc.frequency.exponentialRampToValueAtTime(830, now + dur);
+
+          trill.type = 'sine';
+          trill.frequency.setValueAtTime(26, now);
+          trillGain.gain.setValueAtTime(42, now);
+          trill.connect(trillGain);
+          trillGain.connect(osc.frequency);
+
+          bp.type = 'bandpass';
+          bp.frequency.setValueAtTime(1100, now);
+          bp.Q.setValueAtTime(2.0, now);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.22, now + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+          osc.connect(bp);
+          bp.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(now);
+          trill.start(now);
+          osc.stop(now + dur + 0.02);
+          trill.stop(now + dur + 0.02);
+        } else {
+          // Cozy 25 Hz cat purr
+          const dur = 0.68;
+          const osc = audioCtx.createOscillator();
+          const lfo = audioCtx.createOscillator();
+          const lfoGain = audioCtx.createGain();
+          const lp = audioCtx.createBiquadFilter();
+          const pulse = audioCtx.createGain();
+          const master = audioCtx.createGain();
+
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(112, now);
+          osc.frequency.linearRampToValueAtTime(96, now + dur);
+
+          lp.type = 'lowpass';
+          lp.frequency.setValueAtTime(320, now);
+
+          lfo.type = 'sine';
+          lfo.frequency.setValueAtTime(25, now);
+          lfoGain.gain.setValueAtTime(0.45, now);
+          pulse.gain.setValueAtTime(0.55, now);
+          lfo.connect(lfoGain);
+          lfoGain.connect(pulse.gain);
+
+          master.gain.setValueAtTime(0.001, now);
+          master.gain.linearRampToValueAtTime(0.22, now + 0.12);
+          master.gain.linearRampToValueAtTime(0.18, now + dur - 0.14);
+          master.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+          osc.connect(lp);
+          lp.connect(pulse);
+          pulse.connect(master);
+          master.connect(audioCtx.destination);
+
+          osc.start(now);
+          lfo.start(now);
+          osc.stop(now + dur + 0.02);
+          lfo.stop(now + dur + 0.02);
+        }
+      } catch (e) {
+        // Ignore audio context restrictions
+      }
+      return { kind: spec.kind, label: spec.label, muted: false };
     }
 
     function hideBadgeUnlockBanner() {
@@ -6130,9 +6323,22 @@
     document.getElementById('btn-banner-close').addEventListener('click', hideBadgeUnlockBanner);
 
     document.getElementById('btn-milo-mascot').addEventListener('click', () => {
+      const snd = playMiloCatSound();
+      animateMiloEl(document.querySelector('#header-milo-svg svg'));
       const msg = MILO_GREETINGS[state.miloTipCycle % MILO_GREETINGS.length];
       state.miloTipCycle += 1;
-      showToast('🐱 Milo: ' + msg, 'var(--primary)');
+      const suffix = snd.muted ? ' (activá 🔔 SFX para escucharlo)' : '';
+      showToast(`🐱 Milo (${snd.label}): ${msg}${suffix}`, 'var(--primary)');
+    });
+
+    document.addEventListener('click', e => {
+      const svgEl = e.target && typeof e.target.closest === 'function' ? e.target.closest('[data-milo-cat="1"]') : null;
+      if (!svgEl) return;
+      if (typeof svgEl.closest === 'function' && svgEl.closest('#btn-milo-mascot')) return;
+      const snd = playMiloCatSound();
+      animateMiloEl(svgEl);
+      const suffix = snd.muted ? ' (activá 🔔 SFX para escucharlo)' : '';
+      showToast(`🐱 Milo: ${snd.label} 🐾${suffix}`, 'var(--primary)');
     });
 
     document.getElementById('btn-mode-toggle').addEventListener('click', () => {
