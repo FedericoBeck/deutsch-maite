@@ -288,6 +288,10 @@
     .border-transparent { border-color: transparent; }
     .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .ml-1\.5 { margin-left: 0.375rem; }
+    .text-\[var\(--chart-2\)\] { color: var(--chart-2); }
+    .self-start { align-self: flex-start; }
+    .text-\[var\(--chart-3\)\] { color: var(--chart-3); }
+    .gap-0\.5 { gap: 0.125rem; }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
@@ -1495,6 +1499,310 @@
     }
 
     // =========================================================================
+    // 1C-5. DATA: TOPIC 7 — GÉNERO, PLURAL & NOMINATIV (Grammatik leicht A1 Cap. 16–18)
+    // =========================================================================
+    const NOMEN_BANK = [
+      { word: 'Film', plural: 'Filme', article: 'der', ein: 'ein', kein: 'kein', bucket: 'e', es: 'película', emoji: '🎬', plRule: 'agrega "-e"', tip: 'Muchos sustantivos cortos terminados en consonante son masculinos ("der") y hacen plural en "-e".' },
+      { word: 'Tisch', plural: 'Tische', article: 'der', ein: 'ein', kein: 'kein', bucket: 'e', es: 'mesa', emoji: '🪑', plRule: 'agrega "-e"', tip: 'Mueble clásico masculino: der Tisch → die Tische.' },
+      { word: 'Stuhl', plural: 'Stühle', article: 'der', ein: 'ein', kein: 'kein', bucket: 'e', es: 'silla', emoji: '💺', plRule: '¨ + "-e"', tip: 'der Stuhl cambia u → ü y agrega "-e": die Stühle.' },
+      { word: 'Apfel', plural: 'Äpfel', article: 'der', ein: 'ein', kein: 'kein', bucket: 's-zero', es: 'manzana', emoji: '🍎', plRule: 'solo ¨ (sin terminación extra)', tip: 'der Apfel toma Umlaut en plural sin agregar otra sílaba: die Äpfel.' },
+      { word: 'Sohn', plural: 'Söhne', article: 'der', ein: 'ein', kein: 'kein', bucket: 'e', es: 'hijo', emoji: '👦', plRule: '¨ + "-e"', tip: 'Miembro masculino de la familia: der Sohn → die Söhne.' },
+      { word: 'Lehrer', plural: 'Lehrer', article: 'der', ein: 'ein', kein: 'kein', bucket: 's-zero', es: 'profesor', emoji: '👨‍🏫', plRule: 'sin cambio', tip: 'Profesiones masculinas en "-er" son siempre "der" y en plural quedan igual: die Lehrer.' },
+      { word: 'Schlüssel', plural: 'Schlüssel', article: 'der', ein: 'ein', kein: 'kein', bucket: 's-zero', es: 'llave', emoji: '🔑', plRule: 'sin cambio', tip: 'Sustantivos en "-el" como der Schlüssel suelen ser masculinos y no cambian en plural.' },
+      { word: 'Zimmerschlüssel', plural: 'Zimmerschlüssel', article: 'der', ein: 'ein', kein: 'kein', bucket: 's-zero', es: 'llave de la habitación', emoji: '🗝️', plRule: 'manda la última palabra (Schlüssel)', tip: 'Regla de oro de compuestos: das Zimmer + der Schlüssel = der Zimmerschlüssel.' },
+      { word: 'Orangensaft', plural: 'Orangensäfte', article: 'der', ein: 'ein', kein: 'kein', bucket: 'e', es: 'jugo de naranja', emoji: '🍊', plRule: 'manda la última palabra (Saft → Säfte)', tip: 'die Orange + der Saft = der Orangensaft (el último sustantivo define el género).' },
+      { word: 'Tomate', plural: 'Tomaten', article: 'die', ein: 'eine', kein: 'keine', bucket: 'en', es: 'tomate', emoji: '🍅', plRule: 'agrega "-n"', tip: 'La gran mayoría de los sustantivos terminados en "-e" son femeninos ("die") y suman "-n".' },
+      { word: 'Birne', plural: 'Birnen', article: 'die', ein: 'eine', kein: 'keine', bucket: 'en', es: 'pera', emoji: '🍐', plRule: 'agrega "-n"', tip: 'Termina en "-e": die Birne → die Birnen.' },
+      { word: 'Küche', plural: 'Küchen', article: 'die', ein: 'eine', kein: 'keine', bucket: 'en', es: 'cocina', emoji: '🍳', plRule: 'agrega "-n"', tip: 'Termina en "-e": die Küche → die Küchen.' },
+      { word: 'Lampe', plural: 'Lampen', article: 'die', ein: 'eine', kein: 'keine', bucket: 'en', es: 'lámpara', emoji: '💡', plRule: 'agrega "-n"', tip: 'Termina en "-e": die Lampe → die Lampen.' },
+      { word: 'Zeitung', plural: 'Zeitungen', article: 'die', ein: 'eine', kein: 'keine', bucket: 'en', es: 'diario / periódico', emoji: '📰', plRule: 'agrega "-en"', tip: '¡100 % seguro! Todo sustantivo en "-ung" es "die" y suma "-en".' },
+      { word: 'Bäckerei', plural: 'Bäckereien', article: 'die', ein: 'eine', kein: 'keine', bucket: 'en', es: 'panadería', emoji: '🥐', plRule: 'agrega "-en"', tip: '¡100 % seguro! Todo sustantivo en "-ei" es "die" y hace plural en "-en".' },
+      { word: 'Freundin', plural: 'Freundinnen', article: 'die', ein: 'eine', kein: 'keine', bucket: 'en', es: 'amiga', emoji: '👩', plRule: 'agrega "-nen"', tip: 'Profesiones y personas femeninas en "-in" son "die" y duplican la "n": -innen.' },
+      { word: 'Frau', plural: 'Frauen', article: 'die', ein: 'eine', kein: 'keine', bucket: 'en', es: 'mujer / señora', emoji: '👩', plRule: 'agrega "-en"', tip: 'Femenino clásico: die Frau → die Frauen.' },
+      { word: 'Schwester', plural: 'Schwestern', article: 'die', ein: 'eine', kein: 'keine', bucket: 'en', es: 'hermana', emoji: '👧', plRule: 'agrega "-n"', tip: 'Miembro femenino de la familia: die Schwester → die Schwestern.' },
+      { word: 'Buch', plural: 'Bücher', article: 'das', ein: 'ein', kein: 'kein', bucket: 'er', es: 'libro', emoji: '📖', plRule: '¨ + "-er"', tip: 'Neutro corto clásico: das Buch toma Umlaut y "-er" → die Bücher.' },
+      { word: 'Kind', plural: 'Kinder', article: 'das', ein: 'ein', kein: 'kein', bucket: 'er', es: 'niño/a', emoji: '🧒', plRule: 'agrega "-er"', tip: 'Neutro clásico: das Kind → die Kinder.' },
+      { word: 'Haus', plural: 'Häuser', article: 'das', ein: 'ein', kein: 'kein', bucket: 'er', es: 'casa', emoji: '🏠', plRule: '¨ (au→äu) + "-er"', tip: 'das Haus convierte au → äu y agrega "-er": die Häuser.' },
+      { word: 'Ei', plural: 'Eier', article: 'das', ein: 'ein', kein: 'kein', bucket: 'er', es: 'huevo', emoji: '🥚', plRule: 'agrega "-er"', tip: 'Neutro corto: das Ei → die Eier.' },
+      { word: 'Brötchen', plural: 'Brötchen', article: 'das', ein: 'ein', kein: 'kein', bucket: 's-zero', es: 'pancito', emoji: '🥖', plRule: 'sin cambio (-chen)', tip: '¡100 % seguro! Todo diminutivo en "-chen" es "das" y en plural queda igual.' },
+      { word: 'Mädchen', plural: 'Mädchen', article: 'das', ein: 'ein', kein: 'kein', bucket: 's-zero', es: 'chica', emoji: '👧', plRule: 'sin cambio (-chen)', tip: 'Por terminar en "-chen", siempre es "das Mädchen" (y plural "die Mädchen").' },
+      { word: 'Auto', plural: 'Autos', article: 'das', ein: 'ein', kein: 'kein', bucket: 's-zero', es: 'auto', emoji: '🚗', plRule: 'agrega "-s"', tip: 'Palabras terminadas en vocal (-o, -a, -i, -y, -é) suelen ser "das" y suman "-s".' },
+      { word: 'Foto', plural: 'Fotos', article: 'das', ein: 'ein', kein: 'kein', bucket: 's-zero', es: 'foto', emoji: '📸', plRule: 'agrega "-s"', tip: 'Termina en "-o": das Foto → die Fotos.' },
+      { word: 'Handy', plural: 'Handys', article: 'das', ein: 'ein', kein: 'kein', bucket: 's-zero', es: 'celular', emoji: '📱', plRule: 'agrega "-s"', tip: 'Anglicismo neutro en "-y": das Handy → die Handys (nunca "-ies").' },
+      { word: 'Café', plural: 'Cafés', article: 'das', ein: 'ein', kein: 'kein', bucket: 's-zero', es: 'cafetería', emoji: '☕', plRule: 'agrega "-s"', tip: 'Termina en "-é": das Café → die Cafés.' }
+    ];
+
+    const PLURAL_BUCKETS = [
+      { word: 'Tomate', article: 'die', plural: 'Tomaten', bucket: 'en', es: 'tomate', emoji: '🍅', tip: 'Casi todo sustantivo femenino en "-e" forma el plural sumando solo "-n".', exampleDe: 'Die Tomaten sind sehr rot.' },
+      { word: 'Birne', article: 'die', plural: 'Birnen', bucket: 'en', es: 'pera', emoji: '🍐', tip: 'Femenino terminado en "-e" → "-n": die Birnen.', exampleDe: 'Wir kaufen frische Birnen.' },
+      { word: 'Zeitung', article: 'die', plural: 'Zeitungen', bucket: 'en', es: 'periódico', emoji: '📰', tip: 'Terminaciones "-ung" y "-ei" siempre son "die" y agregan "-en".', exampleDe: 'Hier liegen zwei Zeitungen.' },
+      { word: 'Bäckerei', article: 'die', plural: 'Bäckereien', bucket: 'en', es: 'panadería', emoji: '🥐', tip: 'Terminación "-ei" → plural en "-en": die Bäckereien.', exampleDe: 'In Berlin gibt es viele Bäckereien.' },
+      { word: 'Freundin', article: 'die', plural: 'Freundinnen', bucket: 'en', es: 'amiga', emoji: '👩', tip: 'Femeninos en "-in" duplican la "n" y suman "-en": -innen.', exampleDe: 'Meine Freundinnen wohnen in Köln.' },
+      { word: 'Film', article: 'der', plural: 'Filme', bucket: 'e', es: 'película', emoji: '🎬', tip: 'Muchos masculinos cortos forman su plural agregando "-e".', exampleDe: 'Die Filme am Freitag sind super.' },
+      { word: 'Tisch', article: 'der', plural: 'Tische', bucket: 'e', es: 'mesa', emoji: '🪑', tip: 'der Tisch suma "-e" → die Tische.', exampleDe: 'Im Zimmer stehen drei Tische.' },
+      { word: 'Stuhl', article: 'der', plural: 'Stühle', bucket: 'e', es: 'silla', emoji: '💺', tip: 'der Stuhl toma Umlaut (u→ü) y termina en "-e".', exampleDe: 'Die Stühle sind sehr bequem.' },
+      { word: 'Sohn', article: 'der', plural: 'Söhne', bucket: 'e', es: 'hijo', emoji: '👦', tip: 'der Sohn cambia o→ö y termina en "-e".', exampleDe: 'Die Söhne spielen Fußball.' },
+      { word: 'Schuh', article: 'der', plural: 'Schuhe', bucket: 'e', es: 'zapato', emoji: '👟', tip: 'der Schuh agrega "-e" → die Schuhe.', exampleDe: 'Meine Schuhe stehen im Flur.' },
+      { word: 'Buch', article: 'das', plural: 'Bücher', bucket: 'er', es: 'libro', emoji: '📖', tip: 'Muchos neutros cortos toman Umlaut + "-er": das Buch → die Bücher.', exampleDe: 'Die Bücher liegen auf dem Tisch.' },
+      { word: 'Kind', plural: 'Kinder', article: 'das', bucket: 'er', es: 'niño/a', emoji: '🧒', tip: 'das Kind suma "-er" → die Kinder.', exampleDe: 'Die Kinder lernen Deutsch.' },
+      { word: 'Haus', article: 'das', plural: 'Häuser', bucket: 'er', es: 'casa', emoji: '🏠', tip: 'das Haus transforma au → äu y agrega "-er": die Häuser.', exampleDe: 'Die Häuser hier sind sehr alt.' },
+      { word: 'Ei', article: 'das', plural: 'Eier', bucket: 'er', es: 'huevo', emoji: '🥚', tip: 'das Ei agrega "-er" → die Eier.', exampleDe: 'Wir brauchen vier Eier.' },
+      { word: 'Bild', article: 'das', plural: 'Bilder', bucket: 'er', es: 'cuadro / imagen', emoji: '🖼️', tip: 'Neutro corto clásico con plural en "-er": die Bilder.', exampleDe: 'Die Bilder an der Wand sind schön.' },
+      { word: 'Brötchen', article: 'das', plural: 'Brötchen', bucket: 's-zero', es: 'pancito', emoji: '🥖', tip: 'Palabras en "-chen", "-er", "-el" no agregan terminación al final en plural.', exampleDe: 'Die Brötchen sind noch warm.' },
+      { word: 'Schlüssel', article: 'der', plural: 'Schlüssel', bucket: 's-zero', es: 'llave', emoji: '🔑', tip: 'Termina en "-el": singular der Schlüssel, plural die Schlüssel.', exampleDe: 'Wo sind meine Schlüssel?' },
+      { word: 'Auto', article: 'das', plural: 'Autos', bucket: 's-zero', es: 'auto', emoji: '🚗', tip: 'Palabras en vocal (-o, -a, -y, -é) y préstamos suman "-s" en plural.', exampleDe: 'Die Autos fahren sehr schnell.' },
+      { word: 'Handy', article: 'das', plural: 'Handys', bucket: 's-zero', es: 'celular', emoji: '📱', tip: 'En alemán el plural de Handy lleva "-s" directo ("Handys", ¡nunca "-ies"!).', exampleDe: 'Im Unterricht sind alle Handys aus.' },
+      { word: 'Apfel', article: 'der', plural: 'Äpfel', bucket: 's-zero', es: 'manzana', emoji: '🍎', tip: 'der Apfel solo cambia a→ä sin agregar sílaba al final.', exampleDe: 'Die Äpfel kosten zwei Euro.' }
+    ];
+
+    const NOMEN_ALLTAG = [
+      // Level 1: Cap. 16 (Genus) & Cap. 17 (Plural)
+      { id: 'na-16', level: 1, verb: 'genus', tag: '🏫 Cap. 16 · Primer día', speaker: 'En la recepción del internado / Gastfamilie:', promptDe: '___ Film heute Abend im Kino ist sehr lustig!', promptEs: '¡La película de hoy a la noche en el cine es muy graciosa!', options: ['Der', 'Die', 'Das', 'Eine'], correct: 0, hint: 'Es el título mismo del Cap. 16: "Film" es masculino en alemán.', explanation: '"der Film" es masculino en singular → "Der Film...".' },
+      { id: 'na-17', level: 1, verb: 'genus', tag: '🧒 Cap. 16 · Familia', speaker: 'Presentas a tu nueva amiga alemana:', promptDe: '___ Mädchen neben mir heißt Mia und ist 17.', promptEs: 'La chica que está al lado mío se llama Mia y tiene 17.', options: ['Die', 'Der', 'Das', 'Eine'], correct: 2, hint: '¡Atención a la terminación "-chen"! Manda la gramática, no el sexo biológico.', explanation: 'Todas las palabras terminadas en "-chen" son neutras ("das Mädchen").' },
+      { id: 'na-18', level: 1, verb: 'genus', tag: '🥐 Cap. 16 · Barrio', speaker: 'Buscando un lugar para desayunar:', promptDe: 'Schau mal! ___ Bäckerei dort hat noch frische Brötchen.', promptEs: '¡Mirá! Esa panadería de allá todavía tiene pancitos frescos.', options: ['Der', 'Die', 'Das', 'Ein'], correct: 1, hint: 'Termina en "-ei" (como Bäckerei, Metzgerei): señal 100 % femenina.', explanation: 'Los sustantivos terminados en "-ei" y "-ung" son siempre femeninos ("die Bäckerei").' },
+      { id: 'na-19', level: 1, verb: 'genus', tag: '🗝️ Cap. 16 · Compuestas', speaker: 'Te entregan la llave de tu dormitorio:', promptDe: 'Hier ist ___ Zimmerschlüssel für dein Zimmer.', promptEs: 'Acá está la llave de la habitación para tu cuarto.', options: ['das', 'die', 'der', 'eine'], correct: 2, hint: 'Palabra compuesta (das Zimmer + der Schlüssel): siempre manda la ÚLTIMA palabra.', explanation: 'Como "Schlüssel" es masculino ("der Schlüssel"), todo el compuesto es "der Zimmerschlüssel".' },
+      { id: 'na-20', level: 1, verb: 'genus', tag: '🏠 Cap. 16 · Hogar', speaker: 'Te muestran la cocina de la casa:', promptDe: '___ Küche ist groß, hell und super gemütlich.', promptEs: 'La cocina es grande, luminosa y súper acogedora.', options: ['Der', 'Das', 'Die', 'Ein'], correct: 2, hint: 'Termina en "-e" (como Küche, Tomate, Lampe, Birne): regla típica del femenino.', explanation: 'Casi todos los sustantivos terminados en "-e" son femeninos: "die Küche".' },
+      { id: 'na-21', level: 1, verb: 'genus', tag: '📱 Cap. 16 · Tecnología', speaker: 'Antes de entrar al aula:', promptDe: '___ Handy bleibt im Unterricht in der Tasche.', promptEs: 'El celular queda guardado en la mochila durante la clase.', options: ['Das', 'Der', 'Die', 'Eine'], correct: 0, hint: 'Los préstamos modernos y palabras en "-y / -o / -é" (Handy, Auto, Foto) suelen ser neutros.', explanation: '"das Handy" es neutro.' },
+      { id: 'na-22', level: 1, verb: 'plural', tag: '🍎 Cap. 17 · Verdulería', speaker: 'En el mercado comprando fruta:', promptDe: 'Wie viel kosten ___ Äpfel und die Birnen zusammen?', promptEs: '¿Cuánto cuestan las manzanas y las peras juntas?', options: ['der', 'das', 'die', 'ein'], correct: 2, hint: 'En singular es "der Apfel", pero ahora estás hablando en plural.', explanation: '¡Regla de oro del Cap. 17! En plural TODOS los géneros usan "die" → "die Äpfel".' },
+      { id: 'na-23', level: 1, verb: 'plural', tag: '📚 Cap. 17 · Mochila', speaker: 'Preparando la mochila para el Gymnasium:', promptDe: 'Meine zwei ___ für Deutsch liegen auf dem Tisch.', promptEs: 'Mis dos libros para alemán están sobre la mesa.', options: ['Buche', 'Buchs', 'Bücher', 'Buchen'], correct: 2, hint: '"das Buch" es un neutro corto que toma Umlaut (u→ü) y suma "-er".', explanation: 'Singular: das Buch → Plural: die Bücher.' },
+      { id: 'na-24', level: 1, verb: 'plural', tag: '🥐 Cap. 17 · Desayuno', speaker: 'El domingo a la mañana:', promptDe: 'Holst du bitte sechs ___ vom Bäcker?', promptEs: '¿Vas a buscar por favor seis pancitos de la panadería?', options: ['Brötchens', 'Brötchen', 'Brötchene', 'Brötchener'], correct: 1, hint: 'Los diminutivos en "-chen" nunca cambian de forma al pasar al plural.', explanation: 'Singular: das Brötchen → Plural: die Brötchen (sin "-s" ni "-e").' },
+      // Level 2: Cap. 18 (Nominativ: der/das/die vs ein/eine/— vs kein/keine)
+      { id: 'na-25', level: 2, verb: 'nominativ', tag: '🪑 Cap. 18 · Aula', speaker: 'Miras alrededor al entrar al salón:', promptDe: 'Guck mal: In der Ecke steht ___ Tisch frei.', promptEs: 'Mirá: en la esquina hay una mesa libre.', options: ['eine', 'ein', 'keine', 'die'], correct: 1, hint: 'Primera mención (indefinido) de "der Tisch" (masculino) en Nominativ.', explanation: 'En Nominativ masculino, el artículo indefinido es "ein" ("ein Tisch").' },
+      { id: 'na-26', level: 2, verb: 'nominativ', tag: '💡 Cap. 18 · Cuarto', speaker: 'Decorando tu escritorio:', promptDe: 'Auf dem Schreibtisch steht ___ Lampe aus Berlin.', promptEs: 'Sobre el escritorio hay una lámpara de Berlín.', options: ['ein', 'eine', 'das', 'kein'], correct: 1, hint: '"die Lampe" es femenino en primera mención → el indefinido suma "-e".', explanation: 'Femenino indefinido en Nominativ: "eine Lampe".' },
+      { id: 'na-27', level: 2, verb: 'nominativ', tag: '🍅 Cap. 18 · Compras', speaker: 'Revisando lo que trajiste del súper (sin artículo):', promptDe: 'Im Korb sind ___ und vier frische Eier.', promptEs: 'En la canasta hay tomates y cuatro huevos frescos.', options: ['ein Tomaten', 'eine Tomaten', 'Tomaten', 'kein Tomaten'], correct: 2, hint: '¡Trampa clásica del Cap. 18! ¿Existe "ein/eine" en plural en alemán?', explanation: 'El artículo indefinido ("ein/eine") NO tiene plural: en plural va sin artículo ("Tomaten").' },
+      { id: 'na-28', level: 2, verb: 'nominativ', tag: '📱 Cap. 18 · Foto', speaker: 'Explicando por qué no sacas foto:', promptDe: 'Schade! Das ist leider ___ Handy mit guter Kamera.', promptEs: '¡Qué lástima! Lamentablemente ese no es un celular con buena cámara.', options: ['keine', 'nicht', 'kein', 'eine'], correct: 2, hint: 'Negativo en Nominativ de "das Handy" (neutro).', explanation: 'Para negar un sustantivo neutro en Nominativ usamos "kein" ("kein Handy").' },
+      { id: 'na-29', level: 2, verb: 'nominativ', tag: '👧 Cap. 18 · Familia', speaker: 'Contándole a Jonas sobre tu familia en Argentina:', promptDe: 'Ich bin Einzelkind: ich habe ___ Schwestern.', promptEs: 'Soy hija única: no tengo hermanas.', options: ['kein', 'keine', 'nicht', 'eine'], correct: 1, hint: 'Plural ("Schwestern") negado en Nominativ: el Negativartikel sí existe en plural y termina en "-e".', explanation: 'En plural SIEMPRE usamos "keine" ("keine Schwestern") — nunca "kein".' },
+      { id: 'na-30', level: 2, verb: 'nominativ', tag: '🏠 Cap. 18 · 1ª vs 2ª mención', speaker: 'Presentando la casa (segunda vez que la nombras):', promptDe: 'Dort drüben steht ein Haus. ___ Haus ist 100 Jahre alt!', promptEs: 'Allá enfrente hay una casa. ¡La casa tiene 100 años!', options: ['Ein', 'Die', 'Das', 'Der'], correct: 2, hint: 'La segunda vez ya sabemos de qué casa hablamos (artículo definido de "Haus").', explanation: '1.ª mención: "ein Haus" · 2.ª mención (definida): "Das Haus".' },
+      { id: 'na-31', level: 2, verb: 'plural', tag: '🪑 Cap. 18 · Verbo + Plural', speaker: 'Acomodando el aula para una charla en grupo:', promptDe: 'Hier ___ sechs Stühle, aber leider fehlt ein Tisch.', promptEs: 'Acá hay seis sillas, pero lamentablemente falta una mesa.', options: ['ist', 'sind', 'seid', 'bist'], correct: 1, hint: '"sechs Stühle" es sujeto en plural en Nominativ → ¿qué forma de "sein" va?', explanation: 'Sujeto plural ("die Stühle") siempre pide verbo en plural: "sind".' },
+      { id: 'na-32', level: 2, verb: 'plural', tag: '👩 Cap. 17 · Amigos', speaker: 'Hablando de tus amigas nuevas:', promptDe: 'Meine zwei ___ aus Hamburg kommen am Sonntag zu Besuch.', promptEs: 'Mis dos amigas de Hamburgo vienen de visita el domingo.', options: ['Freundin', 'Freundins', 'Freundinnen', 'Freundine'], correct: 2, hint: 'Femenino terminado en "-in" ("die Freundin") al pasar al plural duplica la "n".', explanation: 'Todas las palabras femeninas en "-in" hacen plural en "-innen": "Freundinnen".' },
+      { id: 'na-33', level: 2, verb: 'nominativ', tag: '🎬 Cap. 18 · Cine', speaker: 'Recomendando una peli que acaban de nombrar:', promptDe: 'Das ist ein Film aus Deutschland. ___ Film dauert 95 Minuten.', promptEs: 'Es una película de Alemania. La película dura 95 minutos.', options: ['Der', 'Das', 'Die', 'Ein'], correct: 0, hint: 'Segunda mención (artículo definido) de "der Film".', explanation: '1.ª mención: "ein Film" → 2.ª mención definida en Nominativ: "Der Film".' }
+    ];
+
+    const NOMEN_MIRROR = [
+      // 12 Singular -> Plural mutations
+      { id: 'nm-1', verb: 'plural', ruleType: 'pl-e', tag: '🎬 Plural -e', sourceDe: 'Der Film ist interessant.', sourceEs: 'La película es interesante.', targetLabel: 'Pasa el sustantivo a PLURAL ("Die..."):', targetPrefix: 'Die ', expected: ['Filme'], targetSuffix: ' sind interessant.', choices: ['Filme', 'Films', 'Filmen', 'Filmer'], hint: 'Masculino corto clásico: agrega "-e" sin Umlaut.', explanation: 'der Film → die Filme.' },
+      { id: 'nm-2', verb: 'plural', ruleType: 'pl-e', tag: '🪑 Plural -e', sourceDe: 'Der Tisch steht im Wohnzimmer.', sourceEs: 'La mesa está en el living.', targetLabel: 'Pasa a PLURAL ("Die..."):', targetPrefix: 'Die ', expected: ['Tische'], targetSuffix: ' stehen im Wohnzimmer.', choices: ['Tische', 'Tischs', 'Tischen', 'Tisch'], hint: '"der Tisch" toma la terminación más común de masculinos cortos.', explanation: 'der Tisch → die Tische.' },
+      { id: 'nm-3', verb: 'plural', ruleType: 'pl-e', tag: '💺 Plural ¨-e', sourceDe: 'Der Stuhl ist sehr bequem.', sourceEs: 'La silla es muy cómoda.', targetLabel: 'Pasa a PLURAL ("Die..."):', targetPrefix: 'Die ', expected: ['Stühle'], targetSuffix: ' sind sehr bequem.', choices: ['Stühle', 'Stuhle', 'Stuhls', 'Stuhlen'], hint: 'Cuidado con la "u": toma Umlaut (ü) + terminación "-e".', explanation: 'der Stuhl → die Stühle.' },
+      { id: 'nm-4', verb: 'plural', ruleType: 'pl-zero', tag: '🍎 Plural ¨', sourceDe: 'Der Apfel schmeckt richtig süß.', sourceEs: 'La manzana tiene un gusto re dulce.', targetLabel: 'Pasa a PLURAL ("Die..."):', targetPrefix: 'Die ', expected: ['Äpfel'], targetSuffix: ' schmecken richtig süß.', choices: ['Äpfel', 'Apfels', 'Äpfele', 'Apfeln'], hint: 'Solo muta la primera vocal (a → ä), sin sumar letra al final.', explanation: 'der Apfel → die Äpfel.' },
+      { id: 'nm-5', verb: 'plural', ruleType: 'pl-n', tag: '🍅 Plural -n', sourceDe: 'Die Tomate ist frisch.', sourceEs: 'El tomate está fresco.', targetLabel: 'Pasa a PLURAL ("Die..."):', targetPrefix: 'Die ', expected: ['Tomaten'], targetSuffix: ' sind frisch.', choices: ['Tomaten', 'Tomates', 'Tomate', 'Tomater'], hint: 'Sustantivos terminados en "-e" simplemente suman "-n".', explanation: 'die Tomate → die Tomaten.' },
+      { id: 'nm-6', verb: 'plural', ruleType: 'pl-n', tag: '🍐 Plural -n', sourceDe: 'Die Birne ist grün.', sourceEs: 'La pera es verde.', targetLabel: 'Pasa a PLURAL ("Die..."):', targetPrefix: 'Die ', expected: ['Birnen'], targetSuffix: ' sind grün.', choices: ['Birnen', 'Birnes', 'Birne', 'Birner'], hint: 'Termina en "-e" → agregá "-n".', explanation: 'die Birne → die Birnen.' },
+      { id: 'nm-7', verb: 'plural', ruleType: 'pl-n', tag: '📰 Plural -en', sourceDe: 'Die Zeitung liegt auf dem Stuhl.', sourceEs: 'El periódico está sobre la silla.', targetLabel: 'Pasa a PLURAL ("Die..."):', targetPrefix: 'Die ', expected: ['Zeitungen'], targetSuffix: ' liegen auf dem Stuhl.', choices: ['Zeitungen', 'Zeitung', 'Zeitungs', 'Zeitunge'], hint: 'Las palabras en "-ung" y "-ei" agregan "-en".', explanation: 'die Zeitung → die Zeitungen.' },
+      { id: 'nm-8', verb: 'plural', ruleType: 'pl-n', tag: '👩 Plural -innen', sourceDe: 'Meine Freundin kommt aus München.', sourceEs: 'Mi amiga viene de Múnich.', targetLabel: 'Pasa a PLURAL ("Meine..."):', targetPrefix: 'Meine ', expected: ['Freundinnen'], targetSuffix: ' kommen aus München.', choices: ['Freundinnen', 'Freundins', 'Freundine', 'Freundin'], hint: 'Las palabras femeninas en "-in" duplican la "n" + "-en".', explanation: 'die Freundin → die Freundinnen.' },
+      { id: 'nm-9', verb: 'plural', ruleType: 'pl-er', tag: '📖 Plural ¨-er', sourceDe: 'Das Buch liegt in meiner Tasche.', sourceEs: 'El libro está en mi mochila.', targetLabel: 'Pasa a PLURAL ("Die..."):', targetPrefix: 'Die ', expected: ['Bücher'], targetSuffix: ' liegen in meiner Tasche.', choices: ['Bücher', 'Buche', 'Buchs', 'Büchen'], hint: 'Neutro corto clásico: u → ü y suma "-er".', explanation: 'das Buch → die Bücher.' },
+      { id: 'nm-10', verb: 'plural', ruleType: 'pl-er', tag: '🏠 Plural ¨-er', sourceDe: 'Das Haus ist sehr alt.', sourceEs: 'La casa es muy antigua.', targetLabel: 'Pasa a PLURAL ("Die..."):', targetPrefix: 'Die ', expected: ['Häuser'], targetSuffix: ' sind sehr alt.', choices: ['Häuser', 'Hause', 'Hausen', 'Hauss'], hint: '"au" muta a "äu" y suma "-er".', explanation: 'das Haus → die Häuser.' },
+      { id: 'nm-11', verb: 'plural', ruleType: 'pl-zero', tag: '🥖 Plural =', sourceDe: 'Das Brötchen ist noch warm.', sourceEs: 'El pancito todavía está calentito.', targetLabel: 'Pasa a PLURAL ("Die..."):', targetPrefix: 'Die ', expected: ['Brötchen'], targetSuffix: ' sind noch warm.', choices: ['Brötchen', 'Brötchens', 'Brötchene', 'Brötcher'], hint: 'Los diminutivos en "-chen" NO agregan nada en plural.', explanation: 'das Brötchen → die Brötchen.' },
+      { id: 'nm-12', verb: 'plural', ruleType: 'pl-s', tag: '📱 Plural -s', sourceDe: 'Das Handy ist neu.', sourceEs: 'El celular es nuevo.', targetLabel: 'Pasa a PLURAL ("Die..."):', targetPrefix: 'Die ', expected: ['Handys'], targetSuffix: ' sind neu.', choices: ['Handys', 'Handies', 'Handy', 'Handyen'], hint: 'En alemán los sustantivos en "-y / -o" suman solo "-s" (¡sin cambiar la "y"!).', explanation: 'das Handy → die Handys (¡ojo con el falso amigo inglés "handies"!).' },
+      // 6 Cap. 18 Nominativ transformations
+      { id: 'nm-13', verb: 'nominativ', ruleType: 'nom-def', tag: '🏷️ Cap. 18 · 2ª mención', sourceDe: 'Hier steht ein Tisch.', sourceEs: 'Aquí hay una mesa (primera mención).', targetLabel: 'Pasa a 2ª MENCION definida (masculino):', targetPrefix: '', expected: ['Der'], targetSuffix: ' Tisch kostet 80 Euro.', choices: ['Der', 'Das', 'Die', 'Ein'], hint: '"Tisch" es masculino → artículo definido en Nominativ.', explanation: '1.ª mención: ein Tisch → 2.ª mención: Der Tisch.' },
+      { id: 'nm-14', verb: 'nominativ', ruleType: 'nom-def', tag: '🏷️ Cap. 18 · 2ª mención', sourceDe: 'Dort ist eine Küche.', sourceEs: 'Allí hay una cocina (primera mención).', targetLabel: 'Pasa a 2ª MENCIÓN definida (femenino):', targetPrefix: '', expected: ['Die'], targetSuffix: ' Küche ist sehr hell.', choices: ['Die', 'Der', 'Das', 'Eine'], hint: '"Küche" es femenino → artículo definido en Nominativ.', explanation: '1.ª mención: eine Küche → 2.ª mención: Die Küche.' },
+      { id: 'nm-15', verb: 'nominativ', ruleType: 'nom-def', tag: '🏷️ Cap. 18 · 2ª mención', sourceDe: 'Ich lese ein Buch.', sourceEs: 'Leo un libro (primera mención).', targetLabel: 'Pasa a 2ª MENCIÓN definida (neutro):', targetPrefix: '', expected: ['Das'], targetSuffix: ' Buch ist spannend.', choices: ['Das', 'Der', 'Die', 'Ein'], hint: '"Buch" es neutro → artículo definido en Nominativ.', explanation: '1.ª mención: ein Buch → 2.ª mención: Das Buch.' },
+      { id: 'nm-16', verb: 'nominativ', ruleType: 'nom-kein', tag: '🚫 Cap. 18 · Negativartikel', sourceDe: 'Das ist ein Apfel.', sourceEs: 'Esto es una manzana.', targetLabel: 'Pasa a NEGATIVO en Nominativ ("Das ist..."):', targetPrefix: 'Das ist ', expected: ['kein'], targetSuffix: ' Apfel.', choices: ['kein', 'keine', 'nicht', 'keinen'], hint: 'En Nominativ masculino (con "sein"), kein NO lleva "-en".', explanation: 'Con "Das ist..." siempre va Nominativ: "Das ist kein Apfel".' },
+      { id: 'nm-17', verb: 'nominativ', ruleType: 'nom-kein', tag: '🚫 Cap. 18 · Negativartikel', sourceDe: 'Das ist eine Birne.', sourceEs: 'Esto es una pera.', targetLabel: 'Pasa a NEGATIVO en Nominativ ("Das ist..."):', targetPrefix: 'Das ist ', expected: ['keine'], targetSuffix: ' Birne.', choices: ['keine', 'kein', 'nicht', 'keinen'], hint: '"Birne" es femenino: igual que "eine", suma "-e".', explanation: 'Femenino en Nominativ: "eine Birne" ↔ "keine Birne".' },
+      { id: 'nm-18', verb: 'nominativ', ruleType: 'nom-kein', tag: '🚫 Cap. 18 · Plural negativo', sourceDe: 'Das sind Tomaten.', sourceEs: 'Estos son tomates (sin artículo en plural).', targetLabel: 'Pasa a NEGATIVO en PLURAL ("Das sind..."):', targetPrefix: 'Das sind ', expected: ['keine'], targetSuffix: ' Tomaten.', choices: ['keine', 'kein', 'nicht', 'eine'], hint: 'Aunque en afirmativo no había artículo, para negar en plural sí usamos el Negativartikel terminado en "-e".', explanation: 'Plural afirmativo: "Das sind Tomaten" · Plural negativo: "Das sind keine Tomaten".' }
+    ];
+
+    const NOMEN_BLITZ = [
+      { id: 'nb-1', verb: 'genus', badge: '⚡ Cap. 16 · Género seguro', question: '¿Cuál de estas palabras lleva SIEMPRE el artículo neutro "das"?', options: ['das Mädchen (termina en -chen)', 'der Mädchen', 'die Mädchen (en singular)'], correct: 0, takeaway: 'Todo diminutivo terminado en "-chen" o "-lein" (das Mädchen, das Brötchen) es 100 % neutro.' },
+      { id: 'nb-2', verb: 'genus', badge: '⚡ Cap. 16 · Femenino seguro', question: 'Las palabras terminadas en "-ung", "-ei" e "-in" (Zeitung, Bäckerei, Freundin) son siempre:', options: ['masculinas (der)', 'femeninas (die)', 'neutras (das)'], correct: 1, takeaway: 'Sufijos femeninos de oro en alemán: -ung, -ei, -in y casi todas las palabras en -e.' },
+      { id: 'nb-3', verb: 'genus', badge: '⚡ Cap. 16 · Palabras compuestas', question: 'Si combinamos "die Orange" + "der Saft", ¿cuál es el artículo de "Orangensaft"?', options: ['die Orangensaft', 'das Orangensaft', 'der Orangensaft'], correct: 2, takeaway: 'En palabras compuestas SIEMPRE manda la última palabra ("Saft" = der → der Orangensaft).' },
+      { id: 'nb-4', verb: 'genus', badge: '⚡ Cap. 16 · Compuestas', question: 'En "das Zimmer" + "der Schlüssel" = Zimmerschlüssel, ¿qué artículo toma?', options: ['der Zimmerschlüssel', 'das Zimmerschlüssel', 'die Zimmerschlüssel'], correct: 0, takeaway: 'La última palabra es "Schlüssel" (der) → "der Zimmerschlüssel".' },
+      { id: 'nb-5', verb: 'genus', badge: '⚡ Cap. 16 · Trampa de idioma', question: '¿Cuál es el género del sustantivo "Film" (título del Cap. 16)?', options: ['die Film', 'der Film', 'das Film'], correct: 1, takeaway: 'A diferencia del español ("la película"), en alemán es masculino: "der Film".' },
+      { id: 'nb-6', verb: 'genus', badge: '⚡ Cap. 16 · Préstamos', question: 'El plural de "das Handy" en alemán se escribe:', options: ['die Handies', 'die Handys', 'die Handy'], correct: 1, takeaway: 'Palabras extranjeras o terminadas en vocal suman "-s" directo: "Handys, Autos, Fotos, Cafés".' },
+      { id: 'nb-7', verb: 'plural', badge: '⚡ Cap. 17 · Ley universal', question: '¿Cuál es el artículo definido para TODOS los sustantivos en PLURAL?', options: ['depende de si era der/die/das', 'siempre "die"', 'siempre "das"'], correct: 1, takeaway: 'En plural desaparecen "der" y "das": todos los plurales usan "die" (die Filme, die Bücher, die Tomaten).' },
+      { id: 'nb-8', verb: 'plural', badge: '⚡ Cap. 17 · Plural', question: '¿Cuál es el plural correcto de "das Buch" y "das Haus"?', options: ['die Buche / die Hause', 'die Buchs / die Hauss', 'die Bücher / die Häuser'], correct: 2, takeaway: 'Muchos neutros cortos hacen Umlaut + "-er": das Buch → die Bücher, das Haus → die Häuser.' },
+      { id: 'nb-9', verb: 'plural', badge: '⚡ Cap. 17 · Plural', question: '¿Cuál es el plural correcto de "der Apfel"?', options: ['die Äpfel', 'die Apfels', 'die Äpfeln'], correct: 0, takeaway: 'der Apfel solo cambia a→ä sin agregar terminación extra: die Äpfel.' },
+      { id: 'nb-10', verb: 'plural', badge: '⚡ Cap. 17 · Plural', question: '¿Cuál es el plural de "die Tomate" y "die Birne"?', options: ['die Tomates / die Birnes', 'die Tomaten / die Birnen', 'die Tomate / die Birne'], correct: 1, takeaway: 'La regla más fácil del Cap. 17: casi todo sustantivo en "-e" solo agrega "-n".' },
+      { id: 'nb-11', verb: 'plural', badge: '⚡ Cap. 17 · Sin cambio', question: '¿Qué par de palabras NO agrega terminación al pasar al plural?', options: ['das Brötchen / der Schlüssel', 'das Kind / das Ei', 'der Tisch / der Film'], correct: 0, takeaway: 'Los sustantivos en "-chen" y muchos en "-el / -er" (Brötchen, Mädchen, Schlüssel, Lehrer) quedan iguales.' },
+      { id: 'nb-12', verb: 'nominativ', badge: '⚡ Cap. 18 · Trampa del plural', question: '¿Cómo se dice "Son mesas" (indefinido en plural) en alemán?', options: ['Das sind ein Tische.', 'Das sind eine Tische.', 'Das sind Tische.'], correct: 2, takeaway: '¡El artículo indefinido (ein/eine) NO tiene plural! En plural indefinido va sin artículo.' },
+      { id: 'nb-13', verb: 'nominativ', badge: '⚡ Cap. 18 · Negativartikel', question: '¿Cómo negás esa misma frase ("No son mesas" — plural)?', options: ['Das sind kein Tische.', 'Das sind keine Tische.', 'Das ist nicht Tische.'], correct: 1, takeaway: 'Aunque "ein" no tenga plural, el Negativartikel SÍ tiene plural: siempre "keine" (keine Tische).' },
+      { id: 'nb-14', verb: 'nominativ', badge: '⚡ Cap. 18 · Neutro vs Femenino', question: '¿Qué combinación está 100 % correcta en Nominativ singular?', options: ['ein Buch / eine Küche / kein Apfel', 'eine Buch / ein Küche / keine Apfel', 'ein Buch / ein Küche / keinen Apfel'], correct: 0, takeaway: 'Masculino (der) y neutro (das) usan "ein / kein"; femenino (die) usa "eine / keine".' },
+      { id: 'nb-15', verb: 'nominativ', badge: '⚡ Cap. 18 · Falsa alarma -en', question: 'En "Das ist ___ Tisch" (Nominativ con sein), ¿por qué NO se dice "keinen Tisch"?', options: ['Porque con "sein" (Nominativ) masculino es "kein"', 'Porque Tisch es neutro', 'Porque solo existe "keinen"'], correct: 0, takeaway: '¡Clave del Cap. 18! En Nominativ el masculino lleva "der / ein / kein" (sin "-en"). El "-en" es solo para Akkusativ.' },
+      { id: 'nb-16', verb: 'nominativ', badge: '⚡ Cap. 18 · 1ª vs 2ª mención', question: 'Completa: "Im Zimmer ist ___ Lampe. ___ Lampe kostet 30 Euro."', options: ['die / Eine', 'eine / Die', 'ein / Der'], correct: 1, takeaway: '1.ª vez que aparece → indefinido ("eine Lampe"). 2.ª vez (ya la conocemos) → definido ("Die Lampe").' },
+      { id: 'nb-17', verb: 'plural', badge: '⚡ Cap. 17 · Verbo', question: '¿Qué frase concuerda bien entre sujeto en Nominativ y verbo?', options: ['Die Bücher ist hier.', 'Die Bücher sind hier.', 'Das Bücher sind hier.'], correct: 1, takeaway: 'Plural ("Die Bücher") siempre usa artículo "die" y verbo en plural ("sind").' },
+      { id: 'nb-18', verb: 'nominativ', badge: '⚡ Cap. 18 · Pregunta', question: 'Ves algo raro y preguntas "¿Qué es esto?" → "Es ___ Brötchen?" (neutro)', options: ['Ist das ein', 'Sind das eine', 'Ist das eine'], correct: 0, takeaway: '"das Brötchen" es neutro singular → verbo "ist" + artículo "ein".' }
+    ];
+
+    function generateNomenAlltag(subMode = 'mix', seenSet = new Set()) {
+      const capMode = subMode === 'uso' ? 'cap16_17' : subMode === 'conjugacion' ? 'cap18' : (Math.random() < 0.5 ? 'cap16_17' : 'cap18');
+      for (let attempt = 0; attempt < 25; attempt++) {
+        const noun = NOMEN_BANK[Math.floor(Math.random() * NOMEN_BANK.length)];
+        const genType = capMode === 'cap16_17'
+          ? (Math.random() < 0.52 ? 'genus' : 'plural')
+          : (Math.random() < 0.55 ? 'nom-ein' : 'nom-kein');
+        const sig = `${genType}:${noun.word}`;
+        if (seenSet.has(sig) && attempt < 20) continue;
+        seenSet.add(sig);
+
+        if (genType === 'genus') {
+          const allOpts = ['der', 'die', 'das', 'die (Pl.)'];
+          const correctIdx = allOpts.indexOf(noun.article);
+          return {
+            id: `gen-na-g-${noun.word}-${Date.now()}`,
+            level: 1,
+            verb: 'genus',
+            tag: `🎲 Infinito · Cap. 16 Género`,
+            speaker: `Milo te señala: ${noun.emoji} "${noun.word}" (${noun.es})`,
+            promptDe: `___ ${noun.word} ist hier im Zimmer.`,
+            promptEs: `El/La ${noun.es} está aquí en la habitación (singular).`,
+            options: allOpts,
+            correct: correctIdx,
+            hint: noun.tip,
+            explanation: `En singular es "${noun.article} ${noun.word}". ${noun.tip}`
+          };
+        }
+
+        if (genType === 'plural') {
+          const base = noun.word;
+          const distractors = new Set([
+            base + 's',
+            base + 'en',
+            base + 'e',
+            base + 'er',
+            base
+          ]);
+          distractors.delete(noun.plural);
+          const picks = [...distractors].slice(0, 3);
+          const options = [noun.plural, ...picks].sort(() => Math.random() - 0.5);
+          return {
+            id: `gen-na-p-${noun.word}-${Date.now()}`,
+            level: 1,
+            verb: 'plural',
+            tag: `🎲 Infinito · Cap. 17 Plural`,
+            speaker: `Compras o cuentas varios (${noun.article} ${noun.word} = ${noun.es}):`,
+            promptDe: `Hier sind zwei ___ (${noun.es}).`,
+            promptEs: `Acá hay dos (${noun.es} en plural).`,
+            options,
+            correct: options.indexOf(noun.plural),
+            hint: `Patrón de "${noun.article} ${noun.word}": ${noun.plRule}.`,
+            explanation: `Singular: ${noun.article} ${noun.word} → Plural: die ${noun.plural} (${noun.plRule}).`
+          };
+        }
+
+        if (genType === 'nom-ein') {
+          const isPl = Math.random() < 0.28;
+          if (isPl) {
+            const options = [noun.plural, `ein ${noun.plural}`, `eine ${noun.plural}`, `einen ${noun.plural}`];
+            const shuffled = [...options].sort(() => Math.random() - 0.5);
+            return {
+              id: `gen-na-np-${noun.word}-${Date.now()}`,
+              level: 2,
+              verb: 'nominativ',
+              tag: `🎲 Infinito · Cap. 18 Plural indefinido`,
+              speaker: `Describes varios objetos en Nominativ:`,
+              promptDe: `Auf dem Tisch liegen ___ .`,
+              promptEs: `Sobre la mesa hay (${noun.es} en plural, sin artículo).`,
+              options: shuffled,
+              correct: shuffled.indexOf(noun.plural),
+              hint: `¡Recordá! En alemán el artículo indefinido ("ein/eine") NO tiene plural.`,
+              explanation: `En plural indefinido no va artículo: "... liegen ${noun.plural}".`
+            };
+          }
+          const options = ['ein', 'eine', 'einen', 'die'];
+          return {
+            id: `gen-na-ne-${noun.word}-${Date.now()}`,
+            level: 2,
+            verb: 'nominativ',
+            tag: `🎲 Infinito · Cap. 18 Indefinido`,
+            speaker: `Primera vez que mencionas "${noun.article} ${noun.word}":`,
+            promptDe: `Das ist ___ ${noun.word}.`,
+            promptEs: `Esto es un/una ${noun.es}.`,
+            options,
+            correct: options.indexOf(noun.ein),
+            hint: `"${noun.word}" lleva "${noun.article}" en singular. ¿Lleva "-e" o no en Nominativ?`,
+            explanation: `Nominativ con "${noun.article}": el indefinido es "${noun.ein} ${noun.word}".`
+          };
+        }
+
+        // nom-kein
+        const usePluralKein = Math.random() < 0.35;
+        const options = ['kein', 'keine', 'nicht', 'keinen'];
+        if (usePluralKein) {
+          return {
+            id: `gen-na-nkp-${noun.word}-${Date.now()}`,
+            level: 2,
+            verb: 'nominativ',
+            tag: `🎲 Infinito · Cap. 18 Negativo plural`,
+            speaker: `Corriges una confusión sobre varios objetos:`,
+            promptDe: `Nein, das sind ___ ${noun.plural}!`,
+            promptEs: `¡No, esos no son ${noun.es}!`,
+            options,
+            correct: 1,
+            hint: `Está en plural ("sind ... ${noun.plural}"). En plural TODOS los géneros toman la misma terminación.`,
+            explanation: `En plural en Nominativ siempre va "keine": "Das sind keine ${noun.plural}".`
+          };
+        }
+        return {
+          id: `gen-na-nk-${noun.word}-${Date.now()}`,
+          level: 2,
+          verb: 'nominativ',
+          tag: `🎲 Infinito · Cap. 18 Negativo singular`,
+          speaker: `Corriges qué es el objeto (${noun.article} ${noun.word}):`,
+          promptDe: `Das ist ___ ${noun.word}!`,
+          promptEs: `¡Eso no es un/una ${noun.es}!`,
+          options,
+          correct: options.indexOf(noun.kein),
+          hint: `"Das ist..." usa Nominativ, y "${noun.word}" es "${noun.article}". No lleva "-en".`,
+          explanation: `Con "${noun.article} ${noun.word}" en Nominativ usamos "${noun.kein} ${noun.word}".`
+        };
+      }
+      return NOMEN_ALLTAG[0];
+    }
+
+    function generateNomenMirror(seenSet = new Set()) {
+      for (let attempt = 0; attempt < 25; attempt++) {
+        const noun = NOMEN_BANK[Math.floor(Math.random() * NOMEN_BANK.length)];
+        const isPluralMode = Math.random() < 0.65;
+        const sig = `${isPluralMode ? 'pl' : 'nom'}:${noun.word}`;
+        if (seenSet.has(sig) && attempt < 20) continue;
+        seenSet.add(sig);
+
+        if (isPluralMode) {
+          const base = noun.word;
+          const distSet = new Set([base + 's', base + 'en', base + 'e', base + 'er', base]);
+          distSet.delete(noun.plural);
+          const choices = [noun.plural, ...[...distSet].slice(0, 3)].sort(() => Math.random() - 0.5);
+          const rType = noun.bucket === 'en' ? 'pl-n' : noun.bucket === 'e' ? 'pl-e' : noun.bucket === 'er' ? 'pl-er' : noun.word.endsWith('o') || noun.word.endsWith('y') || noun.word.endsWith('é') ? 'pl-s' : 'pl-zero';
+          return {
+            id: `gen-nm-pl-${noun.word}-${Date.now()}`,
+            verb: 'plural',
+            ruleType: rType,
+            tag: `🎲 Espejo Plural · ${noun.word}`,
+            sourceDe: `${noun.article.charAt(0).toUpperCase() + noun.article.slice(1)} ${noun.word} ist hier.`,
+            sourceEs: `El/La ${noun.es} está aquí (singular).`,
+            targetLabel: 'Transforma el sustantivo al PLURAL ("Die..."):',
+            targetPrefix: 'Die ',
+            expected: [noun.plural],
+            targetSuffix: ' sind hier.',
+            choices,
+            correctChoiceIdx: choices.indexOf(noun.plural),
+            hint: `${noun.tip} Patrón: ${noun.plRule}.`,
+            explanation: `Die ${noun.plural} sind hier.`
+          };
+        }
+
+        const expectedDef = noun.article.charAt(0).toUpperCase() + noun.article.slice(1);
+        const choices = ['Der', 'Die', 'Das', 'Ein'];
+        return {
+          id: `gen-nm-nom-${noun.word}-${Date.now()}`,
+          verb: 'nominativ',
+          ruleType: 'nom-def',
+          tag: `🎲 Espejo Cap. 18 · 2ª mención`,
+          sourceDe: `Hier ist ${noun.ein} ${noun.word}.`,
+          sourceEs: `Aquí hay un/una ${noun.es} (1ª mención).`,
+          targetLabel: 'Pasa a 2ª MENCIÓN definida en Nominativ:',
+          targetPrefix: '',
+          expected: [expectedDef],
+          targetSuffix: ` ${noun.word} ist super.`,
+          choices,
+          correctChoiceIdx: choices.indexOf(expectedDef),
+          hint: noun.tip,
+          explanation: `${expectedDef} ${noun.word} ist super.`
+        };
+      }
+      return NOMEN_MIRROR[0];
+    }
+
+    // =========================================================================
     // 1D. EXTENSIBLE TOPICS REGISTRY
     // =========================================================================
     const TOPICS = [
@@ -1669,6 +1977,40 @@
           nextMixer: generatePerfektMixer,
           nextMirror: generatePerfektMirror
         }
+      },
+      {
+        id: 'nomen_nominativ',
+        title: '7. Género, Plural & Nominativ',
+        shortTitle: 'Género & Plural',
+        icon: '🏷️',
+        isCore: true,
+        badge: 'Grammatik leicht A1 · Cap. 16–18 + ∞',
+        subtitle: 'Cap. 16 (der/die/das), Cap. 17 (Singular ↔ Plural) y Cap. 18 (Nominativ: der/ein/kein) con Milo.',
+        levelLabels: { 1: 'Cap. 16–17: Género y Plural', 2: 'Cap. 18: Nominativ (der / ein / kein)' },
+        infSubModes: [
+          { id: 'mix', label: '🎲 Mezclado' },
+          { id: 'uso', label: 'Cap. 16–17: Género & Plural' },
+          { id: 'conjugacion', label: 'Cap. 18: Nominativ' }
+        ],
+        skills: [
+          { id: 'genus', label: 'Cap. 16 · Género (der/die/das)', colorVar: '--chart-1' },
+          { id: 'plural', label: 'Cap. 17 · Plural (die ...)', colorVar: '--chart-2' },
+          { id: 'nominativ', label: 'Cap. 18 · Nominativ (ein/kein)', colorVar: '--chart-3' }
+        ],
+        tabs: [
+          { id: 'spickzettel', label: '📖 Spickzettel Cap. 16–18' },
+          { id: 'whatsapp', label: '💬 Alltag (18 + ∞)' },
+          { id: 'mirror', label: '🪞 Espejo Sg ↔ Pl (18 + ∞)' },
+          { id: 'classifier', label: '🗂️ Clasificador' },
+          { id: 'blitz', label: '⚡ Blitz-Runde (18)' }
+        ],
+        alltag: NOMEN_ALLTAG,
+        mirror: NOMEN_MIRROR,
+        blitz: NOMEN_BLITZ,
+        generator: {
+          nextAlltag: generateNomenAlltag,
+          nextMirror: generateNomenMirror
+        }
       }
     ];
 
@@ -1840,16 +2182,27 @@
       }
 
       // Topic 6: Perfekt & Vocabulario
-      if (q.verb === 'perfekt-no-ge') {
-        return `Miau, ¡cuidado con esa trampa! 🐾 Elegiste "${chosen}". Los verbos terminados en "-ieren" (telefonieren, reparieren) o con prefijos inseparables (be-, ver-) NUNCA llevan "ge-" en el participio. ${q.hint}`;
+      if (topic.id === 'perfekt') {
+        if (q.verb === 'perfekt-no-ge') {
+          return `Miau, ¡cuidado con esa trampa! 🐾 Elegiste "${chosen}". Los verbos terminados en "-ieren" (telefonieren, reparieren) o con prefijos inseparables (be-, ver-) NUNCA llevan "ge-" en el participio. ${q.hint}`;
+        }
+        if (q.verb === 'perfekt-irreg') {
+          return `Miau, pensá en los participios fuertes 🐾: "${chosen}" no es la forma correcta. Estos verbos irregulares suelen terminar en "-en" (a veces cambiando la vocal, como i→u o ei→ie). ${q.hint}`;
+        }
+        if (q.verb === 'artikel-vocab') {
+          return `Miau, revisá el género de cada palabra 🐾: fijate cuál es "der" (masculino, que cambia a "einen" tras pedir/tener), cuál es "die" (femenino) y cuál es "das" (neutro). ${q.hint}`;
+        }
+        return `Miau, armemos bien La Pinza del Perfekt 🐾: auxiliar "haben" conjugado en Posición 2 y Partizip II regular (ge- + raíz + -t) al final. ${q.hint}`;
       }
-      if (q.verb === 'perfekt-irreg') {
-        return `Miau, pensá en los participios fuertes 🐾: "${chosen}" no es la forma correcta. Estos verbos irregulares suelen terminar en "-en" (a veces cambiando la vocal, como i→u o ei→ie). ${q.hint}`;
+
+      // Topic 7: Género, Plural & Nominativ (Cap. 16-18)
+      if (q.verb === 'genus') {
+        return `Miau, miremos las pistas de género del Cap. 16 🐾: "${chosen}" no va aquí. Fijate si la palabra termina en "-chen" (siempre neutro), "-ung/-ei/-e" (casi siempre femenino) o si es una palabra compuesta donde manda la ÚLTIMA parte. ${q.hint}`;
       }
-      if (q.verb === 'artikel-vocab') {
-        return `Miau, revisá el género de cada palabra 🐾: fijate cuál es "der" (masculino, que cambia a "einen" tras pedir/tener), cuál es "die" (femenino) y cuál es "das" (neutro). ${q.hint}`;
+      if (q.verb === 'plural') {
+        return `Miau, repasemos el Cap. 17 🐾: en plural el artículo definido es SIEMPRE "die", pero revisá cómo cambia el final del sustantivo (-e / ¨-e, -er / ¨-er, -n/-en, -s o sin cambio en -chen). ${q.hint}`;
       }
-      return `Miau, armemos bien La Pinza del Perfekt 🐾: auxiliar "haben" conjugado en Posición 2 y Partizip II regular (ge- + raíz + -t) al final. ${q.hint}`;
+      return `Miau, ojo con el Nominativ del Cap. 18 🐾: con "der/das" va "ein/kein", con "die" va "eine/keine", en plural NO existe "ein" (va sin artículo) y para negar en plural usamos "keine". Con "sein" nunca uses "-en". ${q.hint}`;
     }
 
     // Socratic coaching for Satz-Mixer: analyzes exact tile placement without giving away full solution
@@ -1948,7 +2301,16 @@
         }
         return `Miau, fijate en la raíz y la terminación 🐾: las raíces en "-t/-d" suman "-e-" ("arbeitet") y las de "-ß/-s" no suman otra "s" ("du heißt").`;
       }
-      // Imperativ & Trennbare Verben
+      // Imperativ & Trennbare Verben or Nomen & Nominativ
+      if (topic.id === 'nomen_nominativ') {
+        if (card.verb === 'genus') {
+          return `Miau, aplicá los detectores de género del Cap. 16 🐾: "-chen" es siempre neutro, "-ung/-ei/-in" son femeninos y en palabras compuestas manda SIEMPRE el último sustantivo.`;
+        }
+        if (card.verb === 'plural') {
+          return `Miau, acordate de la regla del Cap. 17 🐾: en plural TODOS los géneros usan "die", los diminutivos en "-chen" no suman letras, y neutros cortos como Buch/Haus suman Umlaut + "-er".`;
+        }
+        return `Miau, revisá la tabla del Nominativ (Cap. 18) 🐾: "ein" NO tiene plural, el negativo plural es "keine", y con "Das ist..." el masculino es "kein" (sin "-en").`;
+      }
       if (card.verb === 'trennbar') {
         return `Miau, activemos La Pinza 🐾: en los verbos separables el prefijo tónico (auf, ein, aus, an, mit, fern, zu) viaja al final de la frase, mientras que be-/ver- nunca se separan.`;
       }
@@ -1985,7 +2347,29 @@
         return `Miau, revisá "sein" y la terminación de la persona que pide el espejo 🐾. ${item.hint}`;
       }
 
-      // Topic 6: Perfekt Mirror
+      // Topic 6: Perfekt Mirror OR Topic 7: Nomen & Nominativ Mirror
+      if (topic.id === 'nomen_nominativ') {
+        if (item.ruleType === 'pl-e') {
+          return `Miau, casi 🐾: probaste "${typed || '...'}". Este masculino o sustantivo corto forma el plural agregando "-e" al final (y si ves "u" u "o" en Stuhl/Sohn, acordate del Umlaut). ${item.hint}`;
+        }
+        if (item.ruleType === 'pl-er') {
+          return `Miau, mirá el patrón del Cap. 17 🐾: es un neutro corto que en plural termina en "-er" (y si tiene a, o, u, au en la raíz, lleva Umlaut). ${item.hint}`;
+        }
+        if (item.ruleType === 'pl-n') {
+          return `Miau, fijate en la terminación 🐾: los femeninos en "-e" suman "-n", los de "-ung/-ei" suman "-en" y "-in" duplica la "n" ("-innen"). Probá sin agregar "-s".`;
+        }
+        if (item.ruleType === 'pl-s') {
+          return `Miau, ojo con palabras como "Handy / Auto / Foto" 🐾: en alemán solo agregan "-s" directo al final, sin cambiar la "-y" como en inglés. ${item.hint}`;
+        }
+        if (item.ruleType === 'pl-zero') {
+          return `Miau, trampa de plural sin terminación extra 🐾: los diminutivos en "-chen" y palabras en "-el/-er" NO agregan letras al final (y en Apfel solo muta la vocal inicial a→ä).`;
+        }
+        if (item.ruleType === 'nom-def') {
+          return `Miau, pasemos de 1ª mención a 2ª mención definida (Cap. 18) 🐾: revisá si el sustantivo singular es masculino, femenino o neutro para elegir el artículo definido exacto.`;
+        }
+        return `Miau, revisá el Negativartikel en Nominativ (Cap. 18) 🐾: femenino y plural llevan la terminación "-e", mientras que masculino/neutro singular con "sein" quedan cortitos sin terminación. ${item.hint}`;
+      }
+
       if (item.ruleType === 'no-ge') {
         return `Miau, analizá las dos piezas de La Pinza 🐾: primero elegí el auxiliar ("habe/hast/hat/haben/habt") según el sujeto, y recordá que este verbo termina en "-ieren" o empieza con "be-/ver-" → ¡PROHIBIDO poner "ge-"!`;
       }
@@ -2004,6 +2388,18 @@
           return `Miau, mirá la terminación de "${item.word}" 🐾: palabras en "-ung", "-ei" y casi todas las que terminan en "-e" comparten siempre un mismo artículo. Probá con otro balde.`;
         }
         return `Miau, "${wrongBucket} ${item.word}" no suena bien 🐾. Pista de Milo: ${item.tip} Elegí entre los otros dos artículos.`;
+      }
+      if (subMode === 'plural') {
+        if (item.bucket === 'en') {
+          return `Miau, fijate en el final de "${item.word}" 🐾: no va en "${wrongBucket}". Palabras terminadas en "-e", "-ung", "-ei" o "-in" hacen su plural sumando "-n / -en". ¡Probá otro balde!`;
+        }
+        if (item.bucket === 'er') {
+          return `Miau, pensá en el patrón de los neutros cortos ("das ${item.word}") 🐾: muchos forman el plural con terminación "-er" (a veces con Umlaut). Elegí entre los otros grupos.`;
+        }
+        if (item.bucket === 'e') {
+          return `Miau, "${item.word}" no va en "${wrongBucket}" 🐾: es un masculino corto que suma "-e" en plural (con o sin Umlaut).`;
+        }
+        return `Miau, pista clave del Cap. 17 🐾: palabras en "-chen / -el / -er" no suman sufijo al final, y las terminadas en vocal ("-o / -y") solo suman "-s". ¡Fijate en qué grupo van!`;
       }
       // Partizip classifier
       if (wrongBucket === 'no-ge') {
@@ -2623,6 +3019,15 @@
         getProgress: st => st.classifierSolved || 0
       },
       {
+        id: 'nomen-cap16-18',
+        icon: '🏷️',
+        title: 'Maestra de Género & Plural',
+        tier: 'gold',
+        desc: 'Consigue 12 aciertos en Género, Plural y Nominativ (Cap. 16–18).',
+        goal: 12,
+        getProgress: () => topicTotalRight('nomen_nominativ')
+      },
+      {
         id: 'polyglot-month',
         icon: '🌟',
         title: 'Todo el Mes Dominado',
@@ -2701,11 +3106,12 @@
       mirrorCorrect: false,
       mirrorMiloTip: null,
       seenGenMirrorKeys: new Set(),
-      // Classifier (Artículos & Participios) state
+      // Classifier (Artículos, Plurales & Participios) state
       clfSubMode: 'artikel',
       clfIndex: 0,
       clfDeckArtikel: [],
       clfDeckPartizip: [],
+      clfDeckPlural: [],
       clfWrongBuckets: [],
       clfFirstTryFailed: false,
       clfResolved: false,
@@ -3196,12 +3602,15 @@
     function initClassifierDecks(shuffle = true) {
       const a = [...VOCAB_ARTIKEL];
       const p = [...PARTIZIP_BUCKETS];
+      const pl = [...PLURAL_BUCKETS];
       if (shuffle) {
         a.sort(() => Math.random() - 0.5);
         p.sort(() => Math.random() - 0.5);
+        pl.sort(() => Math.random() - 0.5);
       }
       state.clfDeckArtikel = a;
       state.clfDeckPartizip = p;
+      state.clfDeckPlural = pl;
       state.clfIndex = 0;
     }
 
@@ -3238,6 +3647,11 @@
       resetMirrorCardState();
       state.clfIndex = 0;
       initClassifierDecks(true);
+      if (state.activeTopicId === 'nomen_nominativ') {
+        state.clfSubMode = 'plural';
+      } else if (state.activeTopicId === 'perfekt') {
+        state.clfSubMode = 'artikel';
+      }
       resetClfCardState();
       state.avIndex = 0;
       resetAvSceneState();
@@ -3444,7 +3858,7 @@
     }
 
     const AUDIO_BASE = 'audio/';
-    const AUDIO_KEYS = new Set(["ef1573eccb903442","ca3b2371d220b25d","37987e0eb0baf316","4ee467d9f9c0f63b","cc5b412700ebce7f","1e8fccad9ae11535","57b4e076f8e94c5a","f09cc9f5e137ba8f","50f06f45efe4a47b","563570d4d97d9870","aecbd3902433429e","537f3a3a764039ee","40981f608e8875dc","8a90527c302ca88e","a1c124dc0359116e","4de976cb87b224e3","fa52bacc8a024ad8","290aa698f6dfbe66","b55f8e3e2d019154","9e58d34c61cce862","6c2971a71231f2c5","d9579a36a5c52fda","8959353b44191917","88673c285ffafddc","9dd912a8b7f19b16","502ded8b064a95d7","be254c5eaa9e2804","80a18e5f6f364e5f","61bcc80896fb6388","ecba749476daa5fa","97db3a3c633512c6","b93a9c6f382fc9e5","2c8afc6c5bd68dea","c0fac0ffd1b82445","d25f8ed333ed333d","9c8afd65462055f5","afc2858987cd5247","0cf8967c43544502","ffb02cce6ce294d8","f8285d7030948778","05b7ed5814d3eed0","7b487cde8069e024","42a71ca3b4d15c2f","cfd3e461fef72e5b","599ebc4c4970a3b0","54a02b5a942c7c02","92cb922a093ad0be","cdccd37a30944bae","ea60051330921787","49a23aac41e04088","b700e739431dd8f5","23f7b7df30968e93","77fc58e40b07e6e4","bb727a655339d5ed","31c7d9ee51cc51dc","c03118160b7b2124","3fa3d358ca81ccb2","42fbe6a6fef77854","2353a8c3f83dd1ab","6db5d38bfef750bf","4cb28d10fff8077e","1ce8e268a976af88","be7f17160a96c692","5bf6e1cdd806b18d","eed966efd504b931","ebaea59a413cdb10","5d7eff0975412e03","42b27dba9039b168","cd5b277ed4ef164e","c55e82f840bb2d1c","985246339b380a1d","00baf9a308ccd5f9","7fcc2b3c615ad740","d2f0078e41ccbf5c","34a306726b2c8aea","27101e53b21b1eb7","87162431739fa9c7","9f1c4f591e958cc3","d16a465ac3f5cc1e","38c73c8ada9c1a98","5bf11d2ec27f9f94","d5c02982186f1570","f0c9512b1dbb3673","55cebd01484a01cb","f6d9ed0a4d7ccc88","2608496389ae4b71","4928252f7fe6b9df","b9a58b4d8dbd7cff","c7fff1220ede68ee","0f95504f3a093741","4f9aa65149c3f3c9","54b2adef0f6a3525","8014bf9ef4513aac","328ecd44522066ae","2ad2c4c00be6c5a8","29447f9acc311c68","9191f3002991cc1e","a37d58c799b9633f","6b3b5a0d47e9919d","b8de15750378130f","e6e0a7f16e7bb9f1","559f396d6492e8c9","f2d16b4cfd6a8ea0","44af302b83afe4dd","f4add1631bc40473","6754591189fd9bcb","fd81e49b228ca155","65ab272b906e8ff1","0f964e1c67a63ff0","e6401d5864efd832","2bb227539a01eb61","1ea9a9875bbd2537","adfa714f6137ff29","8d206566a3db0364","223460032bd21379","a3ad57ab190293eb","c2b2c12a5ded8330","d6e93ba15239efff","4d200b0d3bbaf307","5fe392363ccdb48e","5edebc8d86289623","a2e349113ace0f55","912b27c6a7086d1e","c175cf19fda470bb","f4810681f193dfd1","e69efc64fa132452","c9ca8cb8e9f57ab2","a860af919df77689","edb6c1112a6d08cb","5e46a868a96cf61e","3bc8258e170a5a78","4d35ecc126888033","157582f39678ef43","6aa851b120e17c7d","943a6dea3bcdd2b8","9f620c878e21b8ef","20a313fab3dc25d6","e86349b77c9e059f","4af0284126d2a585","fae065ce5a9f95fe","d9d60ea378bdd1ad","228cb62215d3bfea","06d90da9bfd44635","24f34b22237bd186","39f9338df6fb4015","e1ac642b99546d5b","fe03d3f0bc14c74e","64bb5741f9e0221b","493890ea8b2561d6","3de969b987fcda47","63b63883c91260e9","152e309e4a814fa6","1e7321290b0369c7","f6dc907e66a06228","5fa17941be3adc99","097d57788d5aabf0","89ceef270c4a7e5f","7b19ed5fde6f2ca7","b90f137ac4e33dd8","4e5ab7f80d470764","f21ed799558adc03","6f532059de18b933","b90166ed7b46d845","d129df2c39b64f90","7f15711cff560d70","8f390375377440a5","239a1ac5d86221e5","91fdccc6ff119f80","22e57c5b1f2e5d3f","45e06ef038217d28","f796461e4ea7525c","4724427044a55b88","f5276521606b9307","80ef7eb3a499d98b","1561bc05c89b25cd","89818b8d6fbf2069","76d72b0e9cf668fa","a17bfa7a67939c2a","2ebf351a3b8d376c","f54c694eefc4d126","8ef8290efc15128a","a31ba4f2272658a4","00ddaed7dd5ec231","f64827d2c5ea69de","421d89a65920ae38","3a16f0162fbd5c2a","0842582a95eb1658","aa9b72458870104b","d99b3531eabac4ed","b6200adff2c425a9","883404fc7201996e","f04f811f14e64eb1","e45d61edf511370d","0ca81a86d108e23a","8e777f2ddd98944d","3660cf79f73e95ad","94e8948a4511d912","dc4d98fc12930ad4","cfba3b20a906ffb0","a419019a7bfa9552","d64947c51a040799","260f92013e2dc08f","a1b4de900a8ccefe","21552292548f8bb2","422de188f7a84cf2","ddc281f0aa5b625a","fccc667d1ce97649","cff58f82173b773a","454073f4d75f6226","e5974e810440b317","bdc5428e20f46be0","dc8629847ca490a2","b8d44ebec0281f6c","f6385f844c955d36","c37aa85ffb0cd095","48ca091ecfb257aa","7709aa6c7e09b1a6","53a2e0cbc32d1f0d","d9d5ce2e547e67cc","e8e28ab8ff97cf6e","0bb6b158058c9246","aac2488814a319d6","461a6d69005977bd","2643fe13ab9a67fd","ce3dc185b07e478b","92c8c1b17310bd6f","f5e79110ed96a8a4","59920118ddff58da","6f7339470198524b","87ede5820b887f68","00daad4625e18f6e","9587a33cfedfc482","24ac151d7f74993b","7926639af35d7130","989f7f30cea53b9e","de90a6841a4d6a9c","9df3c4913c557113","699a9006aeec95f4","3da5e2788988602e","c958d611c5680ffb","cc3589d68a068d10","229b94ce37fe711a","9e31f82370a2f5b3","979d309859aee46c","14174041c8e5660f","9ab789b63c269fba","ad4c937e028f91a2","9d15f215e9292b0d","ef794966d8ba0132","00753278ecfd1de0","d0adcf9e6c2d459c","fb2379121fe49086","09cca65c96d141f8","3764896d78776fd7","e6a73899ba3d3531","3ede96c5e02fe44d","7f8b4a71d40d419b","2ef7d3e170509f6d","f3ae8ad25a5ae1a0","fd0dc98d6ff4e555","24609857245c8cb9","85245c53ae86822b","8e9a380889dd78da","ce7887a7dd0213e3","8193a8c9a7721be9","8f7b9b6b7ab2e02b","12df9952ac8aff00","c0c7e78f5739b0d3","ed61ac819721eaeb","9bbf559b7fb13047","4a61099dd5bc2add","ecde86196aaeab01","475874ad754e8999","0f459d7204692f76","e20a3e996a1dfffb","febf2fea683f3e8a","15275e30fbdf8c3a","3b177d266ffdc79c","c1057efc2f91d49a","a2e7f772925823f2","bcf5a974c230627c","0bdf6d131940ab13","d715624bbcaff9d3","9fe1062b7bd5df35","3d104b7773f06245","a496d741e0bbde13","252c068c41227a18","009defd60b24c54a","9a8ef36d9b24340d","420996e2c03bf98e","03969a66ea760af0","ec70a194a740009c","92525d4cc5adbbbc","6db776024cd8491c","fd1e4adf5df734b1","21bc02b5b4ea32e5","9f7f93ec3751a072","6f6b81f67c1e2106","fa688008dce3bb32","41c380d80678cd08","8cc642b94d9af323","1af3e2124702c658","e445860320d8a1fb","96ec644860a663e2","07e82961626d78c3","648ec9f0cc448082","d2633caf54668eb5","4170d9f59a2a0f81","92fbb6c48010f63c","446ab34ccc0f9de6","ab4b6397221c7f53","25dff4457053d283","e4d2ad39ac9c875d","c9067ba3e8d0dfc3","ef6be751a906c1af","9715991f0a6f7d19","47121ca6a935f25c","b69e4b5465a53bdc","3780e1d62f866a40","fa19004acbf967ea","d6cf1352a361bd44","b6429cd5565e8817","063ab60d806d0103","8c544dd5850b69db","5d7aa72b375f25cd","f7632a6ef2e1b53e","c50f6e8ca498550e","b643579207ed155c","71682fe38e76e0d1","a1443b662934d8ee","df2d3d2bed427b47","0139aa601cd6f364","96e854b80a1d6822","fc9586c857ce477a","6e8a7b066a4ac50e","8bd171a2cce4d978","fb00d65929b57a1f","c1dd468ba2e31cdf","c278fce107ea4631","d2b93e897915c58b","6bfa2fd401b2c30a","0d859352e0658b22","e0e8c5b6d5696c36","1a505b6b4cda155d","6a4237ad9794215d","be3aa44e382fc9d8","d6cfaeacd4a878b2","f8603ca8941daef8","5049e4697bf62d3b","7f26b9dceca42734","d27f2b216f4e1865","ade44bf01dac6004","6e9008c44c644e14","0f1b7066edc20c78","162d89b920580a17","62447d48a2aca8d6","0939aef6d49b6470","69e4e37a255d832e","d2456f57d43e0eef","0598e0b1eb2b7f41","22bdebfa63d69452","217f3357f87e612f","77944af91f07ad2b","5abf747deb1322ad","994c3b782df367f0","baa07d4a14e163e0","eb3fdc9d709971f9","04561524d5de495e","8aa19663dc302cb1","8d69522c50207596","15c3dc1f0332164d","9a6c2246af89c466","a04601d93b320829","0998e1ee533393fe","3ceb46fe0dcf1780","bc8ffaff6ed7ec2b","afdd39891151c7c5","5a42a86aa7685506","c17425b5f7233303","ebffe5cf948f717d","449ecbabbe24c903","8730bfe69ecc39de","2fd542c920abc7ef","9f237c301f89a332","206240e05e8db4b0","3978ffa305b7c0a3","9a8bdc603acf9c44","806f944a551fde9e","3cda62af1306d291","6af7279e0c6ce380","b62ba0ce815b30ee","b8504b2a839590a4","8b76138452ba2080","8cb1923d537d1525","decb706b1573662d","e4cbd24633854980","e4cdca94f9d49e1c","4aa6bee3437f3ed7","627f81196c969df1","7c447706f96ec6c2","4814dc250be7eeb3","a90605715f5e2773","a6491db3989f03f5","0f6eaed120ee39cf","a2e1b3dd9b2e1eb7","abc58eb747e9246f","682d9469ebd26409","3cf37e8b8a04aa9f","ba8489822abf7866","9fd5f87dc5a9613d","7e4c01b481aec204","1aedbc61904c5221","11a3d6a1832f1d47","39ff4026feb43f62","b48a42eaf5dab36e","8e12fe88c5b4c046","77a07fac9f70e12c","ebc43a6249197bd8","5aa641249a84abf2","787ec9ca60d5f00c","a98ea81af61fb5b4","1c929cd138d5df63","6468bfce81902ac4","8a3e78a34ce40d61","917b25f396084009","0a2f9973e983031f","d3bd1aea39b6c1ea","286740ac10eedcb0","4bacb12e2022324c","024a9955ac47c7bb","98cb698299ca6f92","40c8788bd1109745","4add214d7a94e77d","0ba0ec39e34e0e89","a5eeaf56baed1efc","d94fb94e6783dccc","90fd6904766836b2","d716e11f17db4ead","29b974b298601c38","a678b7d6ef155a16","c062c41dcfd013e3","cd7277497729705b","514cb0e484abbd02","287141b3ffccec37","af574f99d918835d","3ff02390cb452736","b0b9ec82978fda1e","a1c99657c8ddcf0f","be4ab2d6ba958670","7aa65769dc0f7b19","1ff83f99c046dde1","7d5968efd671a77d","b034e7da44e3fa30","2e73852e8f4a2574","e1317cd56e98bd97","5d922a9ed865d69c","1df9b89dbab691dd","aa4ba577a4936dbd","3e71bddd76458ee9","476feca0a471e656","b8974e921e6b9e08","20b32c20f20c70b6","56c52f06be84e524","ccb5e4d8f95eba16","f929b6e47b7538b8","15fd9abdc0a6caa7","eacf0d69fbd38489","3579eae38c8831a5","21f8553867e11308","c16d2023ae5446ad","f244b024bf8ef0d8","561cca2c6fdd9f3c","c2ee8d1dc39c4d99","c8885885e9c651e9","6580ed615239faef","edc4256932d3d8e5","60d76596ad0aabd0","b5bb7ebd42666ea3","970ceaf14727cf5b","b439848dd1f25d2f","2af34bfa9a2306c6","c3101ee5fec5f9b3","8652ce5ebf9ee018","81cefd5c908b28c6","c432743bd61e94a1","c2af95db73cd1c5d","356f8c17f2fc8fa5","32c6c076979599e2","8da909c9eaa8adff","d68afab2dfcecc6a","8ad81c5e57ee6f8c","8231470037ec1e1e","33c4f5492e3c4587","9d265a94e0f526a8","55d6833401d53278","b63e188362e09b8d","3966d8ea49c93310","959a2a0a7a656f82","aa29d356d24687e8","36a394306bd6a2e8","f5ac000b26fe89f3","8874eb82977b74aa","32a257f75d1a1701","60fb467ff136380d","a51f8624d22ed114","e2c03bd18ab99323","0e501904ffa547a8","fd1e722a522c1eb8","4be416ceb2a357e8","f091843d7370c23d","a9f6f2a40270e6c0","ae77fd6ed48ce698","5cc39a90eb464c80","0fbedd9845aa841a","6b3d2126a80da3be","7bfc872db065bde3","fe211043a0146b13","485eb6cc1278a128","ec68d0a8f3b12df6","03c4efe73d9f6b45","0da78e215a1ce1bd","c8c9d8ec36f83d68","a9c5d500f22b6c40","070123e30d2ac193"]);
+    const AUDIO_KEYS = new Set(["ef1573eccb903442","ca3b2371d220b25d","37987e0eb0baf316","4ee467d9f9c0f63b","cc5b412700ebce7f","1e8fccad9ae11535","57b4e076f8e94c5a","f09cc9f5e137ba8f","50f06f45efe4a47b","563570d4d97d9870","aecbd3902433429e","537f3a3a764039ee","40981f608e8875dc","8a90527c302ca88e","a1c124dc0359116e","4de976cb87b224e3","fa52bacc8a024ad8","290aa698f6dfbe66","b55f8e3e2d019154","9e58d34c61cce862","6c2971a71231f2c5","d9579a36a5c52fda","8959353b44191917","88673c285ffafddc","9dd912a8b7f19b16","502ded8b064a95d7","be254c5eaa9e2804","80a18e5f6f364e5f","61bcc80896fb6388","ecba749476daa5fa","97db3a3c633512c6","b93a9c6f382fc9e5","2c8afc6c5bd68dea","c0fac0ffd1b82445","d25f8ed333ed333d","9c8afd65462055f5","afc2858987cd5247","0cf8967c43544502","ffb02cce6ce294d8","f8285d7030948778","05b7ed5814d3eed0","7b487cde8069e024","42a71ca3b4d15c2f","cfd3e461fef72e5b","599ebc4c4970a3b0","54a02b5a942c7c02","92cb922a093ad0be","cdccd37a30944bae","ea60051330921787","49a23aac41e04088","b700e739431dd8f5","23f7b7df30968e93","77fc58e40b07e6e4","bb727a655339d5ed","31c7d9ee51cc51dc","c03118160b7b2124","3fa3d358ca81ccb2","42fbe6a6fef77854","2353a8c3f83dd1ab","6db5d38bfef750bf","4cb28d10fff8077e","1ce8e268a976af88","be7f17160a96c692","5bf6e1cdd806b18d","eed966efd504b931","ebaea59a413cdb10","5d7eff0975412e03","42b27dba9039b168","cd5b277ed4ef164e","c55e82f840bb2d1c","c926e19e308d4d88","51a056574334727b","72623f89a7bccbdd","3ad0a6ebfef7837f","fc7554775f040099","d50490a3de49bd91","88ae3fc37cc5f8a1","dd2421fe0b342bee","b13ca1bdcbd0f1fd","a850a5ab4554db17","5cecb436461f1640","772d8ae299fbf99e","76f8214cc1716e40","9ffa1870ea96a6c8","5c1ff9fa6b3d39dc","878498ceb5f5782c","810acc2460e7199e","5098de5bfab130e1","935c2e1bafad1105","7b2f70c8e3d487ca","ff5db5a1c56300e9","985246339b380a1d","00baf9a308ccd5f9","7fcc2b3c615ad740","d2f0078e41ccbf5c","34a306726b2c8aea","27101e53b21b1eb7","87162431739fa9c7","9f1c4f591e958cc3","d16a465ac3f5cc1e","38c73c8ada9c1a98","5bf11d2ec27f9f94","d5c02982186f1570","f0c9512b1dbb3673","55cebd01484a01cb","f6d9ed0a4d7ccc88","2608496389ae4b71","4928252f7fe6b9df","b9a58b4d8dbd7cff","c7fff1220ede68ee","0f95504f3a093741","4f9aa65149c3f3c9","54b2adef0f6a3525","8014bf9ef4513aac","328ecd44522066ae","2ad2c4c00be6c5a8","29447f9acc311c68","9191f3002991cc1e","a37d58c799b9633f","6b3b5a0d47e9919d","b8de15750378130f","e6e0a7f16e7bb9f1","559f396d6492e8c9","f2d16b4cfd6a8ea0","44af302b83afe4dd","f4add1631bc40473","6754591189fd9bcb","fd81e49b228ca155","65ab272b906e8ff1","0f964e1c67a63ff0","e6401d5864efd832","2bb227539a01eb61","1ea9a9875bbd2537","adfa714f6137ff29","8d206566a3db0364","223460032bd21379","a3ad57ab190293eb","c2b2c12a5ded8330","d6e93ba15239efff","4d200b0d3bbaf307","5fe392363ccdb48e","5edebc8d86289623","a2e349113ace0f55","912b27c6a7086d1e","c175cf19fda470bb","f4810681f193dfd1","e69efc64fa132452","c9ca8cb8e9f57ab2","a860af919df77689","edb6c1112a6d08cb","5e46a868a96cf61e","3bc8258e170a5a78","4d35ecc126888033","157582f39678ef43","6aa851b120e17c7d","943a6dea3bcdd2b8","9f620c878e21b8ef","20a313fab3dc25d6","e86349b77c9e059f","4af0284126d2a585","fae065ce5a9f95fe","d9d60ea378bdd1ad","228cb62215d3bfea","06d90da9bfd44635","24f34b22237bd186","39f9338df6fb4015","e1ac642b99546d5b","fe03d3f0bc14c74e","64bb5741f9e0221b","493890ea8b2561d6","3de969b987fcda47","63b63883c91260e9","152e309e4a814fa6","1e7321290b0369c7","f6dc907e66a06228","5fa17941be3adc99","097d57788d5aabf0","89ceef270c4a7e5f","7b19ed5fde6f2ca7","b90f137ac4e33dd8","4e5ab7f80d470764","f21ed799558adc03","6f532059de18b933","b90166ed7b46d845","d129df2c39b64f90","7f15711cff560d70","8f390375377440a5","239a1ac5d86221e5","91fdccc6ff119f80","22e57c5b1f2e5d3f","45e06ef038217d28","f796461e4ea7525c","4724427044a55b88","f5276521606b9307","80ef7eb3a499d98b","1561bc05c89b25cd","89818b8d6fbf2069","76d72b0e9cf668fa","a17bfa7a67939c2a","2ebf351a3b8d376c","f54c694eefc4d126","8ef8290efc15128a","a31ba4f2272658a4","00ddaed7dd5ec231","f64827d2c5ea69de","421d89a65920ae38","3a16f0162fbd5c2a","0842582a95eb1658","aa9b72458870104b","d99b3531eabac4ed","b6200adff2c425a9","883404fc7201996e","f04f811f14e64eb1","e45d61edf511370d","0ca81a86d108e23a","8e777f2ddd98944d","3660cf79f73e95ad","94e8948a4511d912","dc4d98fc12930ad4","cfba3b20a906ffb0","a419019a7bfa9552","d64947c51a040799","260f92013e2dc08f","a1b4de900a8ccefe","21552292548f8bb2","422de188f7a84cf2","ddc281f0aa5b625a","fccc667d1ce97649","cff58f82173b773a","454073f4d75f6226","e5974e810440b317","bdc5428e20f46be0","dc8629847ca490a2","b8d44ebec0281f6c","f6385f844c955d36","c37aa85ffb0cd095","48ca091ecfb257aa","7709aa6c7e09b1a6","53a2e0cbc32d1f0d","d9d5ce2e547e67cc","e8e28ab8ff97cf6e","0bb6b158058c9246","aac2488814a319d6","461a6d69005977bd","2643fe13ab9a67fd","ce3dc185b07e478b","92c8c1b17310bd6f","f5e79110ed96a8a4","59920118ddff58da","6f7339470198524b","87ede5820b887f68","00daad4625e18f6e","9587a33cfedfc482","24ac151d7f74993b","7926639af35d7130","989f7f30cea53b9e","de90a6841a4d6a9c","9df3c4913c557113","699a9006aeec95f4","3da5e2788988602e","c958d611c5680ffb","cc3589d68a068d10","229b94ce37fe711a","9e31f82370a2f5b3","979d309859aee46c","14174041c8e5660f","9ab789b63c269fba","ad4c937e028f91a2","9d15f215e9292b0d","ef794966d8ba0132","00753278ecfd1de0","d0adcf9e6c2d459c","fb2379121fe49086","09cca65c96d141f8","3764896d78776fd7","e6a73899ba3d3531","3ede96c5e02fe44d","7f8b4a71d40d419b","2ef7d3e170509f6d","f3ae8ad25a5ae1a0","fd0dc98d6ff4e555","24609857245c8cb9","85245c53ae86822b","8e9a380889dd78da","ce7887a7dd0213e3","8193a8c9a7721be9","8f7b9b6b7ab2e02b","12df9952ac8aff00","c0c7e78f5739b0d3","ed61ac819721eaeb","9bbf559b7fb13047","4a61099dd5bc2add","ecde86196aaeab01","475874ad754e8999","0f459d7204692f76","e20a3e996a1dfffb","febf2fea683f3e8a","15275e30fbdf8c3a","3b177d266ffdc79c","c1057efc2f91d49a","a2e7f772925823f2","bcf5a974c230627c","0bdf6d131940ab13","d715624bbcaff9d3","9fe1062b7bd5df35","3d104b7773f06245","a496d741e0bbde13","252c068c41227a18","009defd60b24c54a","9a8ef36d9b24340d","420996e2c03bf98e","03969a66ea760af0","ec70a194a740009c","92525d4cc5adbbbc","6db776024cd8491c","fd1e4adf5df734b1","21bc02b5b4ea32e5","9f7f93ec3751a072","6f6b81f67c1e2106","fa688008dce3bb32","41c380d80678cd08","8cc642b94d9af323","1af3e2124702c658","e445860320d8a1fb","96ec644860a663e2","07e82961626d78c3","648ec9f0cc448082","d2633caf54668eb5","4170d9f59a2a0f81","92fbb6c48010f63c","446ab34ccc0f9de6","ab4b6397221c7f53","25dff4457053d283","e4d2ad39ac9c875d","c9067ba3e8d0dfc3","ef6be751a906c1af","9715991f0a6f7d19","47121ca6a935f25c","b69e4b5465a53bdc","3780e1d62f866a40","fa19004acbf967ea","d6cf1352a361bd44","b6429cd5565e8817","063ab60d806d0103","8c544dd5850b69db","5d7aa72b375f25cd","f7632a6ef2e1b53e","c50f6e8ca498550e","b643579207ed155c","71682fe38e76e0d1","a1443b662934d8ee","df2d3d2bed427b47","0139aa601cd6f364","96e854b80a1d6822","fc9586c857ce477a","6e8a7b066a4ac50e","8bd171a2cce4d978","fb00d65929b57a1f","c1dd468ba2e31cdf","c278fce107ea4631","d2b93e897915c58b","6bfa2fd401b2c30a","0d859352e0658b22","e0e8c5b6d5696c36","1a505b6b4cda155d","6a4237ad9794215d","be3aa44e382fc9d8","d6cfaeacd4a878b2","f8603ca8941daef8","5049e4697bf62d3b","7f26b9dceca42734","d27f2b216f4e1865","ade44bf01dac6004","6e9008c44c644e14","0f1b7066edc20c78","162d89b920580a17","62447d48a2aca8d6","0939aef6d49b6470","69e4e37a255d832e","d2456f57d43e0eef","0598e0b1eb2b7f41","22bdebfa63d69452","217f3357f87e612f","77944af91f07ad2b","5abf747deb1322ad","994c3b782df367f0","baa07d4a14e163e0","eb3fdc9d709971f9","04561524d5de495e","8aa19663dc302cb1","8d69522c50207596","15c3dc1f0332164d","9a6c2246af89c466","a04601d93b320829","0998e1ee533393fe","3ceb46fe0dcf1780","bc8ffaff6ed7ec2b","afdd39891151c7c5","5a42a86aa7685506","c17425b5f7233303","ebffe5cf948f717d","449ecbabbe24c903","8730bfe69ecc39de","2fd542c920abc7ef","9f237c301f89a332","206240e05e8db4b0","3978ffa305b7c0a3","9a8bdc603acf9c44","806f944a551fde9e","3cda62af1306d291","6af7279e0c6ce380","b62ba0ce815b30ee","b8504b2a839590a4","8b76138452ba2080","8cb1923d537d1525","decb706b1573662d","e4cbd24633854980","e4cdca94f9d49e1c","4aa6bee3437f3ed7","627f81196c969df1","7c447706f96ec6c2","4814dc250be7eeb3","a90605715f5e2773","a6491db3989f03f5","0f6eaed120ee39cf","a2e1b3dd9b2e1eb7","abc58eb747e9246f","682d9469ebd26409","3cf37e8b8a04aa9f","ba8489822abf7866","9fd5f87dc5a9613d","7e4c01b481aec204","1aedbc61904c5221","11a3d6a1832f1d47","39ff4026feb43f62","b48a42eaf5dab36e","8e12fe88c5b4c046","77a07fac9f70e12c","ebc43a6249197bd8","5aa641249a84abf2","787ec9ca60d5f00c","a98ea81af61fb5b4","1c929cd138d5df63","6468bfce81902ac4","8a3e78a34ce40d61","917b25f396084009","1f1059a37e94999f","3bccedf1e2af57cd","a11adcbba555832b","1c99f933881904df","c5216ff796fd8963","f663c6bba66d3cf9","3d591693f9f97711","2ae8254f5c7722a5","1f5d32225e9f058e","83fac2406d52ff20","d977232d09f6c6dd","12829bf1e58e2ca3","405df850a8f62456","af13d24fe74b571d","95dd69b086e743de","e637c85259d74ac0","ed8cea1be28d2f03","136e77016349695b","d0cd0eeb045f65cf","8e0113ea8e1d01de","efaad7e66bc6f238","0a2a8315530b9671","094c379e5fcb53de","ed48e20ac8228e4c","d784d94d54819563","e4f6549213750842","e5f06392fa345cee","ce099d24cec6a000","814717c33ebe9ff9","3fbf7f01878ef9c5","1ea23002347b9f68","b3945b5428233a20","fc805579c5f1c2c7","668898130881e45b","71ef012bbc058c09","d4d305086f7b1436","88a6ca0488f18ef0","d36b5a531908ab77","31516c4e9d2241d2","e08783952cea313f","e42b26aaff8387c0","a9b5f7a6395c8d40","350d621d5feb5bd9","041713dc785b141e","09e172406845746a","9524bee6d13a90a8","84428ff236d5cf74","1f0461a2510c43e2","95024ec0069733b4","76211faa3868ce82","cc69975ab7265f42","0b960e49e2089311","4b820bfc6d73b9c8","a8e569afaab5af7f","c0fac2cb28acb9d1","970e045ccefe34b6","3af96f86fa91de2e","b3a382ef3399d377","3dcadace4a3891c2","83e3b2faba2d73ba","5beaf18e7e206be6","0a5384540aec7ed4","a0016807358b2f43","8a00c60adbc5d00e","690e2f6cb795b2d4","7f9f869724be5bdf","dd5a8b94d45b17aa","6608436cbe540ccc","f3dfd321618841f7","f0056795d65383d1","6ed74817392f171d","0a2f9973e983031f","d3bd1aea39b6c1ea","286740ac10eedcb0","4bacb12e2022324c","024a9955ac47c7bb","98cb698299ca6f92","40c8788bd1109745","4add214d7a94e77d","0ba0ec39e34e0e89","a5eeaf56baed1efc","d94fb94e6783dccc","90fd6904766836b2","d716e11f17db4ead","29b974b298601c38","a678b7d6ef155a16","c062c41dcfd013e3","cd7277497729705b","514cb0e484abbd02","287141b3ffccec37","af574f99d918835d","3ff02390cb452736","b0b9ec82978fda1e","a1c99657c8ddcf0f","be4ab2d6ba958670","7aa65769dc0f7b19","1ff83f99c046dde1","7d5968efd671a77d","b034e7da44e3fa30","2e73852e8f4a2574","e1317cd56e98bd97","5d922a9ed865d69c","1df9b89dbab691dd","aa4ba577a4936dbd","3e71bddd76458ee9","476feca0a471e656","b8974e921e6b9e08","20b32c20f20c70b6","56c52f06be84e524","ccb5e4d8f95eba16","f929b6e47b7538b8","15fd9abdc0a6caa7","eacf0d69fbd38489","3579eae38c8831a5","21f8553867e11308","c16d2023ae5446ad","f244b024bf8ef0d8","561cca2c6fdd9f3c","c2ee8d1dc39c4d99","c8885885e9c651e9","6580ed615239faef","edc4256932d3d8e5","60d76596ad0aabd0","b5bb7ebd42666ea3","970ceaf14727cf5b","b439848dd1f25d2f","2af34bfa9a2306c6","c3101ee5fec5f9b3","8652ce5ebf9ee018","81cefd5c908b28c6","c432743bd61e94a1","c2af95db73cd1c5d","356f8c17f2fc8fa5","32c6c076979599e2","8da909c9eaa8adff","d68afab2dfcecc6a","8ad81c5e57ee6f8c","6f19d515bcf9c9d7","282c1cfc2668f4d2","3061be8d34c6e9e3","7bee48a917c19c81","1ae710a65a276f34","0ea48fbbb74312e7","6edb5576c4bb289a","4ea457f7ce1f5d65","3e1369b20d91deec","57490c6acc4fa4be","6a128efd587ac5d3","835023d9b775087f","f19a654f82328f59","32d94b16ffb88708","e125691020aa8a4a","db526e00fb4c68da","b60b839a0f6f7e4e","644a9c6fc9c4a8d9","3f81c41fd22a0ef7","21b8673767f1cbfd","a4da38441e1d1146","31882d90875da27e","e2bcb8ac1c5a25b6","e18ea7ef8f8c4757","7739c94ba65ad9b9","5445f6b0f9328e4e","a6b719c488978de8","d9ec2d288dff53e8","9897077dca9dffbb","27a3c103ff52a673","ee0f2e70f84ee778","08e1d3bfd434a6c3","e90ddb80a624f140","0013f93ae2e336c0","f8411800f229c876","321ac6bd8e5ef40d","b6220571bd1ba471","b4777df8cd76f21e","8231470037ec1e1e","33c4f5492e3c4587","9d265a94e0f526a8","55d6833401d53278","b63e188362e09b8d","3966d8ea49c93310","959a2a0a7a656f82","aa29d356d24687e8","36a394306bd6a2e8","f5ac000b26fe89f3","8874eb82977b74aa","32a257f75d1a1701","60fb467ff136380d","a51f8624d22ed114","e2c03bd18ab99323","0e501904ffa547a8","fd1e722a522c1eb8","4be416ceb2a357e8","f091843d7370c23d","a9f6f2a40270e6c0","ae77fd6ed48ce698","5cc39a90eb464c80","0fbedd9845aa841a","6b3d2126a80da3be","7bfc872db065bde3","fe211043a0146b13","485eb6cc1278a128","ec68d0a8f3b12df6","03c4efe73d9f6b45","0da78e215a1ce1bd","c8c9d8ec36f83d68","a9c5d500f22b6c40","070123e30d2ac193"]);
 
     function normalizeSpeechText(str) {
       return String(str || '')
@@ -4084,6 +4498,11 @@
       state.mirrorIndex = 0;
       state.mirrorGenItem = null;
       resetMirrorCardState();
+      if (topicId === 'nomen_nominativ') {
+        state.clfSubMode = 'plural';
+      } else if (topicId === 'perfekt') {
+        state.clfSubMode = 'artikel';
+      }
       resetClfCardState();
       saveState();
       renderHeaderStats();
@@ -4115,9 +4534,181 @@
         renderImperativSpickzettel(container);
       } else if (state.activeTopicId === 'perfekt') {
         renderPerfektSpickzettel(container);
+      } else if (state.activeTopicId === 'nomen_nominativ') {
+        renderNomenSpickzettel(container);
       } else {
         renderModalSpickzettel(container);
       }
+    }
+
+    function renderNomenSpickzettel(container) {
+      container.innerHTML = `
+        <div class="space-y-4 anim-pop">
+          <!-- Cap 16: Género -->
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Grammatik leicht A1 · Capítulo 16</span>
+              <h2 class="text-base sm:text-lg font-bold mt-0.5">🏷️ Género de los sustantivos (Genus: der / das / die)</h2>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+                En alemán cada sustantivo tiene un género gramatical fijo que no siempre coincide con el español (ej.: <em>der Film</em> es masculino). ¡Aprender la palabra siempre con su artículo y mirar las terminaciones te ahorra errores!
+              </p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-[var(--secondary)] border-2 space-y-2" style="border-color: var(--chart-1);">
+                <div class="font-bold text-sm" style="color: var(--chart-1);">💙 der (Masculino)</div>
+                <p class="text-[var(--muted-foreground)]">Personas/profesiones masculinas (<strong>-er</strong>: Lehrer) y muchas palabras cortas.</p>
+                <div class="flex flex-wrap gap-1.5">
+                  ${[
+                    { de: 'der Film', es: 'película' },
+                    { de: 'der Tisch', es: 'mesa' },
+                    { de: 'der Apfel', es: 'manzana' },
+                    { de: 'der Schlüssel', es: 'llave' }
+                  ].map(x => `
+                    <button type="button" data-speak="${escapeHtml(x.de)}"
+                      class="px-2 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] font-semibold cursor-pointer hover:border-[var(--primary)] transition">
+                      🔊 ${escapeHtml(x.de)}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-[var(--secondary)] border-2 space-y-2" style="border-color: var(--chart-3);">
+                <div class="font-bold text-sm" style="color: var(--chart-3);">💚 das (Neutro)</div>
+                <p class="text-[var(--muted-foreground)]">100 % con <strong>-chen</strong> (Mädchen, Brötchen) y palabras terminadas en vocal (<strong>-o, -y, -é</strong>).</p>
+                <div class="flex flex-wrap gap-1.5">
+                  ${[
+                    { de: 'das Buch', es: 'libro' },
+                    { de: 'das Mädchen', es: 'chica' },
+                    { de: 'das Brötchen', es: 'pancito' },
+                    { de: 'das Handy', es: 'celular' }
+                  ].map(x => `
+                    <button type="button" data-speak="${escapeHtml(x.de)}"
+                      class="px-2 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] font-semibold cursor-pointer hover:border-[var(--primary)] transition">
+                      🔊 ${escapeHtml(x.de)}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-[var(--secondary)] border-2 space-y-2" style="border-color: var(--chart-2);">
+                <div class="font-bold text-sm" style="color: var(--chart-2);">❤️ die (Femenino)</div>
+                <p class="text-[var(--muted-foreground)]">100 % en <strong>-ung, -ei, -in</strong> (Zeitung, Bäckerei, Freundin) y casi todas las en <strong>-e</strong>.</p>
+                <div class="flex flex-wrap gap-1.5">
+                  ${[
+                    { de: 'die Tomate', es: 'tomate' },
+                    { de: 'die Küche', es: 'cocina' },
+                    { de: 'die Zeitung', es: 'diario' },
+                    { de: 'die Bäckerei', es: 'panadería' }
+                  ].map(x => `
+                    <button type="button" data-speak="${escapeHtml(x.de)}"
+                      class="px-2 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] font-semibold cursor-pointer hover:border-[var(--primary)] transition">
+                      🔊 ${escapeHtml(x.de)}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-[var(--secondary)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div>
+                <strong>🧩 Palabras compuestas:</strong> siempre manda la <strong>última</strong> palabra →
+                <em>das Zimmer + der Schlüssel = <strong>der Zimmerschlüssel</strong></em> ·
+                <em>die Orange + der Saft = <strong>der Orangensaft</strong></em>.
+              </div>
+              <button type="button" data-speak="Hier ist der Zimmerschlüssel."
+                class="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] font-semibold cursor-pointer hover:border-[var(--primary)] transition">
+                🔊 der Zimmerschlüssel
+              </button>
+            </div>
+          </section>
+
+          <!-- Cap 17: Singular & Plural -->
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-[var(--chart-2)]">Grammatik leicht A1 · Capítulo 17 (Äpfel und Birnen)</span>
+              <h2 class="text-base sm:text-lg font-bold mt-0.5">🔢 Singular y Plural: ¡todos usan «die»!</h2>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+                En plural desaparecen <em>der</em> y <em>das</em>: <strong>todos los sustantivos usan «die»</strong> y además cambian (o no) su terminación según 5 patrones clave.
+              </p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+              ${[
+                { badge: '-n / -en / -innen', desc: 'Casi todos los femeninos (-e, -ung, -ei, -in)', de: 'die Tomate → die Tomaten', speak: 'die Tomaten, die Zeitungen, die Freundinnen' },
+                { badge: '-e (o ¨-e)', desc: 'Muchos masculinos cortos (a veces con Umlaut)', de: 'der Film → die Filme · der Stuhl → die Stühle', speak: 'die Filme, die Stühle' },
+                { badge: '-er (o ¨-er)', desc: 'Neutros cortos (toman ä, ö, ü, äu + -er)', de: 'das Buch → die Bücher · das Haus → die Häuser', speak: 'die Bücher, die Häuser' },
+                { badge: '-s', desc: 'Terminados en vocal (-o, -y, -é) y préstamos', de: 'das Handy → die Handys · das Auto → die Autos', speak: 'die Handys, die Autos' },
+                { badge: 'Sin terminación (- / ¨)', desc: 'Diminutivos en -chen, y palabras en -el / -er', de: 'das Brötchen → die Brötchen · der Apfel → die Äpfel', speak: 'die Brötchen, die Äpfel' }
+              ].map(pat => `
+                <div class="p-3 rounded-xl bg-[var(--secondary)] border border-[var(--border)] space-y-1.5 flex flex-col justify-between">
+                  <div class="space-y-1">
+                    <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-[var(--card)] border border-[var(--border)] text-[var(--primary)]">${escapeHtml(pat.badge)}</span>
+                    <div class="text-[var(--muted-foreground)] pt-0.5">${escapeHtml(pat.desc)}</div>
+                    <div class="font-bold">${escapeHtml(pat.de)}</div>
+                  </div>
+                  <button type="button" data-speak="${escapeHtml(pat.speak)}"
+                    class="self-start px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] font-semibold cursor-pointer hover:border-[var(--primary)] transition">
+                    🔊 Escuchar plurales
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- Cap 18: Nominativ -->
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-[var(--chart-3)]">Grammatik leicht A1 · Capítulo 18 (Ein Tisch / Kein Tisch)</span>
+              <h2 class="text-base sm:text-lg font-bold mt-0.5">✨ El Nominativo (Nominativ: sujeto de la oración y «sein»)</h2>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+                Usamos Nominativ para el sujeto que hace la acción y después de <strong>sein</strong> (<em>Das ist... / Das sind...</em>). ¡Ojo! Con masculino en Nominativ <strong>NUNCA</strong> va <em>-en</em> (<em>ein / kein Tisch</em>).
+              </p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+              ${[
+                { genre: '💙 Masculino', col: '--chart-1', def: 'der Tisch', indef: 'ein Tisch', neg: 'kein Tisch', speak: 'der Tisch, ein Tisch, kein Tisch' },
+                { genre: '💚 Neutro', col: '--chart-3', def: 'das Buch', indef: 'ein Buch', neg: 'kein Buch', speak: 'das Buch, ein Buch, kein Buch' },
+                { genre: '❤️ Femenino', col: '--chart-2', def: 'die Küche', indef: 'eine Küche', neg: 'keine Küche', speak: 'die Küche, eine Küche, keine Küche' },
+                { genre: '🔢 Plural (todos)', col: '--chart-4', def: 'die Äpfel', indef: '— Äpfel (¡sin ein!)', neg: 'keine Äpfel', speak: 'die Äpfel, keine Äpfel' }
+              ].map(col => `
+                <div class="p-3 rounded-xl bg-[var(--secondary)] border-2 space-y-1.5" style="border-color: var(${col.col});">
+                  <div class="font-bold text-sm" style="color: var(${col.col});">${col.genre}</div>
+                  <div>Definido (2ª vez): <strong>${escapeHtml(col.def)}</strong></div>
+                  <div>Indefinido (1ª vez): <strong>${escapeHtml(col.indef)}</strong></div>
+                  <div>Negativo: <strong>${escapeHtml(col.neg)}</strong></div>
+                  <button type="button" data-speak="${escapeHtml(col.speak)}"
+                    class="px-2 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] font-semibold cursor-pointer">
+                    🔊 Escuchar
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-[var(--secondary)] border border-[var(--border)] flex items-center justify-between gap-2">
+                <div>
+                  <strong>1ª mención vs. 2ª mención:</strong><br/>
+                  <em>Das ist <strong>eine</strong> Küche. <strong>Die</strong> Küche kostet nicht viel.</em>
+                </div>
+                <button type="button" data-speak="Das ist eine Küche. Die Küche kostet nicht viel."
+                  class="shrink-0 px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] font-semibold cursor-pointer">
+                  🔊
+                </button>
+              </div>
+              <div class="p-3 rounded-xl bg-[var(--secondary)] border border-[var(--border)] flex items-center justify-between gap-2">
+                <div>
+                  <strong>¡Trampa del Plural indefinido!:</strong><br/>
+                  <em>Das ist <strong>ein</strong> Apfel. → Das sind <strong>Äpfel</strong>. (Neg.: <strong>keine</strong> Äpfel)</em>
+                </div>
+                <button type="button" data-speak="Das ist ein Apfel. Das sind Äpfel. Das sind keine Äpfel."
+                  class="shrink-0 px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] font-semibold cursor-pointer">
+                  🔊
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+      container.querySelectorAll('[data-speak]').forEach(btn => {
+        btn.addEventListener('click', () => speakDe(btn.dataset.speak));
+      });
     }
 
     function renderFundamentosSpickzettel(container) {
@@ -6033,7 +6624,7 @@
                     <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base font-bold">
                       <span>${escapeHtml(item.targetPrefix)}</span>
                       <input id="mirror-input-main" type="text" autocomplete="off" spellcheck="false"
-                        value="${escapeHtml(state.mirrorInput)}" placeholder="Escribe el verbo..."
+                        value="${escapeHtml(state.mirrorInput)}" placeholder="${topic.id === 'nomen_nominativ' ? 'Escribe la palabra...' : 'Escribe el verbo...'}"
                         class="w-28 px-2.5 py-1.5 rounded-xl bg-[var(--card)] border-2 border-[var(--border)] focus:outline-none text-sm font-bold text-center" />
                       <span>${escapeHtml(item.targetSuffix)}</span>
                     </div>
@@ -6192,14 +6783,21 @@
     // =========================================================================
     function handleClassifierChoice(bucketId, container) {
       const sub = state.clfSubMode;
-      const deck = sub === 'artikel' ? state.clfDeckArtikel : state.clfDeckPartizip;
+      const deck = sub === 'artikel' ? state.clfDeckArtikel : sub === 'plural' ? state.clfDeckPlural : state.clfDeckPartizip;
       const item = deck[state.clfIndex % deck.length];
       if (!item || state.clfResolved || state.clfWrongBuckets.includes(bucketId)) return;
 
       const targetBucket = sub === 'artikel' ? item.article : item.bucket;
-      const skillId = sub === 'artikel'
-        ? 'artikel-vocab'
-        : (item.bucket === 'no-ge' ? 'perfekt-no-ge' : item.bucket === 'ge-en' ? 'perfekt-irreg' : 'perfekt-reg');
+      const targetTopicId = sub === 'plural'
+        ? 'nomen_nominativ'
+        : (sub === 'artikel' && state.activeTopicId === 'nomen_nominativ')
+          ? 'nomen_nominativ'
+          : 'perfekt';
+      const skillId = sub === 'plural'
+        ? 'plural'
+        : sub === 'artikel'
+          ? (targetTopicId === 'nomen_nominativ' ? 'genus' : 'artikel-vocab')
+          : (item.bucket === 'no-ge' ? 'perfekt-no-ge' : item.bucket === 'ge-en' ? 'perfekt-irreg' : 'perfekt-reg');
 
       if (bucketId === targetBucket) {
         state.clfSelectedBucket = bucketId;
@@ -6209,12 +6807,12 @@
           skillId,
           isCorrect: true,
           baseXp: state.clfFirstTryFailed ? 10 : 16,
-          topicId: 'perfekt',
+          topicId: targetTopicId,
           countMastery: !state.clfFirstTryFailed,
           countDaily: !state.clfFirstTryFailed,
           modeType: 'classifier',
           isMiloRescue: state.clfFirstTryFailed,
-          detail: { mode: 'Clasificador', prompt: sub === 'artikel' ? item.word : item.inf, chosen: bucketId, correct: targetBucket }
+          detail: { mode: 'Clasificador', prompt: sub === 'partizip' ? item.inf : item.word, chosen: bucketId, correct: targetBucket }
         });
       } else if (!state.clfFirstTryFailed) {
         state.clfFirstTryFailed = true;
@@ -6224,11 +6822,11 @@
           skillId,
           isCorrect: false,
           baseXp: 0,
-          topicId: 'perfekt',
+          topicId: targetTopicId,
           countMastery: true,
           countDaily: true,
           modeType: 'classifier',
-          detail: { mode: 'Clasificador', prompt: sub === 'artikel' ? item.word : item.inf, chosen: bucketId, correct: targetBucket }
+          detail: { mode: 'Clasificador', prompt: sub === 'partizip' ? item.inf : item.word, chosen: bucketId, correct: targetBucket }
         });
       } else {
         state.clfSelectedBucket = bucketId;
@@ -6243,9 +6841,9 @@
     }
 
     function renderClassifier(container) {
-      if (state.clfDeckArtikel.length === 0) initClassifierDecks(true);
+      if (state.clfDeckArtikel.length === 0 || state.clfDeckPlural.length === 0) initClassifierDecks(true);
       const sub = state.clfSubMode;
-      const deck = sub === 'artikel' ? state.clfDeckArtikel : state.clfDeckPartizip;
+      const deck = sub === 'artikel' ? state.clfDeckArtikel : sub === 'plural' ? state.clfDeckPlural : state.clfDeckPartizip;
       const idx = state.clfIndex % deck.length;
       const item = deck[idx];
       const targetBucket = sub === 'artikel' ? item.article : item.bucket;
@@ -6258,16 +6856,27 @@
             { id: 'die', label: '❤️ die', desc: 'Femenino', colorVar: '--chart-2' },
             { id: 'das', label: '💚 das', desc: 'Neutro', colorVar: '--chart-3' }
           ]
-        : [
-            { id: 'ge-t', label: 'ge-...-t', desc: 'Regulares', colorVar: '--chart-1' },
-            { id: 'no-ge', label: 'sin ge- (...-t)', desc: '-ieren / be- / ver-', colorVar: '--chart-2' },
-            { id: 'ge-en', label: 'ge-...-en', desc: 'Irregulares', colorVar: '--chart-3' }
-          ];
+        : sub === 'plural'
+          ? [
+              { id: 'en', label: '-n / -en / -innen', desc: 'Tomaten, Zeitungen', colorVar: '--chart-2' },
+              { id: 'e', label: '-e / ¨-e', desc: 'Filme, Stühle', colorVar: '--chart-1' },
+              { id: 'er', label: '-er / ¨-er', desc: 'Bücher, Häuser', colorVar: '--chart-3' },
+              { id: 's-zero', label: '-s / sin sufijo', desc: 'Handys, Brötchen, Äpfel', colorVar: '--chart-4' }
+            ]
+          : [
+              { id: 'ge-t', label: 'ge-...-t', desc: 'Regulares', colorVar: '--chart-1' },
+              { id: 'no-ge', label: 'sin ge- (...-t)', desc: '-ieren / be- / ver-', colorVar: '--chart-2' },
+              { id: 'ge-en', label: 'ge-...-en', desc: 'Irregulares', colorVar: '--chart-3' }
+            ];
 
       container.innerHTML = `
         <div class="space-y-4 anim-pop">
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
-            <div class="inline-flex rounded-xl p-0.5 bg-[var(--secondary)] border border-[var(--border)]">
+            <div class="inline-flex flex-wrap rounded-xl p-0.5 bg-[var(--secondary)] border border-[var(--border)] gap-0.5">
+              <button type="button" data-clf-sub="plural"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${sub === 'plural' ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}">
+                🏷️ Patrones Plural (${state.clfDeckPlural.length})
+              </button>
               <button type="button" data-clf-sub="artikel"
                 class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${sub === 'artikel' ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}">
                 🗂️ Artículos der/die/das (${state.clfDeckArtikel.length})
@@ -6292,6 +6901,10 @@
                 <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">${escapeHtml(item.category)}</div>
                 <div class="text-2xl sm:text-3xl font-bold">${item.emoji} ${resolved ? `<span style="color: var(--primary);">${item.article}</span> ` : '___ '}${escapeHtml(item.word)}</div>
                 <div class="text-xs sm:text-sm text-[var(--muted-foreground)]">(${escapeHtml(item.es)})</div>
+              ` : sub === 'plural' ? `
+                <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Cap. 17 · Sustantivo en singular</div>
+                <div class="text-2xl sm:text-3xl font-bold">${item.emoji} ${escapeHtml(item.article)} ${escapeHtml(item.word)} → ${resolved ? `<span style="color: var(--primary);">die ${escapeHtml(item.plural)}</span>` : 'die ___'}</div>
+                <div class="text-xs sm:text-sm text-[var(--muted-foreground)]">(${escapeHtml(item.es)})</div>
               ` : `
                 <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Verbo en infinitivo</div>
                 <div class="text-2xl sm:text-3xl font-bold">${escapeHtml(item.inf)} → ${resolved ? `<span style="color: var(--primary);">${escapeHtml(item.partizip)}</span>` : '___'}</div>
@@ -6307,7 +6920,7 @@
               revealLabel: 'Ver grupo con Milo'
             }) : ''}
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="grid ${buckets.length === 4 ? 'grid-cols-2 lg:grid-cols-4' : 'grid-cols-1 sm:grid-cols-3'} gap-3">
               ${buckets.map((bk, i) => {
                 const triedWrong = state.clfWrongBuckets.includes(bk.id);
                 const isTarget = resolved && bk.id === targetBucket;
@@ -6350,14 +6963,24 @@
         btn.addEventListener('click', () => {
           state.clfSubMode = btn.dataset.clfSub;
           state.clfIndex = 0;
-          resetClfCardState();
+          if (topicId === 'nomen_nominativ') {
+        state.clfSubMode = 'plural';
+      } else if (topicId === 'perfekt') {
+        state.clfSubMode = 'artikel';
+      }
+      resetClfCardState();
           renderClassifier(container);
         });
       });
 
       document.getElementById('btn-clf-shuffle').addEventListener('click', () => {
         initClassifierDecks(true);
-        resetClfCardState();
+        if (topicId === 'nomen_nominativ') {
+        state.clfSubMode = 'plural';
+      } else if (topicId === 'perfekt') {
+        state.clfSubMode = 'artikel';
+      }
+      resetClfCardState();
         renderClassifier(container);
       });
 
@@ -6384,7 +7007,12 @@
       if (nextBtn) {
         nextBtn.addEventListener('click', () => {
           state.clfIndex = (state.clfIndex + 1) % deck.length;
-          resetClfCardState();
+          if (topicId === 'nomen_nominativ') {
+        state.clfSubMode = 'plural';
+      } else if (topicId === 'perfekt') {
+        state.clfSubMode = 'artikel';
+      }
+      resetClfCardState();
           renderHeaderMilo();
           renderClassifier(container);
         });
@@ -7299,7 +7927,10 @@
       'perfekt-reg': 'Consolidar "haben en Pos. 2 + ge-...-t al final".',
       'perfekt-no-ge': 'Subrayar verbos -ieren (telefoniert) y prefijos inseparables be-/ver- (bestellt, bezahlt, verkauft): jamás llevan "ge-".',
       'perfekt-irreg': 'Hacer mini-test de 5 participios irregulares clave al inicio de la clase (gegessen, getrunken, gelesen, gesehen, geschrieben, geschlafen).',
-      'artikel-vocab': 'Asociar cada alimento o familiar con color/emoción desde el inicio (der/die/das) y repasar 5 tarjetas de Clasificador antes de hablar.'
+      'artikel-vocab': 'Asociar cada alimento o familiar con color/emoción desde el inicio (der/die/das) y repasar 5 tarjetas de Clasificador antes de hablar.',
+      'genus': 'Cap. 16: practicar en voz alta la regla de terminaciones (-chen = das; -ung/-ei/-in/-e = die) y hacer juegos rápidos con palabras compuestas (manda el último sustantivo).',
+      'plural': 'Cap. 17: pedirle siempre la pareja singular+plural en voz alta ("das Buch → die Bücher", "das Handy → die Handys") insistiendo en que todo plural lleva "die".',
+      'nominativ': 'Cap. 18: contrastar "Das ist ein/kein..." (Nominativ masculino SIN -en) vs. plural indefinido sin artículo ("Das sind Tomaten") y plural negativo con "keine".'
     };
 
     function computeWeakestSkills(snap, events) {
@@ -8135,7 +8766,7 @@
           if (next) next.click();
         }
       } else if (state.activeTab === 'classifier') {
-        if (['1', '2', '3'].includes(e.key)) {
+        if (['1', '2', '3', '4'].includes(e.key)) {
           const btns = document.querySelectorAll('[data-clf-bucket]');
           const target = btns[Number(e.key) - 1];
           if (target && !target.disabled) target.click();
