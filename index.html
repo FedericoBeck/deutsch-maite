@@ -2759,6 +2759,8 @@
 
     const LEHRER_SYNC_URL = 'https://script.google.com/macros/s/AKfycbzki-cvTPL3yj4pauvfidI2LBkdcexpwj_fKgSl_ODc8ndZkiTjuZdBU9QrmFiWbbu7/exec';
     const LEHRER_DEVICE_KEY = 'deutsch_lehrer_device_v1';
+    const MAITE_STUDENT_KEY = 'deutsch_verified_student_v1';
+    const MAITE_PERSONAL_URL = 'https://federicobeck.github.io/deutsch-maite/?u=maite-2026';
 
     function isLehrerUrl() {
       try {
@@ -2780,6 +2782,7 @@
       try {
         if (typeof window !== 'undefined' && window.localStorage) {
           window.localStorage.setItem(LEHRER_DEVICE_KEY, '1');
+          window.localStorage.removeItem(MAITE_STUDENT_KEY);
         }
       } catch (e) {}
       state.pendingSyncEvents = [];
@@ -2800,6 +2803,42 @@
       } catch (e) {
         return false;
       }
+    }
+
+    function isMaitePersonalUrl() {
+      try {
+        return typeof window !== 'undefined' && window.location && /(?:\?|&)(?:u=maite-2026|alumno=maite)(?:&|$)/i.test(window.location.search || '');
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function isVerifiedMaiteDevice() {
+      try {
+        return Boolean(typeof window !== 'undefined' && window.localStorage && window.localStorage.getItem(MAITE_STUDENT_KEY) === 'maite');
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function bindVerifiedMaiteIfPersonalUrl() {
+      if (hasLehrerSession() || !isMaitePersonalUrl()) return false;
+      try {
+        if (typeof window !== 'undefined' && window.localStorage) {
+          window.localStorage.setItem(MAITE_STUDENT_KEY, 'maite');
+        }
+      } catch (e) {}
+      try {
+        if (typeof window !== 'undefined' && window.history && typeof window.history.replaceState === 'function') {
+          window.history.replaceState({}, '', (window.location && window.location.pathname) || '/');
+        }
+      } catch (e) {}
+      return true;
+    }
+
+    function canSyncAsMaite() {
+      if (hasLehrerSession()) return false;
+      return isVerifiedMaiteDevice() || isMaitePersonalUrl();
     }
 
     function buildSyncSnapshot() {
@@ -2823,7 +2862,7 @@
     }
 
     function flushSyncQueue({ forceSnapshot = false, useKeepalive = false } = {}) {
-      if (typeof fetch !== 'function' || hasLehrerSession() || state.syncInFlight) return;
+      if (typeof fetch !== 'function' || !canSyncAsMaite() || state.syncInFlight) return;
       const hasProgress = state.xp > 0 || (state.stats && state.stats.totalCorrect > 0);
       if (state.pendingSyncEvents.length === 0 && !(forceSnapshot && hasProgress)) return;
 
@@ -2855,7 +2894,7 @@
     }
 
     function recordPlatformVisit({ now = Date.now(), forceNewSession = false } = {}) {
-      if (hasLehrerSession()) return false;
+      if (!canSyncAsMaite()) return false;
       try {
         if (!forceNewSession && typeof window !== 'undefined' && window.sessionStorage) {
           const prevLogged = window.sessionStorage.getItem('deutsch_visit_logged_v1');
@@ -2920,7 +2959,7 @@
     }
 
     function recordUserClick(target, { now = Date.now() } = {}) {
-      if (hasLehrerSession()) return false;
+      if (!canSyncAsMaite()) return false;
       if (target) {
         const pill = typeof target.closest === 'function' ? target.closest('#brand-badge-pill') : null;
         if (pill || target.id === 'brand-badge-pill') return false;
@@ -3618,7 +3657,7 @@
         state.streak = 0;
         playChime(false);
       }
-      if (!hasLehrerSession()) {
+      if (canSyncAsMaite()) {
         if (!Array.isArray(state.pendingSyncEvents)) state.pendingSyncEvents = [];
         state.pendingSyncEvents.push({
           ts: new Date().toISOString(),
@@ -3639,7 +3678,7 @@
       evaluateBadges();
       saveState();
       renderHeaderStats();
-      if (!hasLehrerSession()) {
+      if (canSyncAsMaite()) {
         flushSyncQueue();
       }
       if (isCorrect && countDaily) {
@@ -7665,14 +7704,18 @@
                 </div>
                 <div class="pt-2 border-t border-[var(--card-border)] flex flex-wrap items-center justify-between gap-2">
                   <span class="text-xs text-[var(--muted-foreground)]">
-                    ${isLehrerDevice()
-                      ? '🛡️ Tu navegador está excluido (Modo Profe): tus entradas y clics no se cuentan como de Maite.'
-                      : 'ℹ️ Abre siempre con ?lehrer=1 para marcar este navegador como de profe.'}
+                    🔒 Solo cuentan los dispositivos vinculados con el link exclusivo de Maite (cualquier otra persona entra en modo invitado sin enviar datos).
                   </span>
-                  <button type="button" id="btn-lehrer-reset-activity" ${state.lehrerLoading ? 'disabled' : ''}
-                    class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer disabled:opacity-40">
-                    🧹 Limpiar mis pruebas de accesos
-                  </button>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="btn-lehrer-copy-maite-link"
+                      class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer">
+                      🔗 Copiar link exclusivo de Maite
+                    </button>
+                    <button type="button" id="btn-lehrer-reset-activity" ${state.lehrerLoading ? 'disabled' : ''}
+                      class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer disabled:opacity-40">
+                      🧹 Limpiar mis pruebas de accesos
+                    </button>
+                  </div>
                 </div>
               </div>
           </section>
@@ -7909,6 +7952,19 @@
       document.getElementById('btn-lehrer-refresh').addEventListener('click', () => {
         fetchLehrerReport(state.lehrerPin, container);
       });
+      const copyMaiteBtn = document.getElementById('btn-lehrer-copy-maite-link');
+      if (copyMaiteBtn) {
+        copyMaiteBtn.addEventListener('click', () => {
+          try {
+            if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(MAITE_PERSONAL_URL);
+            }
+            showToast('✓ Link exclusivo de Maite copiado. Envíalo por WhatsApp: solo debe abrirlo 1 vez en su compu y 1 vez en su celu.');
+          } catch (e) {
+            showToast(`Link de Maite: ${MAITE_PERSONAL_URL}`, 'var(--primary)');
+          }
+        });
+      }
       const resetActBtn = document.getElementById('btn-lehrer-reset-activity');
       if (resetActBtn) {
         resetActBtn.addEventListener('click', () => {
@@ -8137,7 +8193,7 @@
 
     if (typeof document.addEventListener === 'function') {
       document.addEventListener('visibilitychange', () => {
-        if (hasLehrerSession()) return;
+        if (!canSyncAsMaite()) return;
         const hidden = typeof document.visibilityState === 'string' && document.visibilityState === 'hidden';
         if (hidden) {
           state.lastHiddenAt = Date.now();
@@ -8152,7 +8208,7 @@
 
     if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
       window.addEventListener('pagehide', () => {
-        if (hasLehrerSession()) return;
+        if (!canSyncAsMaite()) return;
         queueLatestClickIfUnsynced();
         flushSyncQueue({ useKeepalive: true });
       });
@@ -8167,11 +8223,12 @@
       openLehrerMode();
       renderTabs();
     } else {
+      bindVerifiedMaiteIfPersonalUrl();
       renderHeaderStats();
       renderTabs();
       renderView();
       recordPlatformVisit();
-      if ((state.xp > 0 || (state.stats && state.stats.totalCorrect > 0)) && (!state.lastSyncedAt || state.pendingSyncEvents.length > 0)) {
+      if (canSyncAsMaite() && (state.xp > 0 || (state.stats && state.stats.totalCorrect > 0)) && (!state.lastSyncedAt || state.pendingSyncEvents.length > 0)) {
         flushSyncQueue({ forceSnapshot: true });
       }
     }
