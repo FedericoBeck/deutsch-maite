@@ -6367,6 +6367,29 @@
         });
     }
 
+    const SKILL_TEACHING_TIPS = {
+      'können': 'Reforzar el contraste inglés "can" = habilidad/posibilidad ("ich/er kann" gemelos sin -s). Hazle decir 3 cosas que sí/no sabe hacer en 10 segundos.',
+      'wollen': 'Atacar el falso amigo inglés "will": en clase pídele traducir "I will visit..." vs "Ich will..." para fijar que "wollen" = querer/plan firme, no futuro.',
+      'möchten': 'Practicar rol de café/panadería en voz alta: que pida siempre con "Ich möchte bitte..." en lugar de "Ich will...".',
+      'dürfen': 'Diferenciar permiso ("Darf ich...?" = May I?) vs prohibición ("darf nicht" = must not). Ideal armar 4 reglas reales de su Gastfamilie.',
+      'sollen': 'Practicar "Soll ich...?" ("Should I...?") y encargos de terceros ("Meine Gastmutter sagt, ich soll...").',
+      'kein': 'Hacer juego relámpago de "un/ningún sustantivo" en inglés ("not a / no...") → kein/keine/keinen (fijando el -en en masculino acusativo).',
+      'nicht-uso': 'Repetir regla binaria: ¿niega sustantivo con ein/sin artículo → kein? ¿niega verbo, adjetivo o frase con "mein/der" → nicht?',
+      'nicht-pos': 'Practicar "nicht" pegado al final o justo ANTES de lo que niega (adjetivo/lugar): "Ich komme heute nicht" vs "Das ist nicht teuer".',
+      'pronomen': 'Ojo con el trío "sie (ella) / sie (ellos) / Sie (Usted)": pídele mirar el verbo (ist vs sind) como detector instantáneo.',
+      'du-sie': 'Roleplay rápido alternando amigo del colegio (du + verbo -st) vs profesor/desconocido (Sie + infinitivo).',
+      'pos2': 'Aplicar la regla de hierro Posición 2 + inversión ("Am Montag lerne ich...") y el orden TE-KA-MO-LO en tarjetas físicas o pizarra.',
+      'sein-haben': 'Repasar formas rápidas de "du bist / ihr seid" y pérdida de -b- en "du hast / er hat".',
+      'regelmaessig': 'Vigilar raíces en -t/-d (arbeiten → arbeitest) y -ß/-s (heißen → heißt).',
+      'vokalwechsel': 'Drill oral del "Espejo ich ↔ er/sie": solo du y er/sie/es mutan vocal (sprechen → spricht, lesen → liest, fahren → fährt); wir/ihr quedan intactos.',
+      'imperativ': 'Pídele dar órdenes reales cortas quitando la -st en du (Komm!, Lies!, Iss!, Nimm!) y suavizando con "bitte".',
+      'trennbar': 'Entrenar la pinza en voz alta ("Ich kaufe ... ein") esperando el prefijo tónico hasta el último segundo de la frase.',
+      'perfekt-reg': 'Consolidar "haben en Pos. 2 + ge-...-t al final".',
+      'perfekt-no-ge': 'Subrayar verbos -ieren (telefoniert) y prefijos inseparables be-/ver- (bestellt, bezahlt, verkauft): jamás llevan "ge-".',
+      'perfekt-irreg': 'Hacer mini-test de 5 participios irregulares clave al inicio de la clase (gegessen, getrunken, gelesen, gesehen, geschrieben, geschlafen).',
+      'artikel-vocab': 'Asociar cada alimento o familiar con color/emoción desde el inicio (der/die/das) y repasar 5 tarjetas de Clasificador antes de hablar.'
+    };
+
     function computeWeakestSkills(snap, events) {
       const mistakeMap = {};
       (events || []).forEach(ev => {
@@ -6386,7 +6409,9 @@
           if (m.total > 0 || recentErrs > 0) {
             const pct = m.total > 0 ? Math.round((m.right / m.total) * 100) : 0;
             list.push({
+              topicId: t.id,
               topicTitle: t.shortTitle,
+              skillId: s.id,
               skillLabel: s.label,
               right: m.right,
               total: m.total,
@@ -6398,6 +6423,188 @@
       });
       list.sort((a, b) => (a.pct - b.pct) || (b.recentErrs - a.recentErrs));
       return list.slice(0, 3);
+    }
+
+    function computeTopicBreakdown(snap, events) {
+      const errByTopic = {};
+      (events || []).forEach(ev => {
+        if (!ev.isCorrect && ev.topicId) {
+          errByTopic[ev.topicId] = (errByTopic[ev.topicId] || 0) + 1;
+        }
+      });
+      const mastery = (snap && snap.masteryByTopic) || {};
+      const seenCounts = (snap && snap.seenCountsByTopic) || {};
+      return TOPICS.map(t => {
+        const tm = mastery[t.id] || {};
+        let right = 0;
+        let total = 0;
+        t.skills.forEach(s => {
+          const m = tm[s.id] || { right: 0, total: 0 };
+          right += Number(m.right || 0);
+          total += Number(m.total || 0);
+        });
+        const pct = total > 0 ? Math.round((right / total) * 100) : null;
+        const seenN = typeof seenCounts[t.id] === 'number' ? seenCounts[t.id] : 0;
+        return {
+          topic: t,
+          right,
+          total,
+          pct,
+          recentErrs: errByTopic[t.id] || 0,
+          seenN,
+          alltagTotal: t.alltag.length
+        };
+      });
+    }
+
+    function normalizeLehrerMode(rawMode) {
+      const m = String(rawMode || '').trim();
+      if (!m) return 'Otros';
+      if (m.startsWith('Alltag')) return 'Alltag';
+      if (m.startsWith('Satz-Mixer')) return 'Satz-Mixer';
+      if (m.startsWith('Blitz')) return 'Blitz-Runde';
+      if (m.startsWith('Espejo')) return 'Espejo';
+      if (m.startsWith('Clasificador')) return 'Clasificador';
+      if (m.startsWith('Aventura')) return 'Aventura';
+      return m;
+    }
+
+    function computeModeBreakdown(events) {
+      const order = ['Alltag', 'Satz-Mixer', 'Espejo', 'Clasificador', 'Blitz-Runde', 'Aventura'];
+      const map = {};
+      (events || []).forEach(ev => {
+        const key = normalizeLehrerMode(ev.mode);
+        if (!map[key]) map[key] = { mode: key, right: 0, errors: 0, rescues: 0, total: 0 };
+        map[key].total += 1;
+        if (ev.isCorrect) map[key].right += 1;
+        else map[key].errors += 1;
+        if (ev.isMiloRescue) map[key].rescues += 1;
+      });
+      return Object.values(map)
+        .map(row => ({ ...row, pct: row.total > 0 ? Math.round((row.right / row.total) * 100) : 0 }))
+        .sort((a, b) => {
+          const ia = order.indexOf(a.mode);
+          const ib = order.indexOf(b.mode);
+          return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+        });
+    }
+
+    function computeRecurringMistakes(events) {
+      const groups = {};
+      (events || []).forEach(ev => {
+        if (ev.isCorrect) return;
+        const p = String(ev.prompt || '').trim();
+        const ch = String(ev.chosen || '').trim();
+        const co = String(ev.correct || '').trim();
+        if (!ch && !p) return;
+        const sig = p ? `${ev.topicId || ''}|${p}|${ch}|${co}` : `${ev.skillId || ''}|${ch}|${co}`;
+        if (!groups[sig]) {
+          groups[sig] = {
+            count: 0,
+            topicId: ev.topicId || '',
+            skillId: ev.skillId || '',
+            mode: normalizeLehrerMode(ev.mode),
+            prompt: p,
+            chosen: ch,
+            correct: co
+          };
+        }
+        groups[sig].count += 1;
+      });
+      return Object.values(groups)
+        .sort((a, b) => b.count - a.count)
+        .slice(0, 6);
+    }
+
+    function buildLehrerCoachingTips(snap, events, weakest, topicStats, modeStats) {
+      const tips = [];
+      const snapStats = (snap && snap.stats) || createFreshStats();
+      const totalEv = (events || []).length;
+      const errEv = (events || []).filter(e => !e.isCorrect).length;
+      const rescueEv = (events || []).filter(e => e.isMiloRescue).length;
+      const okEv = totalEv - errEv;
+      const globalAcc = totalEv > 0 ? Math.round((okEv / totalEv) * 100) : null;
+
+      // 1. Specific pedagogical tips for Maite's weakest skills
+      weakest.filter(w => w.pct < 82 || w.recentErrs >= 2).slice(0, 2).forEach(w => {
+        const advice = SKILL_TEACHING_TIPS[w.skillId]
+          || `Dedica 10 minutos de la próxima clase a ejemplos orales de "${w.skillLabel}" antes de pasar a ejercicios escritos.`;
+        tips.push({
+          tag: '🎯 Reforzar',
+          colorVar: w.pct < 60 ? '--error' : '--chart-4',
+          title: `${w.topicTitle} · ${w.skillLabel} (${w.pct}%)`,
+          text: advice
+        });
+      });
+
+      // 2. Recognition vs Active Production gap
+      const alltagStat = modeStats.find(m => m.mode === 'Alltag');
+      const prodStats = modeStats.filter(m => m.mode === 'Satz-Mixer' || m.mode === 'Espejo');
+      const prodTotal = prodStats.reduce((s, m) => s + m.total, 0);
+      const prodRight = prodStats.reduce((s, m) => s + m.right, 0);
+      if (alltagStat && alltagStat.total >= 4 && prodTotal >= 3) {
+        const prodPct = Math.round((prodRight / prodTotal) * 100);
+        if (alltagStat.pct - prodPct >= 15) {
+          tips.push({
+            tag: '🗣️ Producción',
+            colorVar: '--chart-2',
+            title: `Reconoce mejor (${alltagStat.pct}%) que lo que produce (${prodPct}%)`,
+            text: 'En clase evita darle múltiples opciones al principio: pídele armar la frase de cero (Satzklammer y Espejo) o decirla en voz alta antes de mostrarle la respuesta.'
+          });
+        }
+      }
+
+      // 3. Milo Rescue self-correction pattern
+      if (errEv >= 2 && (rescueEv / errEv) >= 0.45) {
+        tips.push({
+          tag: '🐾 Método',
+          colorVar: '--chart-3',
+          title: `Muy buena autocorrección con Milo (${rescueEv} rescates)`,
+          text: 'Maite casi siempre detecta el patrón apenas recibe una pista sin spoiler. En tus clases, dale 5 segundos de silencio y una pregunta guía en inglés en vez de darle la forma correcta de una.'
+        });
+      }
+
+      // 4. Untouched topics alert
+      const untouched = topicStats.filter(t => t.total === 0).map(t => t.topic.shortTitle);
+      if (untouched.length > 0) {
+        tips.push({
+          tag: '📚 Pendiente',
+          colorVar: '--primary',
+          title: `${untouched.length} ${untouched.length === 1 ? 'tema sin practicar' : 'temas sin practicar'} todavía`,
+          text: `Aún no registró intentos en: ${untouched.join(', ')}. Si ya los vieron en clase, asígnale 5–10 minutos de Alltag o Clasificador ahí como tarea.`
+        });
+      }
+
+      // 5. High accuracy -> push Turbo Mode for fluency speed
+      if (globalAcc !== null && globalAcc >= 85 && totalEv >= 10 && (snapStats.turboSolved || 0) < 5) {
+        tips.push({
+          tag: '⚡ Siguiente paso',
+          colorVar: '--success',
+          title: `Precisión alta (${globalAcc}%) · Lista para Modo Turbo`,
+          text: 'Como ya acierta con seguridad en modo relajado, proponle activar ⚡ Modo Turbo (18s) y subir la voz de 0.75x a 1.0x para ganar reflejos reales antes del intercambio.'
+        });
+      }
+
+      // 6. Spaced practice habit
+      const daysCount = Array.isArray(snapStats.daysPracticed) ? snapStats.daysPracticed.length : 0;
+      if (daysCount <= 2 && (snap && snap.dailyCount >= 12)) {
+        tips.push({
+          tag: '📅 Hábito',
+          colorVar: '--chart-5',
+          title: 'Mejor 10 min/día que todo junto en una sesión',
+          text: 'Está practicando bastante de golpe en pocos días. Para que retenga Perfekt y vocabulario hasta Alemania, pídele rondas cortas de 8–10 tarjetas diarias.'
+        });
+      }
+
+      if (tips.length === 0) {
+        tips.push({
+          tag: '🌟 Ritmo parejo',
+          colorVar: '--success',
+          title: 'Progreso equilibrado por ahora',
+          text: 'Todavía faltan más intentos variados para detectar brechas claras. Invítala a mezclar Alltag + Satz-Mixer + Espejo en su próxima práctica.'
+        });
+      }
+      return tips.slice(0, 6);
     }
 
     function renderLehrerDashboard(container) {
@@ -6414,7 +6621,7 @@
                   <div>
                     <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Solo Docente</div>
                     <h2 class="text-lg sm:text-xl font-bold">🎓 Acceso Modo Lehrer</h2>
-                    <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Panel en vivo del progreso, dominio por tema y errores concretos de Maite.</p>
+                    <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Panel en vivo del progreso, análisis de fallos y tips didácticos para tus clases con Maite.</p>
                   </div>
                 </div>
                 <button type="button" id="btn-lehrer-exit"
@@ -6481,8 +6688,15 @@
 
       const totalEv = events.length;
       const correctEv = events.filter(e => e.isCorrect).length;
+      const errorsCount = events.filter(e => !e.isCorrect).length;
+      const rescuesCount = events.filter(e => e.isMiloRescue).length;
       const recentAcc = totalEv > 0 ? Math.round((correctEv / totalEv) * 100) : 0;
+
       const weakest = computeWeakestSkills(snap, events);
+      const topicStats = computeTopicBreakdown(snap, events);
+      const modeStats = computeModeBreakdown(events);
+      const recurringMistakes = computeRecurringMistakes(events);
+      const coachingTips = buildLehrerCoachingTips(snap, events, weakest, topicStats, modeStats);
 
       const evFilter = state.lehrerFilter || 'errors';
       const topicFilter = state.lehrerTopicFilter || 'all';
@@ -6494,10 +6708,6 @@
         return true;
       });
 
-      const errorsCount = events.filter(e => !e.isCorrect).length;
-      const rescuesCount = events.filter(e => e.isMiloRescue).length;
-      const seenCounts = (snap && snap.seenCountsByTopic) || {};
-
       container.innerHTML = `
         <div class="space-y-4 anim-pop">
           <!-- Top Bar -->
@@ -6506,7 +6716,7 @@
               <div class="flex items-center gap-3">
                 <div class="shrink-0">${renderMiloSvg('proud', 56)}</div>
                 <div>
-                  <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">🎓 Modo Lehrer · En vivo</div>
+                  <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">🎓 Modo Lehrer · Analítica & Coaching en vivo</div>
                   <h2 class="text-lg sm:text-xl font-bold">Rendimiento de Maite</h2>
                   <p class="text-xs text-[var(--muted-foreground)]">
                     Última actualización: <strong class="text-[var(--foreground)]">${escapeHtml(formatLehrerDate(remote.updatedAt))}</strong>
@@ -6520,7 +6730,7 @@
                 </button>
                 <button type="button" id="btn-lehrer-copy"
                   class="px-3 py-1.5 rounded-xl bg-[var(--secondary)] border border-[var(--border)] text-xs font-semibold cursor-pointer">
-                  📋 Copiar resumen
+                  📋 Copiar informe
                 </button>
                 <button type="button" id="btn-lehrer-exit"
                   class="px-3 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">
@@ -6531,7 +6741,7 @@
 
             ${!snap && events.length === 0 ? `
               <div class="p-4 rounded-2xl bg-[var(--secondary)] border border-[var(--border)] text-xs sm:text-sm text-[var(--muted-foreground)]">
-                Todavía no llegó el primer reporte de Maite. Apenas abra la plataforma actualizada o resuelva un ejercicio, verás aquí todo su historial en vivo.
+                Todavía no llegó el primer reporte de Maite. Apenas abra la plataforma actualizada o resuelva un ejercicio, verás aquí su resumen, errores y tips personalizados.
               </div>
             ` : `
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
@@ -6549,15 +6759,39 @@
                 </div>
                 <div class="p-3 rounded-xl bg-[var(--secondary)] border border-[var(--border)]">
                   <div class="text-lg sm:text-xl font-bold tabular-nums">${totalEv > 0 ? recentAcc + '%' : '—'}</div>
-                  <div class="text-xs text-[var(--muted-foreground)]">Precisión últimos ${totalEv} intentos</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">${correctEv} aciertos · ${errorsCount} errores</div>
                 </div>
               </div>
             `}
           </section>
 
+          <!-- Personalized Coaching Tips for Federico -->
+          ${(snap || events.length > 0) ? `
+            <section class="bg-[var(--card)] border-2 rounded-2xl p-4 sm:p-5 space-y-3" style="border-color: var(--primary);">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-sm sm:text-base font-bold">🧠 Plan para la próxima clase · Tips para ayudar a Maite</h3>
+                <span class="text-xs text-[var(--muted-foreground)]">Generados automáticamente según sus métricas</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                ${coachingTips.map(tip => `
+                  <div class="p-3.5 rounded-xl bg-[var(--secondary)] border border-[var(--border)] space-y-1.5">
+                    <div class="flex items-center gap-2">
+                      <span class="px-2 py-0.5 rounded-full text-xs font-bold text-[var(--primary-foreground)]" style="background: var(${tip.colorVar});">
+                        ${escapeHtml(tip.tag)}
+                      </span>
+                      <span class="text-xs sm:text-sm font-bold">${escapeHtml(tip.title)}</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(tip.text)}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+          ` : ''}
+
+          <!-- Weakest 3 Skills -->
           ${weakest.length > 0 ? `
             <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
-              <h3 class="text-sm sm:text-base font-bold">⚠️ Puntos prioritarios para repasar en la próxima clase</h3>
+              <h3 class="text-sm sm:text-base font-bold">⚠️ Top 3 puntos más flojos (dónde más falla)</h3>
               <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
                 ${weakest.map(w => `
                   <div class="p-3 rounded-xl bg-[var(--secondary)] border-2 space-y-1" style="border-color: ${w.pct < 60 ? 'var(--error)' : 'var(--chart-4)'};">
@@ -6572,18 +6806,29 @@
             </section>
           ` : ''}
 
+          <!-- General Topic Performance with Progress Bars -->
           ${snap ? `
             <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
-              <h3 class="text-sm sm:text-base font-bold">📊 Dominio de Maite por tema</h3>
+              <h3 class="text-sm sm:text-base font-bold">📊 Resumen general por tema</h3>
               <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
-                ${TOPICS.map(t => {
+                ${topicStats.map(ts => {
+                  const t = ts.topic;
                   const tm = (snap.masteryByTopic && snap.masteryByTopic[t.id]) || {};
-                  const seenN = typeof seenCounts[t.id] === 'number' ? seenCounts[t.id] : 0;
+                  const barColor = ts.pct === null ? '--border' : (ts.pct >= 80 ? '--success' : ts.pct >= 60 ? '--chart-4' : '--error');
                   return `
                     <div class="p-3 rounded-xl bg-[var(--secondary)] border border-[var(--border)] space-y-2">
                       <div class="flex items-center justify-between gap-2">
                         <span class="text-xs sm:text-sm font-bold">${t.icon} ${escapeHtml(t.shortTitle)}</span>
-                        <span class="text-xs text-[var(--muted-foreground)] tabular-nums">Alltag ${seenN}/${t.alltag.length}</span>
+                        <span class="text-xs font-bold tabular-nums" style="color: var(${ts.pct === null ? '--muted-foreground' : barColor});">
+                          ${ts.pct === null ? 'Sin practicar' : `${ts.pct}% (${ts.right}/${ts.total})`}
+                        </span>
+                      </div>
+                      <div class="w-full h-2 rounded-full bg-[var(--card)] overflow-hidden">
+                        <div class="h-full rounded-full transition-all" style="width: ${ts.pct === null ? 0 : ts.pct}%; background: var(${barColor});"></div>
+                      </div>
+                      <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)] tabular-nums">
+                        <span>Alltag: ${ts.seenN}/${ts.alltagTotal}</span>
+                        <span>Errores recientes: ${ts.recentErrs}</span>
                       </div>
                       <div class="flex flex-wrap gap-1.5">
                         ${t.skills.map(s => {
@@ -6601,6 +6846,60 @@
                 }).join('')}
               </div>
             </section>
+          ` : ''}
+
+          <!-- Mode Accuracy & Top Recurring Confusions -->
+          ${(modeStats.length > 0 || recurringMistakes.length > 0) ? `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+                <h3 class="text-sm sm:text-base font-bold">🎮 Rendimiento por tipo de actividad</h3>
+                ${modeStats.length === 0 ? `
+                  <p class="text-xs text-[var(--muted-foreground)]">Todavía no hay intentos registrados por modo.</p>
+                ` : `
+                  <div class="space-y-2.5">
+                    ${modeStats.map(ms => {
+                      const col = ms.pct >= 80 ? '--success' : ms.pct >= 60 ? '--chart-4' : '--error';
+                      return `
+                        <div class="space-y-1">
+                          <div class="flex items-center justify-between text-xs">
+                            <span class="font-semibold">${escapeHtml(ms.mode)}</span>
+                            <span class="tabular-nums text-[var(--muted-foreground)]">
+                              <strong style="color: var(${col});">${ms.pct}%</strong> (${ms.right}/${ms.total}${ms.rescues ? ` · ${ms.rescues} rescates` : ''})
+                            </span>
+                          </div>
+                          <div class="w-full h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
+                            <div class="h-full rounded-full transition-all" style="width: ${ms.pct}%; background: var(${col});"></div>
+                          </div>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                `}
+              </section>
+
+              <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+                <h3 class="text-sm sm:text-base font-bold">🔁 Confusiones que más se repiten</h3>
+                ${recurringMistakes.length === 0 ? `
+                  <p class="text-xs text-[var(--muted-foreground)]">¡Sin errores repetidos hasta ahora!</p>
+                ` : `
+                  <div class="space-y-2">
+                    ${recurringMistakes.map(rm => `
+                      <div class="p-2.5 rounded-xl bg-[var(--secondary)] border border-[var(--border)] space-y-1 text-xs">
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="font-bold text-[var(--muted-foreground)]">${escapeHtml(rm.mode)} · ${escapeHtml(rm.skillId)}</span>
+                          <span class="px-2 py-0.5 rounded-full font-bold text-[var(--primary-foreground)]" style="background: var(--error);">×${rm.count}</span>
+                        </div>
+                        ${rm.prompt ? `<div class="font-semibold">${escapeHtml(rm.prompt)}</div>` : ''}
+                        <div class="flex flex-wrap gap-2">
+                          ${rm.chosen ? `<span>Eligió: <strong style="color: var(--error);">${escapeHtml(rm.chosen)}</strong></span>` : ''}
+                          ${rm.correct ? `<span>→ Correcta: <strong style="color: var(--success);">${escapeHtml(rm.correct)}</strong></span>` : ''}
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>
+                `}
+              </section>
+            </div>
           ` : ''}
 
           <!-- Live Events Log -->
@@ -6682,17 +6981,21 @@
       });
       document.getElementById('btn-lehrer-copy').addEventListener('click', () => {
         const lines = [
-          `Deutsch-Studio Maite · ${xp} XP (${rankInfo.current.title}) · ${unlockedCount}/${BADGES.length} medallas`,
-          `Días activos: ${daysCount} | Mejor racha: ${snapStats.maxStreak || 0}`,
-          weakest.length ? 'Repasar: ' + weakest.map(w => `${w.topicTitle} (${w.skillLabel}: ${w.pct}%)`).join(' · ') : '',
-          'Últimos errores:',
-          ...events.filter(e => !e.isCorrect).slice(0, 10).map(e => `- [${e.topicId}/${e.skillId}] "${e.prompt}" -> Maite: "${e.chosen}" (Correcta: "${e.correct}")`)
+          `📊 INFORME DE MAITE · ${xp} XP (${rankInfo.current.title}) · ${unlockedCount}/${BADGES.length} medallas`,
+          `Días activos: ${daysCount} | Mejor racha: ${snapStats.maxStreak || 0} | Rescates Milo: ${snapStats.miloRescues || 0}`,
+          '',
+          'Rendimiento por tema:',
+          ...topicStats.map(ts => `- ${ts.topic.shortTitle}: ${ts.pct === null ? 'Sin practicar' : `${ts.pct}% (${ts.right}/${ts.total})`} | Alltag ${ts.seenN}/${ts.alltagTotal}`),
+          weakest.length ? '\nPuntos flojos: ' + weakest.map(w => `${w.topicTitle} (${w.skillLabel}: ${w.pct}%)`).join(' · ') : '',
+          recurringMistakes.length ? '\nConfusiones repetidas:\n' + recurringMistakes.map(rm => `- [×${rm.count} ${rm.skillId}] "${rm.prompt}" -> "${rm.chosen}" (Correcta: "${rm.correct}")`).join('\n') : '',
+          '\nTips sugeridos:',
+          ...coachingTips.map(t => `- [${t.tag}] ${t.title}: ${t.text}`)
         ].filter(Boolean).join('\n');
         try {
           if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(lines);
           }
-          showToast('✓ Resumen de Maite copiado al portapapeles.');
+          showToast('✓ Informe completo copiado (puedes pegarlo en tus notas o aquí en el chat).');
         } catch (e) {
           showToast('No se pudo copiar automáticamente.', 'var(--warning)');
         }
