@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Deutsch-Studio · Maite</title>
+  <title>Deutsch mit Maite</title>
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Deutsch Maite" />
@@ -276,7 +276,7 @@
 
           <div class="min-w-0">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
+              <span id="brand-badge-pill" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer" title="Deutsch-Studio · Maite">
                 🇩🇪 A1 · Deutsch-Studio Maite
               </span>
               <span id="header-rank-pill" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--foreground)]">
@@ -2401,8 +2401,72 @@
       stats: createFreshStats(),
       showBadgesPanel: false,
       badgeFilter: 'all',
-      recentUnlockedBadges: []
+      recentUnlockedBadges: [],
+      // Live sync & Modo Lehrer state
+      pendingSyncEvents: [],
+      lastSyncedAt: '',
+      syncInFlight: false,
+      showLehrerPanel: false,
+      lehrerPin: '',
+      lehrerLoading: false,
+      lehrerError: '',
+      lehrerData: null,
+      lehrerFilter: 'errors',
+      lehrerTopicFilter: 'all'
     };
+
+    const LEHRER_SYNC_URL = 'https://script.google.com/macros/s/AKfycbzki-cvTPL3yj4pauvfidI2LBkdcexpwj_fKgSl_ODc8ndZkiTjuZdBU9QrmFiWbbu7/exec';
+
+    function isLehrerUrl() {
+      try {
+        return typeof window !== 'undefined' && window.location && /(?:\?|&)lehrer=1(?:&|$)/.test(window.location.search || '');
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function buildSyncSnapshot() {
+      const seenCountsByTopic = {};
+      TOPICS.forEach(t => {
+        seenCountsByTopic[t.id] = (state.seenByTopic[t.id] || []).length;
+      });
+      return {
+        xp: state.xp,
+        streak: state.streak,
+        dailyDate: state.dailyDate,
+        dailyCount: state.dailyCount,
+        masteryByTopic: state.masteryByTopic,
+        seenCountsByTopic,
+        stats: state.stats || createFreshStats()
+      };
+    }
+
+    function flushSyncQueue({ forceSnapshot = false } = {}) {
+      if (typeof fetch !== 'function' || state.showLehrerPanel || isLehrerUrl() || state.syncInFlight) return;
+      const hasProgress = state.xp > 0 || (state.stats && state.stats.totalCorrect > 0);
+      if (state.pendingSyncEvents.length === 0 && !(forceSnapshot && hasProgress)) return;
+
+      const batch = state.pendingSyncEvents.slice(-50);
+      const sentCount = state.pendingSyncEvents.length;
+      state.syncInFlight = true;
+      fetch(LEHRER_SYNC_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ snapshot: buildSyncSnapshot(), events: batch })
+      })
+        .then(r => r.json())
+        .then(res => {
+          state.syncInFlight = false;
+          if (res && res.ok) {
+            state.pendingSyncEvents = state.pendingSyncEvents.slice(sentCount);
+            state.lastSyncedAt = res.updatedAt || new Date().toISOString();
+            saveState();
+          }
+        })
+        .catch(() => {
+          state.syncInFlight = false;
+        });
+    }
 
     function currentTopic() {
       return TOPICS.find(t => t.id === state.activeTopicId) || TOPICS[0];
@@ -2425,7 +2489,9 @@
           seenByTopic: state.seenByTopic,
           avResults: state.avResults,
           avFinished: state.avFinished,
-          stats: state.stats
+          stats: state.stats,
+          pendingSyncEvents: Array.isArray(state.pendingSyncEvents) ? state.pendingSyncEvents.slice(-60) : [],
+          lastSyncedAt: state.lastSyncedAt || ''
         };
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
       } catch (e) {
@@ -2506,6 +2572,12 @@
           state.stats.maxStreak = state.streak;
           state.stats.aventuraCompleted = Boolean(state.avFinished);
           if (state.dailyCount > 0) state.stats.daysPracticed = [state.dailyDate];
+        }
+        if (Array.isArray(data.pendingSyncEvents)) {
+          state.pendingSyncEvents = data.pendingSyncEvents.slice(-60);
+        }
+        if (typeof data.lastSyncedAt === 'string') {
+          state.lastSyncedAt = data.lastSyncedAt;
         }
         evaluateBadges({ silent: true });
       } catch (e) {
@@ -2626,6 +2698,7 @@
       state.showBadgesPanel = false;
       state.badgeFilter = 'all';
       state.recentUnlockedBadges = [];
+      state.pendingSyncEvents = [];
       hideBadgeUnlockBanner();
       saveState();
       renderHeaderStats();
@@ -2977,7 +3050,8 @@
       countDaily = true,
       modeType = null,
       isMiloRescue = false,
-      isInfinite = false
+      isInfinite = false,
+      detail = null
     }) {
       const today = todayKey();
       if (state.dailyDate !== today) {
@@ -3021,9 +3095,26 @@
         state.streak = 0;
         playChime(false);
       }
+      if (!Array.isArray(state.pendingSyncEvents)) state.pendingSyncEvents = [];
+      state.pendingSyncEvents.push({
+        ts: new Date().toISOString(),
+        topicId,
+        skillId,
+        mode: (detail && detail.mode) || modeType || 'practice',
+        prompt: detail && detail.prompt ? String(detail.prompt).slice(0, 180) : '',
+        chosen: detail && detail.chosen ? String(detail.chosen).slice(0, 140) : '',
+        correct: detail && detail.correct ? String(detail.correct).slice(0, 140) : '',
+        isCorrect: Boolean(isCorrect),
+        isMiloRescue: Boolean(isMiloRescue)
+      });
+      if (state.pendingSyncEvents.length > 60) {
+        state.pendingSyncEvents = state.pendingSyncEvents.slice(-60);
+      }
+
       evaluateBadges();
       saveState();
       renderHeaderStats();
+      flushSyncQueue();
     }
 
     function clearQuestionTimer() {
@@ -3213,6 +3304,7 @@
 
     function switchTopic(topicId) {
       state.showBadgesPanel = false;
+      state.showLehrerPanel = false;
       if (state.activeTopicId === topicId) {
         renderHeaderStats();
         renderTabs();
@@ -3248,6 +3340,7 @@
     function switchTab(tabId) {
       clearQuestionTimer();
       state.showBadgesPanel = false;
+      state.showLehrerPanel = false;
       state.activeTab = tabId;
       renderHeaderStats();
       renderTabs();
@@ -4012,7 +4105,8 @@
           countDaily: !state.waFirstTryFailed,
           modeType: 'alltag',
           isMiloRescue: state.waFirstTryFailed,
-          isInfinite
+          isInfinite,
+          detail: { mode: isInfinite ? 'Alltag ∞' : 'Alltag', prompt: q.promptDe, chosen: q.options[idx], correct: q.options[q.correct] }
         });
       } else {
         if (!state.waFirstTryFailed) {
@@ -4029,7 +4123,9 @@
             baseXp: 0,
             topicId: topic.id,
             countMastery: true,
-            countDaily: true
+            countDaily: true,
+            modeType: 'alltag',
+            detail: { mode: isInfinite ? 'Alltag ∞' : 'Alltag', prompt: q.promptDe, chosen: q.options[idx], correct: q.options[q.correct] }
           });
         } else {
           // Second mistake: resolve and encourage
@@ -4418,7 +4514,9 @@
               baseXp: 0,
               topicId: topic.id,
               countMastery: !state.waFirstTryFailed,
-              countDaily: !state.waFirstTryFailed
+              countDaily: !state.waFirstTryFailed,
+              modeType: 'alltag',
+              detail: { mode: 'Alltag (Turbo ⏱️)', prompt: q.promptDe, chosen: 'Tiempo agotado', correct: q.options[q.correct] }
             });
             renderWhatsApp(container);
           }
@@ -4724,7 +4822,8 @@
               countDaily: !state.mixFirstTryFailed,
               modeType: 'mixer',
               isMiloRescue: state.mixFirstTryFailed,
-              isInfinite
+              isInfinite,
+              detail: { mode: isInfinite ? 'Satz-Mixer ∞' : 'Satz-Mixer', prompt: item.context, chosen: built, correct: item.solutions[0] }
             });
           } else {
             state.mixAttempts += 1;
@@ -4738,7 +4837,9 @@
                 baseXp: 0,
                 topicId: topic.id,
                 countMastery: true,
-                countDaily: true
+                countDaily: true,
+                modeType: 'mixer',
+                detail: { mode: isInfinite ? 'Satz-Mixer ∞' : 'Satz-Mixer', prompt: item.context, chosen: built, correct: item.solutions[0] }
               });
             } else {
               playChime(false);
@@ -4815,7 +4916,8 @@
           countMastery: !state.blitzFirstTryFailed,
           countDaily: !state.blitzFirstTryFailed,
           modeType: 'blitz',
-          isMiloRescue: state.blitzFirstTryFailed
+          isMiloRescue: state.blitzFirstTryFailed,
+          detail: { mode: 'Blitz-Runde', prompt: card.question || card.promptEs || '', chosen: card.options[optIdx], correct: card.options[card.correct] }
         });
       } else {
         if (!state.blitzFirstTryFailed) {
@@ -4831,7 +4933,9 @@
             baseXp: 0,
             topicId: topic.id,
             countMastery: true,
-            countDaily: true
+            countDaily: true,
+            modeType: 'blitz',
+            detail: { mode: 'Blitz-Runde', prompt: card.question || card.promptEs || '', chosen: card.options[optIdx], correct: card.options[card.correct] }
           });
         } else {
           clearQuestionTimer();
@@ -5003,7 +5107,9 @@
               baseXp: 0,
               topicId: topic.id,
               countMastery: !state.blitzFirstTryFailed,
-              countDaily: !state.blitzFirstTryFailed
+              countDaily: !state.blitzFirstTryFailed,
+              modeType: 'blitz',
+              detail: { mode: 'Blitz (Turbo ⏱️)', prompt: card.question || card.promptEs || '', chosen: 'Tiempo agotado', correct: card.options[card.correct] }
             });
             renderBlitz(container);
           }
@@ -5065,7 +5171,8 @@
           countDaily: !state.mirrorFirstTryFailed,
           modeType: 'mirror',
           isMiloRescue: state.mirrorFirstTryFailed,
-          isInfinite: isInf
+          isInfinite: isInf,
+          detail: { mode: 'Espejo', prompt: item.sourceDe, chosen: cleanDisplay, correct: isPerfekt ? `${item.expectedAux} ... ${item.expectedPartizip}` : item.expected[0] }
         });
       } else if (!state.mirrorFirstTryFailed) {
         state.mirrorFirstTryFailed = true;
@@ -5080,7 +5187,9 @@
           baseXp: 0,
           topicId: topic.id,
           countMastery: true,
-          countDaily: true
+          countDaily: true,
+          modeType: 'mirror',
+          detail: { mode: 'Espejo', prompt: item.sourceDe, chosen: cleanDisplay, correct: isPerfekt ? `${item.expectedAux} ... ${item.expectedPartizip}` : item.expected[0] }
         });
       } else {
         state.mirrorResolved = true;
@@ -5350,7 +5459,8 @@
           countMastery: !state.clfFirstTryFailed,
           countDaily: !state.clfFirstTryFailed,
           modeType: 'classifier',
-          isMiloRescue: state.clfFirstTryFailed
+          isMiloRescue: state.clfFirstTryFailed,
+          detail: { mode: 'Clasificador', prompt: sub === 'artikel' ? item.word : item.inf, chosen: bucketId, correct: targetBucket }
         });
       } else if (!state.clfFirstTryFailed) {
         state.clfFirstTryFailed = true;
@@ -5362,7 +5472,9 @@
           baseXp: 0,
           topicId: 'perfekt',
           countMastery: true,
-          countDaily: true
+          countDaily: true,
+          modeType: 'classifier',
+          detail: { mode: 'Clasificador', prompt: sub === 'artikel' ? item.word : item.inf, chosen: bucketId, correct: targetBucket }
         });
       } else {
         state.clfSelectedBucket = bucketId;
@@ -5731,7 +5843,8 @@
               countMastery: !state.avFirstTryFailed,
               countDaily: !state.avFirstTryFailed,
               modeType: 'aventura',
-              isMiloRescue: state.avFirstTryFailed
+              isMiloRescue: state.avFirstTryFailed,
+              detail: { mode: 'Aventura', prompt: sc.title, chosen: sc.options[idx], correct: sc.options[sc.correct] }
             });
           } else if (!state.avFirstTryFailed) {
             state.avFirstTryFailed = true;
@@ -5743,7 +5856,9 @@
               baseXp: 0,
               topicId: 'modalverben',
               countMastery: true,
-              countDaily: true
+              countDaily: true,
+              modeType: 'aventura',
+              detail: { mode: 'Aventura', prompt: sc.title, chosen: sc.options[idx], correct: sc.options[sc.correct] }
             });
           } else {
             state.avWrongIndices.push(idx);
@@ -5817,7 +5932,8 @@
             countMastery: !state.avFirstTryFailed,
             countDaily: !state.avFirstTryFailed,
             modeType: 'aventura',
-            isMiloRescue: state.avFirstTryFailed
+            isMiloRescue: state.avFirstTryFailed,
+            detail: { mode: 'Aventura', prompt: sc.title, chosen: clean, correct: sc.expected[0] }
           });
         } else if (!state.avFirstTryFailed) {
           state.avFirstTryFailed = true;
@@ -5828,7 +5944,9 @@
             baseXp: 0,
             topicId: 'modalverben',
             countMastery: true,
-            countDaily: true
+            countDaily: true,
+            modeType: 'aventura',
+            detail: { mode: 'Aventura', prompt: sc.title, chosen: clean, correct: sc.expected[0] }
           });
         } else {
           state.avAnswered = true;
@@ -6163,10 +6281,445 @@
     }
 
     // =========================================================================
+    // 8C. VIEW: MODO LEHRER (PANEL PRIVADO DEL PROFE EN VIVO)
+    // =========================================================================
+    function formatLehrerDate(isoStr) {
+      if (!isoStr) return 'Sin datos aún';
+      try {
+        const d = new Date(isoStr);
+        if (isNaN(d.getTime())) return String(isoStr);
+        const dd = String(d.getDate()).padStart(2, '0');
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const hh = String(d.getHours()).padStart(2, '0');
+        const mi = String(d.getMinutes()).padStart(2, '0');
+        return `${dd}/${mm} ${hh}:${mi}`;
+      } catch (e) {
+        return String(isoStr);
+      }
+    }
+
+    function openLehrerMode() {
+      clearQuestionTimer();
+      state.showBadgesPanel = false;
+      state.showLehrerPanel = true;
+      state.lehrerError = '';
+      try {
+        if (!state.lehrerPin && typeof window !== 'undefined' && window.sessionStorage) {
+          const savedPin = window.sessionStorage.getItem('deutsch_lehrer_pin') || '';
+          if (savedPin) state.lehrerPin = savedPin;
+        }
+      } catch (e) {}
+      renderHeaderStats();
+      renderView();
+      if (state.lehrerPin && !state.lehrerData && !state.lehrerLoading) {
+        fetchLehrerReport(state.lehrerPin, document.getElementById('view-container'));
+      }
+    }
+
+    function fetchLehrerReport(pin, container) {
+      const cleanPin = String(pin || '').trim();
+      if (!cleanPin) {
+        state.lehrerError = 'Ingresa tu PIN de profesor.';
+        if (container) renderLehrerDashboard(container);
+        return;
+      }
+      if (typeof fetch !== 'function') {
+        state.lehrerError = 'Navegador sin soporte de red.';
+        if (container) renderLehrerDashboard(container);
+        return;
+      }
+      state.lehrerLoading = true;
+      state.lehrerError = '';
+      if (container) renderLehrerDashboard(container);
+
+      fetch(LEHRER_SYNC_URL + '?pin=' + encodeURIComponent(cleanPin))
+        .then(r => r.json())
+        .then(data => {
+          state.lehrerLoading = false;
+          if (data && data.ok) {
+            state.lehrerPin = cleanPin;
+            state.lehrerData = data;
+            state.lehrerError = '';
+            try {
+              if (typeof window !== 'undefined' && window.sessionStorage) {
+                window.sessionStorage.setItem('deutsch_lehrer_pin', cleanPin);
+              }
+            } catch (e) {}
+          } else {
+            state.lehrerData = null;
+            state.lehrerError = (data && data.error) || 'PIN incorrecto.';
+            try {
+              if (typeof window !== 'undefined' && window.sessionStorage) {
+                window.sessionStorage.removeItem('deutsch_lehrer_pin');
+              }
+            } catch (e) {}
+          }
+          if (state.showLehrerPanel) {
+            renderLehrerDashboard(document.getElementById('view-container'));
+          }
+        })
+        .catch(() => {
+          state.lehrerLoading = false;
+          state.lehrerError = 'No se pudo conectar con Google Sheets. Reintenta en unos segundos.';
+          if (state.showLehrerPanel) {
+            renderLehrerDashboard(document.getElementById('view-container'));
+          }
+        });
+    }
+
+    function computeWeakestSkills(snap, events) {
+      const mistakeMap = {};
+      (events || []).forEach(ev => {
+        if (!ev.isCorrect && ev.topicId && ev.skillId) {
+          const k = `${ev.topicId}:${ev.skillId}`;
+          mistakeMap[k] = (mistakeMap[k] || 0) + 1;
+        }
+      });
+
+      const list = [];
+      const mastery = (snap && snap.masteryByTopic) || {};
+      TOPICS.forEach(t => {
+        const tm = mastery[t.id] || {};
+        t.skills.forEach(s => {
+          const m = tm[s.id] || { right: 0, total: 0 };
+          const recentErrs = mistakeMap[`${t.id}:${s.id}`] || 0;
+          if (m.total > 0 || recentErrs > 0) {
+            const pct = m.total > 0 ? Math.round((m.right / m.total) * 100) : 0;
+            list.push({
+              topicTitle: t.shortTitle,
+              skillLabel: s.label,
+              right: m.right,
+              total: m.total,
+              pct,
+              recentErrs
+            });
+          }
+        });
+      });
+      list.sort((a, b) => (a.pct - b.pct) || (b.recentErrs - a.recentErrs));
+      return list.slice(0, 3);
+    }
+
+    function renderLehrerDashboard(container) {
+      if (!container) return;
+
+      // State A: PIN Gate
+      if (!state.lehrerData) {
+        container.innerHTML = `
+          <div class="space-y-4 anim-pop">
+            <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="shrink-0">${renderMiloSvg('proud', 56)}</div>
+                  <div>
+                    <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Solo Docente</div>
+                    <h2 class="text-lg sm:text-xl font-bold">🎓 Acceso Modo Lehrer</h2>
+                    <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Panel en vivo del progreso, dominio por tema y errores concretos de Maite.</p>
+                  </div>
+                </div>
+                <button type="button" id="btn-lehrer-exit"
+                  class="px-3 py-1.5 rounded-xl bg-[var(--secondary)] border border-[var(--border)] text-xs font-semibold cursor-pointer">
+                  ← Volver a la app
+                </button>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-[var(--secondary)] border border-[var(--border)] space-y-3">
+                <label for="lehrer-pin-input" class="block text-xs sm:text-sm font-semibold">
+                  Ingresa tu PIN privado de Google Apps Script:
+                </label>
+                <div class="flex flex-wrap items-center gap-2">
+                  <input id="lehrer-pin-input" type="password" autocomplete="off"
+                    value="${escapeHtml(state.lehrerPin || '')}" placeholder="PIN secreto..."
+                    class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-[var(--card)] border-2 border-[var(--border)] focus:outline-none text-sm font-bold" />
+                  <button type="button" id="btn-lehrer-login" ${state.lehrerLoading ? 'disabled' : ''}
+                    class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold cursor-pointer disabled:opacity-40">
+                    ${state.lehrerLoading ? '⏳ Cargando...' : 'Entrar 🔓'}
+                  </button>
+                </div>
+                ${state.lehrerError ? `
+                  <div class="text-xs font-bold" style="color: var(--error);">⚠️ ${escapeHtml(state.lehrerError)}</div>
+                ` : ''}
+                <div class="text-xs text-[var(--muted-foreground)]">
+                  Tu PIN no se guarda en GitHub; solo queda en esta pestaña mientras revisas la clase.
+                </div>
+              </div>
+            </section>
+          </div>
+        `;
+        document.getElementById('btn-lehrer-exit').addEventListener('click', () => {
+          state.showLehrerPanel = false;
+          renderHeaderStats();
+          renderView();
+        });
+        const pinInput = document.getElementById('lehrer-pin-input');
+        const loginBtn = document.getElementById('btn-lehrer-login');
+        if (pinInput) {
+          pinInput.addEventListener('keydown', e => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              fetchLehrerReport(pinInput.value, container);
+            }
+          });
+        }
+        if (loginBtn) {
+          loginBtn.addEventListener('click', () => {
+            fetchLehrerReport(pinInput ? pinInput.value : '', container);
+          });
+        }
+        return;
+      }
+
+      // State B: Live Teacher Dashboard
+      const remote = state.lehrerData || {};
+      const snap = remote.snapshot || null;
+      const events = Array.isArray(remote.events) ? remote.events : [];
+      const snapStats = (snap && snap.stats) || createFreshStats();
+      const xp = (snap && typeof snap.xp === 'number') ? snap.xp : 0;
+      const rankInfo = getRankInfo(xp);
+      const unlockedCount = Object.keys(snapStats.unlockedBadges || {}).length;
+      const daysCount = Array.isArray(snapStats.daysPracticed) ? snapStats.daysPracticed.length : 0;
+
+      const totalEv = events.length;
+      const correctEv = events.filter(e => e.isCorrect).length;
+      const recentAcc = totalEv > 0 ? Math.round((correctEv / totalEv) * 100) : 0;
+      const weakest = computeWeakestSkills(snap, events);
+
+      const evFilter = state.lehrerFilter || 'errors';
+      const topicFilter = state.lehrerTopicFilter || 'all';
+      const filteredEvents = events.filter(ev => {
+        if (topicFilter !== 'all' && ev.topicId !== topicFilter) return false;
+        if (evFilter === 'errors') return !ev.isCorrect;
+        if (evFilter === 'rescues') return Boolean(ev.isMiloRescue);
+        if (evFilter === 'correct') return Boolean(ev.isCorrect);
+        return true;
+      });
+
+      const errorsCount = events.filter(e => !e.isCorrect).length;
+      const rescuesCount = events.filter(e => e.isMiloRescue).length;
+      const seenCounts = (snap && snap.seenCountsByTopic) || {};
+
+      container.innerHTML = `
+        <div class="space-y-4 anim-pop">
+          <!-- Top Bar -->
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="shrink-0">${renderMiloSvg('proud', 56)}</div>
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">🎓 Modo Lehrer · En vivo</div>
+                  <h2 class="text-lg sm:text-xl font-bold">Rendimiento de Maite</h2>
+                  <p class="text-xs text-[var(--muted-foreground)]">
+                    Última actualización: <strong class="text-[var(--foreground)]">${escapeHtml(formatLehrerDate(remote.updatedAt))}</strong>
+                  </p>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="btn-lehrer-refresh" ${state.lehrerLoading ? 'disabled' : ''}
+                  class="px-3 py-1.5 rounded-xl bg-[var(--secondary)] border border-[var(--border)] text-xs font-semibold cursor-pointer disabled:opacity-40">
+                  ${state.lehrerLoading ? '⏳ Actualizando...' : '🔄 Actualizar'}
+                </button>
+                <button type="button" id="btn-lehrer-copy"
+                  class="px-3 py-1.5 rounded-xl bg-[var(--secondary)] border border-[var(--border)] text-xs font-semibold cursor-pointer">
+                  📋 Copiar resumen
+                </button>
+                <button type="button" id="btn-lehrer-exit"
+                  class="px-3 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">
+                  ✕ Salir
+                </button>
+              </div>
+            </div>
+
+            ${!snap && events.length === 0 ? `
+              <div class="p-4 rounded-2xl bg-[var(--secondary)] border border-[var(--border)] text-xs sm:text-sm text-[var(--muted-foreground)]">
+                Todavía no llegó el primer reporte de Maite. Apenas abra la plataforma actualizada o resuelva un ejercicio, verás aquí todo su historial en vivo.
+              </div>
+            ` : `
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+                <div class="p-3 rounded-xl bg-[var(--secondary)] border border-[var(--border)]">
+                  <div class="text-lg sm:text-xl font-bold tabular-nums">${xp} XP</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">${rankInfo.current.icon} ${escapeHtml(rankInfo.current.title)}</div>
+                </div>
+                <div class="p-3 rounded-xl bg-[var(--secondary)] border border-[var(--border)]">
+                  <div class="text-lg sm:text-xl font-bold tabular-nums">${unlockedCount}/${BADGES.length}</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">Medallas · ${snapStats.miloRescues || 0} rescates Milo</div>
+                </div>
+                <div class="p-3 rounded-xl bg-[var(--secondary)] border border-[var(--border)]">
+                  <div class="text-lg sm:text-xl font-bold tabular-nums">${daysCount} días</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">Racha máx: ${snapStats.maxStreak || 0} 🔥 · Hoy: ${(snap && snap.dailyCount) || 0}</div>
+                </div>
+                <div class="p-3 rounded-xl bg-[var(--secondary)] border border-[var(--border)]">
+                  <div class="text-lg sm:text-xl font-bold tabular-nums">${totalEv > 0 ? recentAcc + '%' : '—'}</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">Precisión últimos ${totalEv} intentos</div>
+                </div>
+              </div>
+            `}
+          </section>
+
+          ${weakest.length > 0 ? `
+            <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+              <h3 class="text-sm sm:text-base font-bold">⚠️ Puntos prioritarios para repasar en la próxima clase</h3>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                ${weakest.map(w => `
+                  <div class="p-3 rounded-xl bg-[var(--secondary)] border-2 space-y-1" style="border-color: ${w.pct < 60 ? 'var(--error)' : 'var(--chart-4)'};">
+                    <div class="text-xs font-bold text-[var(--muted-foreground)]">${escapeHtml(w.topicTitle)}</div>
+                    <div class="text-sm font-bold">${escapeHtml(w.skillLabel)}</div>
+                    <div class="text-xs font-semibold tabular-nums">
+                      Acierto: <span style="color: ${w.pct < 60 ? 'var(--error)' : 'var(--chart-4)'};">${w.pct}%</span> (${w.right}/${w.total}) · Errores recientes: ${w.recentErrs}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+          ` : ''}
+
+          ${snap ? `
+            <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+              <h3 class="text-sm sm:text-base font-bold">📊 Dominio de Maite por tema</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                ${TOPICS.map(t => {
+                  const tm = (snap.masteryByTopic && snap.masteryByTopic[t.id]) || {};
+                  const seenN = typeof seenCounts[t.id] === 'number' ? seenCounts[t.id] : 0;
+                  return `
+                    <div class="p-3 rounded-xl bg-[var(--secondary)] border border-[var(--border)] space-y-2">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs sm:text-sm font-bold">${t.icon} ${escapeHtml(t.shortTitle)}</span>
+                        <span class="text-xs text-[var(--muted-foreground)] tabular-nums">Alltag ${seenN}/${t.alltag.length}</span>
+                      </div>
+                      <div class="flex flex-wrap gap-1.5">
+                        ${t.skills.map(s => {
+                          const m = tm[s.id] || { right: 0, total: 0 };
+                          const pct = m.total > 0 ? Math.round((m.right / m.total) * 100) + '%' : '—';
+                          return `
+                            <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-xs">
+                              ${escapeHtml(s.label)}: <strong>${pct}</strong>
+                            </span>
+                          `;
+                        }).join('')}
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </section>
+          ` : ''}
+
+          <!-- Live Events Log -->
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm sm:text-base font-bold">📝 Historial en vivo (últimos ${events.length} registros)</h3>
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${[
+                  { id: 'errors', label: `❌ Errores (${errorsCount})` },
+                  { id: 'rescues', label: `🐾 Rescates Milo (${rescuesCount})` },
+                  { id: 'correct', label: `✅ Aciertos (${correctEv})` },
+                  { id: 'all', label: `📋 Todos (${events.length})` }
+                ].map(f => `
+                  <button type="button" data-lehrer-filter="${f.id}"
+                    class="px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer ${evFilter === f.id ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--secondary)] border border-[var(--border)] text-[var(--muted-foreground)]'}">
+                    ${f.label}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-lehrer-topic="all"
+                class="px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer ${topicFilter === 'all' ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--secondary)] border border-[var(--border)] text-[var(--muted-foreground)]'}">
+                Todos los temas
+              </button>
+              ${TOPICS.map(t => `
+                <button type="button" data-lehrer-topic="${t.id}"
+                  class="px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer ${topicFilter === t.id ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--secondary)] border border-[var(--border)] text-[var(--muted-foreground)]'}">
+                  ${t.icon} ${escapeHtml(t.shortTitle)}
+                </button>
+              `).join('')}
+            </div>
+
+            ${filteredEvents.length === 0 ? `
+              <div class="p-4 rounded-xl bg-[var(--secondary)] border border-[var(--border)] text-xs sm:text-sm text-[var(--muted-foreground)]">
+                No hay registros para este filtro todavía.
+              </div>
+            ` : `
+              <div class="space-y-2">
+                ${filteredEvents.slice(0, 60).map(ev => {
+                  const tObj = TOPICS.find(x => x.id === ev.topicId);
+                  const topicName = tObj ? tObj.shortTitle : (ev.topicId || 'General');
+                  return `
+                    <div class="p-3 rounded-xl bg-[var(--secondary)] border-2 space-y-1"
+                      style="border-color: ${ev.isCorrect ? (ev.isMiloRescue ? 'var(--chart-4)' : 'var(--success)') : 'var(--error)'};">
+                      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                          <span class="font-bold" style="color: ${ev.isCorrect ? 'var(--success)' : 'var(--error)'};">
+                            ${ev.isCorrect ? (ev.isMiloRescue ? '🐾 Rescate Milo' : '✅ Acierto') : '❌ Error'}
+                          </span>
+                          <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] font-semibold">${escapeHtml(topicName)}</span>
+                          <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">${escapeHtml(ev.mode || '')}</span>
+                          ${ev.skillId ? `<span class="text-[var(--muted-foreground)] font-mono">${escapeHtml(ev.skillId)}</span>` : ''}
+                        </div>
+                        <span class="text-[var(--muted-foreground)] tabular-nums">${escapeHtml(formatLehrerDate(ev.ts))}</span>
+                      </div>
+                      ${ev.prompt ? `<div class="text-xs sm:text-sm font-semibold">${escapeHtml(ev.prompt)}</div>` : ''}
+                      <div class="flex flex-wrap items-center gap-3 text-xs">
+                        ${ev.chosen ? `<span>Maite eligió: <strong style="color: ${ev.isCorrect ? 'var(--success)' : 'var(--error)'};">${escapeHtml(ev.chosen)}</strong></span>` : ''}
+                        ${!ev.isCorrect && ev.correct ? `<span>Correcta: <strong style="color: var(--success);">${escapeHtml(ev.correct)}</strong></span>` : ''}
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </section>
+        </div>
+      `;
+
+      document.getElementById('btn-lehrer-exit').addEventListener('click', () => {
+        state.showLehrerPanel = false;
+        renderHeaderStats();
+        renderView();
+      });
+      document.getElementById('btn-lehrer-refresh').addEventListener('click', () => {
+        fetchLehrerReport(state.lehrerPin, container);
+      });
+      document.getElementById('btn-lehrer-copy').addEventListener('click', () => {
+        const lines = [
+          `Deutsch-Studio Maite · ${xp} XP (${rankInfo.current.title}) · ${unlockedCount}/${BADGES.length} medallas`,
+          `Días activos: ${daysCount} | Mejor racha: ${snapStats.maxStreak || 0}`,
+          weakest.length ? 'Repasar: ' + weakest.map(w => `${w.topicTitle} (${w.skillLabel}: ${w.pct}%)`).join(' · ') : '',
+          'Últimos errores:',
+          ...events.filter(e => !e.isCorrect).slice(0, 10).map(e => `- [${e.topicId}/${e.skillId}] "${e.prompt}" -> Maite: "${e.chosen}" (Correcta: "${e.correct}")`)
+        ].filter(Boolean).join('\n');
+        try {
+          if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(lines);
+          }
+          showToast('✓ Resumen de Maite copiado al portapapeles.');
+        } catch (e) {
+          showToast('No se pudo copiar automáticamente.', 'var(--warning)');
+        }
+      });
+      container.querySelectorAll('[data-lehrer-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.lehrerFilter = btn.dataset.lehrerFilter;
+          renderLehrerDashboard(container);
+        });
+      });
+      container.querySelectorAll('[data-lehrer-topic]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.lehrerTopicFilter = btn.dataset.lehrerTopic;
+          renderLehrerDashboard(container);
+        });
+      });
+    }
+
+    // =========================================================================
     // 9. ROUTER & GLOBAL KEYBOARD / CONTROL LISTENERS
     // =========================================================================
     function renderView() {
       const container = document.getElementById('view-container');
+      if (state.showLehrerPanel) {
+        renderLehrerDashboard(container);
+        return;
+      }
       if (state.showBadgesPanel) {
         renderBadgesGallery(container);
         return;
@@ -6182,6 +6735,7 @@
 
     document.getElementById('btn-badges-open').addEventListener('click', () => {
       clearQuestionTimer();
+      state.showLehrerPanel = false;
       state.showBadgesPanel = !state.showBadgesPanel;
       renderHeaderStats();
       renderView();
@@ -6190,6 +6744,7 @@
     document.getElementById('btn-banner-vitrina').addEventListener('click', () => {
       clearQuestionTimer();
       hideBadgeUnlockBanner();
+      state.showLehrerPanel = false;
       state.showBadgesPanel = true;
       renderHeaderStats();
       renderView();
@@ -6289,14 +6844,39 @@
       }
     });
 
+    // Secret 5-tap trigger on header badge pill -> Modo Lehrer
+    let brandTapCount = 0;
+    let brandTapTimer = null;
+    const brandPill = document.getElementById('brand-badge-pill');
+    if (brandPill) {
+      brandPill.addEventListener('click', () => {
+        brandTapCount += 1;
+        clearTimeout(brandTapTimer);
+        if (brandTapCount >= 5) {
+          brandTapCount = 0;
+          openLehrerMode();
+          return;
+        }
+        brandTapTimer = setTimeout(() => { brandTapCount = 0; }, 2500);
+      });
+    }
+
     // Init
     loadState();
     initClassifierDecks(true);
     buildWaDeck('all', false);
     initMixerSentence(0);
-    renderHeaderStats();
-    renderTabs();
-    renderView();
+    if (isLehrerUrl()) {
+      openLehrerMode();
+      renderTabs();
+    } else {
+      renderHeaderStats();
+      renderTabs();
+      renderView();
+      if ((state.xp > 0 || (state.stats && state.stats.totalCorrect > 0)) && (!state.lastSyncedAt || state.pendingSyncEvents.length > 0)) {
+        flushSyncQueue({ forceSnapshot: true });
+      }
+    }
   </script>
 </body>
 </html>
