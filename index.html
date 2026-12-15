@@ -680,7 +680,29 @@
       return str.charAt(0).toUpperCase() + str.slice(1);
     }
 
-    function generateModalAlltag(subMode, seenSet) {
+    const lastGenKeyByPrefix = {};
+    function pickNonRepeating(candidates, keyFn, seenSet, prefix = '') {
+      if (!candidates || candidates.length === 0) return null;
+      const targetSet = seenSet instanceof Set ? seenSet : new Set();
+      let unseen = candidates.filter(c => !targetSet.has(prefix + keyFn(c)));
+      if (unseen.length === 0) {
+        for (const k of [...targetSet]) {
+          if (k.startsWith(prefix)) targetSet.delete(k);
+        }
+        const lastKey = lastGenKeyByPrefix[prefix];
+        unseen = candidates.length > 1
+          ? candidates.filter(c => (prefix + keyFn(c)) !== lastKey)
+          : candidates;
+        if (unseen.length === 0) unseen = candidates;
+      }
+      const chosen = unseen[Math.floor(Math.random() * unseen.length)];
+      const fullKey = prefix + keyFn(chosen);
+      targetSet.add(fullKey);
+      lastGenKeyByPrefix[prefix] = fullKey;
+      return chosen;
+    }
+
+    function generateModalAlltag(subMode = 'mix', seenSet = new Set()) {
       const candidates = [];
       for (const subj of GEN_SUBJECTS) {
         for (const frame of GEN_FRAMES) {
@@ -691,12 +713,13 @@
           }
         }
       }
-      const shuffled = [...candidates].sort(() => Math.random() - 0.5);
-      let chosen = shuffled.find(c => !seenSet.has(`${c.subj.label}|${c.frame.id}|${c.isQ ? 'q' : 's'}|${subMode}`));
-      if (!chosen) chosen = shuffled[0];
-
+      const chosen = pickNonRepeating(
+        candidates,
+        c => `${c.subj.label}|${c.frame.id}|${c.isQ ? 'q' : 's'}`,
+        seenSet,
+        `mw:${subMode}:`
+      );
       const key = `${chosen.subj.label}|${chosen.frame.id}|${chosen.isQ ? 'q' : 's'}|${subMode}`;
-      seenSet.add(key);
 
       const { subj, frame, isQ } = chosen;
       const effectiveMode = subMode === 'mix' ? (Math.random() < 0.5 ? 'uso' : 'conjugacion') : subMode;
@@ -764,7 +787,7 @@
       };
     }
 
-    function generateModalMixer(seenSet) {
+    function generateModalMixer(seenSet = new Set()) {
       const candidates = [];
       for (const subj of GEN_SUBJECTS) {
         for (const frame of GEN_FRAMES) {
@@ -775,10 +798,12 @@
           }
         }
       }
-      const shuffled = [...candidates].sort(() => Math.random() - 0.5);
-      let chosen = shuffled.find(c => !seenSet.has(`mix|${c.subj.label}|${c.frame.id}|${c.isQ ? 'q' : 's'}`));
-      if (!chosen) chosen = shuffled[0];
-      seenSet.add(`mix|${chosen.subj.label}|${chosen.frame.id}|${chosen.isQ ? 'q' : 's'}`);
+      const chosen = pickNonRepeating(
+        candidates,
+        c => `${c.subj.label}|${c.frame.id}|${c.isQ ? 'q' : 's'}`,
+        seenSet,
+        'mm:'
+      );
 
       const { subj, frame, isQ } = chosen;
       const rawModal = MODAL_CONJ[frame.verb][subj.person];
@@ -807,6 +832,73 @@
         modalWord,
         infinitiveWord: frame.inf,
         note: `Sándwich perfecto: "${modalWord}" en Posición ${isQ ? '1' : '2'} y "${frame.inf}" al final.`
+      };
+    }
+
+    function generateModalBlitz(seenSet = new Set()) {
+      const candidates = [];
+      for (const subj of GEN_SUBJECTS) {
+        for (const frame of GEN_FRAMES) {
+          if (frame.excludeSubj && frame.excludeSubj.includes(subj.label)) continue;
+          candidates.push({ mode: 'conj', subj, frame });
+          candidates.push({ mode: 'uso', subj, frame });
+          candidates.push({ mode: 'order', subj, frame });
+        }
+      }
+      const picked = pickNonRepeating(
+        candidates,
+        c => `${c.mode}|${c.subj.label}|${c.frame.id}`,
+        seenSet,
+        'mb:'
+      );
+      const { mode, subj, frame } = picked;
+      const ans = MODAL_CONJ[frame.verb][subj.person];
+      const midStr = frame.mid.join(' ');
+      const subjCap = capFirst(subj.label);
+
+      if (mode === 'uso') {
+        const otherVerbs = VERBS.map(v => v.id).filter(v => v !== frame.verb).sort(() => Math.random() - 0.5);
+        const options = [ans, ...otherVerbs.slice(0, 2).map(ov => MODAL_CONJ[ov][subj.person])];
+        const uniqueOpts = [...new Set(options)];
+        while (uniqueOpts.length < 3) uniqueOpts.push(MODAL_CONJ.können[subj.person]);
+        uniqueOpts.sort(() => Math.random() - 0.5);
+        return {
+          id: `gen-mb-u-${subj.label}-${frame.id}-${Date.now()}`,
+          verb: frame.verb,
+          badge: `⚡ Infinito · ¿Cuál modal (${frame.tag})?`,
+          question: `(${subj.speaker}) Elige el modal justo para "${subj.pronEs} — ${frame.esAct}": "${subjCap} ___ ${midStr} ${frame.inf}."`,
+          options: uniqueOpts,
+          correct: uniqueOpts.indexOf(ans),
+          takeaway: `${frame.hintUso} Con "${subj.label}", "${frame.verb}" va como "${ans}".`
+        };
+      }
+
+      if (mode === 'order') {
+        const rightSent = `${subjCap} ${ans} ${midStr} ${frame.inf}.`;
+        const bad1 = `${subjCap} ${ans} ${frame.inf} ${midStr}.`;
+        const bad2 = `${subjCap} ${frame.inf} ${ans} ${midStr}.`;
+        const options = [rightSent, bad1, bad2].sort(() => Math.random() - 0.5);
+        return {
+          id: `gen-mb-o-${subj.label}-${frame.id}-${Date.now()}`,
+          verb: frame.verb,
+          badge: '⚡ Infinito · Sándwich Alemán (Orden)',
+          question: `¿Cuál oración respeta la Posición 2 del modal y el infinitivo al final ("${frame.esAct}")?`,
+          options,
+          correct: options.indexOf(rightSent),
+          takeaway: `Sándwich modal: "${ans}" va en Posición 2 y "${frame.inf}" espera al final absoluto.`
+        };
+      }
+
+      const pool = [...new Set([...Object.values(MODAL_CONJ[frame.verb]), ...(MODAL_WRONG_FORMS[frame.verb] || [])])].filter(w => w !== ans);
+      const options = [ans, ...pool.sort(() => Math.random() - 0.5).slice(0, 2)].sort(() => Math.random() - 0.5);
+      return {
+        id: `gen-mb-c-${subj.label}-${frame.id}-${Date.now()}`,
+        verb: frame.verb,
+        badge: '⚡ Infinito · Caza el Error (Conjugación)',
+        question: `Completa en el acto con "${frame.verb}": "${subjCap} ___ ${midStr} ${frame.inf}."`,
+        options,
+        correct: options.indexOf(ans),
+        takeaway: `"${frame.verb}" con "${subj.label}" → "${ans}" (ich = er/sie sin "-t"; plural mantiene la vocal base).`
       };
     }
 
@@ -1034,90 +1126,148 @@
       { key: 'ihr', label: 'Ihr', es: 'Ustedes', tag: '📱 Chat grupal' }
     ];
 
+    const PRAESENS_TIME_FRAMES = [
+      { time: '', esPrefix: '' },
+      { time: 'Heute', esPrefix: 'Hoy ' },
+      { time: 'Oft', esPrefix: 'A menudo ' },
+      { time: 'Am Wochenende', esPrefix: 'El finde ' }
+    ];
+
     function generatePraesensAlltag(subMode = 'mix', seenSet = new Set()) {
       const pool = PRAESENS_INF_BANK.filter(v => {
         if (subMode === 'uso') return v.skill !== 'vokalwechsel';
         if (subMode === 'conjugacion') return v.skill === 'vokalwechsel';
         return true;
       });
-      for (let attempt = 0; attempt < 40; attempt++) {
-        const vItem = pool[Math.floor(Math.random() * pool.length)];
-        const subj = PRAESENS_SUBJECTS[Math.floor(Math.random() * PRAESENS_SUBJECTS.length)];
-        const key = `p-${vItem.inf}-${subj.label}`;
-        if (seenSet.has(key) && attempt < 30) continue;
-        seenSet.add(key);
-
-        const target = vItem.forms[subj.key];
-        const allForms = [...new Set(Object.values(vItem.forms))];
-        // Add classic trap distractor
-        const traps = [];
-        if (vItem.inf === 'haben') traps.push('habst', 'habt', 'habe', 'hat', 'hast');
-        else if (vItem.inf === 'sein') traps.push('bist', 'ist', 'seid', 'sind', 'bin');
-        else {
-          const stem = vItem.inf.slice(0, -2);
-          traps.push(stem + 't', stem + 'st', stem + 'e', stem + 'en', stem + 'et');
+      const candidates = [];
+      for (const vItem of pool) {
+        for (const subj of PRAESENS_SUBJECTS) {
+          candidates.push({ vItem, subj });
         }
-        const distractorPool = [...new Set([...allForms, ...traps])].filter(w => w !== target);
-        const distractors = [];
-        for (const d of distractorPool.sort(() => Math.random() - 0.5)) {
-          if (distractors.length < 3) distractors.push(d);
-        }
-        const options = [target, ...distractors].sort(() => Math.random() - 0.5);
-        const correct = options.indexOf(target);
-
-        return {
-          id: `gen-p-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-          level: vItem.skill === 'vokalwechsel' ? 2 : 1,
-          verb: vItem.skill,
-          tag: `🎲 Infinito · ${subj.tag}`,
-          speaker: `Verbo: "${vItem.inf}" · Sujeto: ${subj.label} (${subj.es})`,
-          promptDe: `${subj.label} ___ ${vItem.obj}.`,
-          question: `${subj.es} — ${vItem.es}.`,
-          options,
-          correct,
-          hint: `Fijate en la persona "${subj.label}". Regla clave de "${vItem.inf}": ${vItem.tip}.`,
-          takeaway: `Con "${subj.label}", "${vItem.inf}" → "${target}" (${vItem.tip}).`
-        };
       }
-      return PRAESENS_ALLTAG[0];
+      const chosen = pickNonRepeating(
+        candidates,
+        c => `${c.vItem.inf}|${c.subj.label}`,
+        seenSet,
+        `pw:${subMode}:`
+      );
+      const { vItem, subj } = chosen;
+      const tFrame = PRAESENS_TIME_FRAMES[Math.floor(Math.random() * PRAESENS_TIME_FRAMES.length)];
+      const subjPrint = tFrame.time
+        ? (subj.label === 'Mia' || subj.label === 'Jonas' ? subj.label : subj.label.toLowerCase())
+        : subj.label;
+      const promptDe = tFrame.time
+        ? `${tFrame.time} ___ ${subjPrint} ${vItem.obj}.`
+        : `${subj.label} ___ ${vItem.obj}.`;
+
+      const target = vItem.forms[subj.key];
+      const allForms = [...new Set(Object.values(vItem.forms))];
+      const traps = [];
+      if (vItem.inf === 'haben') traps.push('habst', 'habt', 'habe', 'hat', 'hast');
+      else if (vItem.inf === 'sein') traps.push('bist', 'ist', 'seid', 'sind', 'bin');
+      else {
+        const stem = vItem.inf.slice(0, -2);
+        traps.push(stem + 't', stem + 'st', stem + 'e', stem + 'en', stem + 'et');
+      }
+      const distractorPool = [...new Set([...allForms, ...traps])].filter(w => w !== target);
+      const distractors = [];
+      for (const d of distractorPool.sort(() => Math.random() - 0.5)) {
+        if (distractors.length < 3) distractors.push(d);
+      }
+      const options = [target, ...distractors].sort(() => Math.random() - 0.5);
+      const correct = options.indexOf(target);
+
+      return {
+        id: `gen-p-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        level: vItem.skill === 'vokalwechsel' ? 2 : 1,
+        verb: vItem.skill,
+        tag: `🎲 Infinito · ${subj.tag}`,
+        speaker: `Verbo: "${vItem.inf}" · Sujeto: ${subj.label} (${subj.es})`,
+        promptDe,
+        promptEs: `${tFrame.esPrefix}(${subj.es}) — ${vItem.es}.`,
+        options,
+        correct,
+        hint: `Fijate en la persona "${subj.label}" y en Posición 2. Regla clave de "${vItem.inf}": ${vItem.tip}.`,
+        explanation: `Con "${subj.label}", "${vItem.inf}" → "${target}" (${vItem.tip}).`
+      };
     }
 
     function generatePraesensMirror(seenSet = new Set()) {
       const targetSubjs = PRAESENS_SUBJECTS.filter(s => s.key !== 'ich');
-      for (let attempt = 0; attempt < 40; attempt++) {
-        const vItem = PRAESENS_INF_BANK[Math.floor(Math.random() * PRAESENS_INF_BANK.length)];
-        const subj = targetSubjs[Math.floor(Math.random() * targetSubjs.length)];
-        const key = `pm-gen-${vItem.inf}-${subj.label}`;
-        if (seenSet.has(key) && attempt < 30) continue;
-        seenSet.add(key);
-
-        const target = vItem.forms[subj.key];
-        const traps = [...new Set([
-          ...Object.values(vItem.forms),
-          vItem.inf.slice(0, -2) + 't',
-          vItem.inf.slice(0, -2) + 'st',
-          vItem.inf.slice(0, -2) + 'en'
-        ])].filter(w => w !== target).slice(0, 3);
-        const choices = [target, ...traps].sort(() => Math.random() - 0.5);
-
-        return {
-          id: `gen-pm-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-          verb: vItem.skill,
-          tag: `🎲 Infinito · ${vItem.inf}`,
-          sourceDe: `Ich ${vItem.forms.ich} ${vItem.obj}.`,
-          sourceEs: `Yo — ${vItem.es}.`,
-          targetLabel: `Transforma para "${subj.label}" (${subj.es}):`,
-          targetPrefix: `${subj.label} `,
-          targetSuffix: ` ${vItem.obj}.`,
-          expected: [target],
-          choices,
-          correctChoiceIdx: choices.indexOf(target),
-          hint: `Verbo "${vItem.inf}" con "${subj.label}": ${vItem.tip}.`,
-          takeaway: `Ich ${vItem.forms.ich} → ${subj.label} ${target}.`,
-          ruleType: vItem.skill === 'vokalwechsel' && (subj.key === 'wir' || subj.key === 'ihr') ? 'plural-no-change' : 'vokal-ei'
-        };
+      const candidates = [];
+      for (const vItem of PRAESENS_INF_BANK) {
+        for (const subj of targetSubjs) {
+          candidates.push({ vItem, subj });
+        }
       }
-      return PRAESENS_MIRROR[0];
+      const { vItem, subj } = pickNonRepeating(
+        candidates,
+        c => `${c.vItem.inf}|${c.subj.label}`,
+        seenSet,
+        'pm:'
+      );
+
+      const target = vItem.forms[subj.key];
+      const traps = [...new Set([
+        ...Object.values(vItem.forms),
+        vItem.inf.slice(0, -2) + 't',
+        vItem.inf.slice(0, -2) + 'st',
+        vItem.inf.slice(0, -2) + 'en'
+      ])].filter(w => w !== target).slice(0, 3);
+      const choices = [target, ...traps].sort(() => Math.random() - 0.5);
+
+      return {
+        id: `gen-pm-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        verb: vItem.skill,
+        tag: `🎲 Infinito · ${vItem.inf}`,
+        sourceDe: `Ich ${vItem.forms.ich} ${vItem.obj}.`,
+        sourceEs: `Yo — ${vItem.es}.`,
+        targetLabel: `Transforma para "${subj.label}" (${subj.es}):`,
+        targetPrefix: `${subj.label} `,
+        targetSuffix: ` ${vItem.obj}.`,
+        expected: [target],
+        choices,
+        correctChoiceIdx: choices.indexOf(target),
+        hint: `Verbo "${vItem.inf}" con "${subj.label}": ${vItem.tip}.`,
+        explanation: `Ich ${vItem.forms.ich} → ${subj.label} ${target}.`,
+        ruleType: vItem.skill === 'vokalwechsel' && (subj.key === 'wir' || subj.key === 'ihr') ? 'plural-no-change' : (vItem.inf === 'sehen' || vItem.inf === 'lesen' ? 'vokal-eie' : vItem.inf === 'fahren' || vItem.inf === 'schlafen' ? 'vokal-aa' : vItem.inf === 'haben' ? 'haben-b' : vItem.inf === 'arbeiten' ? 'td-e' : vItem.inf === 'heißen' ? 'ss-drop' : 'vokal-ei')
+      };
+    }
+
+    function generatePraesensBlitz(seenSet = new Set()) {
+      const candidates = [];
+      for (const vItem of PRAESENS_INF_BANK) {
+        for (const subj of PRAESENS_SUBJECTS) {
+          candidates.push({ vItem, subj });
+        }
+      }
+      const { vItem, subj } = pickNonRepeating(
+        candidates,
+        c => `${c.vItem.inf}|${c.subj.label}`,
+        seenSet,
+        'pb:'
+      );
+      const target = vItem.forms[subj.key];
+      const stem = vItem.inf.slice(0, -2);
+      const traps = [...new Set([
+        ...Object.values(vItem.forms),
+        stem + 't',
+        stem + 'st',
+        stem + 'et',
+        vItem.inf === 'haben' ? 'habst' : vItem.inf === 'sein' ? 'bist' : stem + 'e'
+      ])].filter(w => w !== target).sort(() => Math.random() - 0.5).slice(0, 2);
+
+      const sent = `${subj.label} ${target} ${vItem.obj}.`;
+      const options = [sent, ...traps.map(t => `${subj.label} ${t} ${vItem.obj}.`)].sort(() => Math.random() - 0.5);
+      return {
+        id: `gen-pb-${vItem.inf}-${subj.label}-${Date.now()}`,
+        verb: vItem.skill,
+        badge: `⚡ Infinito · ${vItem.skill === 'vokalwechsel' ? 'Cambio vocálico' : vItem.skill === 'sein-haben' ? 'Auxiliar sein/haben' : 'Regulares'}`,
+        question: `Elige la conjugación exacta para "${subj.es} — ${vItem.es}" ("${vItem.inf}"):`,
+        options,
+        correct: options.indexOf(sent),
+        takeaway: `Con "${subj.label}", "${vItem.inf}" → "${target}" (${vItem.tip}).`
+      };
     }
 
     // =========================================================================
@@ -1185,6 +1335,271 @@
       { id: 'ib-17', verb: 'imperativ-du-ihr', badge: '🥤 trinken & kaufen', question: 'Elige la opción correcta para pedirle dos cosas a Mia ("du"):', options: ['Trinkst viel und kaufst Obst!', 'Trink viel und kauf Obst!', 'Trinkt viel und kauft Obst!'], correct: 1, takeaway: 'Imperativo para una sola amiga ("du"): "Trink!" y "Kauf!".' },
       { id: 'ib-18', verb: 'trennbar', badge: '📐 Inversión + Separable', question: 'Empiezas con "Um 8 Uhr" + "anfangen":', options: ['Um 8 Uhr die Schule fängt an.', 'Um 8 Uhr fängt die Schule an.', 'Um 8 Uhr anfängt die Schule.'], correct: 1, takeaway: '"Um 8 Uhr" (1) + "fängt" (2) + "die Schule" (3) + "an" (final).' }
     ];
+
+    const IMPERATIV_INF_BANK = [
+      { inf: 'kommen', du: 'Komm', duBad: ['Kommst', 'Kommt', 'Kommen'], ihr: 'Kommt', sie: 'Kommen', tail: 'bitte rein', es: 'entrar', tip: 'raíz limpia sin -st' },
+      { inf: 'lesen', du: 'Lies', duBad: ['Les', 'Liest', 'Lesen'], ihr: 'Lest', sie: 'Lesen', tail: 'bitte den Text', es: 'leer el texto', tip: 'e → ie se mantiene en "du" y se quita -st' },
+      { inf: 'essen', du: 'Iss', duBad: ['Ess', 'Isst', 'Essen'], ihr: 'Esst', sie: 'Essen', tail: 'bitte einen Apfel', es: 'comer una manzana', tip: 'e → i se mantiene en "du" sin -st' },
+      { inf: 'trinken', du: 'Trink', duBad: ['Trinkst', 'Trinkt', 'Trinken'], ihr: 'Trinkt', sie: 'Trinken', tail: 'bitte viel Wasser', es: 'tomar mucha agua', tip: 'raíz sin -st para "du"' },
+      { inf: 'kaufen', du: 'Kauf', duBad: ['Kaufst', 'Kauft', 'Kaufen'], ihr: 'Kauft', sie: 'Kaufen', tail: 'bitte frisches Brot', es: 'comprar pan fresco', tip: 'raíz limpia sin -st' },
+      { inf: 'sprechen', du: 'Sprich', duBad: ['Sprech', 'Spricht', 'Sprechen'], ihr: 'Sprecht', sie: 'Sprechen', tail: 'bitte langsamer', es: 'hablar más despacio', tip: 'e → i se conserva en imperativo "du"' },
+      { inf: 'schlafen', du: 'Schlaf', duBad: ['Schläf', 'Schläfst', 'Schlafen'], ihr: 'Schlaft', sie: 'Schlafen', tail: 'bitte gut', es: 'dormir bien', tip: '¡Ojo! a → ä NO se usa en imperativo "du"' },
+      { inf: 'fahren', du: 'Fahr', duBad: ['Fähr', 'Fährst', 'Fahren'], ihr: 'Fahrt', sie: 'Fahren', tail: 'bitte vorsichtig', es: 'manejar con cuidado', tip: '¡Ojo! a → ä NO pasa al imperativo "du"' },
+      { inf: 'warten', du: 'Warte', duBad: ['Wartst', 'Wartet', 'Warten'], ihr: 'Wartet', sie: 'Warten', tail: 'bitte kurz', es: 'esperar un momento', tip: 'raíz en -t suele sumar -e en imperativo "du"' },
+      { inf: 'fragen', du: 'Frag', duBad: ['Fragst', 'Fragt', 'Fragen'], ihr: 'Fragt', sie: 'Fragen', tail: 'bitte die Lehrerin', es: 'preguntarle a la profesora', tip: 'raíz limpia sin -st' },
+      { inf: 'hören', du: 'Hör', duBad: ['Hörst', 'Hört', 'Hören'], ihr: 'Hört', sie: 'Hören', tail: 'bitte gut zu', es: 'escuchar con atención', tip: 'raíz limpia sin -st' },
+      { inf: 'nehmen', du: 'Nimm', duBad: ['Nehm', 'Nimmst', 'Nehmen'], ihr: 'Nehmt', sie: 'Nehmen', tail: 'bitte den Schlüssel', es: 'agarrar la llave', tip: 'cambio e → i irregular ("du nimmst" → Nimm)' }
+    ];
+
+    const TRENNBAR_INF_BANK = [
+      { inf: 'aufstehen', prefix: 'auf', stemForms: { ich: 'stehe', du: 'stehst', er: 'steht', wir: 'stehen', ihr: 'steht' }, obj: 'sehr früh', time: 'Morgens', es: 'levantarse muy temprano', tip: 'prefijo tónico "auf-" viaja al final' },
+      { inf: 'einkaufen', prefix: 'ein', stemForms: { ich: 'kaufe', du: 'kaufst', er: 'kauft', wir: 'kaufen', ihr: 'kauft' }, obj: 'frisches Obst', time: 'Am Samstag', es: 'hacer compras de fruta fresca', tip: '"ein-" cierra La Pinza al final' },
+      { inf: 'anrufen', prefix: 'an', stemForms: { ich: 'rufe', du: 'rufst', er: 'ruft', wir: 'rufen', ihr: 'ruft' }, obj: 'heute Mia', time: 'Am Abend', es: 'llamar hoy a Mia por teléfono', tip: '"an-" se separa y espera al final' },
+      { inf: 'fernsehen', prefix: 'fern', stemForms: { ich: 'sehe', du: 'siehst', er: 'sieht', wir: 'sehen', ihr: 'seht' }, obj: 'zusammen', time: 'Abends', es: 'mirar tele juntos', tip: '"fern-" va al final y "sehen" muta e→ie en du/er' },
+      { inf: 'aufräumen', prefix: 'auf', stemForms: { ich: 'räume', du: 'räumst', er: 'räumt', wir: 'räumen', ihr: 'räumt' }, obj: 'das Zimmer', time: 'Am Wochenende', es: 'ordenar la habitación', tip: '"auf-" cierra el sándwich al final' },
+      { inf: 'aussteigen', prefix: 'aus', stemForms: { ich: 'steige', du: 'steigst', er: 'steigt', wir: 'steigen', ihr: 'steigt' }, obj: 'an der Schule', time: 'Jetzt', es: 'bajar del transporte en el colegio', tip: '"aus-" significa salir/bajar y va al final' },
+      { inf: 'einsteigen', prefix: 'ein', stemForms: { ich: 'steige', du: 'steigst', er: 'steigt', wir: 'steigen', ihr: 'steigt' }, obj: 'in die S-Bahn', time: 'Gleich', es: 'subir al S-Bahn', tip: '"ein-" significa entrar/subir y va al final' },
+      { inf: 'anfangen', prefix: 'an', stemForms: { ich: 'fange', du: 'fängst', er: 'fängt', wir: 'fangen', ihr: 'fangt' }, obj: 'mit dem Test', time: 'Um 8 Uhr', es: 'empezar con el examen', tip: '"an-" va al final y "fangen" muta a→ä en du/er' },
+      { inf: 'mitkommen', prefix: 'mit', stemForms: { ich: 'komme', du: 'kommst', er: 'kommt', wir: 'kommen', ihr: 'kommt' }, obj: 'ins Kino', time: 'Heute', es: 'venir junto al cine', tip: '"mit-" cierra La Pinza al final' },
+      { inf: 'zumachen', prefix: 'zu', stemForms: { ich: 'mache', du: 'machst', er: 'macht', wir: 'machen', ihr: 'macht' }, obj: 'das Fenster', time: 'Bitte', es: 'cerrar la ventana', tip: '"zu-" va al final ("cerrar")' },
+      { inf: 'aufmachen', prefix: 'auf', stemForms: { ich: 'mache', du: 'machst', er: 'macht', wir: 'machen', ihr: 'macht' }, obj: 'die Tür', time: 'Sofort', es: 'abrir la puerta', tip: '"auf-" va al final ("abrir")' }
+    ];
+
+    const TRENNBAR_SUBJS = [
+      { key: 'ich', label: 'Ich', es: 'Yo' },
+      { key: 'du', label: 'Du', es: 'Tú' },
+      { key: 'er', label: 'Mia', es: 'Mia' },
+      { key: 'er', label: 'Jonas', es: 'Jonas' },
+      { key: 'wir', label: 'Wir', es: 'Nosotros' },
+      { key: 'ihr', label: 'Ihr', es: 'Ustedes' }
+    ];
+
+    function generateImperativAlltag(subMode = 'mix', seenSet = new Set()) {
+      const impCandidates = [];
+      for (const item of IMPERATIV_INF_BANK) {
+        impCandidates.push({ kind: 'imp-du', item });
+        impCandidates.push({ kind: 'imp-ihr', item });
+        impCandidates.push({ kind: 'imp-sie', item });
+      }
+      const trCandidates = [];
+      for (const item of TRENNBAR_INF_BANK) {
+        for (const subj of TRENNBAR_SUBJS) {
+          trCandidates.push({ kind: 'tr', item, subj });
+        }
+      }
+      const candidates = subMode === 'uso'
+        ? impCandidates
+        : subMode === 'conjugacion'
+          ? trCandidates
+          : [...impCandidates, ...trCandidates];
+
+      const chosen = pickNonRepeating(
+        candidates,
+        c => c.kind === 'tr' ? `tr|${c.item.inf}|${c.subj.label}` : `${c.kind}|${c.item.inf}`,
+        seenSet,
+        `iw:${subMode}:`
+      );
+
+      if (chosen.kind === 'imp-du') {
+        const { item } = chosen;
+        const options = [item.du, ...item.duBad].sort(() => Math.random() - 0.5);
+        return {
+          id: `gen-imp-du-${item.inf}-${Date.now()}`,
+          level: 1,
+          verb: 'imperativ-du-ihr',
+          tag: '🎲 Infinito · Imperativ (du)',
+          speaker: `Le das una indicación amable a tu amiga Mia (${item.inf}):`,
+          promptDe: `Mia, ___ ${item.tail}!`,
+          promptEs: `Mia, ¡por favor ${item.es}! (tuteo "du")`,
+          options,
+          correct: options.indexOf(item.du),
+          hint: `En imperativo con "du" usas "${item.inf}" siguiendo la regla: ${item.tip}.`,
+          explanation: `Imperativo "du" de "${item.inf}": "${item.du} ${item.tail}!" (${item.tip}).`
+        };
+      }
+
+      if (chosen.kind === 'imp-ihr') {
+        const { item } = chosen;
+        const options = [item.ihr, item.du, item.sie, item.duBad[0]];
+        const uniqueOpts = [...new Set(options)];
+        while (uniqueOpts.length < 4) uniqueOpts.push(item.inf);
+        uniqueOpts.sort(() => Math.random() - 0.5);
+        return {
+          id: `gen-imp-ihr-${item.inf}-${Date.now()}`,
+          level: 1,
+          verb: 'imperativ-du-ihr',
+          tag: '🎲 Infinito · Imperativ (ihr)',
+          speaker: `Hablas con todo tu grupo de amigos ("ihr", verbo "${item.inf}"):`,
+          promptDe: `Leute, ___ ${item.tail}!`,
+          promptEs: `Chicos, ¡por favor ${item.es}! (plural "ihr")`,
+          options: uniqueOpts,
+          correct: uniqueOpts.indexOf(item.ihr),
+          hint: `Con "ihr" usamos la forma del presente con "-t" (sin cambio vocálico y sin el pronombre "ihr").`,
+          explanation: `Imperativo "ihr" de "${item.inf}": "${item.ihr} ${item.tail}!".`
+        };
+      }
+
+      if (chosen.kind === 'imp-sie') {
+        const { item } = chosen;
+        const right = `${item.sie} Sie`;
+        const options = [right, `${item.du} Sie`, `${item.ihr} Sie`, `${item.sie} du`].sort(() => Math.random() - 0.5);
+        return {
+          id: `gen-imp-sie-${item.inf}-${Date.now()}`,
+          level: 1,
+          verb: 'imperativ-sie',
+          tag: '🎲 Infinito · Imperativ (Sie)',
+          speaker: `Pides algo con respeto a Frau Klein (${item.inf}):`,
+          promptDe: `Frau Klein, ___ ${item.tail}!`,
+          promptEs: `Sra. Klein, ¡por favor ${item.es}! (formal "Sie")`,
+          options,
+          correct: options.indexOf(right),
+          hint: `El imperativo formal conserva el infinitivo completo (-en) seguido del pronombre "Sie".`,
+          explanation: `Imperativo formal de "${item.inf}": "${right} ${item.tail}!".`
+        };
+      }
+
+      // Separable verb in Pos. 2 + prefix at end
+      const { item, subj } = chosen;
+      const stem = item.stemForms[subj.key];
+      const askPrefix = Math.random() < 0.5;
+      if (askPrefix) {
+        const wrongPrefs = ['be', 'ver', 'ab', 'mit', 'aus', 'ein', 'auf', 'an', 'zu'].filter(p => p !== item.prefix);
+        const options = [item.prefix, ...wrongPrefs.sort(() => Math.random() - 0.5).slice(0, 3)].sort(() => Math.random() - 0.5);
+        return {
+          id: `gen-tr-p-${item.inf}-${subj.label}-${Date.now()}`,
+          level: 2,
+          verb: 'trennbar',
+          tag: '🎲 Infinito · Verbo separable',
+          speaker: `Completa el final de La Pinza para "${item.inf}" (${item.es}):`,
+          promptDe: `${subj.label} ${stem} ${item.time.toLowerCase()} ${item.obj} ___.`,
+          promptEs: `(${subj.es}) — ${item.es}.`,
+          options,
+          correct: options.indexOf(item.prefix),
+          hint: `El verbo base es "${item.inf}" → conjugas la raíz en Pos. 2 y el prefijo separable cierra al final.`,
+          explanation: `De "${item.inf}": "${subj.label} ${stem} ... ${item.prefix}" (${item.tip}).`
+        };
+      }
+
+      const distractors = [...new Set([
+        ...Object.values(item.stemForms),
+        item.inf
+      ])].filter(w => w !== stem).sort(() => Math.random() - 0.5).slice(0, 3);
+      while (distractors.length < 3) distractors.push(item.prefix + stem);
+      const options = [stem, ...distractors].sort(() => Math.random() - 0.5);
+      return {
+        id: `gen-tr-s-${item.inf}-${subj.label}-${Date.now()}`,
+        level: 2,
+        verb: 'trennbar',
+        tag: '🎲 Infinito · Verbo separable',
+        speaker: `Conjuga la pieza de Pos. 2 para "${item.inf}" con "${subj.label}" (${subj.es}):`,
+        promptDe: `${subj.label} ___ ${item.time.toLowerCase()} ${item.obj} ${item.prefix}.`,
+        promptEs: `(${subj.es}) — ${item.es}.`,
+        options,
+        correct: options.indexOf(stem),
+        hint: `El prefijo ya espera al final ("${item.prefix}"). Conjuga solo el verbo raíz para "${subj.label}".`,
+        explanation: `Posición 2: "${subj.label} ${stem} ... ${item.prefix}".`
+      };
+    }
+
+    function generateImperativMixer(seenSet = new Set()) {
+      const candidates = [];
+      for (const item of TRENNBAR_INF_BANK) {
+        for (const subj of TRENNBAR_SUBJS) {
+          candidates.push({ item, subj, inverted: false });
+          if (item.time !== 'Bitte') {
+            candidates.push({ item, subj, inverted: true });
+          }
+        }
+      }
+      const { item, subj, inverted } = pickNonRepeating(
+        candidates,
+        c => `${c.item.inf}|${c.subj.label}|${c.inverted ? 'inv' : 'std'}`,
+        seenSet,
+        'im:'
+      );
+      const stem = item.stemForms[subj.key];
+      const objWords = item.obj.split(' ');
+      const subjForInv = (subj.label === 'Mia' || subj.label === 'Jonas') ? subj.label : subj.label.toLowerCase();
+      const timeLow = item.time === 'Bitte' ? '' : item.time.toLowerCase();
+      const orderedWords = inverted
+        ? [...item.time.split(' '), stem, subjForInv, ...objWords, item.prefix]
+        : (timeLow ? [subj.label, stem, ...timeLow.split(' '), ...objWords, item.prefix] : [subj.label, stem, ...objWords, item.prefix]);
+
+      const solution = orderedWords.join(' ');
+      const tokens = [...orderedWords].sort(() => Math.random() - 0.5);
+      if (tokens.join(' ') === solution && tokens.length >= 2) {
+        [tokens[0], tokens[tokens.length - 1]] = [tokens[tokens.length - 1], tokens[0]];
+      }
+
+      return {
+        id: `gen-im-${item.inf}-${subj.label}-${inverted ? 'inv' : 'std'}-${Date.now()}`,
+        verb: 'trennbar',
+        context: `🎲 Reto Pinza Separable (${item.inf}) · ${inverted ? `Empieza por "${item.time}".` : `Sujeto: ${subj.label}`}`,
+        enHint: `(${subj.es}) ${item.es}`,
+        tokens,
+        solutions: [solution],
+        punctuation: '.',
+        pos2Word: stem,
+        endWord: item.prefix,
+        note: `Posición 2: "${stem}", y el prefijo separable "${item.prefix}" cierra La Pinza al final.`
+      };
+    }
+
+    function generateImperativBlitz(seenSet = new Set()) {
+      const candidates = [
+        ...IMPERATIV_INF_BANK.map(item => ({ kind: 'imp', item })),
+        ...TRENNBAR_INF_BANK.map(item => ({ kind: 'tr', item }))
+      ];
+      const picked = pickNonRepeating(
+        candidates,
+        c => `${c.kind}|${c.item.inf}`,
+        seenSet,
+        'ib:'
+      );
+      if (picked.kind === 'imp') {
+        const { item } = picked;
+        const formChoice = Math.random() < 0.65 ? 'du' : 'sie';
+        if (formChoice === 'du') {
+          const right = `${item.du} ${item.tail}!`;
+          const options = [right, `${item.duBad[0]} ${item.tail}!`, `${item.sie} ${item.tail}!`].sort(() => Math.random() - 0.5);
+          return {
+            id: `gen-ib-du-${item.inf}-${Date.now()}`,
+            verb: 'imperativ-du-ihr',
+            badge: '⚡ Infinito · Imperativ (du)',
+            question: `¿Cómo le pides amablemente a tu amigo ("du") "${item.es}"?`,
+            options,
+            correct: options.indexOf(right),
+            takeaway: `Imperativo "du" de "${item.inf}": "${item.du}" (${item.tip}).`
+          };
+        }
+        const right = `${item.sie} Sie ${item.tail}!`;
+        const options = [right, `${item.du} Sie ${item.tail}!`, `${item.ihr} bitte ${item.tail}!`].sort(() => Math.random() - 0.5);
+        return {
+          id: `gen-ib-sie-${item.inf}-${Date.now()}`,
+          verb: 'imperativ-sie',
+          badge: '⚡ Infinito · Imperativ (Sie)',
+          question: `¿Cómo pides con respeto (trato formal "Sie") "${item.es}"?`,
+          options,
+          correct: options.indexOf(right),
+          takeaway: `Imperativo formal: infinitivo + "Sie" explícito → "${right}".`
+        };
+      }
+
+      const { item } = picked;
+      const right = `Wir ${item.stemForms.wir} ${item.obj} ${item.prefix}.`;
+      const bad1 = `Wir ${item.inf} ${item.obj}.`;
+      const bad2 = `Wir ${item.stemForms.wir} ${item.prefix} ${item.obj}.`;
+      const options = [right, bad1, bad2].sort(() => Math.random() - 0.5);
+      return {
+        id: `gen-ib-tr-${item.inf}-${Date.now()}`,
+        verb: 'trennbar',
+        badge: '⚡ Infinito · La Pinza separable',
+        question: `¿Cuál oración con "${item.inf}" ("${item.es}") está bien armada?`,
+        options,
+        correct: options.indexOf(right),
+        takeaway: `Verbo separable "${item.inf}": raíz conjugada en Pos. 2 ("${item.stemForms.wir}") y "${item.prefix}" al final.`
+      };
+    }
 
     // =========================================================================
     // 1I. TOPIC 6 DATA: PASADO PERFEKT (LA PINZA CON HABEN) + VOCABULARIO A1
@@ -1363,139 +1778,158 @@
     function generatePerfektAlltag(subMode = 'mix', seenSet = new Set()) {
       const pool = PERFEKT_INF_VERBS.filter(v => {
         if (subMode === 'uso') return v.skill !== 'perfekt-no-ge';
-        if (subMode === 'conjugacion') return true;
         return true;
       });
-      for (let attempt = 0; attempt < 40; attempt++) {
-        const vItem = pool[Math.floor(Math.random() * pool.length)];
-        const subj = PERFEKT_INF_SUBJECTS[Math.floor(Math.random() * PERFEKT_INF_SUBJECTS.length)];
-        const infName = vItem.infBase || vItem.inf;
-        const key = `pf-${infName}-${subj.label}-${subMode}`;
-        if (seenSet.has(key) && attempt < 30) continue;
-        seenSet.add(key);
-
-        if (subMode === 'conjugacion') {
-          const target = subj.aux;
-          const options = ['habe', 'hast', 'hat', 'haben', 'habt'].filter(w => w !== target).slice(0, 3);
-          options.push(target);
-          options.sort(() => Math.random() - 0.5);
-          return {
-            id: `gen-pf-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-            level: 1,
-            verb: vItem.skill,
-            tag: `🎲 Infinito · ${subj.tag}`,
-            speaker: `Completa el auxiliar de La Pinza para "${subj.label}" (${subj.es}):`,
-            promptDe: `Gestern ___ ${subj.label === 'Ich' ? 'ich' : subj.label === 'Du' ? 'du' : subj.label === 'Wir' ? 'wir' : subj.label === 'Ihr' ? 'ihr' : subj.label} ${vItem.obj} ${vItem.partizip}.`,
-            promptEs: `Ayer (${subj.es}) — ${vItem.es}.`,
-            options,
-            correct: options.indexOf(target),
-            hint: `Fijate en el sujeto (${subj.label}): "haben" abre La Pinza en Posición 2.`,
-            explanation: `Con "${subj.label}" usamos "${subj.aux} ... ${vItem.partizip}".`
-          };
+      const candidates = [];
+      for (const vItem of pool) {
+        for (const subj of PERFEKT_INF_SUBJECTS) {
+          candidates.push({ vItem, subj });
         }
+      }
+      const { vItem, subj } = pickNonRepeating(
+        candidates,
+        c => `${c.vItem.infBase || c.vItem.inf}|${c.subj.label}`,
+        seenSet,
+        `pfw:${subMode}:`
+      );
+      const timeOpt = PERFEKT_TIMES[Math.floor(Math.random() * PERFEKT_TIMES.length)];
 
-        const target = vItem.partizip;
-        const fakeGe = target.startsWith('ge') ? target.replace(/t$/, 'en') : 'ge' + target;
-        const fakeAlt = vItem.skill === 'perfekt-irreg' ? 'ge' + infName.slice(0, -2) + 't' : infName;
-        const rawTraps = [fakeGe, fakeAlt, infName, 'ge' + infName].filter(w => w !== target);
-        const options = [...new Set(rawTraps)].slice(0, 3);
-        while (options.length < 3) options.push('gekauft');
+      if (subMode === 'conjugacion') {
+        const target = subj.aux;
+        const options = ['habe', 'hast', 'hat', 'haben', 'habt'].filter(w => w !== target).slice(0, 3);
         options.push(target);
         options.sort(() => Math.random() - 0.5);
-
+        const subjInv = (subj.label === 'Ich' || subj.label === 'Du' || subj.label === 'Wir' || subj.label === 'Ihr')
+          ? subj.label.toLowerCase()
+          : subj.label;
         return {
           id: `gen-pf-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-          level: vItem.skill === 'perfekt-irreg' ? 2 : 1,
+          level: 1,
           verb: vItem.skill,
           tag: `🎲 Infinito · ${subj.tag}`,
-          speaker: `Verbo en infinitivo: "${infName}" · Sujeto: ${subj.label}`,
-          promptDe: `${subj.label} ${subj.aux} gestern ${vItem.obj} ___.`,
-          promptEs: `${subj.es} — ayer (${vItem.es}).`,
+          speaker: `Completa el auxiliar de La Pinza para "${subj.label}" (${subj.es}):`,
+          promptDe: `${timeOpt} ___ ${subjInv} ${vItem.obj} ${vItem.partizip}.`,
+          promptEs: `${timeOpt} (${subj.es}) — ${vItem.es}.`,
           options,
           correct: options.indexOf(target),
-          hint: `Regla de "${infName}": ${vItem.rule}.`,
-          explanation: `"${infName}" forma el Partizip II como "${target}" (${vItem.rule}).`
+          hint: `Fijate en el sujeto (${subj.label}): "haben" abre La Pinza en Posición 2.`,
+          explanation: `Con "${subj.label}" usamos "${subj.aux} ... ${vItem.partizip}".`
         };
       }
-      return PERFEKT_ALLTAG[0];
+
+      const infName = vItem.infBase || vItem.inf;
+      const target = vItem.partizip;
+      const fakeGe = target.startsWith('ge') ? target.replace(/t$/, 'en') : 'ge' + target;
+      const fakeAlt = vItem.skill === 'perfekt-irreg' ? 'ge' + infName.slice(0, -2) + 't' : infName;
+      const rawTraps = [fakeGe, fakeAlt, infName, 'ge' + infName].filter(w => w !== target);
+      const options = [...new Set(rawTraps)].slice(0, 3);
+      while (options.length < 3) options.push('gekauft');
+      options.push(target);
+      options.sort(() => Math.random() - 0.5);
+
+      return {
+        id: `gen-pf-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        level: vItem.skill === 'perfekt-irreg' ? 2 : 1,
+        verb: vItem.skill,
+        tag: `🎲 Infinito · ${subj.tag}`,
+        speaker: `Verbo en infinitivo: "${infName}" · Sujeto: ${subj.label}`,
+        promptDe: `${subj.label} ${subj.aux} ${timeOpt.toLowerCase()} ${vItem.obj} ___.`,
+        promptEs: `${subj.es} — ${timeOpt.toLowerCase()} (${vItem.es}).`,
+        options,
+        correct: options.indexOf(target),
+        hint: `Regla de "${infName}": ${vItem.rule}.`,
+        explanation: `"${infName}" forma el Partizip II como "${target}" (${vItem.rule}).`
+      };
     }
 
     function generatePerfektMixer(seenSet = new Set()) {
-      for (let attempt = 0; attempt < 40; attempt++) {
-        const vItem = PERFEKT_INF_VERBS[Math.floor(Math.random() * PERFEKT_INF_VERBS.length)];
-        const subj = PERFEKT_INF_SUBJECTS[Math.floor(Math.random() * PERFEKT_INF_SUBJECTS.length)];
-        const time = PERFEKT_TIMES[Math.floor(Math.random() * PERFEKT_TIMES.length)];
-        const key = `pfm-gen-${vItem.partizip}-${subj.label}-${time}`;
-        if (seenSet.has(key) && attempt < 30) continue;
-        seenSet.add(key);
-
-        const subjLower = (subj.label === 'Ich' || subj.label === 'Du' || subj.label === 'Wir' || subj.label === 'Ihr')
-          ? subj.label.toLowerCase()
-          : subj.label;
-        const objWords = vItem.obj.split(' ');
-        const solA = `${time} ${subj.aux} ${subjLower} ${vItem.obj} ${vItem.partizip}`;
-        const tokens = [vItem.partizip, ...objWords, subj.aux, ...subjLower.split(' '), ...time.split(' ')].sort(() => Math.random() - 0.5);
-        return {
-          id: `gen-pfm-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-          verb: vItem.skill,
-          context: `🎲 Reto aleatorio de La Pinza (${vItem.infBase || vItem.inf}) · Empieza por "${time}".`,
-          enHint: `${time} (${subj.es}): ${vItem.es}`,
-          tokens,
-          solutions: [solA],
-          punctuation: '.',
-          pos2Word: subj.aux,
-          endWord: vItem.partizip,
-          note: `Posición 1: "${time}", Posición 2: "${subj.aux}", y al final cierra "${vItem.partizip}" (${vItem.rule}).`
-        };
+      const candidates = [];
+      for (const vItem of PERFEKT_INF_VERBS) {
+        for (const subj of PERFEKT_INF_SUBJECTS) {
+          for (const time of PERFEKT_TIMES) {
+            candidates.push({ vItem, subj, time });
+          }
+        }
       }
-      return PERFEKT_MIXER[0];
+      const { vItem, subj, time } = pickNonRepeating(
+        candidates,
+        c => `${c.vItem.partizip}|${c.subj.label}|${c.time}`,
+        seenSet,
+        'pfm:'
+      );
+
+      const subjLower = (subj.label === 'Ich' || subj.label === 'Du' || subj.label === 'Wir' || subj.label === 'Ihr')
+        ? subj.label.toLowerCase()
+        : subj.label;
+      const objWords = vItem.obj.split(' ');
+      const solA = `${time} ${subj.aux} ${subjLower} ${vItem.obj} ${vItem.partizip}`;
+      const tokens = [vItem.partizip, ...objWords, subj.aux, ...subjLower.split(' '), ...time.split(' ')].sort(() => Math.random() - 0.5);
+      if (tokens.join(' ') === solA && tokens.length >= 2) {
+        [tokens[0], tokens[tokens.length - 1]] = [tokens[tokens.length - 1], tokens[0]];
+      }
+      return {
+        id: `gen-pfm-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        verb: vItem.skill,
+        context: `🎲 Reto aleatorio de La Pinza (${vItem.infBase || vItem.inf}) · Empieza por "${time}".`,
+        enHint: `${time} (${subj.es}): ${vItem.es}`,
+        tokens,
+        solutions: [solA],
+        punctuation: '.',
+        pos2Word: subj.aux,
+        endWord: vItem.partizip,
+        note: `Posición 1: "${time}", Posición 2: "${subj.aux}", y al final cierra "${vItem.partizip}" (${vItem.rule}).`
+      };
     }
 
     function generatePerfektMirror(seenSet = new Set()) {
-      for (let attempt = 0; attempt < 40; attempt++) {
-        const vItem = PERFEKT_INF_VERBS[Math.floor(Math.random() * PERFEKT_INF_VERBS.length)];
-        const subj = PERFEKT_INF_SUBJECTS[Math.floor(Math.random() * PERFEKT_INF_SUBJECTS.length)];
-        const infName = vItem.infBase || vItem.inf;
-        const key = `pfmr-gen-${infName}-${subj.label}`;
-        if (seenSet.has(key) && attempt < 30) continue;
-        seenSet.add(key);
-
-        const subjLower = (subj.label === 'Ich' || subj.label === 'Du' || subj.label === 'Wir' || subj.label === 'Ihr')
-          ? subj.label.toLowerCase()
-          : subj.label;
-        const presVerb = vItem.pres[subj.label];
-        const correctStr = `${subj.aux} ... ${vItem.partizip}`;
-        const wrongPart1 = vItem.skill === 'perfekt-no-ge' ? 'ge' + vItem.partizip : vItem.partizip.replace(/en$/, 't');
-        const wrongAux = subj.aux === 'hat' ? 'habe' : 'hat';
-        const traps = [
-          `${subj.aux} ... ${wrongPart1 === vItem.partizip ? infName : wrongPart1}`,
-          `${wrongAux} ... ${vItem.partizip}`,
-          `${subj.aux} ... ${infName}`
-        ];
-        const choices = [...new Set([correctStr, ...traps])];
-        while (choices.length < 4) choices.push(`${subj.aux} ... ge${infName}`);
-        choices.sort(() => Math.random() - 0.5);
-
-        return {
-          id: `gen-pfmr-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-          verb: vItem.skill,
-          tag: `🎲 Infinito · ${infName}`,
-          sourceDe: `Heute ${presVerb} ${subjLower} ${vItem.obj}.`,
-          sourceEs: `Hoy (${subj.es}) — ${vItem.es}.`,
-          targetLabel: 'Pasa al Perfekt ("Gestern..."):',
-          targetPrefix: 'Gestern ',
-          targetMid: ` ${subjLower} ${vItem.obj} `,
-          targetSuffix: '.',
-          expectedAux: subj.aux,
-          expectedPartizip: vItem.partizip,
-          choices,
-          correctChoiceIdx: choices.indexOf(correctStr),
-          hint: `Auxiliar de "${subj.label}" es "${subj.aux}". Regla de "${infName}": ${vItem.rule}.`,
-          explanation: `Gestern ${subj.aux} ${subjLower} ${vItem.obj} ${vItem.partizip}.`,
-          ruleType: vItem.skill === 'perfekt-no-ge' ? 'no-ge' : vItem.skill === 'perfekt-irreg' ? 'irreg' : 'reg'
-        };
+      const candidates = [];
+      for (const vItem of PERFEKT_INF_VERBS) {
+        for (const subj of PERFEKT_INF_SUBJECTS) {
+          candidates.push({ vItem, subj });
+        }
       }
-      return PERFEKT_MIRROR[0];
+      const { vItem, subj } = pickNonRepeating(
+        candidates,
+        c => `${c.vItem.infBase || c.vItem.inf}|${c.subj.label}`,
+        seenSet,
+        'pfmr:'
+      );
+      const infName = vItem.infBase || vItem.inf;
+
+      const subjLower = (subj.label === 'Ich' || subj.label === 'Du' || subj.label === 'Wir' || subj.label === 'Ihr')
+        ? subj.label.toLowerCase()
+        : subj.label;
+      const presVerb = vItem.pres[subj.label];
+      const correctStr = `${subj.aux} ... ${vItem.partizip}`;
+      const wrongPart1 = vItem.skill === 'perfekt-no-ge' ? 'ge' + vItem.partizip : vItem.partizip.replace(/en$/, 't');
+      const wrongAux = subj.aux === 'hat' ? 'habe' : 'hat';
+      const traps = [
+        `${subj.aux} ... ${wrongPart1 === vItem.partizip ? infName : wrongPart1}`,
+        `${wrongAux} ... ${vItem.partizip}`,
+        `${subj.aux} ... ${infName}`
+      ];
+      const choices = [...new Set([correctStr, ...traps])];
+      while (choices.length < 4) choices.push(`${subj.aux} ... ge${infName}`);
+      choices.sort(() => Math.random() - 0.5);
+
+      return {
+        id: `gen-pfmr-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        verb: vItem.skill,
+        tag: `🎲 Infinito · ${infName}`,
+        sourceDe: `Heute ${presVerb} ${subjLower} ${vItem.obj}.`,
+        sourceEs: `Hoy (${subj.es}) — ${vItem.es}.`,
+        targetLabel: 'Pasa al Perfekt ("Gestern..."):',
+        targetPrefix: 'Gestern ',
+        targetMid: ` ${subjLower} ${vItem.obj} `,
+        targetSuffix: '.',
+        expectedAux: subj.aux,
+        expectedPartizip: vItem.partizip,
+        choices,
+        correctChoiceIdx: choices.indexOf(correctStr),
+        hint: `Auxiliar de "${subj.label}" es "${subj.aux}". Regla de "${infName}": ${vItem.rule}.`,
+        explanation: `Gestern ${subj.aux} ${subjLower} ${vItem.obj} ${vItem.partizip}.`,
+        ruleType: vItem.skill === 'perfekt-no-ge' ? 'no-ge' : vItem.skill === 'perfekt-irreg' ? 'irreg' : 'reg'
+      };
     }
 
     // =========================================================================
@@ -1529,7 +1963,23 @@
       { word: 'Auto', plural: 'Autos', article: 'das', ein: 'ein', kein: 'kein', bucket: 's-zero', es: 'auto', emoji: '🚗', plRule: 'agrega "-s"', tip: 'Palabras terminadas en vocal (-o, -a, -i, -y, -é) suelen ser "das" y suman "-s".' },
       { word: 'Foto', plural: 'Fotos', article: 'das', ein: 'ein', kein: 'kein', bucket: 's-zero', es: 'foto', emoji: '📸', plRule: 'agrega "-s"', tip: 'Termina en "-o": das Foto → die Fotos.' },
       { word: 'Handy', plural: 'Handys', article: 'das', ein: 'ein', kein: 'kein', bucket: 's-zero', es: 'celular', emoji: '📱', plRule: 'agrega "-s"', tip: 'Anglicismo neutro en "-y": das Handy → die Handys (nunca "-ies").' },
-      { word: 'Café', plural: 'Cafés', article: 'das', ein: 'ein', kein: 'kein', bucket: 's-zero', es: 'cafetería', emoji: '☕', plRule: 'agrega "-s"', tip: 'Termina en "-é": das Café → die Cafés.' }
+      { word: 'Café', plural: 'Cafés', article: 'das', ein: 'ein', kein: 'kein', bucket: 's-zero', es: 'cafetería', emoji: '☕', plRule: 'agrega "-s"', tip: 'Termina en "-é": das Café → die Cafés.' },
+      { word: 'Rucksack', plural: 'Rucksäcke', article: 'der', ein: 'ein', kein: 'kein', bucket: 'e', es: 'mochila', emoji: '🎒', plRule: '¨ + "-e"', tip: 'Palabra compuesta con "der Sack" → masculino ("der Rucksack"). Plural con Umlaut + "-e".' },
+      { word: 'Zug', plural: 'Züge', article: 'der', ein: 'ein', kein: 'kein', bucket: 'e', es: 'tren', emoji: '🚆', plRule: '¨ + "-e"', tip: 'Sustantivo corto masculino de transporte: der Zug → die Züge.' },
+      { word: 'Bus', plural: 'Busse', article: 'der', ein: 'ein', kein: 'kein', bucket: 'e', es: 'colectivo / bus', emoji: '🚌', plRule: 'duplica "-s" + "-e"', tip: 'Transporte masculino corto: der Bus → die Busse (duplica la "s").' },
+      { word: 'Freund', plural: 'Freunde', article: 'der', ein: 'ein', kein: 'kein', bucket: 'e', es: 'amigo', emoji: '🧑', plRule: 'agrega "-e"', tip: 'Masculino: der Freund → die Freunde.' },
+      { word: 'Computer', plural: 'Computer', article: 'der', ein: 'ein', kein: 'kein', bucket: 's-zero', es: 'computadora', emoji: '💻', plRule: 'sin cambio (-er)', tip: 'Muchos sustantivos terminados en "-er" son masculinos y no cambian en plural.' },
+      { word: 'Kugelschreiber', plural: 'Kugelschreiber', article: 'der', ein: 'ein', kein: 'kein', bucket: 's-zero', es: 'lapicera / birome', emoji: '🖊️', plRule: 'sin cambio (-er)', tip: 'Termina en "-er" (der Schreiber) → masculino ("der") y plural invariable.' },
+      { word: 'Lehrerin', plural: 'Lehrerinnen', article: 'die', ein: 'eine', kein: 'keine', bucket: 'en', es: 'profesora', emoji: '👩‍🏫', plRule: 'agrega "-nen"', tip: '¡100 % seguro! Todo femenino en "-in" toma "die" y termina en "-innen".' },
+      { word: 'Schule', plural: 'Schulen', article: 'die', ein: 'eine', kein: 'keine', bucket: 'en', es: 'escuela / colegio', emoji: '🏫', plRule: 'agrega "-n"', tip: 'Termina en "-e": die Schule → die Schulen.' },
+      { word: 'Tasche', plural: 'Taschen', article: 'die', ein: 'eine', kein: 'keine', bucket: 'en', es: 'cartera / bolso', emoji: '👜', plRule: 'agrega "-n"', tip: 'Termina en "-e": die Tasche → die Taschen.' },
+      { word: 'Flasche', plural: 'Flaschen', article: 'die', ein: 'eine', kein: 'keine', bucket: 'en', es: 'botella', emoji: '🍾', plRule: 'agrega "-n"', tip: 'Termina en "-e": die Flasche → die Flaschen.' },
+      { word: 'Wohnung', plural: 'Wohnungen', article: 'die', ein: 'eine', kein: 'keine', bucket: 'en', es: 'departamento', emoji: '🏢', plRule: 'agrega "-en"', tip: '¡100 % seguro! Todo sustantivo en "-ung" es "die" y suma "-en".' },
+      { word: 'Banane', plural: 'Bananen', article: 'die', ein: 'eine', kein: 'keine', bucket: 'en', es: 'banana', emoji: '🍌', plRule: 'agrega "-n"', tip: 'Fruta femenina terminada en "-e": die Banane → die Bananen.' },
+      { word: 'Zimmer', plural: 'Zimmer', article: 'das', ein: 'ein', kein: 'kein', bucket: 's-zero', es: 'habitación / cuarto', emoji: '🛏️', plRule: 'sin cambio', tip: 'Neutro clásico en la casa: das Zimmer → die Zimmer.' },
+      { word: 'Heft', plural: 'Hefte', article: 'das', ein: 'ein', kein: 'kein', bucket: 'e', es: 'cuaderno', emoji: '📓', plRule: 'agrega "-e"', tip: 'Útil escolar neutro: das Heft → die Hefte.' },
+      { word: 'Fahrrad', plural: 'Fahrräder', article: 'das', ein: 'ein', kein: 'kein', bucket: 'er', es: 'bicicleta', emoji: '🚲', plRule: '¨ + "-er"', tip: 'Palabra compuesta con "das Rad" → neutro ("das Fahrrad") y plural "die Fahrräder".' },
+      { word: 'Ticket', plural: 'Tickets', article: 'das', ein: 'ein', kein: 'kein', bucket: 's-zero', es: 'boleto / entrada', emoji: '🎫', plRule: 'agrega "-s"', tip: 'Préstamo neutro: das Ticket → die Tickets.' }
     ];
 
     const PLURAL_BUCKETS = [
@@ -1692,250 +2142,374 @@
       { id: 'nob-18', verb: 'nom-unbestimmt', badge: '⚡ Cap. 18 · Resumen 1 paso', question: '¿En qué género cambia el indefinido de "ein" a "eine" en Nominativ?', options: ['Masculino', 'Neutro', 'Femenino'], correct: 2, takeaway: 'Solo el femenino lleva "-e" en Nominativ singular: "eine" / "keine".' }
     ];
 
+    const GP_GENUS_FRAMES = [
+      { pre: '___ ', post: ' ist hier im Zimmer.', esFn: es => `El/La ${es} está aquí en la habitación (singular).` },
+      { pre: 'Schau mal! ___ ', post: ' ist wirklich schön.', esFn: es => `¡Mira! El/La ${es} es realmente lindo/a (singular).` },
+      { pre: 'Wo ist eigentlich ___ ', post: '?', esFn: es => `¿Dónde está de hecho el/la ${es}? (singular)` }
+    ];
+    const GP_PLURAL_FRAMES = [
+      { pre: 'Hier sind zwei ___', post: '.', esFn: es => `Acá hay dos (${es} en plural).` },
+      { pre: 'Auf dem Tisch liegen viele ___', post: '.', esFn: es => `Sobre la mesa hay muchos/as (${es} en plural).` },
+      { pre: 'Ich sehe drei ___', post: ' im Raum.', esFn: es => `Veo tres (${es} en plural) en el salón.` }
+    ];
+
     function generateGenusPluralAlltag(subMode = 'mix', seenSet = new Set()) {
-      const wantGenus = subMode === 'uso' ? true : subMode === 'conjugacion' ? false : Math.random() < 0.5;
-      for (let attempt = 0; attempt < 25; attempt++) {
-        const noun = NOMEN_BANK[Math.floor(Math.random() * NOMEN_BANK.length)];
-        const genType = wantGenus ? 'genus' : 'plural';
-        const sig = `${genType}:${noun.word}`;
-        if (seenSet.has(sig) && attempt < 20) continue;
-        seenSet.add(sig);
+      const candidates = [];
+      for (const noun of NOMEN_BANK) {
+        if (subMode !== 'conjugacion') candidates.push({ genType: 'genus', noun });
+        if (subMode !== 'uso') candidates.push({ genType: 'plural', noun });
+      }
+      const { genType, noun } = pickNonRepeating(
+        candidates,
+        c => `${c.genType}:${c.noun.word}`,
+        seenSet,
+        `gpw:${subMode}:`
+      );
 
-        if (genType === 'genus') {
-          const allOpts = ['der', 'die', 'das', 'die (Pl.)'];
-          return {
-            id: `gen-gp-g-${noun.word}-${Date.now()}`,
-            level: 1,
-            verb: 'genus',
-            tag: `🎲 Infinito · Cap. 16 Género`,
-            speaker: `Milo te señala: ${noun.emoji} "${noun.word}" (${noun.es})`,
-            promptDe: `___ ${noun.word} ist hier im Zimmer.`,
-            promptEs: `El/La ${noun.es} está aquí en la habitación (singular).`,
-            options: allOpts,
-            correct: allOpts.indexOf(noun.article),
-            hint: noun.tip,
-            explanation: `En singular es "${noun.article} ${noun.word}". ${noun.tip}`
-          };
-        }
-
-        const base = noun.word;
-        const distractors = new Set([base + 's', base + 'en', base + 'e', base + 'er', base]);
-        distractors.delete(noun.plural);
-        const options = [noun.plural, ...[...distractors].slice(0, 3)].sort(() => Math.random() - 0.5);
+      if (genType === 'genus') {
+        const allOpts = ['der', 'die', 'das', 'die (Pl.)'];
+        const fr = GP_GENUS_FRAMES[Math.floor(Math.random() * GP_GENUS_FRAMES.length)];
+        const isLowerPre = fr.pre !== '___ ';
+        const optsShown = isLowerPre ? allOpts : allOpts.map(o => o.charAt(0).toUpperCase() + o.slice(1));
+        const target = isLowerPre ? noun.article : (noun.article.charAt(0).toUpperCase() + noun.article.slice(1));
         return {
-          id: `gen-gp-p-${noun.word}-${Date.now()}`,
-          level: 2,
-          verb: 'plural',
-          tag: `🎲 Infinito · Cap. 17 Plural`,
-          speaker: `Compras o cuentas varios (${noun.article} ${noun.word} = ${noun.es}):`,
-          promptDe: `Hier sind zwei ___ (${noun.es}).`,
-          promptEs: `Acá hay dos (${noun.es} en plural).`,
-          options,
-          correct: options.indexOf(noun.plural),
-          hint: `Patrón de "${noun.article} ${noun.word}": ${noun.plRule}.`,
-          explanation: `Singular: ${noun.article} ${noun.word} → Plural: die ${noun.plural} (${noun.plRule}).`
+          id: `gen-gp-g-${noun.word}-${Date.now()}`,
+          level: 1,
+          verb: 'genus',
+          tag: '🎲 Infinito · Cap. 16 Género',
+          speaker: `Milo te señala: ${noun.emoji} "${noun.word}" (${noun.es})`,
+          promptDe: `${fr.pre}${noun.word}${fr.post}`,
+          promptEs: fr.esFn(noun.es),
+          options: optsShown,
+          correct: optsShown.indexOf(target),
+          hint: noun.tip,
+          explanation: `En singular es "${noun.article} ${noun.word}". ${noun.tip}`
         };
       }
-      return GENUS_PLURAL_ALLTAG[0];
+
+      const base = noun.word;
+      const distractors = new Set([base + 's', base + 'en', base + 'e', base + 'er', base]);
+      distractors.delete(noun.plural);
+      const options = [noun.plural, ...[...distractors].slice(0, 3)].sort(() => Math.random() - 0.5);
+      const fr = GP_PLURAL_FRAMES[Math.floor(Math.random() * GP_PLURAL_FRAMES.length)];
+      return {
+        id: `gen-gp-p-${noun.word}-${Date.now()}`,
+        level: 2,
+        verb: 'plural',
+        tag: '🎲 Infinito · Cap. 17 Plural',
+        speaker: `Cuentas varios (${noun.article} ${noun.word} = ${noun.es}):`,
+        promptDe: `${fr.pre}${fr.post}`,
+        promptEs: fr.esFn(noun.es),
+        options,
+        correct: options.indexOf(noun.plural),
+        hint: `Patrón de "${noun.article} ${noun.word}": ${noun.plRule}.`,
+        explanation: `Singular: ${noun.article} ${noun.word} → Plural: die ${noun.plural} (${noun.plRule}).`
+      };
     }
 
     function generateGenusPluralMirror(seenSet = new Set()) {
-      for (let attempt = 0; attempt < 25; attempt++) {
-        const noun = NOMEN_BANK[Math.floor(Math.random() * NOMEN_BANK.length)];
-        const sig = `pl:${noun.word}`;
-        if (seenSet.has(sig) && attempt < 20) continue;
-        seenSet.add(sig);
+      const noun = pickNonRepeating(
+        NOMEN_BANK,
+        n => n.word,
+        seenSet,
+        'gpm:'
+      );
+      const base = noun.word;
+      const distSet = new Set([base + 's', base + 'en', base + 'e', base + 'er', base]);
+      distSet.delete(noun.plural);
+      const choices = [noun.plural, ...[...distSet].slice(0, 3)].sort(() => Math.random() - 0.5);
+      const rType = noun.bucket === 'en' ? 'pl-n' : noun.bucket === 'e' ? 'pl-e' : noun.bucket === 'er' ? 'pl-er' : noun.word.endsWith('o') || noun.word.endsWith('y') || noun.word.endsWith('é') ? 'pl-s' : 'pl-zero';
+      return {
+        id: `gen-gpm-${noun.word}-${Date.now()}`,
+        verb: 'plural',
+        ruleType: rType,
+        tag: `🎲 Espejo Plural · ${noun.word}`,
+        sourceDe: `${noun.article.charAt(0).toUpperCase() + noun.article.slice(1)} ${noun.word} ist hier.`,
+        sourceEs: `El/La ${noun.es} está aquí (singular).`,
+        targetLabel: 'Transforma el sustantivo al PLURAL ("Die..."):',
+        targetPrefix: 'Die ',
+        expected: [noun.plural],
+        targetSuffix: ' sind hier.',
+        choices,
+        correctChoiceIdx: choices.indexOf(noun.plural),
+        hint: `${noun.tip} Patrón: ${noun.plRule}.`,
+        explanation: `Die ${noun.plural} sind hier.`
+      };
+    }
 
-        const base = noun.word;
-        const distSet = new Set([base + 's', base + 'en', base + 'e', base + 'er', base]);
-        distSet.delete(noun.plural);
-        const choices = [noun.plural, ...[...distSet].slice(0, 3)].sort(() => Math.random() - 0.5);
-        const rType = noun.bucket === 'en' ? 'pl-n' : noun.bucket === 'e' ? 'pl-e' : noun.bucket === 'er' ? 'pl-er' : noun.word.endsWith('o') || noun.word.endsWith('y') || noun.word.endsWith('é') ? 'pl-s' : 'pl-zero';
+    function generateGenusPluralBlitz(seenSet = new Set()) {
+      const candidates = [];
+      for (const noun of NOMEN_BANK) {
+        candidates.push({ kind: 'g', noun });
+        candidates.push({ kind: 'p', noun });
+      }
+      const { kind, noun } = pickNonRepeating(
+        candidates,
+        c => `${c.kind}:${c.noun.word}`,
+        seenSet,
+        'gpb:'
+      );
+      if (kind === 'g') {
+        const right = `${noun.article} ${noun.word}`;
+        const options = ['der', 'die', 'das'].map(a => `${a} ${noun.word}`);
         return {
-          id: `gen-gpm-${noun.word}-${Date.now()}`,
-          verb: 'plural',
-          ruleType: rType,
-          tag: `🎲 Espejo Plural · ${noun.word}`,
-          sourceDe: `${noun.article.charAt(0).toUpperCase() + noun.article.slice(1)} ${noun.word} ist hier.`,
-          sourceEs: `El/La ${noun.es} está aquí (singular).`,
-          targetLabel: 'Transforma el sustantivo al PLURAL ("Die..."):',
-          targetPrefix: 'Die ',
-          expected: [noun.plural],
-          targetSuffix: ' sind hier.',
-          choices,
-          correctChoiceIdx: choices.indexOf(noun.plural),
-          hint: `${noun.tip} Patrón: ${noun.plRule}.`,
-          explanation: `Die ${noun.plural} sind hier.`
+          id: `gen-gpb-g-${noun.word}-${Date.now()}`,
+          verb: 'genus',
+          badge: '⚡ Infinito · Cap. 16 Género',
+          question: `¿Cuál es el artículo correcto para ${noun.emoji} "${noun.word}" (${noun.es})?`,
+          options,
+          correct: options.indexOf(right),
+          takeaway: `${right} — ${noun.tip}`
         };
       }
-      return GENUS_PLURAL_MIRROR[0];
+      const base = noun.word;
+      const distSet = new Set([base + 's', base + 'en', base + 'e', base + 'er', base]);
+      distSet.delete(noun.plural);
+      const right = `die ${noun.plural}`;
+      const options = [right, ...[...distSet].slice(0, 2).map(d => `die ${d}`)].sort(() => Math.random() - 0.5);
+      return {
+        id: `gen-gpb-p-${noun.word}-${Date.now()}`,
+        verb: 'plural',
+        badge: '⚡ Infinito · Cap. 17 Plural',
+        question: `¿Cómo queda en plural "${noun.article} ${noun.word}" (${noun.es})?`,
+        options,
+        correct: options.indexOf(right),
+        takeaway: `${noun.article} ${noun.word} → ${right} (${noun.plRule}).`
+      };
     }
 
     function generateNominativAlltag(subMode = 'mix', seenSet = new Set()) {
-      const wantIndef = subMode === 'uso' ? true : subMode === 'conjugacion' ? false : Math.random() < 0.5;
-      for (let attempt = 0; attempt < 25; attempt++) {
-        const noun = NOMEN_BANK[Math.floor(Math.random() * NOMEN_BANK.length)];
-        const genType = wantIndef
-          ? (Math.random() < 0.3 ? 'nom-pl-zero' : 'nom-ein')
-          : (Math.random() < 0.45 ? 'nom-def' : Math.random() < 0.7 ? 'nom-kein' : 'nom-kein-pl');
-        const sig = `${genType}:${noun.word}`;
-        if (seenSet.has(sig) && attempt < 20) continue;
-        seenSet.add(sig);
-
-        if (genType === 'nom-pl-zero') {
-          const options = [noun.plural, `ein ${noun.plural}`, `eine ${noun.plural}`, `einen ${noun.plural}`].sort(() => Math.random() - 0.5);
-          return {
-            id: `gen-nom-pz-${noun.word}-${Date.now()}`,
-            level: 1,
-            verb: 'nom-unbestimmt',
-            tag: `🎲 Infinito · Plural indefinido`,
-            speaker: `Describes varios objetos en Nominativ:`,
-            promptDe: `Auf dem Tisch liegen ___ .`,
-            promptEs: `Sobre la mesa hay (${noun.es} en plural, sin artículo).`,
-            options,
-            correct: options.indexOf(noun.plural),
-            hint: `¡Recordá! En alemán el artículo indefinido ("ein/eine") NO tiene plural.`,
-            explanation: `En plural indefinido no va artículo: "... liegen ${noun.plural}".`
-          };
+      const candidates = [];
+      for (const noun of NOMEN_BANK) {
+        if (subMode !== 'conjugacion') {
+          candidates.push({ genType: 'nom-ein', noun });
+          candidates.push({ genType: 'nom-pl-zero', noun });
         }
-
-        if (genType === 'nom-ein') {
-          const options = ['ein', 'eine', 'einen', 'die'];
-          return {
-            id: `gen-nom-ein-${noun.word}-${Date.now()}`,
-            level: 1,
-            verb: 'nom-unbestimmt',
-            tag: `🎲 Infinito · Indefinido Nominativ`,
-            speaker: `Primera vez que mencionas "${noun.article} ${noun.word}":`,
-            promptDe: `Das ist ___ ${noun.word}.`,
-            promptEs: `Esto es un/una ${noun.es}.`,
-            options,
-            correct: options.indexOf(noun.ein),
-            hint: `"${noun.word}" lleva "${noun.article}" en singular. ¿Lleva "-e" o no en Nominativ?`,
-            explanation: `Nominativ con "${noun.article}": el indefinido es "${noun.ein} ${noun.word}".`
-          };
+        if (subMode !== 'uso') {
+          candidates.push({ genType: 'nom-def', noun });
+          candidates.push({ genType: 'nom-kein', noun });
+          candidates.push({ genType: 'nom-kein-pl', noun });
         }
+      }
+      const { genType, noun } = pickNonRepeating(
+        candidates,
+        c => `${c.genType}:${c.noun.word}`,
+        seenSet,
+        `nmw:${subMode}:`
+      );
 
-        if (genType === 'nom-def') {
-          const expectedDef = noun.article.charAt(0).toUpperCase() + noun.article.slice(1);
-          const options = ['Der', 'Die', 'Das', 'Ein'];
-          return {
-            id: `gen-nom-def-${noun.word}-${Date.now()}`,
-            level: 2,
-            verb: 'nom-bestimmt',
-            tag: `🎲 Infinito · 2ª mención definida`,
-            speaker: `Ya presentaste este objeto y vuelves a nombrarlo:`,
-            promptDe: `Hier liegt ${noun.ein} ${noun.word}. ___ ${noun.word} ist neu.`,
-            promptEs: `Aquí hay un/una ${noun.es}. El/La ${noun.es} es nuevo/a.`,
-            options,
-            correct: options.indexOf(expectedDef),
-            hint: noun.tip,
-            explanation: `2.ª mención definida en Nominativ: "${expectedDef} ${noun.word}".`
-          };
-        }
-
-        const options = ['kein', 'keine', 'nicht', 'keinen'];
-        if (genType === 'nom-kein-pl') {
-          return {
-            id: `gen-nom-kp-${noun.word}-${Date.now()}`,
-            level: 2,
-            verb: 'nom-negativ',
-            tag: `🎲 Infinito · Negativo plural`,
-            speaker: `Corriges una confusión sobre varios objetos:`,
-            promptDe: `Nein, das sind ___ ${noun.plural}!`,
-            promptEs: `¡No, esos no son ${noun.es}!`,
-            options,
-            correct: 1,
-            hint: `Está en plural ("sind ... ${noun.plural}"). En plural TODOS los géneros toman la misma terminación.`,
-            explanation: `En plural en Nominativ siempre va "keine": "Das sind keine ${noun.plural}".`
-          };
-        }
-
+      if (genType === 'nom-pl-zero') {
+        const options = [noun.plural, `ein ${noun.plural}`, `eine ${noun.plural}`, `einen ${noun.plural}`].sort(() => Math.random() - 0.5);
         return {
-          id: `gen-nom-k-${noun.word}-${Date.now()}`,
-          level: 2,
-          verb: 'nom-negativ',
-          tag: `🎲 Infinito · Negativo singular`,
-          speaker: `Corriges qué es el objeto (${noun.article} ${noun.word}):`,
-          promptDe: `Das ist ___ ${noun.word}!`,
-          promptEs: `¡Eso no es un/una ${noun.es}!`,
+          id: `gen-nom-pz-${noun.word}-${Date.now()}`,
+          level: 1,
+          verb: 'nom-unbestimmt',
+          tag: '🎲 Infinito · Plural indefinido',
+          speaker: `Describes varios objetos en Nominativ:`,
+          promptDe: `Dort sind ___.`,
+          promptEs: `Allí hay (${noun.es} en plural, sin artículo).`,
           options,
-          correct: options.indexOf(noun.kein),
-          hint: `"Das ist..." usa Nominativ, y "${noun.word}" es "${noun.article}". No lleva "-en".`,
-          explanation: `Con "${noun.article} ${noun.word}" en Nominativ usamos "${noun.kein} ${noun.word}".`
+          correct: options.indexOf(noun.plural),
+          hint: `¡Recordá! En alemán el artículo indefinido ("ein/eine") NO tiene plural.`,
+          explanation: `En plural indefinido no va artículo: "Dort sind ${noun.plural}".`
         };
       }
-      return NOMINATIV_ALLTAG[0];
+
+      if (genType === 'nom-ein') {
+        const options = ['ein', 'eine', 'einen', 'die'];
+        const starters = ['Das ist', 'Hier liegt', 'Dort steht'];
+        const st = starters[Math.floor(Math.random() * starters.length)];
+        return {
+          id: `gen-nom-ein-${noun.word}-${Date.now()}`,
+          level: 1,
+          verb: 'nom-unbestimmt',
+          tag: '🎲 Infinito · Indefinido Nominativ',
+          speaker: `Primera vez que mencionas "${noun.article} ${noun.word}":`,
+          promptDe: `${st} ___ ${noun.word}.`,
+          promptEs: `Ahí/Esto es un/una ${noun.es}.`,
+          options,
+          correct: options.indexOf(noun.ein),
+          hint: `"${noun.word}" lleva "${noun.article}" en singular. ¿Lleva "-e" o no en Nominativ?`,
+          explanation: `Nominativ con "${noun.article}": el indefinido es "${noun.ein} ${noun.word}".`
+        };
+      }
+
+      if (genType === 'nom-def') {
+        const expectedDef = noun.article.charAt(0).toUpperCase() + noun.article.slice(1);
+        const options = ['Der', 'Die', 'Das', 'Ein'];
+        return {
+          id: `gen-nom-def-${noun.word}-${Date.now()}`,
+          level: 2,
+          verb: 'nom-bestimmt',
+          tag: '🎲 Infinito · 2ª mención definida',
+          speaker: `Ya presentaste este objeto y vuelves a nombrarlo:`,
+          promptDe: `Hier ist ${noun.ein} ${noun.word}. ___ ${noun.word} ist neu.`,
+          promptEs: `Aquí hay un/una ${noun.es}. El/La ${noun.es} es nuevo/a.`,
+          options,
+          correct: options.indexOf(expectedDef),
+          hint: noun.tip,
+          explanation: `2.ª mención definida en Nominativ: "${expectedDef} ${noun.word}".`
+        };
+      }
+
+      const options = ['kein', 'keine', 'nicht', 'keinen'];
+      if (genType === 'nom-kein-pl') {
+        return {
+          id: `gen-nom-kp-${noun.word}-${Date.now()}`,
+          level: 2,
+          verb: 'nom-negativ',
+          tag: '🎲 Infinito · Negativo plural',
+          speaker: `Corriges una confusión sobre varios objetos:`,
+          promptDe: `Nein, das sind ___ ${noun.plural}!`,
+          promptEs: `¡No, esos no son ${noun.es}!`,
+          options,
+          correct: 1,
+          hint: `Está en plural ("sind ... ${noun.plural}"). En plural TODOS los géneros toman la misma terminación.`,
+          explanation: `En plural en Nominativ siempre va "keine": "Das sind keine ${noun.plural}".`
+        };
+      }
+
+      return {
+        id: `gen-nom-k-${noun.word}-${Date.now()}`,
+        level: 2,
+        verb: 'nom-negativ',
+        tag: '🎲 Infinito · Negativo singular',
+        speaker: `Corriges qué es el objeto (${noun.article} ${noun.word}):`,
+        promptDe: `Das ist ___ ${noun.word}!`,
+        promptEs: `¡Eso no es un/una ${noun.es}!`,
+        options,
+        correct: options.indexOf(noun.kein),
+        hint: `"Das ist..." usa Nominativ, y "${noun.word}" es "${noun.article}". No lleva "-en".`,
+        explanation: `Con "${noun.article} ${noun.word}" en Nominativ usamos "${noun.kein} ${noun.word}".`
+      };
     }
 
     function generateNominativMirror(seenSet = new Set()) {
-      for (let attempt = 0; attempt < 25; attempt++) {
-        const noun = NOMEN_BANK[Math.floor(Math.random() * NOMEN_BANK.length)];
-        const kind = Math.random() < 0.45 ? 'def' : Math.random() < 0.78 ? 'kein' : 'kein-pl';
-        const sig = `${kind}:${noun.word}`;
-        if (seenSet.has(sig) && attempt < 20) continue;
-        seenSet.add(sig);
+      const candidates = [];
+      for (const noun of NOMEN_BANK) {
+        candidates.push({ kind: 'def', noun });
+        candidates.push({ kind: 'kein', noun });
+        candidates.push({ kind: 'kein-pl', noun });
+      }
+      const { kind, noun } = pickNonRepeating(
+        candidates,
+        c => `${c.kind}:${c.noun.word}`,
+        seenSet,
+        'nmm:'
+      );
 
-        if (kind === 'def') {
-          const expectedDef = noun.article.charAt(0).toUpperCase() + noun.article.slice(1);
-          const choices = ['Der', 'Die', 'Das', 'Ein'];
-          return {
-            id: `gen-nmm-d-${noun.word}-${Date.now()}`,
-            verb: 'nom-bestimmt',
-            ruleType: 'nom-def',
-            tag: `🎲 Espejo Cap. 18 · 2ª mención`,
-            sourceDe: `Hier ist ${noun.ein} ${noun.word}.`,
-            sourceEs: `Aquí hay un/una ${noun.es} (1ª mención).`,
-            targetLabel: 'Pasa a 2ª MENCIÓN definida en Nominativ:',
-            targetPrefix: '',
-            expected: [expectedDef],
-            targetSuffix: ` ${noun.word} ist super.`,
-            choices,
-            correctChoiceIdx: choices.indexOf(expectedDef),
-            hint: noun.tip,
-            explanation: `${expectedDef} ${noun.word} ist super.`
-          };
-        }
-
-        if (kind === 'kein-pl') {
-          const choices = ['keine', 'kein', 'nicht', 'eine'];
-          return {
-            id: `gen-nmm-kp-${noun.word}-${Date.now()}`,
-            verb: 'nom-negativ',
-            ruleType: 'nom-kein',
-            tag: `🎲 Espejo Cap. 18 · Plural negativo`,
-            sourceDe: `Das sind ${noun.plural}.`,
-            sourceEs: `Estos son ${noun.es} (sin artículo).`,
-            targetLabel: 'Pasa a NEGATIVO en PLURAL ("Das sind..."):',
-            targetPrefix: 'Das sind ',
-            expected: ['keine'],
-            targetSuffix: ` ${noun.plural}.`,
-            choices,
-            correctChoiceIdx: 0,
-            hint: `En plural el Negativartikel siempre termina en "-e".`,
-            explanation: `Das sind keine ${noun.plural}.`
-          };
-        }
-
-        const choices = ['kein', 'keine', 'keinen', 'nicht'];
+      if (kind === 'def') {
+        const expectedDef = noun.article.charAt(0).toUpperCase() + noun.article.slice(1);
+        const choices = ['Der', 'Die', 'Das', 'Ein'];
         return {
-          id: `gen-nmm-k-${noun.word}-${Date.now()}`,
-          verb: 'nom-negativ',
-          ruleType: 'nom-kein',
-          tag: `🎲 Espejo Cap. 18 · Negativartikel`,
-          sourceDe: `Das ist ${noun.ein} ${noun.word}.`,
-          sourceEs: `Esto es un/una ${noun.es}.`,
-          targetLabel: 'Pasa a NEGATIVO en Nominativ ("Das ist..."):',
-          targetPrefix: 'Das ist ',
-          expected: [noun.kein],
-          targetSuffix: ` ${noun.word}.`,
+          id: `gen-nmm-d-${noun.word}-${Date.now()}`,
+          verb: 'nom-bestimmt',
+          ruleType: 'nom-def',
+          tag: '🎲 Espejo Cap. 18 · 2ª mención',
+          sourceDe: `Hier ist ${noun.ein} ${noun.word}.`,
+          sourceEs: `Aquí hay un/una ${noun.es} (1ª mención).`,
+          targetLabel: 'Pasa a 2ª MENCIÓN definida en Nominativ:',
+          targetPrefix: '',
+          expected: [expectedDef],
+          targetSuffix: ` ${noun.word} ist super.`,
           choices,
-          correctChoiceIdx: choices.indexOf(noun.kein),
-          hint: `"${noun.word}" lleva "${noun.article}". En Nominativ masculino/neutro no lleva terminación; en femenino suma "-e".`,
-          explanation: `Das ist ${noun.kein} ${noun.word}.`
+          correctChoiceIdx: choices.indexOf(expectedDef),
+          hint: noun.tip,
+          explanation: `${expectedDef} ${noun.word} ist super.`
         };
       }
-      return NOMINATIV_MIRROR[0];
+
+      if (kind === 'kein-pl') {
+        const choices = ['keine', 'kein', 'nicht', 'eine'];
+        return {
+          id: `gen-nmm-kp-${noun.word}-${Date.now()}`,
+          verb: 'nom-negativ',
+          ruleType: 'nom-kein',
+          tag: '🎲 Espejo Cap. 18 · Plural negativo',
+          sourceDe: `Das sind ${noun.plural}.`,
+          sourceEs: `Estos son ${noun.es} (sin artículo).`,
+          targetLabel: 'Pasa a NEGATIVO en PLURAL ("Das sind..."):',
+          targetPrefix: 'Das sind ',
+          expected: ['keine'],
+          targetSuffix: ` ${noun.plural}.`,
+          choices,
+          correctChoiceIdx: 0,
+          hint: `En plural el Negativartikel siempre termina en "-e".`,
+          explanation: `Das sind keine ${noun.plural}.`
+        };
+      }
+
+      const choices = ['kein', 'keine', 'keinen', 'nicht'];
+      return {
+        id: `gen-nmm-k-${noun.word}-${Date.now()}`,
+        verb: 'nom-negativ',
+        ruleType: 'nom-kein',
+        tag: '🎲 Espejo Cap. 18 · Negativartikel',
+        sourceDe: `Das ist ${noun.ein} ${noun.word}.`,
+        sourceEs: `Esto es un/una ${noun.es}.`,
+        targetLabel: 'Pasa a NEGATIVO en Nominativ ("Das ist..."):',
+        targetPrefix: 'Das ist ',
+        expected: [noun.kein],
+        targetSuffix: ` ${noun.word}.`,
+        choices,
+        correctChoiceIdx: choices.indexOf(noun.kein),
+        hint: `"${noun.word}" lleva "${noun.article}". En Nominativ masculino/neutro no lleva terminación; en femenino suma "-e".`,
+        explanation: `Das ist ${noun.kein} ${noun.word}.`
+      };
+    }
+
+    function generateNominativBlitz(seenSet = new Set()) {
+      const candidates = [];
+      for (const noun of NOMEN_BANK) {
+        candidates.push({ kind: 'ein', noun });
+        candidates.push({ kind: 'kein', noun });
+        candidates.push({ kind: 'pl-zero', noun });
+      }
+      const { kind, noun } = pickNonRepeating(
+        candidates,
+        c => `${c.kind}:${c.noun.word}`,
+        seenSet,
+        'nmb:'
+      );
+      if (kind === 'ein') {
+        const right = `Das ist ${noun.ein} ${noun.word}.`;
+        const wrongEin = noun.ein === 'ein' ? 'eine' : 'ein';
+        const options = [right, `Das ist ${wrongEin} ${noun.word}.`, `Das ist einen ${noun.word}.`].sort(() => Math.random() - 0.5);
+        return {
+          id: `gen-nmb-e-${noun.word}-${Date.now()}`,
+          verb: 'nom-unbestimmt',
+          badge: '⚡ Infinito · Indefinido Nominativ',
+          question: `1ª mención en Nominativ para ${noun.emoji} "${noun.article} ${noun.word}" (${noun.es}):`,
+          options,
+          correct: options.indexOf(right),
+          takeaway: `"${noun.article} ${noun.word}" en Nominativ indefinido es "${noun.ein} ${noun.word}" (nunca "-en").`
+        };
+      }
+      if (kind === 'pl-zero') {
+        const right = `Das sind ${noun.plural}.`;
+        const options = [right, `Das sind ein ${noun.plural}.`, `Das sind eine ${noun.plural}.`].sort(() => Math.random() - 0.5);
+        return {
+          id: `gen-nmb-pz-${noun.word}-${Date.now()}`,
+          verb: 'nom-unbestimmt',
+          badge: '⚡ Infinito · Plural sin artículo',
+          question: `¿Cómo se dice "Estos son ${noun.es}" en plural indefinido?`,
+          options,
+          correct: options.indexOf(right),
+          takeaway: `El artículo indefinido "ein/eine" NO tiene plural en alemán → "${right}".`
+        };
+      }
+      const right = `Das ist ${noun.kein} ${noun.word}.`;
+      const wrongKein = noun.kein === 'kein' ? 'keine' : 'kein';
+      const options = [right, `Das ist ${wrongKein} ${noun.word}.`, `Das ist keinen ${noun.word}.`].sort(() => Math.random() - 0.5);
+      return {
+        id: `gen-nmb-k-${noun.word}-${Date.now()}`,
+        verb: 'nom-negativ',
+        badge: '⚡ Infinito · Negativo Nominativ',
+        question: `Niega en Nominativ ("Eso no es un/una ${noun.es}" · ${noun.article} ${noun.word}):`,
+        options,
+        correct: options.indexOf(right),
+        takeaway: `En Nominativ después de "Das ist" nunca va "-en" → "${right}".`
+      };
     }
 
     // =========================================================================
@@ -1948,8 +2522,8 @@
         shortTitle: 'Modalverben',
         icon: '⭐',
         isCore: true,
-        badge: 'Tema Central · 50 Alltag + ∞ Aleatorio',
-        subtitle: '¡Hola Maite! Practica los 5 verbos clave (können, wollen, möchten, dürfen, sollen) con Milo guiándote paso a paso.',
+        badge: 'Tema Central · Práctica Infinita (∞)',
+        subtitle: '¡Hola Maite! Practica los 5 verbos clave (können, wollen, möchten, dürfen, sollen) sin límite de ejercicios con Milo guiándote paso a paso.',
         levelLabels: { 1: 'Nivel 1: ¿Cuál verbo?', 2: 'Nivel 2: Conjuga' },
         infSubModes: [
           { id: 'mix', label: '🎲 Mezclado' },
@@ -1959,9 +2533,9 @@
         skills: VERBS.map(v => ({ id: v.id, label: v.infinitive, colorVar: v.colorVar })),
         tabs: [
           { id: 'spickzettel', label: '📖 Spickzettel' },
-          { id: 'whatsapp', label: '💬 WhatsApp & Alltag' },
-          { id: 'mixer', label: '🥪 Der Satz-Mixer' },
-          { id: 'blitz', label: '⚡ Blitz-Runde' },
+          { id: 'whatsapp', label: '💬 WhatsApp & Alltag (∞)' },
+          { id: 'mixer', label: '🥪 Der Satz-Mixer (∞)' },
+          { id: 'blitz', label: '⚡ Blitz-Runde (∞)' },
           { id: 'aventura', label: '🎭 Mi Primer Día' }
         ],
         alltag: WHATSAPP_QUESTIONS,
@@ -1970,7 +2544,8 @@
         aventura: AVENTURA_SCENES,
         generator: {
           nextAlltag: generateModalAlltag,
-          nextMixer: generateModalMixer
+          nextMixer: generateModalMixer,
+          nextBlitz: generateModalBlitz
         }
       },
       {
@@ -2027,8 +2602,8 @@
         shortTitle: 'Presente',
         icon: '⚙️',
         isCore: true,
-        badge: 'Tema Central · Clases 2–6 + ∞ Aleatorio',
-        subtitle: 'Domina sein, haben (-b-), regulares (-t/-ß) y cambio vocálico (e→i, e→ie, a→ä) con el Espejo de Mutaciones.',
+        badge: 'Tema Central · Clases 2–6 · Infinito (∞)',
+        subtitle: 'Domina sein, haben (-b-), regulares (-t/-ß) y cambio vocálico (e→i, e→ie, a→ä) sin límite de ejercicios.',
         levelLabels: { 1: 'Nivel 1: sein, haben y regulares', 2: 'Nivel 2: Cambio vocálico' },
         infSubModes: [
           { id: 'mix', label: '🎲 Mezclado' },
@@ -2042,16 +2617,17 @@
         ],
         tabs: [
           { id: 'spickzettel', label: '📖 Spickzettel' },
-          { id: 'whatsapp', label: '💬 Alltag (18 + ∞)' },
-          { id: 'mirror', label: '🪞 Espejo (18 + ∞)' },
-          { id: 'blitz', label: '⚡ Blitz-Runde (18)' }
+          { id: 'whatsapp', label: '💬 Alltag (∞)' },
+          { id: 'mirror', label: '🪞 Espejo (∞)' },
+          { id: 'blitz', label: '⚡ Blitz-Runde (∞)' }
         ],
         alltag: PRAESENS_ALLTAG,
         mirror: PRAESENS_MIRROR,
         blitz: PRAESENS_BLITZ,
         generator: {
           nextAlltag: generatePraesensAlltag,
-          nextMirror: generatePraesensMirror
+          nextMirror: generatePraesensMirror,
+          nextBlitz: generatePraesensBlitz
         }
       },
       {
@@ -2059,10 +2635,15 @@
         title: '5. Imperativ & Separables',
         shortTitle: 'Imperativ',
         icon: '🧩',
-        isCore: false,
-        badge: 'Clases 7–8 · Imperativ y La Pinza separable',
-        subtitle: 'Aprende a dar pedidos con bitte (du / ihr / Sie) y a mandar el prefijo tónico al final con los 11 verbos separables.',
+        isCore: true,
+        badge: 'Tema Central · Clases 7–8 · Infinito (∞)',
+        subtitle: 'Aprende a dar pedidos con bitte (du / ihr / Sie) y a mandar el prefijo tónico al final con los 11 verbos separables sin límite.',
         levelLabels: { 1: 'Nivel 1: Imperativo du/ihr/Sie', 2: 'Nivel 2: Verbos separables' },
+        infSubModes: [
+          { id: 'mix', label: '🎲 Mezclado' },
+          { id: 'uso', label: 'Imperativ (du/ihr/Sie)' },
+          { id: 'conjugacion', label: 'Verbos separables' }
+        ],
         skills: [
           { id: 'imperativ-du-ihr', label: 'Imperativ (du/ihr)', colorVar: '--chart-1' },
           { id: 'imperativ-sie', label: 'Imperativ (Sie)', colorVar: '--chart-2' },
@@ -2070,13 +2651,18 @@
         ],
         tabs: [
           { id: 'spickzettel', label: '📖 Spickzettel' },
-          { id: 'whatsapp', label: '💬 Alltag (18)' },
-          { id: 'mixer', label: '🥪 Pinza-Mixer (18)' },
-          { id: 'blitz', label: '⚡ Blitz-Runde (18)' }
+          { id: 'whatsapp', label: '💬 Alltag (∞)' },
+          { id: 'mixer', label: '🥪 Pinza-Mixer (∞)' },
+          { id: 'blitz', label: '⚡ Blitz-Runde (∞)' }
         ],
         alltag: IMPERATIV_ALLTAG,
         mixer: IMPERATIV_MIXER,
-        blitz: IMPERATIV_BLITZ
+        blitz: IMPERATIV_BLITZ,
+        generator: {
+          nextAlltag: generateImperativAlltag,
+          nextMixer: generateImperativMixer,
+          nextBlitz: generateImperativBlitz
+        }
       },
       {
         id: 'perfekt',
@@ -2084,8 +2670,8 @@
         shortTitle: 'Perfekt',
         icon: '⏪',
         isCore: true,
-        badge: 'Tema Central · Clases 9–10 + ∞ + Vocabulario',
-        subtitle: 'Habla del pasado con La Pinza (haben + Partizip II), practica el Espejo y clasifica los artículos y participios.',
+        badge: 'Tema Central · Clases 9–10 · Infinito (∞)',
+        subtitle: 'Habla del pasado con La Pinza (haben + Partizip II), practica el Espejo y clasifica los artículos y participios sin límite.',
         levelLabels: { 1: 'Nivel 1: Regulares y sin ge-', 2: 'Nivel 2: Irregulares y artículos' },
         infSubModes: [
           { id: 'mix', label: '🎲 Mezclado' },
@@ -2100,10 +2686,10 @@
         ],
         tabs: [
           { id: 'spickzettel', label: '📖 Spickzettel & Vocab' },
-          { id: 'whatsapp', label: '💬 Alltag (18 + ∞)' },
-          { id: 'mixer', label: '🥪 Pinza-Mixer (18 + ∞)' },
-          { id: 'mirror', label: '🪞 Espejo (18 + ∞)' },
-          { id: 'classifier', label: '🗂️ Clasificador' }
+          { id: 'whatsapp', label: '💬 Alltag (∞)' },
+          { id: 'mixer', label: '🥪 Pinza-Mixer (∞)' },
+          { id: 'mirror', label: '🪞 Espejo (∞)' },
+          { id: 'classifier', label: '🗂️ Clasificador (∞)' }
         ],
         alltag: PERFEKT_ALLTAG,
         mixer: PERFEKT_MIXER,
@@ -2120,7 +2706,7 @@
         shortTitle: 'Género & Plural',
         icon: '🏷️',
         isCore: true,
-        badge: 'Grammatik leicht A1 · Cap. 16–17 + ∞',
+        badge: 'Tema Central · Cap. 16–17 · Infinito (∞)',
         subtitle: 'Cap. 16 (der/die/das y terminaciones) y Cap. 17 (Singular ↔ Plural) con Milo y ejercicios infinitos.',
         levelLabels: { 1: 'Cap. 16: Género (der/die/das)', 2: 'Cap. 17: Plural (die ...)' },
         infSubModes: [
@@ -2134,17 +2720,18 @@
         ],
         tabs: [
           { id: 'spickzettel', label: '📖 Spickzettel Cap. 16–17' },
-          { id: 'whatsapp', label: '💬 Alltag (18 + ∞)' },
-          { id: 'mirror', label: '🪞 Espejo Sg ↔ Pl (18 + ∞)' },
-          { id: 'classifier', label: '🗂️ Clasificador' },
-          { id: 'blitz', label: '⚡ Blitz-Runde (18)' }
+          { id: 'whatsapp', label: '💬 Alltag (∞)' },
+          { id: 'mirror', label: '🪞 Espejo Sg ↔ Pl (∞)' },
+          { id: 'classifier', label: '🗂️ Clasificador (∞)' },
+          { id: 'blitz', label: '⚡ Blitz-Runde (∞)' }
         ],
         alltag: GENUS_PLURAL_ALLTAG,
         mirror: GENUS_PLURAL_MIRROR,
         blitz: GENUS_PLURAL_BLITZ,
         generator: {
           nextAlltag: generateGenusPluralAlltag,
-          nextMirror: generateGenusPluralMirror
+          nextMirror: generateGenusPluralMirror,
+          nextBlitz: generateGenusPluralBlitz
         }
       },
       {
@@ -2153,8 +2740,8 @@
         shortTitle: 'Nominativ',
         icon: '🎯',
         isCore: true,
-        badge: 'Grammatik leicht A1 · Cap. 18 + ∞',
-        subtitle: 'Cap. 18 (Ein Tisch / Kein Tisch): artículos definidos, indefinidos (¡sin plural!) y negativos en Nominativ.',
+        badge: 'Tema Central · Cap. 18 · Infinito (∞)',
+        subtitle: 'Cap. 18 (Ein Tisch / Kein Tisch): artículos definidos, indefinidos (¡sin plural!) y negativos en Nominativ sin límite.',
         levelLabels: { 1: 'Nivel 1: der/das/die y ein/eine', 2: 'Nivel 2: kein/keine y 2ª mención' },
         infSubModes: [
           { id: 'mix', label: '🎲 Mezclado' },
@@ -2168,16 +2755,17 @@
         ],
         tabs: [
           { id: 'spickzettel', label: '📖 Spickzettel Cap. 18' },
-          { id: 'whatsapp', label: '💬 Alltag (18 + ∞)' },
-          { id: 'mirror', label: '🪞 Espejo Nominativ (18 + ∞)' },
-          { id: 'blitz', label: '⚡ Blitz-Runde (18)' }
+          { id: 'whatsapp', label: '💬 Alltag (∞)' },
+          { id: 'mirror', label: '🪞 Espejo Nominativ (∞)' },
+          { id: 'blitz', label: '⚡ Blitz-Runde (∞)' }
         ],
         alltag: NOMINATIV_ALLTAG,
         mirror: NOMINATIV_MIRROR,
         blitz: NOMINATIV_BLITZ,
         generator: {
           nextAlltag: generateNominativAlltag,
-          nextMirror: generateNominativMirror
+          nextMirror: generateNominativMirror,
+          nextBlitz: generateNominativBlitz
         }
       }
     ];
@@ -3274,6 +3862,7 @@
       mixMode: 'curated',
       mixIndex: 0,
       mixGenItem: null,
+      mixGenCount: 0,
       mixAvailable: [],
       mixPlaced: [],
       mixStatus: null, // null | 'correct' | 'wrong' | 'revealed'
@@ -3282,16 +3871,21 @@
       mixMiloTip: null,
       seenGenMixKeys: new Set(),
       // Blitz 2-step coaching state
+      blitzMode: 'curated',
       blitzIndexByTopic: createFreshBlitzIndexByTopic(),
+      blitzGenCard: null,
+      blitzGenCount: 0,
       blitzSelected: null,
       blitzWrongIndices: [],
       blitzFirstTryFailed: false,
       blitzResolved: false,
       blitzMiloTip: null,
+      seenGenBlitzKeys: new Set(),
       // Mirror (Espejo de Mutaciones) state
       mirrorMode: 'curated',
       mirrorIndex: 0,
       mirrorGenItem: null,
+      mirrorGenCount: 0,
       mirrorInput: '',
       mirrorInputAux: '',
       mirrorShowChoices: false,
@@ -3304,6 +3898,7 @@
       // Classifier (Artículos, Plurales & Participios) state
       clfSubMode: 'artikel',
       clfIndex: 0,
+      clfSolvedCount: 0,
       clfDeckArtikel: [],
       clfDeckPartizip: [],
       clfDeckPlural: [],
@@ -3597,6 +4192,10 @@
       return TOPICS.find(t => t.id === state.activeTopicId) || TOPICS[0];
     }
 
+    function defaultModeForTopic(topic, genMethod) {
+      return (topic && topic.isCore && topic.generator && topic.generator[genMethod]) ? 'infinite' : 'curated';
+    }
+
     function saveState() {
       try {
         if (typeof window === 'undefined' || !window.localStorage) return;
@@ -3829,20 +4428,30 @@
       state.seenByTopic = createFreshSeenByTopic();
       state.seenGenKeys = new Set();
       state.seenGenMixKeys = new Set();
+      state.seenGenBlitzKeys = new Set();
+      const activeTop = currentTopic();
+      state.waMode = defaultModeForTopic(activeTop, 'nextAlltag');
       state.waGenCard = null;
       state.waGenCount = 0;
       resetWaCardState();
       buildWaDeck(state.waFilter, false);
+      state.mixMode = defaultModeForTopic(activeTop, 'nextMixer');
       state.mixGenItem = null;
+      state.mixGenCount = 0;
       initMixerSentence(0);
       TOPICS.forEach(t => { state.blitzIndexByTopic[t.id] = 0; });
+      state.blitzMode = defaultModeForTopic(activeTop, 'nextBlitz');
+      state.blitzGenCard = null;
+      state.blitzGenCount = 0;
       resetBlitzCardState();
-      state.mirrorMode = 'curated';
+      state.mirrorMode = defaultModeForTopic(activeTop, 'nextMirror');
       state.mirrorIndex = 0;
       state.mirrorGenItem = null;
+      state.mirrorGenCount = 0;
       state.seenGenMirrorKeys = new Set();
       resetMirrorCardState();
       state.clfIndex = 0;
+      state.clfSolvedCount = 0;
       initClassifierDecks(true);
       if (state.activeTopicId === 'genus_plural') {
         state.clfSubMode = 'plural';
@@ -4683,17 +5292,23 @@
         state.activeTab = topic.tabs[0].id;
       }
       state.waFilter = 'all';
-      state.waMode = 'curated';
+      state.waMode = defaultModeForTopic(topic, 'nextAlltag');
       resetWaCardState();
       state.waGenCard = null;
+      state.waGenCount = 0;
       buildWaDeck('all', false);
-      state.mixMode = 'curated';
+      state.mixMode = defaultModeForTopic(topic, 'nextMixer');
       state.mixGenItem = null;
-      if (topic.mixer && topic.mixer.length) initMixerSentence(0);
+      state.mixGenCount = 0;
+      if ((topic.mixer && topic.mixer.length) || (topic.generator && topic.generator.nextMixer)) initMixerSentence(0);
+      state.blitzMode = defaultModeForTopic(topic, 'nextBlitz');
+      state.blitzGenCard = null;
+      state.blitzGenCount = 0;
       resetBlitzCardState();
-      state.mirrorMode = 'curated';
+      state.mirrorMode = defaultModeForTopic(topic, 'nextMirror');
       state.mirrorIndex = 0;
       state.mirrorGenItem = null;
+      state.mirrorGenCount = 0;
       resetMirrorCardState();
       if (topicId === 'genus_plural') {
         state.clfSubMode = 'plural';
@@ -5763,13 +6378,13 @@
             <div class="flex flex-wrap items-center gap-1.5">
               ${topic.isCore && topic.generator ? `
                 <div class="inline-flex rounded-xl p-0.5 bg-[var(--secondary)] border border-[var(--border)] mr-1">
+                  <button type="button" data-wa-mode="infinite"
+                    class="px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer ${isInfinite ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}">
+                    ♾️ Infinito (Sin límite)
+                  </button>
                   <button type="button" data-wa-mode="curated"
                     class="px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer ${!isInfinite ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}">
                     📚 Colección (${topic.alltag.length})
-                  </button>
-                  <button type="button" data-wa-mode="infinite"
-                    class="px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer ${isInfinite ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}">
-                    🎲 Infinito (∞)
                   </button>
                 </div>
               ` : ''}
@@ -5834,16 +6449,16 @@
                   Milo está súper orgulloso 🐾. Tu XP y dominio siguen guardados. ${topic.isCore ? 'Puedes probar el modo 🎲 Infinito para más ejemplos al azar o iniciar otra ronda.' : 'Puedes empezar una nueva ronda mezclada cuando quieras.'}
                 </p>
                 <div class="flex flex-wrap justify-center gap-2 pt-2">
-                  <button type="button" id="btn-wa-replay-round"
-                    class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
-                    🔄 Empezar nueva ronda
-                  </button>
                   ${topic.isCore && topic.generator ? `
                     <button type="button" id="btn-wa-go-infinite"
-                      class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[var(--secondary)] border border-[var(--border)] cursor-pointer">
-                      🎲 Ir a Modo Infinito (∞)
+                      class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+                      ♾️ Seguir en Modo Infinito (Sin límite)
                     </button>
                   ` : ''}
+                  <button type="button" id="btn-wa-replay-round"
+                    class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold ${topic.isCore && topic.generator ? 'bg-[var(--secondary)] border border-[var(--border)]' : 'bg-[var(--primary)] text-[var(--primary-foreground)]'} cursor-pointer">
+                    🔄 Repetir colección
+                  </button>
                 </div>
               ` : `
                 <h2 class="text-lg font-bold">¡Completaste todas las situaciones de este nivel sin repetir!</h2>
@@ -6168,7 +6783,7 @@
 
     function renderMixer(container) {
       const topic = currentTopic();
-      const isInfinite = Boolean(topic.isCore && topic.generator && state.mixMode === 'infinite');
+      const isInfinite = Boolean(topic.isCore && topic.generator && topic.generator.nextMixer && state.mixMode === 'infinite');
       if (state.mixAvailable.length === 0 && state.mixPlaced.length === 0) {
         initMixerSentence(state.mixIndex);
       }
@@ -6183,15 +6798,15 @@
         <div class="space-y-4 anim-pop">
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2">
-              ${topic.isCore && topic.generator ? `
+              ${topic.isCore && topic.generator && topic.generator.nextMixer ? `
                 <div class="inline-flex rounded-xl p-0.5 bg-[var(--secondary)] border border-[var(--border)]">
+                  <button type="button" data-mix-mode="infinite"
+                    class="px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer ${isInfinite ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}">
+                    ♾️ Infinito (Sin límite)
+                  </button>
                   <button type="button" data-mix-mode="curated"
                     class="px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer ${!isInfinite ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}">
                     📚 Colección (${topic.mixer.length})
-                  </button>
-                  <button type="button" data-mix-mode="infinite"
-                    class="px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer ${isInfinite ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}">
-                    🎲 Infinito (∞)
                   </button>
                 </div>
               ` : ''}
@@ -6206,6 +6821,7 @@
                 <span class="text-xs font-bold tabular-nums text-[var(--muted-foreground)]">${state.mixIndex + 1} / ${topic.mixer.length}</span>
                 <button type="button" id="btn-mix-next-top" class="px-2.5 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--border)] text-xs font-semibold cursor-pointer">Siguiente →</button>
               ` : `
+                <span class="text-xs font-bold tabular-nums text-[var(--muted-foreground)]">♾️ Resueltos: ${state.mixGenCount}</span>
                 <button type="button" id="btn-mix-next-top" class="px-3 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--border)] text-xs font-semibold cursor-pointer">🎲 Otra frase →</button>
               `}
             </div>
@@ -6374,6 +6990,7 @@
           if (ok) {
             state.mixStatus = 'correct';
             state.mixMiloTip = null;
+            if (isInfinite) state.mixGenCount += 1;
             recordAttempt({
               skillId: item.verb,
               isCorrect: true,
@@ -6460,8 +7077,9 @@
     function handleBlitzChoice(optIdx) {
       const topic = currentTopic();
       const deck = topic.blitz;
+      const isInf = Boolean(topic.isCore && topic.generator && topic.generator.nextBlitz && state.blitzMode === 'infinite');
       const idx = state.blitzIndexByTopic[topic.id] || 0;
-      const card = deck[idx % deck.length];
+      const card = isInf ? state.blitzGenCard : deck[idx % deck.length];
       if (!card || state.blitzResolved || state.blitzWrongIndices.includes(optIdx)) return;
 
       if (optIdx === card.correct) {
@@ -6469,6 +7087,7 @@
         state.blitzSelected = optIdx;
         state.blitzResolved = true;
         state.blitzMiloTip = null;
+        if (isInf) state.blitzGenCount += 1;
         recordAttempt({
           skillId: card.verb,
           isCorrect: true,
@@ -6478,7 +7097,8 @@
           countDaily: !state.blitzFirstTryFailed,
           modeType: 'blitz',
           isMiloRescue: state.blitzFirstTryFailed,
-          detail: { mode: 'Blitz-Runde', prompt: card.question || card.promptEs || '', chosen: card.options[optIdx], correct: card.options[card.correct] }
+          isInfinite: isInf,
+          detail: { mode: isInf ? 'Blitz-Runde ∞' : 'Blitz-Runde', prompt: card.question || card.promptEs || '', chosen: card.options[optIdx], correct: card.options[card.correct] }
         });
       } else {
         if (!state.blitzFirstTryFailed) {
@@ -6496,7 +7116,7 @@
             countMastery: true,
             countDaily: true,
             modeType: 'blitz',
-            detail: { mode: 'Blitz-Runde', prompt: card.question || card.promptEs || '', chosen: card.options[optIdx], correct: card.options[card.correct] }
+            detail: { mode: isInf ? 'Blitz-Runde ∞' : 'Blitz-Runde', prompt: card.question || card.promptEs || '', chosen: card.options[optIdx], correct: card.options[card.correct] }
           });
         } else {
           clearQuestionTimer();
@@ -6504,6 +7124,7 @@
           state.blitzWrongIndices.push(optIdx);
           state.blitzResolved = true;
           state.blitzMiloTip = null;
+          if (isInf) state.blitzGenCount += 1;
           playChime(false);
           saveState();
           renderHeaderStats();
@@ -6514,8 +7135,12 @@
     function renderBlitz(container) {
       const topic = currentTopic();
       const deck = topic.blitz;
+      const isInf = Boolean(topic.isCore && topic.generator && topic.generator.nextBlitz && state.blitzMode === 'infinite');
+      if (isInf && !state.blitzGenCard) {
+        state.blitzGenCard = topic.generator.nextBlitz(state.seenGenBlitzKeys);
+      }
       const idx = state.blitzIndexByTopic[topic.id] || 0;
-      const card = deck[idx % deck.length];
+      const card = isInf ? state.blitzGenCard : deck[idx % deck.length];
       const resolved = state.blitzResolved;
       const isCorrect = resolved && state.blitzSelected === card.correct;
       const mult = state.streak >= 4 ? 'x3 🔥' : state.streak >= 2 ? 'x2 ⚡' : 'x1';
@@ -6523,7 +7148,19 @@
       container.innerHTML = `
         <div class="space-y-4 anim-pop">
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              ${topic.isCore && topic.generator && topic.generator.nextBlitz ? `
+                <div class="inline-flex rounded-xl p-0.5 bg-[var(--secondary)] border border-[var(--border)]">
+                  <button type="button" data-blitz-mode="infinite"
+                    class="px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer ${isInf ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}">
+                    ♾️ Infinito (Sin límite)
+                  </button>
+                  <button type="button" data-blitz-mode="curated"
+                    class="px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer ${!isInf ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}">
+                    📚 Colección (${deck.length})
+                  </button>
+                </div>
+              ` : ''}
               <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-[var(--secondary)] border border-[var(--border)]">
                 ${escapeHtml(card.badge)}
               </span>
@@ -6537,7 +7174,9 @@
                   ${state.timerPaused ? '▶️ Reanudar' : '⏸️ Pausar'}
                 </button>
               ` : ''}
-              <span class="text-xs font-bold tabular-nums text-[var(--muted-foreground)]">${(idx % deck.length) + 1} / ${deck.length}</span>
+              <span class="text-xs font-bold tabular-nums text-[var(--muted-foreground)]">
+                ${isInf ? `♾️ Infinito · Reto #${state.blitzGenCount + 1}` : `${(idx % deck.length) + 1} / ${deck.length}`}
+              </span>
             </div>
           </div>
 
@@ -6611,7 +7250,7 @@
                   <div class="flex justify-end">
                     <button type="button" id="btn-blitz-next"
                       class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
-                      ${(idx % deck.length) + 1 === deck.length ? 'Volver a empezar ↻' : 'Siguiente reto →'}
+                      ${isInf ? '🎲 Siguiente reto infinito →' : ((idx % deck.length) + 1 === deck.length ? 'Volver a empezar ↻' : 'Siguiente reto →')}
                     </button>
                   </div>
                 </div>
@@ -6620,6 +7259,19 @@
           </section>
         </div>
       `;
+
+      container.querySelectorAll('[data-blitz-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          clearQuestionTimer();
+          state.blitzMode = btn.dataset.blitzMode;
+          resetBlitzCardState();
+          if (state.blitzMode === 'infinite' && topic.generator && topic.generator.nextBlitz) {
+            state.blitzGenCard = topic.generator.nextBlitz(state.seenGenBlitzKeys);
+          }
+          renderHeaderMilo();
+          renderBlitz(container);
+        });
+      });
 
       const pauseBtn = document.getElementById('btn-timer-pause');
       if (pauseBtn) pauseBtn.addEventListener('click', toggleTimerPause);
@@ -6631,6 +7283,7 @@
           state.blitzSelected = -2;
           state.blitzResolved = true;
           state.blitzMiloTip = null;
+          if (isInf) state.blitzGenCount += 1;
           renderHeaderMilo();
           renderBlitz(container);
         });
@@ -6649,7 +7302,11 @@
       const nextBtn = document.getElementById('btn-blitz-next');
       if (nextBtn) {
         nextBtn.addEventListener('click', () => {
-          state.blitzIndexByTopic[topic.id] = (idx + 1) % deck.length;
+          if (isInf) {
+            state.blitzGenCard = topic.generator.nextBlitz(state.seenGenBlitzKeys);
+          } else {
+            state.blitzIndexByTopic[topic.id] = (idx + 1) % deck.length;
+          }
           resetBlitzCardState();
           renderHeaderMilo();
           renderBlitz(container);
@@ -6662,6 +7319,7 @@
             state.blitzSelected = -1;
             state.blitzResolved = true;
             state.blitzMiloTip = null;
+            if (isInf) state.blitzGenCount += 1;
             recordAttempt({
               skillId: card.verb,
               isCorrect: false,
@@ -6723,6 +7381,7 @@
         state.mirrorResolved = true;
         state.mirrorCorrect = true;
         state.mirrorMiloTip = null;
+        if (isInf) state.mirrorGenCount += 1;
         recordAttempt({
           skillId: item.verb,
           isCorrect: true,
@@ -6787,13 +7446,13 @@
             <div class="flex flex-wrap items-center gap-2">
               ${topic.isCore && topic.generator && topic.generator.nextMirror ? `
                 <div class="inline-flex rounded-xl p-0.5 bg-[var(--secondary)] border border-[var(--border)]">
-                  <button type="button" data-mirror-mode="curated"
-                    class="px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer ${!isInf ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}">
-                    📚 Colección (${total})
-                  </button>
                   <button type="button" data-mirror-mode="infinite"
                     class="px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer ${isInf ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}">
-                    🎲 Infinito (∞)
+                    ♾️ Infinito (Sin límite)
+                  </button>
+                  <button type="button" data-mirror-mode="curated"
+                    class="px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer ${!isInf ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}">
+                    📚 Colección (${(topic.mirror || []).length})
                   </button>
                 </div>
               ` : ''}
@@ -6802,7 +7461,10 @@
               </span>
             </div>
             <div class="flex items-center gap-2">
-              ${!isInf ? `<span class="text-xs font-bold tabular-nums text-[var(--muted-foreground)]">${idx + 1} / ${total}</span>` : ''}
+              ${isInf
+                ? `<span class="text-xs font-bold tabular-nums text-[var(--muted-foreground)]">♾️ Resueltos: ${state.mirrorGenCount}</span>`
+                : `<span class="text-xs font-bold tabular-nums text-[var(--muted-foreground)]">${idx + 1} / ${total}</span>`
+              }
               <button type="button" id="btn-mirror-next-top" class="px-2.5 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--border)] text-xs font-semibold cursor-pointer">
                 ${isInf ? '🎲 Otro reto →' : 'Siguiente →'}
               </button>
@@ -7019,6 +7681,7 @@
         state.clfSelectedBucket = bucketId;
         state.clfResolved = true;
         state.clfMiloTip = null;
+        state.clfSolvedCount += 1;
         recordAttempt({
           skillId,
           isCorrect: true,
@@ -7103,7 +7766,7 @@
               </button>
             </div>
             <div class="flex items-center gap-2">
-              <span class="text-xs font-bold tabular-nums text-[var(--muted-foreground)]">${idx + 1} / ${deck.length}</span>
+              <span class="text-xs font-bold tabular-nums text-[var(--muted-foreground)]">♾️ Mazo continuo · ${idx + 1} / ${deck.length}</span>
               <button type="button" id="btn-clf-shuffle"
                 class="px-2.5 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--border)] text-xs font-semibold cursor-pointer">
                 🔀 Mezclar mazo
@@ -7212,7 +7875,20 @@
       const nextBtn = document.getElementById('btn-clf-next');
       if (nextBtn) {
         nextBtn.addEventListener('click', () => {
-          state.clfIndex = (state.clfIndex + 1) % deck.length;
+          if (state.clfIndex + 1 >= deck.length) {
+            const lastItem = deck[idx];
+            const reshuffled = [...deck].sort(() => Math.random() - 0.5);
+            if (reshuffled.length > 1 && reshuffled[0] === lastItem) {
+              [reshuffled[0], reshuffled[1]] = [reshuffled[1], reshuffled[0]];
+            }
+            if (sub === 'artikel') state.clfDeckArtikel = reshuffled;
+            else if (sub === 'plural') state.clfDeckPlural = reshuffled;
+            else state.clfDeckPartizip = reshuffled;
+            state.clfIndex = 0;
+            showToast('🔀 ¡Nuevo mazo regenerado! Seguí practicando sin límite.');
+          } else {
+            state.clfIndex = state.clfIndex + 1;
+          }
           resetClfCardState();
           renderHeaderMilo();
           renderClassifier(container);
@@ -8962,7 +9638,7 @@
           if (next) next.click();
         }
       } else if (state.activeTab === 'blitz') {
-        if (['1', '2', '3'].includes(e.key)) {
+        if (['1', '2', '3', '4'].includes(e.key)) {
           const btn = document.querySelector(`[data-blitz-opt="${Number(e.key) - 1}"]`);
           if (btn && !btn.disabled) btn.click();
         } else if (e.key === 'Enter') {
@@ -9051,6 +9727,11 @@
 
     // Init
     loadState();
+    const bootTopic = currentTopic();
+    state.waMode = defaultModeForTopic(bootTopic, 'nextAlltag');
+    state.mixMode = defaultModeForTopic(bootTopic, 'nextMixer');
+    state.mirrorMode = defaultModeForTopic(bootTopic, 'nextMirror');
+    state.blitzMode = defaultModeForTopic(bootTopic, 'nextBlitz');
     initClassifierDecks(true);
     buildWaDeck('all', false);
     initMixerSentence(0);
