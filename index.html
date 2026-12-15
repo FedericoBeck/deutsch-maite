@@ -286,6 +286,7 @@
     .pt-0\.5 { padding-top: 0.125rem; }
     .bg-transparent { background-color: transparent; }
     .border-transparent { border-color: transparent; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
@@ -2737,6 +2738,12 @@
       cultureSessionAnswers: 0,
       lastCulturePopupAt: 0,
       // Live sync & Modo Lehrer state
+      visitCount: 0,
+      lastVisitAt: '',
+      lastClickAt: '',
+      lastClickLabel: '',
+      lastSyncedClickAt: 0,
+      lastHiddenAt: 0,
       pendingSyncEvents: [],
       lastSyncedAt: '',
       syncInFlight: false,
@@ -2759,6 +2766,15 @@
       }
     }
 
+    function hasLehrerSession() {
+      if (isLehrerUrl() || state.showLehrerPanel) return true;
+      try {
+        return Boolean(typeof window !== 'undefined' && window.sessionStorage && window.sessionStorage.getItem('deutsch_lehrer_pin'));
+      } catch (e) {
+        return false;
+      }
+    }
+
     function buildSyncSnapshot() {
       const seenCountsByTopic = {};
       TOPICS.forEach(t => {
@@ -2769,24 +2785,33 @@
         streak: state.streak,
         dailyDate: state.dailyDate,
         dailyCount: state.dailyCount,
+        visitCount: state.visitCount || 0,
+        lastVisitAt: state.lastVisitAt || '',
+        lastClickAt: state.lastClickAt || '',
+        lastClickLabel: state.lastClickLabel || '',
         masteryByTopic: state.masteryByTopic,
         seenCountsByTopic,
         stats: state.stats || createFreshStats()
       };
     }
 
-    function flushSyncQueue({ forceSnapshot = false } = {}) {
-      if (typeof fetch !== 'function' || state.showLehrerPanel || isLehrerUrl() || state.syncInFlight) return;
+    function flushSyncQueue({ forceSnapshot = false, useKeepalive = false } = {}) {
+      if (typeof fetch !== 'function' || hasLehrerSession() || state.syncInFlight) return;
       const hasProgress = state.xp > 0 || (state.stats && state.stats.totalCorrect > 0);
       if (state.pendingSyncEvents.length === 0 && !(forceSnapshot && hasProgress)) return;
 
       const batch = state.pendingSyncEvents.slice(-50);
       const sentCount = state.pendingSyncEvents.length;
+      const bodyObj = { events: batch };
+      if (hasProgress) {
+        bodyObj.snapshot = buildSyncSnapshot();
+      }
       state.syncInFlight = true;
       fetch(LEHRER_SYNC_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ snapshot: buildSyncSnapshot(), events: batch })
+        body: JSON.stringify(bodyObj),
+        keepalive: Boolean(useKeepalive)
       })
         .then(r => r.json())
         .then(res => {
@@ -2800,6 +2825,105 @@
         .catch(() => {
           state.syncInFlight = false;
         });
+    }
+
+    function recordPlatformVisit({ now = Date.now(), forceNewSession = false } = {}) {
+      if (hasLehrerSession()) return false;
+      try {
+        if (!forceNewSession && typeof window !== 'undefined' && window.sessionStorage) {
+          const prevLogged = window.sessionStorage.getItem('deutsch_visit_logged_v1');
+          const lastMs = state.lastVisitAt ? Date.parse(state.lastVisitAt) : NaN;
+          if (prevLogged && !isNaN(lastMs) && (now - lastMs) < 60000) {
+            return false;
+          }
+        }
+      } catch (e) {}
+
+      state.visitCount = (state.visitCount || 0) + 1;
+      state.lastVisitAt = new Date(now).toISOString();
+      try {
+        if (typeof window !== 'undefined' && window.sessionStorage) {
+          window.sessionStorage.setItem('deutsch_visit_logged_v1', String(now));
+        }
+      } catch (e) {}
+
+      if (!Array.isArray(state.pendingSyncEvents)) state.pendingSyncEvents = [];
+      state.pendingSyncEvents.push({
+        ts: state.lastVisitAt,
+        topicId: '_system',
+        skillId: 'visit',
+        mode: 'visit',
+        prompt: 'Entró a la plataforma',
+        chosen: currentTopic().shortTitle,
+        correct: '',
+        isCorrect: true,
+        isMiloRescue: false
+      });
+      if (state.pendingSyncEvents.length > 60) {
+        state.pendingSyncEvents = state.pendingSyncEvents.slice(-60);
+      }
+      saveState();
+      flushSyncQueue();
+      return true;
+    }
+
+    function describeClickTarget(el) {
+      if (!el) return 'Interacción en plataforma';
+      const node = typeof el.closest === 'function'
+        ? (el.closest('button, a, input, [role="button"], [data-milo-cat="1"], [data-tab], [data-topic-id]') || el)
+        : el;
+      const id = node.id || '';
+      if (id === 'btn-milo-mascot' || (node.dataset && node.dataset.miloCat === '1') || (typeof node.getAttribute === 'function' && node.getAttribute('data-milo-cat') === '1')) {
+        return 'Milo 🐱';
+      }
+      if (id === 'btn-culture-fact') return 'Dato cultural 🥨';
+      if (id === 'btn-badges-open') return 'Vitrina de medallas';
+      if (id === 'btn-mode-toggle') return 'Modo Turbo / Clase';
+      if (id === 'btn-speed-toggle') return 'Velocidad de voz DE';
+      if (id === 'btn-sfx-toggle') return 'Sonido SFX';
+      if (id === 'btn-theme-toggle') return 'Tema claro / oscuro';
+      const rawText = String(node.textContent || '')
+        .replace(/\s+/g, ' ')
+        .trim();
+      const label = rawText
+        || (typeof node.getAttribute === 'function' ? (node.getAttribute('aria-label') || node.getAttribute('title') || '') : '')
+        || node.title
+        || 'Interacción en plataforma';
+      return String(label).replace(/\s+/g, ' ').trim().slice(0, 64) || 'Interacción en plataforma';
+    }
+
+    function recordUserClick(target, { now = Date.now() } = {}) {
+      if (hasLehrerSession()) return false;
+      if (target) {
+        const pill = typeof target.closest === 'function' ? target.closest('#brand-badge-pill') : null;
+        if (pill || target.id === 'brand-badge-pill') return false;
+      }
+      const iso = new Date(now).toISOString();
+      state.lastClickAt = iso;
+      state.lastClickLabel = describeClickTarget(target);
+      saveState();
+
+      if ((now - (state.lastSyncedClickAt || 0)) >= 25000) {
+        if (!Array.isArray(state.pendingSyncEvents)) state.pendingSyncEvents = [];
+        state.pendingSyncEvents.push({
+          ts: iso,
+          topicId: '_system',
+          skillId: 'click',
+          mode: 'click',
+          prompt: state.lastClickLabel,
+          chosen: currentTopic().shortTitle,
+          correct: '',
+          isCorrect: true,
+          isMiloRescue: false
+        });
+        if (state.pendingSyncEvents.length > 60) {
+          state.pendingSyncEvents = state.pendingSyncEvents.slice(-60);
+        }
+        state.lastSyncedClickAt = now;
+        saveState();
+        flushSyncQueue();
+      }
+      return true;
     }
 
     function currentTopic() {
@@ -2826,6 +2950,10 @@
           stats: state.stats,
           seenCultureFacts: Array.isArray(state.seenCultureFacts) ? state.seenCultureFacts : [],
           culturePopupMutedDate: state.culturePopupMutedDate || '',
+          visitCount: state.visitCount || 0,
+          lastVisitAt: state.lastVisitAt || '',
+          lastClickAt: state.lastClickAt || '',
+          lastClickLabel: state.lastClickLabel || '',
           pendingSyncEvents: Array.isArray(state.pendingSyncEvents) ? state.pendingSyncEvents.slice(-60) : [],
           lastSyncedAt: state.lastSyncedAt || ''
         };
@@ -2921,6 +3049,18 @@
         }
         if (typeof data.culturePopupMutedDate === 'string') {
           state.culturePopupMutedDate = data.culturePopupMutedDate;
+        }
+        if (typeof data.visitCount === 'number' && data.visitCount >= 0) {
+          state.visitCount = data.visitCount;
+        }
+        if (typeof data.lastVisitAt === 'string') {
+          state.lastVisitAt = data.lastVisitAt;
+        }
+        if (typeof data.lastClickAt === 'string') {
+          state.lastClickAt = data.lastClickAt;
+        }
+        if (typeof data.lastClickLabel === 'string') {
+          state.lastClickLabel = data.lastClickLabel;
         }
         evaluateBadges({ silent: true });
       } catch (e) {
@@ -3047,6 +3187,12 @@
       state.cultureAllSeenNotice = false;
       state.cultureSessionAnswers = 0;
       state.lastCulturePopupAt = 0;
+      state.visitCount = 0;
+      state.lastVisitAt = '';
+      state.lastClickAt = '';
+      state.lastClickLabel = '';
+      state.lastSyncedClickAt = 0;
+      state.lastHiddenAt = 0;
       state.pendingSyncEvents = [];
       hideBadgeUnlockBanner();
       saveState();
@@ -6836,6 +6982,81 @@
       }
     }
 
+    function formatRelativeTime(isoStr, now = Date.now()) {
+      if (!isoStr) return '';
+      const ms = Date.parse(isoStr);
+      if (isNaN(ms)) return '';
+      const diffSec = Math.max(0, Math.floor((now - ms) / 1000));
+      if (diffSec < 60) return 'hace unos segundos';
+      const diffMin = Math.floor(diffSec / 60);
+      if (diffMin < 60) return `hace ${diffMin} min`;
+      const diffHr = Math.floor(diffMin / 60);
+      if (diffHr < 24) return `hace ${diffHr} h`;
+      const diffDays = Math.floor(diffHr / 24);
+      if (diffDays === 1) return 'ayer';
+      return `hace ${diffDays} días`;
+    }
+
+    function computeActivityMetrics(snap, allEvents) {
+      const list = Array.isArray(allEvents) ? allEvents : [];
+      const practiceEvents = list.filter(ev => ev && ev.topicId !== '_system');
+      const systemEvents = list.filter(ev => ev && ev.topicId === '_system');
+      const visitEvents = systemEvents.filter(ev => ev.mode === 'visit');
+      const clickEvents = systemEvents.filter(ev => ev.mode === 'click');
+
+      const snapVisitCount = (snap && typeof snap.visitCount === 'number') ? snap.visitCount : 0;
+      const visitCount = Math.max(snapVisitCount, visitEvents.length);
+
+      // Pick newest valid timestamp for lastVisitAt
+      let lastVisitAt = '';
+      let lastVisitMs = -1;
+      const visitCandidates = [];
+      if (snap && snap.lastVisitAt) visitCandidates.push(snap.lastVisitAt);
+      visitEvents.forEach(ev => { if (ev.ts) visitCandidates.push(ev.ts); });
+      visitCandidates.forEach(ts => {
+        const ms = Date.parse(ts);
+        if (!isNaN(ms) && ms > lastVisitMs) {
+          lastVisitMs = ms;
+          lastVisitAt = ts;
+        }
+      });
+
+      // Pick newest valid timestamp across lastClickAt, clickEvents, and practiceEvents
+      let lastClickAt = '';
+      let lastClickLabel = '';
+      let lastClickMs = -1;
+      const considerClick = (ts, label) => {
+        if (!ts) return;
+        const ms = Date.parse(ts);
+        if (!isNaN(ms) && ms > lastClickMs) {
+          lastClickMs = ms;
+          lastClickAt = ts;
+          lastClickLabel = label || 'Interacción en plataforma';
+        }
+      };
+      if (snap && snap.lastClickAt) {
+        considerClick(snap.lastClickAt, snap.lastClickLabel || 'Interacción en plataforma');
+      }
+      clickEvents.forEach(ev => {
+        considerClick(ev.ts, ev.prompt || 'Clic en plataforma');
+      });
+      practiceEvents.forEach(ev => {
+        const tObj = TOPICS.find(x => x.id === ev.topicId);
+        const tLabel = tObj ? tObj.shortTitle : (ev.topicId || '');
+        const modeLabel = normalizeLehrerMode(ev.mode);
+        considerClick(ev.ts, tLabel ? `${modeLabel} · ${tLabel}` : modeLabel);
+      });
+
+      return {
+        practiceEvents,
+        systemEvents,
+        visitCount,
+        lastVisitAt,
+        lastClickAt,
+        lastClickLabel
+      };
+    }
+
     function openLehrerMode() {
       clearQuestionTimer();
       state.showBadgesPanel = false;
@@ -7218,7 +7439,10 @@
       // State B: Live Teacher Dashboard
       const remote = state.lehrerData || {};
       const snap = remote.snapshot || null;
-      const events = Array.isArray(remote.events) ? remote.events : [];
+      const rawEvents = Array.isArray(remote.events) ? remote.events : [];
+      const activity = computeActivityMetrics(snap, rawEvents);
+      const events = activity.practiceEvents;
+      const systemEvents = activity.systemEvents;
       const snapStats = (snap && snap.stats) || createFreshStats();
       const xp = (snap && typeof snap.xp === 'number') ? snap.xp : 0;
       const rankInfo = getRankInfo(xp);
@@ -7239,13 +7463,15 @@
 
       const evFilter = state.lehrerFilter || 'errors';
       const topicFilter = state.lehrerTopicFilter || 'all';
-      const filteredEvents = events.filter(ev => {
-        if (topicFilter !== 'all' && ev.topicId !== topicFilter) return false;
-        if (evFilter === 'errors') return !ev.isCorrect;
-        if (evFilter === 'rescues') return Boolean(ev.isMiloRescue);
-        if (evFilter === 'correct') return Boolean(ev.isCorrect);
-        return true;
-      });
+      const filteredEvents = evFilter === 'activity'
+        ? systemEvents
+        : events.filter(ev => {
+            if (topicFilter !== 'all' && ev.topicId !== topicFilter) return false;
+            if (evFilter === 'errors') return !ev.isCorrect;
+            if (evFilter === 'rescues') return Boolean(ev.isMiloRescue);
+            if (evFilter === 'correct') return Boolean(ev.isCorrect);
+            return true;
+          });
 
       container.innerHTML = `
         <div class="space-y-4 anim-pop">
@@ -7278,9 +7504,9 @@
               </div>
             </div>
 
-            ${!snap && events.length === 0 ? `
+            ${!snap && rawEvents.length === 0 ? `
               <div class="p-4 rounded-2xl bg-[var(--secondary)] border border-[var(--border)] text-xs sm:text-sm text-[var(--muted-foreground)]">
-                Todavía no llegó el primer reporte de Maite. Apenas abra la plataforma actualizada o resuelva un ejercicio, verás aquí su resumen, errores y tips personalizados.
+                Todavía no llegó el primer reporte de Maite. Apenas abra la plataforma actualizada o resuelva un ejercicio, verás aquí su resumen, ingresos, clics, errores y tips personalizados.
               </div>
             ` : `
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
@@ -7299,6 +7525,31 @@
                 <div class="p-3 rounded-xl bg-[var(--secondary)] border border-[var(--border)]">
                   <div class="text-lg sm:text-xl font-bold tabular-nums">${totalEv > 0 ? recentAcc + '%' : '—'}</div>
                   <div class="text-xs text-[var(--muted-foreground)]">${correctEv} aciertos · ${errorsCount} errores</div>
+                </div>
+              </div>
+
+              <!-- Accesos y última actividad de Maite -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div class="p-3 rounded-xl bg-[var(--secondary)] border border-[var(--border)] space-y-0.5">
+                  <div class="text-xs font-semibold text-[var(--muted-foreground)]">🚪 Veces que entró</div>
+                  <div class="text-lg font-bold tabular-nums">${activity.visitCount}</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">Ingresos registrados a la plataforma</div>
+                </div>
+                <div class="p-3 rounded-xl bg-[var(--secondary)] border border-[var(--border)] space-y-0.5">
+                  <div class="text-xs font-semibold text-[var(--muted-foreground)]">🕒 Última vez que entró</div>
+                  <div class="text-base font-bold tabular-nums">${escapeHtml(formatLehrerDate(activity.lastVisitAt))}</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(formatRelativeTime(activity.lastVisitAt) || 'Se registrará en su próximo ingreso')}</div>
+                </div>
+                <div class="p-3 rounded-xl bg-[var(--secondary)] border border-[var(--border)] space-y-0.5 min-w-0">
+                  <div class="text-xs font-semibold text-[var(--muted-foreground)]">👆 Último clic en la plataforma</div>
+                  <div class="text-base font-bold tabular-nums">${escapeHtml(formatLehrerDate(activity.lastClickAt))}</div>
+                  <div class="text-xs text-[var(--muted-foreground)] truncate" title="${escapeHtml(activity.lastClickLabel || '')}">
+                    ${escapeHtml(
+                      activity.lastClickAt
+                        ? `${formatRelativeTime(activity.lastClickAt) || 'Reciente'}${activity.lastClickLabel ? ' · ' + activity.lastClickLabel : ''}`
+                        : 'Sin clics registrados aún'
+                    )}
+                  </div>
                 </div>
               </div>
             `}
@@ -7450,7 +7701,8 @@
                   { id: 'errors', label: `❌ Errores (${errorsCount})` },
                   { id: 'rescues', label: `🐾 Rescates Milo (${rescuesCount})` },
                   { id: 'correct', label: `✅ Aciertos (${correctEv})` },
-                  { id: 'all', label: `📋 Todos (${events.length})` }
+                  { id: 'all', label: `📋 Ejercicios (${events.length})` },
+                  { id: 'activity', label: `👀 Accesos y clics (${systemEvents.length})` }
                 ].map(f => `
                   <button type="button" data-lehrer-filter="${f.id}"
                     class="px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer ${evFilter === f.id ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--secondary)] border border-[var(--border)] text-[var(--muted-foreground)]'}">
@@ -7460,18 +7712,20 @@
               </div>
             </div>
 
-            <div class="flex flex-wrap items-center gap-1.5">
-              <button type="button" data-lehrer-topic="all"
-                class="px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer ${topicFilter === 'all' ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--secondary)] border border-[var(--border)] text-[var(--muted-foreground)]'}">
-                Todos los temas
-              </button>
-              ${TOPICS.map(t => `
-                <button type="button" data-lehrer-topic="${t.id}"
-                  class="px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer ${topicFilter === t.id ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--secondary)] border border-[var(--border)] text-[var(--muted-foreground)]'}">
-                  ${t.icon} ${escapeHtml(t.shortTitle)}
+            ${evFilter !== 'activity' ? `
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" data-lehrer-topic="all"
+                  class="px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer ${topicFilter === 'all' ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--secondary)] border border-[var(--border)] text-[var(--muted-foreground)]'}">
+                  Todos los temas
                 </button>
-              `).join('')}
-            </div>
+                ${TOPICS.map(t => `
+                  <button type="button" data-lehrer-topic="${t.id}"
+                    class="px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer ${topicFilter === t.id ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--secondary)] border border-[var(--border)] text-[var(--muted-foreground)]'}">
+                    ${t.icon} ${escapeHtml(t.shortTitle)}
+                  </button>
+                `).join('')}
+              </div>
+            ` : ''}
 
             ${filteredEvents.length === 0 ? `
               <div class="p-4 rounded-xl bg-[var(--secondary)] border border-[var(--border)] text-xs sm:text-sm text-[var(--muted-foreground)]">
@@ -7480,6 +7734,21 @@
             ` : `
               <div class="space-y-2">
                 ${filteredEvents.slice(0, 60).map(ev => {
+                  if (ev.topicId === '_system') {
+                    const isVisit = ev.mode === 'visit';
+                    return `
+                      <div class="p-3 rounded-xl bg-[var(--secondary)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div class="flex flex-wrap items-center gap-2 min-w-0">
+                          <span class="font-bold text-[var(--primary)]">${isVisit ? '🚪 Entrada' : '👆 Clic'}</span>
+                          <span class="font-semibold text-[var(--foreground)]">${escapeHtml(ev.prompt || (isVisit ? 'Entró a la plataforma' : 'Interacción'))}</span>
+                          ${ev.chosen ? `<span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">${escapeHtml(ev.chosen)}</span>` : ''}
+                        </div>
+                        <span class="text-[var(--muted-foreground)] tabular-nums">
+                          ${escapeHtml(formatLehrerDate(ev.ts))}${formatRelativeTime(ev.ts) ? ` (${escapeHtml(formatRelativeTime(ev.ts))})` : ''}
+                        </span>
+                      </div>
+                    `;
+                  }
                   const tObj = TOPICS.find(x => x.id === ev.topicId);
                   const topicName = tObj ? tObj.shortTitle : (ev.topicId || 'General');
                   return `
@@ -7522,6 +7791,7 @@
         const lines = [
           `📊 INFORME DE MAITE · ${xp} XP (${rankInfo.current.title}) · ${unlockedCount}/${BADGES.length} medallas`,
           `Días activos: ${daysCount} | Mejor racha: ${snapStats.maxStreak || 0} | Rescates Milo: ${snapStats.miloRescues || 0}`,
+          `Ingresos: ${activity.visitCount} | Última entrada: ${formatLehrerDate(activity.lastVisitAt)} | Último clic: ${formatLehrerDate(activity.lastClickAt)}${activity.lastClickLabel ? ' (' + activity.lastClickLabel + ')' : ''}`,
           '',
           'Rendimiento por tema:',
           ...topicStats.map(ts => `- ${ts.topic.shortTitle}: ${ts.pct === null ? 'Sin practicar' : `${ts.pct}% (${ts.right}/${ts.total})`} | Alltag ${ts.seenN}/${ts.alltagTotal}`),
@@ -7712,6 +7982,54 @@
       });
     }
 
+    function queueLatestClickIfUnsynced() {
+      const lastClickMs = state.lastClickAt ? Date.parse(state.lastClickAt) : NaN;
+      if (isNaN(lastClickMs) || lastClickMs <= (state.lastSyncedClickAt || 0)) return false;
+      if (!Array.isArray(state.pendingSyncEvents)) state.pendingSyncEvents = [];
+      state.pendingSyncEvents.push({
+        ts: state.lastClickAt,
+        topicId: '_system',
+        skillId: 'click',
+        mode: 'click',
+        prompt: state.lastClickLabel || 'Interacción en plataforma',
+        chosen: currentTopic().shortTitle,
+        correct: '',
+        isCorrect: true,
+        isMiloRescue: false
+      });
+      state.lastSyncedClickAt = lastClickMs;
+      saveState();
+      return true;
+    }
+
+    // Track general clicks & background/exit sync (never in Modo Lehrer)
+    document.addEventListener('click', e => {
+      if (e && e.target) recordUserClick(e.target);
+    }, true);
+
+    if (typeof document.addEventListener === 'function') {
+      document.addEventListener('visibilitychange', () => {
+        if (hasLehrerSession()) return;
+        const hidden = typeof document.visibilityState === 'string' && document.visibilityState === 'hidden';
+        if (hidden) {
+          state.lastHiddenAt = Date.now();
+          queueLatestClickIfUnsynced();
+          flushSyncQueue({ useKeepalive: true });
+        } else if (state.lastHiddenAt && (Date.now() - state.lastHiddenAt) >= 1800000) {
+          state.lastHiddenAt = 0;
+          recordPlatformVisit({ forceNewSession: true });
+        }
+      });
+    }
+
+    if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+      window.addEventListener('pagehide', () => {
+        if (hasLehrerSession()) return;
+        queueLatestClickIfUnsynced();
+        flushSyncQueue({ useKeepalive: true });
+      });
+    }
+
     // Init
     loadState();
     initClassifierDecks(true);
@@ -7724,6 +8042,7 @@
       renderHeaderStats();
       renderTabs();
       renderView();
+      recordPlatformVisit();
       if ((state.xp > 0 || (state.stats && state.stats.totalCorrect > 0)) && (!state.lastSyncedAt || state.pendingSyncEvents.length > 0)) {
         flushSyncQueue({ forceSnapshot: true });
       }
