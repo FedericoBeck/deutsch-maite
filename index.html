@@ -7,43 +7,43 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Deutsch Maite" />
-  <meta name="theme-color" content="#2563eb" />
+  <meta name="theme-color" content="#f9f8f6" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇩🇪</text></svg>" />
   <style>
     :root {
-      --background: #f8fafc;
+      --background: #f9f8f6;
       --card: #ffffff;
-      --secondary: #f1f5f9;
-      --secondary-foreground: #0f172a;
-      --foreground: #0f172a;
-      --muted-foreground: #475569;
-      --border: #cbd5e1;
-      --card-border: #e2e8f0;
-      --primary: #2563eb;
+      --secondary: #f3f2ee;
+      --secondary-foreground: #1c1917;
+      --foreground: #1c1917;
+      --muted-foreground: #57534e;
+      --border: #e5e2dc;
+      --card-border: #eeece7;
+      --primary: #2f54eb;
       --primary-foreground: #ffffff;
-      --success: #16a34a;
-      --warning: #d97706;
-      --error: #dc2626;
-      --chart-1: #2563eb;
-      --chart-2: #db2777;
-      --chart-3: #0d9488;
-      --chart-4: #d97706;
-      --chart-5: #7c3aed;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #be123c;
+      --chart-1: #2f54eb;
+      --chart-2: #be185d;
+      --chart-3: #0f766e;
+      --chart-4: #b45309;
+      --chart-5: #6d28d9;
     }
     html[data-theme="dark"] {
-      --background: #0b1120;
-      --card: #111827;
-      --secondary: #1e293b;
-      --secondary-foreground: #f8fafc;
-      --foreground: #f8fafc;
+      --background: #0e1116;
+      --card: #151921;
+      --secondary: #1d232e;
+      --secondary-foreground: #f1f5f9;
+      --foreground: #f1f5f9;
       --muted-foreground: #94a3b8;
-      --border: #334155;
-      --card-border: #1e293b;
-      --primary: #3b82f6;
+      --border: #28303f;
+      --card-border: #1f2633;
+      --primary: #5b7cfa;
       --primary-foreground: #ffffff;
-      --success: #22c55e;
-      --warning: #f59e0b;
-      --error: #ef4444;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --error: #fb7185;
       --chart-1: #60a5fa;
       --chart-2: #f472b6;
       --chart-3: #2dd4bf;
@@ -54,9 +54,10 @@
     body {
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       font-size: 14px;
-      line-height: 1.5;
+      line-height: 1.55;
+      letter-spacing: -0.006em;
       background-color: var(--background);
       color: var(--foreground);
       -webkit-font-smoothing: antialiased;
@@ -182,7 +183,10 @@
     .border-b { border-bottom: 1px solid var(--card-border); }
     .border-b-2 { border-bottom: 2px solid var(--primary); }
     .border-dashed { border-style: dashed; }
-    .shadow-sm { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); }
+    .shadow-sm { box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04), 0 4px 16px rgba(28, 25, 23, 0.03); }
+    html[data-theme="dark"] .shadow-sm { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28), 0 6px 20px rgba(0, 0, 0, 0.22); }
+    .shadow-lg { box-shadow: 0 12px 32px rgba(28, 25, 23, 0.14), 0 2px 8px rgba(28, 25, 23, 0.06); }
+    html[data-theme="dark"] .shadow-lg { box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 2px 10px rgba(0, 0, 0, 0.28); }
     .bg-\[var\(--background\)\] { background-color: var(--background); }
     .bg-\[var\(--card\)\] { background-color: var(--card); }
     .bg-\[var\(--secondary\)\] { background-color: var(--secondary); }
@@ -200,7 +204,16 @@
     .opacity-60 { opacity: 0.6; }
     .disabled\:opacity-40:disabled { opacity: 0.4; cursor: not-allowed; }
     .cursor-pointer { cursor: pointer; }
-    .transition { transition: all 0.15s ease; }
+    .transition { transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1); }
+    .studio-control { transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s ease, background-color 0.16s ease, opacity 0.16s ease; }
+    .studio-control:active { transform: scale(0.97); }
+    .studio-header { transition: box-shadow 0.2s ease, border-color 0.2s ease; }
+    .nav-strip { background-color: var(--secondary); border: 1px solid var(--card-border); border-radius: 0.875rem; padding: 0.25rem; }
+    @keyframes slideUpSoft {
+      0% { opacity: 0; transform: translateY(12px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .culture-pop-in { animation: slideUpSoft 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
     .transition-all { transition: all 0.25s ease; }
     .hover\:opacity-90:hover { opacity: 0.9; }
     .hover\:opacity-95:hover { opacity: 0.95; }
@@ -259,16 +272,30 @@
     .ml-auto { margin-left: auto; }
     @media (min-width: 640px) { .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; } }
     @media (min-width: 1024px) { .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+    @media (min-width: 640px) { .sm\:py-8 { padding-top: 2rem; padding-bottom: 2rem; } }
+    .fixed { position: fixed; }
+    .bottom-4 { bottom: 1rem; }
+    .right-4 { right: 1rem; }
+    .left-4 { left: 1rem; }
+    @media (min-width: 640px) { .sm\:left-auto { left: auto; } }
+    .z-50 { z-index: 50; }
+    .max-w-sm { max-width: 24rem; }
+    .hover\:text-\[var\(--foreground\)\]:hover { color: var(--foreground); }
+    .hover\:bg-\[var\(--card\)\]:hover { background-color: var(--card); }
+    .pt-0\.5 { padding-top: 0.125rem; }
+    .bg-transparent { background-color: transparent; }
+    .border-transparent { border-color: transparent; }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
-  <div id="app" class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
+  <div id="app" class="max-w-5xl mx-auto px-3 sm:px-6 py-5 sm:py-8 space-y-5">
     <!-- Header -->
-    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 shadow-sm">
+    <header class="studio-header bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 space-y-4 shadow-sm">
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div class="flex items-start gap-3 min-w-0">
           <button id="btn-milo-mascot" type="button"
-            class="shrink-0 p-1.5 rounded-2xl bg-[var(--secondary)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer flex flex-col items-center"
+            class="studio-control shrink-0 p-1.5 rounded-2xl bg-[var(--secondary)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer flex flex-col items-center"
             title="Toca a Milo para recibir ánimo o un consejo de estudio">
             <span id="header-milo-svg"></span>
             <span class="text-xs font-bold leading-snug">Milo 🐾</span>
@@ -311,24 +338,24 @@
           </div>
 
           <button id="btn-badges-open" type="button"
-            class="px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--foreground)] hover:opacity-90 transition cursor-pointer"
+            class="studio-control px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--foreground)] hover:opacity-90 transition cursor-pointer"
             title="Ver tu vitrina de medallas, insignias y rango de intercambio">
             🏅 <span id="badge-header-count">0/20</span>
           </button>
           <button id="btn-mode-toggle" type="button"
-            class="px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 transition cursor-pointer"
+            class="studio-control px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 transition cursor-pointer"
             title="Cambia entre modo relajado para clase y modo turbo con reloj de 18 segundos">
             🎓 Modo Clase
           </button>
 
           <button id="btn-speed-toggle" type="button"
-            class="px-2.5 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 transition cursor-pointer"
+            class="studio-control px-2.5 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 transition cursor-pointer"
             title="Voz alemana natural (Tanja) · Cambia entre velocidad normal y lenta">
             🎙️ Voz DE 1.0x
           </button>
 
           <button id="btn-sfx-toggle" type="button"
-            class="px-2.5 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 transition cursor-pointer"
+            class="studio-control px-2.5 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 transition cursor-pointer"
             title="Activar o silenciar sonidos de respuesta">
             🔔 SFX ON
           </button>
@@ -339,8 +366,14 @@
             🌙
           </button>
 
+          <button id="btn-culture-fact" type="button"
+            class="studio-control px-2.5 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:border-[var(--primary)] transition cursor-pointer"
+            title="Descubrir un dato cultural nuevo de Alemania (sin repetir)">
+            🥨 <span id="culture-header-count">0/32</span>
+          </button>
+
           <button id="btn-reset-toggle" type="button"
-            class="px-2.5 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 transition cursor-pointer"
+            class="studio-control px-2.5 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 transition cursor-pointer"
             title="Borrar todo tu historial y empezar desde cero">
             🗑️ Resetear historial
           </button>
@@ -405,11 +438,14 @@
       </div>
 
       <!-- Navigation Tabs for current topic -->
-      <nav id="nav-tabs" class="tab-strip flex items-center gap-2 overflow-x-auto whitespace-nowrap pt-1 pb-0.5" aria-label="Modos de juego"></nav>
+      <nav id="nav-tabs" class="nav-strip tab-strip flex items-center gap-1.5 overflow-x-auto whitespace-nowrap" aria-label="Modos de juego"></nav>
     </header>
 
     <!-- Main Dynamic View Container -->
     <main id="view-container" class="min-w-0"></main>
+
+    <!-- Non-intrusive German Culture Fact Corner Popup -->
+    <aside id="culture-popup-host" aria-live="polite" class="hidden fixed bottom-4 right-4 left-4 sm:left-auto z-50 max-w-sm"></aside>
   </div>
 
   <script>
@@ -2039,6 +2075,297 @@
       '¿Te trabaste? Preguntame y lo pensamos juntos sin apuro ✨.'
     ];
 
+    const GERMAN_CULTURE_FACTS = [
+      {
+        id: 'pfand',
+        category: 'Vida diaria',
+        emoji: '♻️',
+        title: 'El sistema Pfand: tus botellas valen dinero',
+        fact: 'Casi todas las botellas plásticas, latas y envases de vidrio tienen un depósito de 8 a 25 centavos. Se devuelven en máquinas automáticas (Pfandautomat) del supermercado y te dan un ticket para descontar en la caja.',
+        dePhrase: 'Ich gebe das Pfand ab.',
+        deMeaning: 'Devuelvo los envases con depósito.'
+      },
+      {
+        id: 'sonntagsruhe',
+        category: 'Reglas sociales',
+        emoji: '🤫',
+        title: 'Domingos sagrados de descanso (Sonntagsruhe)',
+        fact: 'Los domingos cierran casi todos los supermercados, shoppings y negocios en Alemania. Tampoco se pasa la aspiradora ni se recicla vidrio en los contenedores de la calle para no hacer ruido.',
+        dePhrase: 'Am Sonntag haben die Geschäfte zu.',
+        deMeaning: 'Los domingos los negocios están cerrados.'
+      },
+      {
+        id: 'lueften',
+        category: 'Hogar alemán',
+        emoji: '🪟',
+        title: 'Stoßlüften: ventilar incluso bajo cero',
+        fact: 'Aunque haga muchísimo frío afuera, las familias alemanas abren las ventanas de par en par 5 o 10 minutos cada mañana para renovar el aire. También es típico dejarlas inclinadas hacia adentro en modo Kippfenster.',
+        dePhrase: 'Wir müssen kurz lüften.',
+        deMeaning: 'Tenemos que ventilar un momento.'
+      },
+      {
+        id: 'baeckerei',
+        category: 'Gastronomía',
+        emoji: '🥐',
+        title: 'Más de 3.000 tipos de pan en la Bäckerei',
+        fact: 'El pan alemán es patrimonio cultural de la UNESCO y hay panaderías artesanales en casi cada esquina. Si querés quedar bien con tu Gastfamilie un sábado, ofrecé ir a comprar Brötchen fresquitos a la mañana.',
+        dePhrase: 'Ich möchte bitte vier Brötchen.',
+        deMeaning: 'Quisiera cuatro pancitos, por favor.'
+      },
+      {
+        id: 'muelltrennung',
+        category: 'Ecología',
+        emoji: '🗑️',
+        title: 'Mülltrennung: separar la basura es serio',
+        fact: 'En casi todas las casas vas a ver 4 tachos distintos: amarillo (envases y plásticos), azul (papel y cartón), marrón (orgánico) y negro/gris (resto). El vidrio además se separa por color (blanco, verde, marrón) en la calle.',
+        dePhrase: 'Wo kommt der Müll hin?',
+        deMeaning: '¿En qué tacho va esta basura?'
+      },
+      {
+        id: 'schuhe_aus',
+        category: 'Hogar alemán',
+        emoji: '🧦',
+        title: 'Zapatos afuera y pantuflas (Hausschuhe)',
+        fact: 'Al entrar a una casa alemana, casi siempre te sacás las zapatillas en la entrada para no ensuciar con lluvia o nieve. Muchas familias tienen pantuflas de cortesía (Gästepantoffeln) listas para las visitas.',
+        dePhrase: 'Soll ich die Schuhe ausziehen?',
+        deMeaning: '¿Me saco los zapatos?'
+      },
+      {
+        id: 'du_sie',
+        category: 'Etiqueta',
+        emoji: '🤝',
+        title: 'Cuándo usar Du y cuándo usar Sie',
+        fact: 'Con compañeros de 17 años, amigos y tu familia anfitriona siempre usás du desde el primer segundo. Con profesores mayores o desconocidos usás Sie hasta que ellos te digan: "Wir können uns duzen".',
+        dePhrase: 'Können wir uns duzen?',
+        deMeaning: '¿Nos podemos tutear?'
+      },
+      {
+        id: 'puenktlichkeit',
+        category: 'Costumbres',
+        emoji: '⏰',
+        title: 'Pünktlichkeit: llegar 5 minutos antes',
+        fact: 'En Alemania, llegar a la hora justa ya se siente un poco justo; si quedás a las 15:00 con amigos o en el colegio, lo ideal es estar 14:55. Si te retrasás aunque sea 5 minutos, mandá un WhatsApp rápido avisando.',
+        dePhrase: 'Ich komme fünf Minuten später.',
+        deMeaning: 'Llego cinco minutos más tarde.'
+      },
+      {
+        id: 'wasser_sprudel',
+        category: 'Restaurantes',
+        emoji: '🫧',
+        title: 'Agua en Alemania = ¡con gas por defecto!',
+        fact: 'Si pedís simplemente "ein Wasser" en un café o restaurante, te van a traer agua con gas (Sprudel). Si la querés sin gas, recordá pedir siempre "stilles Wasser".',
+        dePhrase: 'Ein stilles Wasser, bitte.',
+        deMeaning: 'Un agua sin gas, por favor.'
+      },
+      {
+        id: 'bargeld',
+        category: 'Vida diaria',
+        emoji: '💶',
+        title: 'Nur Bares ist Wahres: siempre llevá efectivo',
+        fact: 'Aunque en casi todos lados ya aceptan tarjeta, muchas panaderías chicas, puestos de Döner o heladerías siguen diciendo "nur Barzahlung". Tener siempre unos 15 o 20 euros en billetes encima te salva.',
+        dePhrase: 'Kann man hier mit Karte zahlen?',
+        deMeaning: '¿Se puede pagar con tarjeta acá?'
+      },
+      {
+        id: 'fahrradweg',
+        category: 'Ciudad',
+        emoji: '🚲',
+        title: 'Cuidado con caminar por la bicisenda (Fahrradweg)',
+        fact: 'Las veredas suelen estar divididas en una franja roja o marcada para bicis y otra para peatones. Si pisás la parte roja sin mirar, enseguida vas a escuchar un timbre bien decidido detrás tuyo.',
+        dePhrase: 'Achtung, hier ist der Fahrradweg!',
+        deMeaning: '¡Cuidado, acá es la bicisenda!'
+      },
+      {
+        id: 'ampelmaennchen',
+        category: 'Cultura pop',
+        emoji: '🚦',
+        title: 'El culto a los Ampelmännchen y cruzar en rojo',
+        fact: 'En Alemania nadie cruza la calle con el muñequito en rojo, ni aunque no venga ningún auto en kilómetros, sobre todo si hay chicos mirando. En Berlín oriental el hombrecito del semáforo con sombrero es todo un ícono.',
+        dePhrase: 'Die Ampel ist noch rot.',
+        deMeaning: 'El semáforo todavía está en rojo.'
+      },
+      {
+        id: 'doener',
+        category: 'Gastronomía',
+        emoji: '🥙',
+        title: 'El Döner Kebab moderno nació en Berlín',
+        fact: 'Inmigrantes turcos en Berlín inventaron en los años 70 la versión en pan pita para llevar caminando, y hoy es la comida rápida favorita de los adolescentes alemanes después del colegio o al salir.',
+        dePhrase: 'Einen Döner mit allem, bitte!',
+        deMeaning: '¡Un Döner con todo, por favor!'
+      },
+      {
+        id: 'spaghettieis',
+        category: 'Gastronomía',
+        emoji: '🍨',
+        title: 'Spaghettieis: helado con forma de fideos',
+        fact: 'Inventado en Mannheim en 1969, este clásico de las heladerías alemanas prensa helado de vainilla sobre crema batida para que parezca pasta, con salsa de frutilla ("tomate") y chocolate blanco rallado ("queso").',
+        dePhrase: 'Ich nehme einmal Spaghettieis.',
+        deMeaning: 'Pido un Spaghettieis.'
+      },
+      {
+        id: 'apfelschorle',
+        category: 'Gastronomía',
+        emoji: '🍏',
+        title: 'Apfelschorle: la bebida favorita de Alemania',
+        fact: 'Es mitad jugo natural de manzana y mitad agua con gas bien fría. La piden chicos y adultos en restaurantes, trenes y picnics porque refresca mucho y empalaga menos que una gaseosa.',
+        dePhrase: 'Eine Apfelschorle, bitte!',
+        deMeaning: '¡Una Apfelschorle, por favor!'
+      },
+      {
+        id: 'feierabend',
+        category: 'Idioma y vida',
+        emoji: '🛋️',
+        title: 'Feierabend: el fin sagrado de la jornada',
+        fact: 'No significa "fiesta", sino el momento exacto en que terminás de trabajar o estudiar y empieza tu tiempo libre real. Desearle "Schönen Feierabend!" a alguien es súper cálido y habitual al despedirse.',
+        dePhrase: 'Schönen Feierabend noch!',
+        deMeaning: '¡Que disfrutes tu tiempo libre después del día!'
+      },
+      {
+        id: 'schule_klopfen',
+        category: 'Colegio (Gymnasium)',
+        emoji: '✊',
+        title: 'En la facu y charlas no aplauden: ¡golpean el banco!',
+        fact: 'En muchas aulas alemanas, cuando termina una presentación o una clase muy buena, los estudiantes golpean suavemente la mesa con los nudillos en vez de aplaudir. También es súper normal en la universidad.',
+        dePhrase: 'Das Referat war richtig gut.',
+        deMeaning: 'La presentación oral estuvo buenísima.'
+      },
+      {
+        id: 'noten',
+        category: 'Colegio (Gymnasium)',
+        emoji: '📝',
+        title: '¡Las notas del colegio van al revés! 1 es un 10',
+        fact: 'En el sistema escolar alemán la mejor nota es el 1 (sehr gut) y el 6 (ungenügend) es desaprobado. Si en un examen te sacás un 2, ¡festejalo porque equivale a un 8 o 9 muy bueno!',
+        dePhrase: 'Ich habe eine Eins bekommen!',
+        deMeaning: '¡Me saqué un 1 (nota máxima)!'
+      },
+      {
+        id: 'pausenbrot',
+        category: 'Colegio (Gymnasium)',
+        emoji: '🥪',
+        title: 'Pausenbrot y recreos largos al aire libre',
+        fact: 'En los colegios secundarios no suele haber almuerzo largo obligatorio sino varios recreos (Große Pause) donde casi todos llevan su propio sándwich en una cajita (Brotdose) desde casa.',
+        dePhrase: 'Was hast du in der Pause dabei?',
+        deMeaning: '¿Qué trajiste para comer en el recreo?'
+      },
+      {
+        id: 'geburtstag',
+        category: 'Etiqueta',
+        emoji: '🎂',
+        title: 'En tu cumpleaños invitás vos la torta',
+        fact: '¡Atención intercambio! En Alemania no se felicita antes de la fecha ("reinfeiern" da mala suerte según la costumbre) y el día de tu cumple es costumbre que el cumpleañero lleve torta o algo rico al curso.',
+        dePhrase: 'Alles Gute zum Geburtstag!',
+        deMeaning: '¡Feliz cumpleaños!'
+      },
+      {
+        id: 'prost_augen',
+        category: 'Etiqueta',
+        emoji: '🥂',
+        title: 'Al brindar, mirá siempre a los ojos',
+        fact: 'Cuando brindan con jugo, Apfelschorle o lo que sea diciendo "Prost!", los alemanes se miran directo a los ojos mientras chocan los vasos. Dice la tradición jocosa que no hacerlo trae siete años de mala suerte.',
+        dePhrase: 'Prost! Auf eine tolle Zeit!',
+        deMeaning: '¡Salud! ¡Por un gran intercambio!'
+      },
+      {
+        id: 'kasse_speed',
+        category: 'Vida diaria',
+        emoji: '🛒',
+        title: 'La velocidad olímpica de las cajas de Aldi y Lidl',
+        fact: 'Los cajeros en los supermercados alemanes escanean los productos a velocidad récord y casi no hay espacio al final de la cinta. El truco local: poné todo directo en el carrito y recién en la mesada de atrás guardalo en tu bolsa de tela.',
+        dePhrase: 'Brauchen Sie einen Kassenbon?',
+        deMeaning: '¿Necesita el ticket?'
+      },
+      {
+        id: 'ruhezeit',
+        category: 'Reglas sociales',
+        emoji: '🌙',
+        title: 'Ruhezeit: bajar el volumen después de las 22:00',
+        fact: 'Entre las 22:00 y las 6:00 (y a veces a la hora de la siesta entre las 13 y las 15 en edificios) rige la hora de descanso. Música fuerte o charlas en el balcón pasan a modo auriculares.',
+        dePhrase: 'Ab zehn Uhr ist Ruhezeit.',
+        deMeaning: 'A partir de las diez es horario de silencio.'
+      },
+      {
+        id: 'kaffee_kuchen',
+        category: 'Costumbres',
+        emoji: '🍰',
+        title: 'Kaffee und Kuchen: la merienda de fin de semana',
+        fact: 'Los domingos alrededor de las 15:30 o 16:00 muchas familias se reúnen con torta casera, café o chocolate caliente antes de una cena fría liviana (Abendbrot). Es un plan súper acogedor para charlar con tu Gastfamilie.',
+        dePhrase: 'Möchtest du noch ein Stück Kuchen?',
+        deMeaning: '¿Querés otro pedazo de torta?'
+      },
+      {
+        id: 'jugendsprache',
+        category: 'Idioma juvenil',
+        emoji: '💬',
+        title: 'Expresiones reales de chicos de 17 años',
+        fact: 'Entre adolescentes en el colegio vas a escuchar todo el tiempo "krass" (zarpado/increíble), "geil" (genial), "digga" (che/amigo) y "kein Bock" (cero ganas). Entenderlas te hace sentir al instante parte del grupo.',
+        dePhrase: 'Das ist voll krass, oder?',
+        deMeaning: 'Eso está re zarpado, ¿no?'
+      },
+      {
+        id: 'brezel',
+        category: 'Gastronomía',
+        emoji: '🥨',
+        title: 'La Brezel perfecta: crujiente arriba y suave abajo',
+        fact: 'Lleva sal gruesa encima y se come sola, con manteca (Butterbrezel) o acompañando comidas. En el sur (Baviera y Baden-Wurtemberg) es prácticamente un desayuno diario.',
+        dePhrase: 'Eine Butterbrezel zum Mitnehmen, bitte.',
+        deMeaning: 'Un pretzel con manteca para llevar, por favor.'
+      },
+      {
+        id: 'zug_verspaetung',
+        category: 'Transporte',
+        emoji: '🚆',
+        title: 'La DB Navigator app y el humor sobre los trenes',
+        fact: 'Aunque la puntualidad alemana es famosa, la Deutsche Bahn suele tener demoras y los propios alemanes hacen chistes al respecto. Descargar la app DB Navigator te avisa en tiempo real si cambió el andén (Gleis).',
+        dePhrase: 'Der Zug hat zehn Minuten Verspätung.',
+        deMeaning: 'El tren tiene diez minutos de demora.'
+      },
+      {
+        id: 'gemuetlichkeit',
+        category: 'Cultura',
+        emoji: '🕯️',
+        title: 'Gemütlichkeit: bienestar cálido y sin apuro',
+        fact: 'Es una palabra intraducible que describe sentirse cómodo, abrigado y feliz en buena compañía, con velitas o té caliente cuando afuera llueve. Muy parecida al "hygge" danés pero versión alemana.',
+        dePhrase: 'Hier ist es richtig gemütlich.',
+        deMeaning: 'Acá se está súper acogedor / a gusto.'
+      },
+      {
+        id: 'trinkgeld',
+        category: 'Restaurantes',
+        emoji: '🍽️',
+        title: 'Cómo dejar propina sin dejar monedas en la mesa',
+        fact: 'En Alemania la propina (Trinkgeld, aprox. 5–10%) NO se deja olvidada en la mesa sino que se dice en voz alta al pagar. Por ejemplo, si la cuenta es 13,50 €, decís "15 Euro, bitte" antes de pagar.',
+        dePhrase: 'Machen Sie fünfzehn Euro, stimmt so!',
+        deMeaning: 'Cobre 15 euros, así está bien.'
+      },
+      {
+        id: 'spaziergang',
+        category: 'Costumbres',
+        emoji: '🥾',
+        title: 'El Spaziergang: salir a caminar aunque llovizne',
+        fact: 'Los alemanes tienen un lema genial: "No hay mal clima, solo ropa inadecuada". Salir a caminar por el bosque o parque después de almorzar un domingo es casi un deporte nacional.',
+        dePhrase: 'Wollen wir einen Spaziergang machen?',
+        deMeaning: '¿Queremos salir a dar una caminata?'
+      },
+      {
+        id: 'weihnachtsmarkt',
+        category: 'Tradiciones',
+        emoji: '✨',
+        title: 'Mercaditos de invierno con tazas coleccionables',
+        fact: 'En temporada fría las plazas se llenan de puestos de madera con luces, almendras garrapiñadas (gebrannte Mandeln) y chocolate o ponche sin alcohol (Kinderpunsch). La taza de cerámica tiene Pfand: ¡podés devolverla o quedártela de recuerdo!',
+        dePhrase: 'Einen Kinderpunsch ohne Alkohol, bitte.',
+        deMeaning: 'Un ponche caliente sin alcohol, por favor.'
+      },
+      {
+        id: 'fernweh',
+        category: 'Idioma y vida',
+        emoji: '🧳',
+        title: 'Fernweh y Wanderlust: ganas de viajar lejos',
+        fact: 'Así como "Heimweh" es extrañar casa, "Fernweh" es exactamente lo contrario: sentir nostalgia por conocer lugares lejanos que todavía no visitaste. ¡Justo la energía de arrancar tu intercambio de 3 meses!',
+        dePhrase: 'Ich freue mich riesig auf Deutschland!',
+        deMeaning: '¡Me ilusiona muchísimo ir a Alemania!'
+      }
+    ];
+
     function todayKey() {
       const d = new Date();
       return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -2402,6 +2729,13 @@
       showBadgesPanel: false,
       badgeFilter: 'all',
       recentUnlockedBadges: [],
+      // Non-repeating German culture fact popup state
+      seenCultureFacts: [],
+      culturePopupMutedDate: '',
+      activeCultureFact: null,
+      cultureAllSeenNotice: false,
+      cultureSessionAnswers: 0,
+      lastCulturePopupAt: 0,
       // Live sync & Modo Lehrer state
       pendingSyncEvents: [],
       lastSyncedAt: '',
@@ -2490,6 +2824,8 @@
           avResults: state.avResults,
           avFinished: state.avFinished,
           stats: state.stats,
+          seenCultureFacts: Array.isArray(state.seenCultureFacts) ? state.seenCultureFacts : [],
+          culturePopupMutedDate: state.culturePopupMutedDate || '',
           pendingSyncEvents: Array.isArray(state.pendingSyncEvents) ? state.pendingSyncEvents.slice(-60) : [],
           lastSyncedAt: state.lastSyncedAt || ''
         };
@@ -2578,6 +2914,13 @@
         }
         if (typeof data.lastSyncedAt === 'string') {
           state.lastSyncedAt = data.lastSyncedAt;
+        }
+        if (Array.isArray(data.seenCultureFacts)) {
+          const validCultureIds = new Set(GERMAN_CULTURE_FACTS.map(f => f.id));
+          state.seenCultureFacts = [...new Set(data.seenCultureFacts.filter(id => validCultureIds.has(id)))];
+        }
+        if (typeof data.culturePopupMutedDate === 'string') {
+          state.culturePopupMutedDate = data.culturePopupMutedDate;
         }
         evaluateBadges({ silent: true });
       } catch (e) {
@@ -2698,10 +3041,17 @@
       state.showBadgesPanel = false;
       state.badgeFilter = 'all';
       state.recentUnlockedBadges = [];
+      state.seenCultureFacts = [];
+      state.culturePopupMutedDate = '';
+      state.activeCultureFact = null;
+      state.cultureAllSeenNotice = false;
+      state.cultureSessionAnswers = 0;
+      state.lastCulturePopupAt = 0;
       state.pendingSyncEvents = [];
       hideBadgeUnlockBanner();
       saveState();
       renderHeaderStats();
+      renderCulturePopup();
       renderView();
       showToast('✓ Historial reseteado por completo. ¡Milo está listo para empezar de cero!');
     }
@@ -3115,6 +3465,189 @@
       saveState();
       renderHeaderStats();
       flushSyncQueue();
+      if (isCorrect && countDaily) {
+        maybeTriggerCultureFact();
+      }
+    }
+
+    const CULTURE_MILESTONES = new Set([6, 14, 24, 36, 50, 66, 84]);
+    const CULTURE_COOLDOWN_MS = 150000;
+
+    function isCultureMilestone(count) {
+      return CULTURE_MILESTONES.has(count) || (count > 84 && (count - 84) % 18 === 0);
+    }
+
+    function getUnseenCultureFacts() {
+      const seen = new Set(Array.isArray(state.seenCultureFacts) ? state.seenCultureFacts : []);
+      return GERMAN_CULTURE_FACTS.filter(f => !seen.has(f.id));
+    }
+
+    function pickNextUnseenCultureFact() {
+      const pool = getUnseenCultureFacts();
+      if (pool.length === 0) return null;
+      const picked = pool[Math.floor(Math.random() * pool.length)];
+      if (!Array.isArray(state.seenCultureFacts)) state.seenCultureFacts = [];
+      state.seenCultureFacts.push(picked.id);
+      saveState();
+      return picked;
+    }
+
+    function maybeTriggerCultureFact({ now = Date.now() } = {}) {
+      if (state.showLehrerPanel || isLehrerUrl() || state.showBadgesPanel) return false;
+      if (state.turboMode && state.timerInterval) return false;
+      if (state.culturePopupMutedDate === todayKey()) return false;
+      if (state.activeCultureFact || state.cultureAllSeenNotice) return false;
+
+      state.cultureSessionAnswers += 1;
+      if (!isCultureMilestone(state.cultureSessionAnswers)) return false;
+      if (state.lastCulturePopupAt > 0 && (now - state.lastCulturePopupAt) < CULTURE_COOLDOWN_MS) return false;
+
+      const fact = pickNextUnseenCultureFact();
+      if (!fact) return false;
+
+      state.activeCultureFact = fact;
+      state.cultureAllSeenNotice = false;
+      state.lastCulturePopupAt = now;
+      renderHeaderStats();
+      renderCulturePopup();
+      return true;
+    }
+
+    function closeCulturePopup() {
+      state.activeCultureFact = null;
+      state.cultureAllSeenNotice = false;
+      renderCulturePopup();
+    }
+
+    function muteCulturePopupToday() {
+      state.culturePopupMutedDate = todayKey();
+      state.activeCultureFact = null;
+      state.cultureAllSeenNotice = false;
+      saveState();
+      renderCulturePopup();
+      showToast('✓ Datos culturales pausados por hoy (podés abrirlos desde 🥨 cuando quieras).');
+    }
+
+    function resetCultureCollectionOnly() {
+      state.seenCultureFacts = [];
+      state.cultureAllSeenNotice = false;
+      saveState();
+      openManualCultureFact();
+    }
+
+    function openManualCultureFact() {
+      if (state.activeCultureFact || state.cultureAllSeenNotice) {
+        closeCulturePopup();
+        return;
+      }
+      const fact = pickNextUnseenCultureFact();
+      if (fact) {
+        state.activeCultureFact = fact;
+        state.cultureAllSeenNotice = false;
+        state.lastCulturePopupAt = Date.now();
+        renderHeaderStats();
+        renderCulturePopup();
+      } else {
+        state.activeCultureFact = null;
+        state.cultureAllSeenNotice = true;
+        renderCulturePopup();
+      }
+    }
+
+    function renderCulturePopup() {
+      const host = document.getElementById('culture-popup-host');
+      if (!host) return;
+      if (!state.activeCultureFact && !state.cultureAllSeenNotice) {
+        host.classList.add('hidden');
+        host.innerHTML = '';
+        return;
+      }
+      host.classList.remove('hidden');
+
+      if (state.cultureAllSeenNotice) {
+        host.innerHTML = `
+          <div class="culture-pop-in bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-lg space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--secondary)] border border-[var(--border)] text-[var(--primary)]">
+                🥨 Colección completada · ${GERMAN_CULTURE_FACTS.length}/${GERMAN_CULTURE_FACTS.length}
+              </span>
+              <button id="btn-culture-close" type="button"
+                class="px-2 py-1 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer"
+                aria-label="Cerrar dato cultural">✕</button>
+            </div>
+            <div class="space-y-1">
+              <h3 class="text-sm font-bold tracking-tight">¡Descubriste los ${GERMAN_CULTURE_FACTS.length} datos de Alemania!</h3>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                Ya viste toda la guía cultural sin repetir ninguno. Si querés volver a mezclar las tarjetas para repasar, podés reiniciar solo esta colección.
+              </p>
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-1">
+              <button id="btn-culture-reset" type="button"
+                class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+                Reiniciar colección cultural
+              </button>
+            </div>
+          </div>
+        `;
+        const closeBtn = document.getElementById('btn-culture-close');
+        if (closeBtn) closeBtn.addEventListener('click', closeCulturePopup);
+        const resetBtn = document.getElementById('btn-culture-reset');
+        if (resetBtn) resetBtn.addEventListener('click', resetCultureCollectionOnly);
+        return;
+      }
+
+      const fact = state.activeCultureFact;
+      const seenCount = (state.seenCultureFacts || []).length;
+      const totalCount = GERMAN_CULTURE_FACTS.length;
+      const remaining = Math.max(0, totalCount - seenCount);
+
+      host.innerHTML = `
+        <div class="culture-pop-in bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-lg space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--secondary)] border border-[var(--border)] text-[var(--primary)]">
+              🇩🇪 Cultura · ${escapeHtml(fact.category)}
+            </span>
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs font-medium text-[var(--muted-foreground)] tabular-nums">${seenCount}/${totalCount}</span>
+              <button id="btn-culture-close" type="button"
+                class="px-2 py-1 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer"
+                aria-label="Cerrar dato cultural">✕</button>
+            </div>
+          </div>
+          <div class="space-y-1.5">
+            <h3 class="text-sm font-bold tracking-tight flex items-center gap-1.5">
+              <span>${fact.emoji}</span>
+              <span>${escapeHtml(fact.title)}</span>
+            </h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(fact.fact)}</p>
+          </div>
+          <div class="p-2.5 rounded-xl bg-[var(--secondary)] border border-[var(--card-border)] flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-[var(--foreground)]">${escapeHtml(fact.dePhrase)}</div>
+              <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(fact.deMeaning)}</div>
+            </div>
+            <button id="btn-culture-speak" type="button"
+              class="shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition cursor-pointer"
+              title="Escuchar pronunciación en alemán">🔊</button>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-0.5">
+            <span class="text-xs text-[var(--muted-foreground)]">
+              ${remaining === 0 ? '¡Último dato nuevo!' : `${remaining} datos nuevos restantes`}
+            </span>
+            <button id="btn-culture-mute" type="button"
+              class="text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer bg-transparent border border-transparent px-1.5 py-1 rounded-lg">
+              Pausar hoy
+            </button>
+          </div>
+        </div>
+      `;
+
+      const closeBtn = document.getElementById('btn-culture-close');
+      if (closeBtn) closeBtn.addEventListener('click', closeCulturePopup);
+      const speakBtn = document.getElementById('btn-culture-speak');
+      if (speakBtn) speakBtn.addEventListener('click', () => speakDe(fact.dePhrase));
+      const muteBtn = document.getElementById('btn-culture-mute');
+      if (muteBtn) muteBtn.addEventListener('click', muteCulturePopupToday);
     }
 
     function clearQuestionTimer() {
@@ -3241,6 +3774,11 @@
         document.documentElement.removeAttribute('data-theme');
       }
 
+      const cultureCountEl = document.getElementById('culture-header-count');
+      if (cultureCountEl) {
+        cultureCountEl.textContent = `${(state.seenCultureFacts || []).length}/${GERMAN_CULTURE_FACTS.length}`;
+      }
+
       const confirmBar = document.getElementById('reset-confirm-bar');
       if (confirmBar) {
         if (state.confirmReset) confirmBar.classList.remove('hidden');
@@ -3293,7 +3831,7 @@
         const isActive = tab.id === state.activeTab;
         const cls = isActive
           ? 'nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm'
-          : 'nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 border border-[var(--border)]';
+          : 'nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer bg-transparent text-[var(--muted-foreground)] hover:bg-[var(--card)] hover:text-[var(--foreground)] border border-transparent';
         return `<button type="button" data-tab="${tab.id}" class="${cls}">${tab.label}</button>`;
       }).join('');
 
@@ -6301,6 +6839,7 @@
     function openLehrerMode() {
       clearQuestionTimer();
       state.showBadgesPanel = false;
+      closeCulturePopup();
       state.showLehrerPanel = true;
       state.lehrerError = '';
       try {
@@ -7098,6 +7637,11 @@
       renderHeaderStats();
     });
 
+    const cultureFactBtn = document.getElementById('btn-culture-fact');
+    if (cultureFactBtn) {
+      cultureFactBtn.addEventListener('click', openManualCultureFact);
+    }
+
     document.getElementById('btn-reset-toggle').addEventListener('click', () => {
       state.confirmReset = !state.confirmReset;
       renderHeaderStats();
@@ -7111,6 +7655,10 @@
     document.getElementById('btn-reset-confirm').addEventListener('click', resetAllHistory);
 
     document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && (state.activeCultureFact || state.cultureAllSeenNotice)) {
+        closeCulturePopup();
+        return;
+      }
       if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
       if ((e.key === 'p' || e.key === 'P') && state.turboMode && state.timerInterval) {
         toggleTimerPause();
