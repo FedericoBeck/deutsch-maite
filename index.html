@@ -308,6 +308,12 @@
     .wortkarte-pip-br { transform: rotate(180deg); }
     .wortkarte-back { transform: rotateY(180deg); }
     .pb-1 { padding-bottom: 0.25rem; }
+    .min-w-\[3\.75rem\] { min-width: 3.75rem; }
+    .eintag-noun-chip { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.1rem 0.5rem; border-radius: 0.55rem; font-weight: 700; border: 1.5px solid transparent; }
+    .eintag-fab-wrap { position: fixed; bottom: 1.15rem; right: 1.15rem; z-index: 40; display: flex; flex-direction: column; align-items: flex-end; gap: 0.6rem; }
+    .eintag-drawer { width: min(21rem, calc(100vw - 2rem)); background: var(--card); border: 1.5px solid var(--border); border-radius: 1.1rem; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.16); padding: 0.85rem; }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (min-width: 640px) { .sm\:flex-row { flex-direction: row; } }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
@@ -3367,6 +3373,78 @@
     }
 
     // =========================================================================
+    // 1C-BIS. "EIN TAG IN DEUTSCHLAND" (AKKUSATIV STORY MODE)
+    // =========================================================================
+    const EIN_TAG_VERBOS_TABS = [
+      {
+        id: 'casa',
+        label: '🏠 Casa',
+        title: 'Casa (Gastfamilie)',
+        verbs: [
+          { de: 'haben', es: 'tener' },
+          { de: 'brauchen', es: 'necesitar' },
+          { de: 'essen', es: 'comer' },
+          { de: 'trinken', es: 'beber / tomar' }
+        ]
+      },
+      {
+        id: 'escuela',
+        label: '🏫 Escuela',
+        title: 'Escuela (Schule)',
+        verbs: [
+          { de: 'suchen', es: 'buscar' },
+          { de: 'finden', es: 'encontrar' },
+          { de: 'nehmen', es: 'tomar / llevar' },
+          { de: 'machen', es: 'hacer' }
+        ]
+      },
+      {
+        id: 'amigos',
+        label: '👯 Amigos',
+        title: 'Amigos (Freunde)',
+        verbs: [
+          { de: 'kaufen', es: 'comprar' },
+          { de: 'bestellen', es: 'pedir' },
+          { de: 'bezahlen', es: 'pagar' },
+          { de: 'treffen', es: 'encontrarse con' }
+        ]
+      }
+    ];
+
+    const EIN_TAG_SECTIONS = [
+      { id: 'morgens', step: '1. Mañana', label: '🌅 Morgens', subtitle: 'Desayuno y salida con tu Gastfamilie' },
+      { id: 'schule', step: '2. Colegio', label: '🏫 In der Schule', subtitle: 'Clases y útiles en la escuela secundaria' },
+      { id: 'nachmittags', step: '3. Tarde', label: '☕ Nachmittags', subtitle: 'Salida del colegio y encuentro con amigos' }
+    ];
+
+    const EIN_TAG_SCENES = [
+      // Sección 1: Morgens (6 escenas)
+      { id: 'et-m1', section: 'morgens', verb: 'essen', verbTab: 'casa', skillId: 'akk-maskulin', context: 'Gastmutter: „Guten Morgen, Maite! Möchtest du Obst?“', promptDe: 'Ich esse ___ Apfel.', promptEs: 'Desayuno con tu Gastfamilie: "Como una manzana."', nouns: [{ word: 'Apfel', gender: 'm', article: 'der', emoji: '🍎' }], options: ['ein', 'einen', 'eine', 'der'], correct: 1, takeaway: 'essen pide Akkusativ y der Apfel es azul → einen Apfel.' },
+      { id: 'et-m2', section: 'morgens', verb: 'brauchen', verbTab: 'casa', skillId: 'akk-maskulin', context: 'Estás por salir hacia la parada del bus...', promptDe: 'Ich brauche ___ Schlüssel.', promptEs: 'Revisás la entrada: "Necesito la llave."', nouns: [{ word: 'Schlüssel', gender: 'm', article: 'der', emoji: '🔑' }], options: ['der', 'das', 'den', 'die'], correct: 2, takeaway: 'brauchen pide Akkusativ y der Schlüssel es azul → den Schlüssel.' },
+      { id: 'et-m3', section: 'morgens', verb: 'trinken', verbTab: 'casa', skillId: 'akk-maskulin', context: 'Gastvater: „Was trinkst du morgens?“', promptDe: 'Ich trinke ___ Kaffee.', promptEs: 'En la mesa del desayuno: "Tomo un café."', nouns: [{ word: 'Kaffee', gender: 'm', article: 'der', emoji: '☕' }], options: ['ein', 'eine', 'einen', 'der'], correct: 2, takeaway: 'trinken pide Akkusativ y der Kaffee es azul → einen Kaffee.' },
+      { id: 'et-m4', section: 'morgens', verb: 'nehmen', verbTab: 'escuela', skillId: 'akk-unchanged', context: 'Gastmutter: „Es ist heute kühl draußen!“', promptDe: 'Ich nehme ___ Jacke.', promptEs: 'Hace fresco afuera: "Llevo la campera."', nouns: [{ word: 'Jacke', gender: 'f', article: 'die', emoji: '🧥' }], options: ['den', 'die', 'der', 'das'], correct: 1, takeaway: 'nehmen pide Akkusativ, pero die Jacke es rosa (femenino) → queda igual: die Jacke.' },
+      { id: 'et-m5', section: 'morgens', verb: 'haben', verbTab: 'casa', skillId: 'akk-unchanged', context: 'Checklist rápido antes de cerrar la puerta:', promptDe: 'Ich habe ___ Handy.', promptEs: 'Revisás el bolsillo: "Tengo el celular."', nouns: [{ word: 'Handy', gender: 'n', article: 'das', emoji: '📱' }], options: ['den', 'die', 'das', 'der'], correct: 2, takeaway: 'haben pide Akkusativ, pero das Handy es verde (neutro) → queda igual: das Handy.' },
+      { id: 'et-m6', section: 'morgens', verb: 'nehmen', verbTab: 'escuela', skillId: 'akk-unchanged', context: 'Preparando la mochila para todo el día:', promptDe: 'Ich nehme ___ Flasche.', promptEs: 'Para tomar agua en clase: "Llevo una botella."', nouns: [{ word: 'Flasche', gender: 'f', article: 'die', emoji: '🍾' }], options: ['einen', 'ein', 'eine', 'den'], correct: 2, takeaway: 'die Flasche es rosa (femenino) → en Akkusativ no cambia: eine Flasche.' },
+
+      // Sección 2: In der Schule (7 escenas)
+      { id: 'et-s1', section: 'schule', verb: 'suchen', verbTab: 'escuela', skillId: 'akk-maskulin', context: 'Empieza la primera hora y abrís tu cartuchera:', promptDe: 'Ich suche ___ Stift.', promptEs: 'En clase de alemán: "Busco el lápiz / la lapicera."', nouns: [{ word: 'Stift', gender: 'm', article: 'der', emoji: '🖊️' }], options: ['der', 'den', 'das', 'die'], correct: 1, takeaway: 'suchen pide Akkusativ y der Stift es azul → den Stift.' },
+      { id: 'et-s2', section: 'schule', verb: 'machen', verbTab: 'escuela', skillId: 'akk-unchanged', context: 'Tu compañera Lena: „Komm, arbeiten wir zusammen!“', promptDe: 'Wir machen ___ Aufgabe.', promptEs: 'Con tu compañera de banco: "Hacemos la tarea."', nouns: [{ word: 'Aufgabe', gender: 'f', article: 'die', emoji: '📝' }], options: ['den', 'der', 'die', 'das'], correct: 2, takeaway: 'machen pide Akkusativ, pero die Aufgabe es rosa → queda igual: die Aufgabe.' },
+      { id: 'et-s3', section: 'schule', verb: 'brauchen', verbTab: 'casa', skillId: 'akk-maskulin', context: 'Suena el timbre para cambiar de salón:', promptDe: 'Ich brauche ___ Rucksack.', promptEs: 'Entre clases: "Necesito la mochila."', nouns: [{ word: 'Rucksack', gender: 'm', article: 'der', emoji: '🎒' }], options: ['der', 'das', 'den', 'die'], correct: 2, takeaway: 'brauchen pide Akkusativ y der Rucksack es azul → den Rucksack.' },
+      { id: 'et-s4', section: 'schule', verb: 'haben', verbTab: 'casa', skillId: 'akk-unchanged', context: 'Antes de empezar los apuntes de historia:', promptDe: 'Hast du ___ Heft?', promptEs: 'Le preguntás a tu compañero: "¿Tenés el cuaderno?"', nouns: [{ word: 'Heft', gender: 'n', article: 'das', emoji: '📓' }], options: ['den', 'der', 'die', 'das'], correct: 3, takeaway: 'haben pide Akkusativ, pero das Heft es verde (neutro) → queda igual: das Heft.' },
+      { id: 'et-s5', section: 'schule', verb: 'haben', verbTab: 'casa', skillId: 'akk-unchanged', context: 'El profesor pide abrir el libro en la página 14:', promptDe: 'Oh nein, ich habe ___ Buch.', promptEs: 'Te lo olvidaste en casa: "Oh no, no tengo libro."', nouns: [{ word: 'Buch', gender: 'n', article: 'das', emoji: '📖' }], options: ['keinen', 'keine', 'kein', 'nicht'], correct: 2, takeaway: 'das Buch es verde (neutro) → negación en Akkusativ: kein Buch (sin -en).' },
+      { id: 'et-s6', section: 'schule', verb: 'finden', verbTab: 'escuela', skillId: 'akk-unchanged', context: 'Al terminar gimnasia en el vestuario:', promptDe: 'Ich finde ___ Tasche nicht.', promptEs: 'Buscando tus cosas: "No encuentro el bolso."', nouns: [{ word: 'Tasche', gender: 'f', article: 'die', emoji: '👜' }], options: ['den', 'der', 'die', 'das'], correct: 2, takeaway: 'finden pide Akkusativ y die Tasche es rosa → queda igual: die Tasche.' },
+      { id: 'et-s7', section: 'schule', verb: 'finden', verbTab: 'escuela', skillId: 'akk-maskulin', context: 'Tu amiga Mia en el pasillo: „Wie findest du Herrn Weber?“', promptDe: 'Ich finde ___ Lehrer super!', promptEs: 'Charlando en el recreo: "¡Encuentro al profesor genial!"', nouns: [{ word: 'Lehrer', gender: 'm', article: 'der', emoji: '👨‍🏫' }], options: ['der', 'den', 'das', 'die'], correct: 1, takeaway: 'finden pide Akkusativ y der Lehrer es azul → den Lehrer.' },
+
+      // Sección 3: Nachmittags (6 escenas)
+      { id: 'et-n1', section: 'nachmittags', verb: 'nehmen', verbTab: 'escuela', skillId: 'akk-maskulin', context: 'Jonas: „Gehen wir zu Fuß oder fahren wir?“', promptDe: 'Wir nehmen ___ Bus.', promptEs: 'Saliendo del colegio hacia el centro: "Tomamos el bus."', nouns: [{ word: 'Bus', gender: 'm', article: 'der', emoji: '🚌' }], options: ['der', 'den', 'das', 'die'], correct: 1, takeaway: 'nehmen pide Akkusativ y der Bus es azul → den Bus.' },
+      { id: 'et-n2', section: 'nachmittags', verb: 'treffen', verbTab: 'amigos', skillId: 'akk-maskulin', context: 'Gastschwester: „Was machst du heute Nachmittag?“', promptDe: 'Ich treffe ___ Freund.', promptEs: 'En la plaza del centro: "Me encuentro con un amigo."', nouns: [{ word: 'Freund', gender: 'm', article: 'der', emoji: '🧑' }], options: ['ein', 'eine', 'einen', 'der'], correct: 2, takeaway: 'treffen pide Akkusativ y der Freund es azul → einen Freund.' },
+      { id: 'et-n3', section: 'nachmittags', verb: 'bestellen', verbTab: 'amigos', skillId: 'akk-maskulin', context: 'Kellner: „Hallo! Was darf es sein?“', promptDe: 'Ich bestelle ___ Kaffee und ___ Wasser.', promptEs: 'En la cafetería con amigos: "Pido un café y un agua."', nouns: [{ word: 'Kaffee', gender: 'm', article: 'der', emoji: '☕' }, { word: 'Wasser', gender: 'n', article: 'das', emoji: '💧' }], options: ['ein / einen', 'einen / ein', 'einen / eine', 'der / das'], correct: 1, takeaway: 'bestellen pide Akkusativ: der Kaffee (azul) → einen · das Wasser (verde) → ein.' },
+      { id: 'et-n4', section: 'nachmittags', verb: 'bezahlen', verbTab: 'amigos', skillId: 'akk-maskulin', context: 'Llegó la cuenta a la mesa antes de salir:', promptDe: 'Ich bezahle ___ Kaffee.', promptEs: 'En la caja del café: "Pago el café."', nouns: [{ word: 'Kaffee', gender: 'm', article: 'der', emoji: '☕' }], options: ['der', 'das', 'den', 'die'], correct: 2, takeaway: 'bezahlen pide Akkusativ y der Kaffee es azul → den Kaffee.' },
+      { id: 'et-n5', section: 'nachmittags', verb: 'kaufen', verbTab: 'amigos', skillId: 'akk-unchanged', context: 'Paseando por una tienda linda del centro:', promptDe: 'Mia kauft ___ Tasche.', promptEs: 'Con tus amigas: "Mia compra un bolso."', nouns: [{ word: 'Tasche', gender: 'f', article: 'die', emoji: '👜' }], options: ['einen', 'ein', 'eine', 'den'], correct: 2, takeaway: 'kaufen pide Akkusativ, pero die Tasche es rosa → queda igual: eine Tasche.' },
+      { id: 'et-n6', section: 'nachmittags', verb: 'bestellen', verbTab: 'amigos', skillId: 'akk-maskulin', context: 'Jonas: „Noch einen Kaffee, Maite?“', promptDe: 'Ich bestelle heute ___ Kaffee.', promptEs: 'Ya es tarde para cafeína: "Hoy no pido café."', nouns: [{ word: 'Kaffee', gender: 'm', article: 'der', emoji: '☕' }], options: ['kein', 'keine', 'keinen', 'nicht'], correct: 2, takeaway: 'bestellen pide Akkusativ y der Kaffee es azul → negación: keinen Kaffee.' }
+    ];
+
+    // =========================================================================
     // 1D. EXTENSIBLE TOPICS REGISTRY
     // =========================================================================
     const TOPICS = [
@@ -3650,6 +3728,7 @@
         tabs: [
           { id: 'spickzettel', label: '📖 Spickzettel Cap. 19–20' },
           { id: 'flipped', label: '🃏 Cartas & Clase (∞)' },
+          { id: 'eintag', label: '🇩🇪 Ein Tag in Deutschland' },
           { id: 'whatsapp', label: '💬 Alltag (∞)' },
           { id: 'mixer', label: '🥪 Satz-Mixer (∞)' },
           { id: 'mirror', label: '🪞 Espejo Nom ↔ Akk (∞)' },
@@ -4872,6 +4951,21 @@
       flippedCardReviewQueue: [],
       seenGenCardKeys: new Set(),
       flippedCardFlipped: false,
+      // "Ein Tag in Deutschland" (Akkusativ story mode)
+      einTagIndex: 0,
+      einTagLevel: 1,
+      einTagVerbosOpen: false,
+      einTagVerbosTab: 'casa',
+      einTagSelected: null,
+      einTagWrongIndices: [],
+      einTagFirstTryFailed: false,
+      einTagResolved: false,
+      einTagCoachActive: false,
+      einTagCoachStep: 0,
+      einTagRevanchaReady: false,
+      einTagHits: 0,
+      einTagStreak: 0,
+      einTagFinished: false,
       flippedQIndex: 0,
       flippedSelected: null,
       flippedWrongIndices: [],
@@ -5435,6 +5529,7 @@
       state.seenGenCardKeys = new Set();
       state.flippedCardFilter = 'blue';
       initFlippedSection('pre', false);
+      resetEinTagStory(false);
       state.avIndex = 0;
       resetAvSceneState();
       state.avResults = [];
@@ -5640,7 +5735,7 @@
     }
 
     const AUDIO_BASE = 'audio/';
-    const AUDIO_KEYS = new Set(["ef1573eccb903442","ca3b2371d220b25d","37987e0eb0baf316","4ee467d9f9c0f63b","cc5b412700ebce7f","1e8fccad9ae11535","57b4e076f8e94c5a","f09cc9f5e137ba8f","50f06f45efe4a47b","563570d4d97d9870","aecbd3902433429e","537f3a3a764039ee","40981f608e8875dc","8a90527c302ca88e","a1c124dc0359116e","4de976cb87b224e3","fa52bacc8a024ad8","290aa698f6dfbe66","b55f8e3e2d019154","9e58d34c61cce862","6c2971a71231f2c5","d9579a36a5c52fda","8959353b44191917","88673c285ffafddc","9dd912a8b7f19b16","502ded8b064a95d7","be254c5eaa9e2804","80a18e5f6f364e5f","61bcc80896fb6388","ecba749476daa5fa","97db3a3c633512c6","b93a9c6f382fc9e5","2c8afc6c5bd68dea","c0fac0ffd1b82445","d25f8ed333ed333d","9c8afd65462055f5","afc2858987cd5247","0cf8967c43544502","ffb02cce6ce294d8","f8285d7030948778","05b7ed5814d3eed0","7b487cde8069e024","42a71ca3b4d15c2f","cfd3e461fef72e5b","599ebc4c4970a3b0","54a02b5a942c7c02","92cb922a093ad0be","cdccd37a30944bae","ea60051330921787","49a23aac41e04088","b700e739431dd8f5","23f7b7df30968e93","77fc58e40b07e6e4","bb727a655339d5ed","31c7d9ee51cc51dc","c03118160b7b2124","3fa3d358ca81ccb2","42fbe6a6fef77854","2353a8c3f83dd1ab","6db5d38bfef750bf","4cb28d10fff8077e","1ce8e268a976af88","be7f17160a96c692","5bf6e1cdd806b18d","eed966efd504b931","ebaea59a413cdb10","5d7eff0975412e03","42b27dba9039b168","cd5b277ed4ef164e","c55e82f840bb2d1c","c926e19e308d4d88","51a056574334727b","72623f89a7bccbdd","3ad0a6ebfef7837f","fc7554775f040099","d50490a3de49bd91","88ae3fc37cc5f8a1","dd2421fe0b342bee","b13ca1bdcbd0f1fd","a850a5ab4554db17","5cecb436461f1640","772d8ae299fbf99e","76f8214cc1716e40","9ffa1870ea96a6c8","5c1ff9fa6b3d39dc","878498ceb5f5782c","810acc2460e7199e","5098de5bfab130e1","935c2e1bafad1105","7b2f70c8e3d487ca","ff5db5a1c56300e9","3b4361688a49306a","1848a3bed1cfbe8a","0e8832421b5fa020","d413be366b9d76a2","96ab288584f91e89","7157280e632f89de","194ed8f7b5d8d759","acb85a7cd88e9570","20e34fe631b067aa","985246339b380a1d","00baf9a308ccd5f9","7fcc2b3c615ad740","d2f0078e41ccbf5c","34a306726b2c8aea","27101e53b21b1eb7","87162431739fa9c7","9f1c4f591e958cc3","d16a465ac3f5cc1e","38c73c8ada9c1a98","5bf11d2ec27f9f94","d5c02982186f1570","f0c9512b1dbb3673","55cebd01484a01cb","f6d9ed0a4d7ccc88","2608496389ae4b71","4928252f7fe6b9df","b9a58b4d8dbd7cff","c7fff1220ede68ee","0f95504f3a093741","4f9aa65149c3f3c9","54b2adef0f6a3525","8014bf9ef4513aac","328ecd44522066ae","2ad2c4c00be6c5a8","29447f9acc311c68","9191f3002991cc1e","a37d58c799b9633f","6b3b5a0d47e9919d","b8de15750378130f","e6e0a7f16e7bb9f1","559f396d6492e8c9","f2d16b4cfd6a8ea0","44af302b83afe4dd","f4add1631bc40473","6754591189fd9bcb","fd81e49b228ca155","65ab272b906e8ff1","0f964e1c67a63ff0","e6401d5864efd832","2bb227539a01eb61","1ea9a9875bbd2537","adfa714f6137ff29","8d206566a3db0364","223460032bd21379","a3ad57ab190293eb","c2b2c12a5ded8330","d6e93ba15239efff","4d200b0d3bbaf307","5fe392363ccdb48e","5edebc8d86289623","a2e349113ace0f55","912b27c6a7086d1e","c175cf19fda470bb","f4810681f193dfd1","e69efc64fa132452","c9ca8cb8e9f57ab2","a860af919df77689","edb6c1112a6d08cb","5e46a868a96cf61e","3bc8258e170a5a78","4d35ecc126888033","157582f39678ef43","6aa851b120e17c7d","943a6dea3bcdd2b8","9f620c878e21b8ef","20a313fab3dc25d6","e86349b77c9e059f","4af0284126d2a585","fae065ce5a9f95fe","d9d60ea378bdd1ad","228cb62215d3bfea","06d90da9bfd44635","24f34b22237bd186","39f9338df6fb4015","e1ac642b99546d5b","fe03d3f0bc14c74e","64bb5741f9e0221b","493890ea8b2561d6","3de969b987fcda47","63b63883c91260e9","152e309e4a814fa6","1e7321290b0369c7","f6dc907e66a06228","5fa17941be3adc99","097d57788d5aabf0","89ceef270c4a7e5f","7b19ed5fde6f2ca7","b90f137ac4e33dd8","4e5ab7f80d470764","f21ed799558adc03","6f532059de18b933","b90166ed7b46d845","d129df2c39b64f90","7f15711cff560d70","8f390375377440a5","239a1ac5d86221e5","91fdccc6ff119f80","22e57c5b1f2e5d3f","45e06ef038217d28","f796461e4ea7525c","4724427044a55b88","f5276521606b9307","80ef7eb3a499d98b","1561bc05c89b25cd","89818b8d6fbf2069","76d72b0e9cf668fa","a17bfa7a67939c2a","2ebf351a3b8d376c","f54c694eefc4d126","8ef8290efc15128a","a31ba4f2272658a4","00ddaed7dd5ec231","f64827d2c5ea69de","421d89a65920ae38","3a16f0162fbd5c2a","0842582a95eb1658","aa9b72458870104b","d99b3531eabac4ed","b6200adff2c425a9","883404fc7201996e","f04f811f14e64eb1","e45d61edf511370d","0ca81a86d108e23a","8e777f2ddd98944d","3660cf79f73e95ad","94e8948a4511d912","dc4d98fc12930ad4","cfba3b20a906ffb0","a419019a7bfa9552","d64947c51a040799","260f92013e2dc08f","a1b4de900a8ccefe","21552292548f8bb2","422de188f7a84cf2","ddc281f0aa5b625a","fccc667d1ce97649","cff58f82173b773a","454073f4d75f6226","e5974e810440b317","bdc5428e20f46be0","dc8629847ca490a2","b8d44ebec0281f6c","f6385f844c955d36","c37aa85ffb0cd095","48ca091ecfb257aa","7709aa6c7e09b1a6","53a2e0cbc32d1f0d","d9d5ce2e547e67cc","e8e28ab8ff97cf6e","0bb6b158058c9246","aac2488814a319d6","461a6d69005977bd","2643fe13ab9a67fd","ce3dc185b07e478b","92c8c1b17310bd6f","f5e79110ed96a8a4","59920118ddff58da","6f7339470198524b","87ede5820b887f68","00daad4625e18f6e","9587a33cfedfc482","24ac151d7f74993b","7926639af35d7130","989f7f30cea53b9e","de90a6841a4d6a9c","9df3c4913c557113","699a9006aeec95f4","3da5e2788988602e","c958d611c5680ffb","cc3589d68a068d10","229b94ce37fe711a","9e31f82370a2f5b3","979d309859aee46c","14174041c8e5660f","9ab789b63c269fba","ad4c937e028f91a2","9d15f215e9292b0d","ef794966d8ba0132","00753278ecfd1de0","d0adcf9e6c2d459c","fb2379121fe49086","09cca65c96d141f8","3764896d78776fd7","e6a73899ba3d3531","3ede96c5e02fe44d","7f8b4a71d40d419b","2ef7d3e170509f6d","f3ae8ad25a5ae1a0","fd0dc98d6ff4e555","24609857245c8cb9","85245c53ae86822b","8e9a380889dd78da","ce7887a7dd0213e3","8193a8c9a7721be9","8f7b9b6b7ab2e02b","12df9952ac8aff00","c0c7e78f5739b0d3","ed61ac819721eaeb","9bbf559b7fb13047","4a61099dd5bc2add","ecde86196aaeab01","475874ad754e8999","0f459d7204692f76","e20a3e996a1dfffb","febf2fea683f3e8a","15275e30fbdf8c3a","3b177d266ffdc79c","c1057efc2f91d49a","a2e7f772925823f2","bcf5a974c230627c","0bdf6d131940ab13","d715624bbcaff9d3","9fe1062b7bd5df35","3d104b7773f06245","a496d741e0bbde13","252c068c41227a18","009defd60b24c54a","9a8ef36d9b24340d","420996e2c03bf98e","03969a66ea760af0","ec70a194a740009c","92525d4cc5adbbbc","6db776024cd8491c","fd1e4adf5df734b1","21bc02b5b4ea32e5","9f7f93ec3751a072","6f6b81f67c1e2106","fa688008dce3bb32","41c380d80678cd08","8cc642b94d9af323","1af3e2124702c658","e445860320d8a1fb","96ec644860a663e2","07e82961626d78c3","648ec9f0cc448082","d2633caf54668eb5","4170d9f59a2a0f81","92fbb6c48010f63c","446ab34ccc0f9de6","ab4b6397221c7f53","25dff4457053d283","e4d2ad39ac9c875d","c9067ba3e8d0dfc3","ef6be751a906c1af","9715991f0a6f7d19","47121ca6a935f25c","b69e4b5465a53bdc","3780e1d62f866a40","fa19004acbf967ea","d6cf1352a361bd44","b6429cd5565e8817","063ab60d806d0103","8c544dd5850b69db","5d7aa72b375f25cd","f7632a6ef2e1b53e","c50f6e8ca498550e","b643579207ed155c","71682fe38e76e0d1","a1443b662934d8ee","df2d3d2bed427b47","0139aa601cd6f364","96e854b80a1d6822","fc9586c857ce477a","6e8a7b066a4ac50e","8bd171a2cce4d978","fb00d65929b57a1f","c1dd468ba2e31cdf","c278fce107ea4631","d2b93e897915c58b","6bfa2fd401b2c30a","0d859352e0658b22","e0e8c5b6d5696c36","1a505b6b4cda155d","6a4237ad9794215d","be3aa44e382fc9d8","d6cfaeacd4a878b2","f8603ca8941daef8","5049e4697bf62d3b","7f26b9dceca42734","d27f2b216f4e1865","ade44bf01dac6004","6e9008c44c644e14","0f1b7066edc20c78","162d89b920580a17","62447d48a2aca8d6","0939aef6d49b6470","69e4e37a255d832e","d2456f57d43e0eef","0598e0b1eb2b7f41","22bdebfa63d69452","217f3357f87e612f","77944af91f07ad2b","5abf747deb1322ad","994c3b782df367f0","baa07d4a14e163e0","eb3fdc9d709971f9","04561524d5de495e","8aa19663dc302cb1","8d69522c50207596","15c3dc1f0332164d","9a6c2246af89c466","a04601d93b320829","0998e1ee533393fe","3ceb46fe0dcf1780","bc8ffaff6ed7ec2b","afdd39891151c7c5","5a42a86aa7685506","c17425b5f7233303","ebffe5cf948f717d","449ecbabbe24c903","8730bfe69ecc39de","2fd542c920abc7ef","9f237c301f89a332","206240e05e8db4b0","3978ffa305b7c0a3","9a8bdc603acf9c44","806f944a551fde9e","3cda62af1306d291","6af7279e0c6ce380","b62ba0ce815b30ee","b8504b2a839590a4","8b76138452ba2080","8cb1923d537d1525","decb706b1573662d","e4cbd24633854980","e4cdca94f9d49e1c","4aa6bee3437f3ed7","627f81196c969df1","7c447706f96ec6c2","4814dc250be7eeb3","a90605715f5e2773","a6491db3989f03f5","0f6eaed120ee39cf","a2e1b3dd9b2e1eb7","abc58eb747e9246f","682d9469ebd26409","3cf37e8b8a04aa9f","ba8489822abf7866","9fd5f87dc5a9613d","7e4c01b481aec204","1aedbc61904c5221","11a3d6a1832f1d47","39ff4026feb43f62","b48a42eaf5dab36e","8e12fe88c5b4c046","77a07fac9f70e12c","ebc43a6249197bd8","5aa641249a84abf2","787ec9ca60d5f00c","a98ea81af61fb5b4","1c929cd138d5df63","6468bfce81902ac4","8a3e78a34ce40d61","917b25f396084009","1f1059a37e94999f","3bccedf1e2af57cd","a11adcbba555832b","1c99f933881904df","c5216ff796fd8963","f663c6bba66d3cf9","80f1e841518a921d","0fb19dcf1522685b","5dc9d8be64ed3dd8","3d591693f9f97711","2ae8254f5c7722a5","1f5d32225e9f058e","ed8cea1be28d2f03","76a02c92b75198d4","c9a440fa6440ebd8","24c7c81aa0114bba","ac9ab6052b2cf35d","64dbcec13d22e029","d0cd0eeb045f65cf","8e0113ea8e1d01de","efaad7e66bc6f238","0a2a8315530b9671","95dacb82e6748bb0","a278c36bb4b80fc1","d15991700b8869c0","ed48e20ac8228e4c","d784d94d54819563","e4f6549213750842","e5f06392fa345cee","ce099d24cec6a000","094c379e5fcb53de","5b98a77900961373","14d25e8b7c9dec53","548595c25c74de38","d4d305086f7b1436","88a6ca0488f18ef0","d36b5a531908ab77","31516c4e9d2241d2","e08783952cea313f","e42b26aaff8387c0","fc05e8b0cd2ca5ce","d3f86b7a4dbbbf70","a9b5f7a6395c8d40","350d621d5feb5bd9","1245155d7a2bc4c9","1039f3232ea08f3f","041713dc785b141e","09e172406845746a","9524bee6d13a90a8","84428ff236d5cf74","6a0e7b03633e7073","374230c7979687ff","1f0461a2510c43e2","95024ec0069733b4","76211faa3868ce82","cc69975ab7265f42","0b960e49e2089311","4b820bfc6d73b9c8","a8e569afaab5af7f","c0fac2cb28acb9d1","821319b0df74fdd2","4d2d5fd410d85a22","9777f565625fa495","28147890e8682d04","970e045ccefe34b6","3af96f86fa91de2e","b3a382ef3399d377","3dcadace4a3891c2","3909b5c0a27cd25a","12a91561224e5ba5","83fac2406d52ff20","d977232d09f6c6dd","12829bf1e58e2ca3","95dd69b086e743de","136e77016349695b","1f94c782eaeab39a","a1ac6ede6622327e","a32e6d480bf482f4","e637c85259d74ac0","405df850a8f62456","41269499b1992c09","bf9f4fbea60c2dcc","2f816258f6e4735c","82538605af0e5ff5","3a329f9bf98971cf","6dc68a7aced597fe","aaaa2589ec411961","5300306c01225dd2","bb440f5a5098cc32","e7d3acc979d7d1db","16fb20de62a6b7fc","cfcdc89afea89b72","ef85d5d085f3fc90","92726c4a68361204","12efcce2ead51900","d0e6218292ad2b54","41d2060c5b682cc4","e30fcb21d177c983","9dcceb93e87333cb","4c6f7dedb2966fe1","1cef2104e490517e","8f13920c52abd408","a8477de9cd0e449b","a5dd7159ab589aff","814717c33ebe9ff9","3fbf7f01878ef9c5","1ea23002347b9f68","b3945b5428233a20","fc805579c5f1c2c7","668898130881e45b","71ef012bbc058c09","96eea5b141fe4141","da4f123f0b88693d","f42ce32c6e3bec08","2a39f6ee2bc04c14","d059815c762f1c7e","ec5916b18480c8c9","74757f08885b0742","0b8b029abfd96592","d54cbab4024c2a36","83e3b2faba2d73ba","5beaf18e7e206be6","0a5384540aec7ed4","a0016807358b2f43","99d32c745c5df24e","690e2f6cb795b2d4","8d749f6e98dbb124","9820e5b87be026d8","aa8473c0d637d330","75a0421350b1e891","44aae396c3dc0aa6","7f9f869724be5bdf","dd5a8b94d45b17aa","6608436cbe540ccc","f3dfd321618841f7","642ee460f20fdcc8","9467a3d9a9cecb33","f0056795d65383d1","6ed74817392f171d","2252263f2aedd999","0518d80173be3365","13af45e1b8a0872f","7ad8633a9ad233fa","bd5fcd63df77afa1","f7888af08db3dc74","f82ec7f8000b8b46","4897ced824ecd016","f317eb57c29d19b3","cdd82777d51a3e77","1839dccbca63a405","3c1b46c66d3f7fde","7aae1c31151f0e15","ec859c7c3afe4f54","2f6fefeb7f663e6b","66fc6cc18ebcabd7","927a00f585d766c1","87dc99a112ad8f97","716c885d8ca4afb3","50dc1289db1e78d1","ef8e21ee29281780","fa88ae3a2ffd95b2","9a14bb20f04fbe8c","f5a4fc09ecdb7645","7859380ac01322f4","86db457cd4bdde74","633aac930b2278a7","b471f2433cd9ce8b","844c6afe59481f7a","fd15c30db6a9bb13","474d6f23793388cb","9a95ff2974dc8601","5cc55247ff346d99","53aa3365e4b08d99","cb9f9efafe5e5da6","674a815d716febd3","4de95c3100006d27","fdb39564c0c166f0","ebb863bbf46d1841","8f9cd7a9d84fc47f","5e0eefe31524fc65","9f27121e9279a0d0","eeae4ed210303c72","406b412f25c90e61","2ca9fdc6b6e989c6","e833021a399c09ac","e28c0722c1bd7ac2","a157ad795a0f54e1","142f6bccd8d9ae60","ac84ffbe95a531fa","817f24eaa58baa00","caa726fcda09fdfc","f6b1e76c4ed7a620","29b4e92fa1ac9d67","d52a3c200f5e2034","4f6da86f19717079","07438107e6561d03","0c68a012eb400cca","fe86e4b12fc66207","cd598b240b8869bc","e2127efec3d2930a","42045a57ea8bc305","2f728b5dd2cdc177","50e507dad6f988b8","bc880df3faa40609","990e0e2f66da633f","58777e7bf1efe7bf","0d9e1bdd319642e3","c77611db50c2f5f1","120fe8dcb793d4b4","d904355554aca093","a6500746dfd0cb34","45afb832fc4fe4ba","63f9d3fb3407692b","31c105a1941a8105","58a032a4fb90a604","07ada783b0c2b0ff","a0f39cd01256f6aa","418bb6ce02317954","98b99457d58ac1ab","9ae391e5a2e5de69","7e390b292f3d0a37","6bd25b135efb63c1","6dd3ef9c62d95138","1c8b31836731f469","0c7ef6430cd0ee3d","15cd62762bf93038","2f580037543e3009","59d5c40474cca5d2","fae04e659e487bfb","30c5cbbdee6e7e4f","715bd596a4f9ad9e","ea3696a90cefc7eb","6b228777c8ae2c59","57ac41f2c065eb22","60cf29c7c24b58e7","f64eb700a2068892","de02d34af3744cf2","0989ade7f965b523","604c0b942a0e450e","fe35540d00aae4f9","4fd992cbb02395fd","0bf07ded5755f30f","1229525da5f89861","82d6488177d7403d","041c59a575f4aad5","309eaf714303bdb3","81cbe2537bd45db7","b3ebf9a320f10129","5ca00ec912c3b59b","ac20bf4aaa5886c6","5c852cf7f21f93a3","68ab3b730418e581","2c08e0a17481e785","e5a002b2e6672b52","007df446ae206764","e69c589307078a8b","663f18d10eb18e3b","0ac94bc6c5d21ec6","4cacb1606460f04a","e2a71d3b25dc2517","a542a6970ee6cf69","f975b9a8e7c9144a","9f9ed3141afef0b4","e18adbcb7d79037f","12c1d51501047883","c0fd07723a6efd36","39988c16fc3cc548","d748c751435f1893","e32654a7ca41219d","95374cb60446eb08","084b6664092ade8c","03cc1b2f5353cf7f","7f301aefaed7b291","7c8214b681ae16f8","cfce1679b50416e3","cda2cc86aa0d77ae","c8d719585f4e7632","df6ace022869bfc4","eb2ca11680395916","29bdaff49bf9f37e","fb4dd593d77ec669","c5e6187092e42db4","62c70e6a425cdeb8","078116860199396a","d99e03d0e20c909c","fcd47f1d3a7200ab","a0996f12799592d0","947c2c61baa8f11b","4e1f66fbc423a09f","699ebf2fb86b0d97","734440a5d55e7609","e706f48a026d46aa","423333c82ac7e888","4b6116325d3ff084","cb7736440cb8a188","0b4fb4515b8da71d","ed6b9b7b641e1a65","a1b2fc9fd1b4e8cd","abfdb9a9936bb5f9","b02958b4cf806ce4","8837aa22530be1e8","8b4d6279b1ec2379","414d63c02dc476d0","e6491741e218b2ed","a7b3d0038da65fa1","f0fd531f033ba0ff","aa6d3f0131ed3403","142727d3761d2059","e73b96d3f20f94eb","e540f24916eeb65f","2c10d1d88d54c0a6","8163e3214c83ac11","02c6c7bfeb127d95","d69639d78795e4cb","b50b1c6dbc5e477d","d83dd414db719a6c","ece81965cc7165b3","86205a5ef2ddc03e","692c8d580eb346c2","d7fddf16b59adc98","d3c68552e01292aa","31360527a3aee3b5","c5f7cfed2144913d","8e080d866aa92dbc","7763c11e42ff84e2","0290305552a12207","a40b3e9dee20942d","536feed75382d73b","fcc102f1f829ca41","2f85c2c75fece2c1","9b7672cb9f9c10a9","2638f34d20fafef3","c284dd9b809f0a7b","3b91a9468004cdb6","8fbf9124547a11fc","725c021779f9d061","b4cbefed3b708fa7","8a5b15ddebf39a95","4ac840013c4b343b","8553af550e9e27db","956bb62b867d5fa3","3de9b31395219ecd","e9a3f29bc1fda1b5","b108235c15bfc63c","395bc96018a9fa64","905ca1bf94caefe3","d728766154bfd2e9","a7707eaee00b494e","59f68a50d34c6754","3442e9d0120cdfc2","972be77c756280e8","e271c2482ac6a608","5ac4646214cd2650","05f93e82646062ba","282c08f2316634e2","d1de394bb5c76255","96b5ea099e0db3dd","7e82b4b61637c0dc","434556ecda238c62","eb3613b9c98347a7","0e4ab99958b020cd","cf538ba57191f87b","04c7b3e5fac63a61","7ff63695b05becc1","143c25639a30dfc9","001ec3add87b8e93","000fc253b6c9ee5b","8f4e248fcb55874d","6a6514fa28d367fa","bf5b4a61d171f2b9","24216bd1a519d8df","677dee8c0ec709a4","a81562ca9cbbe6ea","9bc94a4885f45878","26c7d3be4deaf1fe","7fc745cb3ea33f19","b81a12109b087266","b38acf3c81a2f910","92418540c8b128b8","d64640228d25b590","2e1192cafe28f4cc","f0ec46c9fba1e4f7","cc734deb57425d11","a03f6c28185e4522","d0ecc17a668555bc","199d105a827941d6","4d029d96b1b54e50","b5ba8efacf185d1c","9fa3dc80477061b8","9e284108065f698e","60b0511048d295ca","590efd22a19516d6","a8afa770601122b2","c2e1131900abaabd","5727b78f42db7e97","a6baf554faa0ad68","a746d5c008a1b1a2","003a9b12b77c165c","59bf61bc24d0e8b6","15d608c289c30822","dd6db0deb548811e","0120363c15c87bd4","d275574e60d10570","4a59e631d7d90e89","e3e8213d27129e05","6340bbf019c21f50","e24c8a7609dcf9ea","5c8c3dbb5257775b","ded1f7edcfa32cf5","e632b707f7482ab5","77be016b7c49fc71","820ccdffd2791347","774fe3bb27d280c3","1aa867c66f78f30e","0340ef56d1822b4a","8856b2c16dbe9835","2919d7572a9b938f","0d5e851cab13af20","2a80bd8639de8c3a","1fbd22a084940434","9fe6abba850e84ce","cd8a76506c19433a","181d5bc41ac99836","31e01fe01def9e8c","97605cd41c2bcc48","f5cbac4eeae0b8e2","a560347c8aec63b0","4cba12e87679d91a","12df207de405cbf5","12fd5c50a442f4b8","7c4a706cf348c4a0","c798d81af71bd2ac","e7be92083e78bd34","f26cbde6e34670ae","12bd36cad433d09c","7623e1bc682cd420","e60ce81ad59604ae","5d1760de7af0bf44","41a05c8735191e17","7a202553b8f2db8b","de0855e056d411bc","e6eb3e1c6d3b4116","225e4a5701f52107","93f4aae0a05e03ea","84b00b830bfe571b","4ad516a8177f3fb0","e6396c59b3709d83","1d02958c1b60f302","ac03d64994739755","0e03802375349ddf","da12723aeba49a26","dd7677e6cbf8d27c","1f3a487b5b9e622b","c286bf6265ff5c1a","a006ca6a2a61ef16","31b259d05c5891ce","2c2dfa76c85706aa","c93b9465dad4174b","5c43e4d8567d0812","fbad4475ae65e75d","67c97028974e81a4","e2d4638ede0d0f5e","00e69a3b62dd2625","13f8a8409c547a8e","aa30eeac132544ca","f31a713b3f0e53d9","7513ad4bfb1d3915","e8ffecad4995608d","f354c6771a2b9b29","6c415f148bbd05ca","1779a085b791f991","044c3f6cbac8cc9c","593f11b5e0294163","10e8417624bff524","c2a0cac51a9ccfc9","5b87ad531eb4f7cf","14ae44446ea02af4","49f7cdb7a2965723","cb56ac18eea2f988","e6648fe712abd529","bf58650e134c98f0","3241cd6f39dcc63b","9dd7ba3eba639402","13c90b8e1b8ee5e2","4a5758bfd22afe35","9efac3d02600818e","056eba884e716f1a","49c5fabd0cf6ff39","76fe990f46137d25","0cbbab29ca2637cd","8cd115e3f7428839","0aac2eb2a4b665ee","59628269446008a1","e10fbad5a68c79a5","670ca1997208bef3","8fd8c6805e1ed66e","e0f92b8c54574e68","07995799fe284d8f","ec12e4153c8162f5","ba13c25817886ce6","4cb31f265f8ebd32","2b6d5522a9aed62a","ce32db92c6c6776a","904dfc1c8e80494e","95f962ada75a3e19","6df0ced24d3738b6","c11e92105c9fe6b4","5272ff05ce030721","6d5f1163d74622bb","e75bde48e3ddec02","72478ebaa8ebaa08","05ed07c5003587fd","c2143a95c041513d","d0f444b8378a3daa","ae2fc324b34dedcc","c0e322d514ca3c09","1fa79e7b1148a9c7","3199b24c5f6fce36","b1e2b32991abe3d7","0f5012ebe250ff77","2370dba167f153bd","06bee2335def67e1","2ccad5c14f0bdfa7","7ef0988abeb464b2","4fed16a01a2d6816","9f5d303b35fd511f","dbcca4e7b1c10141","7b4517ca133d4f7e","d3ce11740fbbbd3c","cb2edc02bdfd896e","0f1b33ca45a1db46","5b238969b8037baf","b3213e77983675f5","270f20b23dedac44","161e19c49466e0ea","674da03a43d49c4e","9dd8afb90bafcd57","c7a5ce6587737d79","e8adf104e8efcbb6","93a198a6e56e3974","19582daefe2b3c5e","1283405543bfd11f","acc6c15fff16c57f","42390a23de1a86e5","143d49093fd0cedd","fa1b775787d71f29","94340559f2de5faf","eb9568e4aa9d4e1a","f86cfd74c7b4ef5a","bea6bb9eaa9fb13e","f272720f302b8227","02c5e12ba848b609","95b087b44e25b0a6","6e7444fa5d8e5ea4","55c8256cd93adbe8","20168e331292c5bd","c2cafdd5edb60c09","854d8bc11b1e17af","a99e469bccd9387b","f16b5d1915a99247","1a90912bf1ccf239","988b796295012764","ef303652568618a4","56214ac0f7148788","ed7c92e5b6ec92b1","60c264c9ab264713","3d3e6b923c2c5cf0","d8e42714c878826e","3bcac2f3c50c0303","74fc14549119f8d8","9851779a6677c624","191340f08114222a","085cac642f19f556","58abd14eb7278ba2","437193d479073e54","2dbaa0c7dce2e79f","2d601917e43150df","7d52c345157fb743","64d9a34a75c4abcc","d8ae5d9e8e479cee","c062deb7aa781697","43767a448c75842c","12c9834a1c8d19f8","2f9f31a41402a83e","447ffcb450b666aa","ae3ca746686685f6","2a9a616459c1f628","aafab6cbb5482bb3","27a4fb9b609084f3","4b2415f1052da857","0f68193ad1699da0","800ec1568fd96042","2d1f42db02a65ebf","ce6b03e1a89f91fd","018c7c68c872171e","ad7fb7dd810f5cfb","4a0af787fa203a1f","8171b14df13cb9a5","05ca012dfead4939","ce736957fa04cc05","d9cb9cbeb7d9a65a","d2b90daecc675f9a","c39bd7a4061633fe","a169ea97103d29c7","b9fe24a35540eb69","7abfb0ee79e03366","57453dd80a7577a4","6a61eda94376f4c7","e1d4018dfc74d213","e77cac027917df16","2532755eccdd4c6e","0e66460b09c665d1","78406de6fae363fe","2ae34b8f8db18087","f9c3b7c22e2dc0b4","ca64cea7edf0008d","83f75b264f6c4eca","1bc34295ac29221b","e14bb1fbd14537ed","7f3999f736e076b9","a17e90b2ba3d269c","29ee76281473f454","283c72051dea9843","1eb53826ecb7ae84","a358392ddf90f6ed","a1e8a772912e4c7a","9d84697dcd4b7533","66086d6673286fd0","2e5ea02f94ff9d01","e2e994e0c8636c54","56011e7c6e5d60e0","69c627f3d9975323","cf876075ef58b59b","b3875344dfb9fbde","b646de46288a55aa","5d33d629ddae3953","68db187480e26e7e","894782870c11db0b","72513d7c89f6ba74","b27088b3b0887901","e5352b80eca5a1ba","b74e02c792829c57","2620dadeb459c988","fceeab722d193fac","cb130e56d7d56a38","76215ccdd0fd437b","98005327eac8f3f3","2c82dd4ac3ddf736","1b6592ec0cae5102","29062d03d51429ab","8cda430278485ed6","c269c5490377cb63","2d02b68acb1382cc","4cc6cb8da7ee6959","d487cc26e40b9212","c431348989e88caf","909da484abbfb9e0","63b0abbf809e5123","0d900eca073e24f4","25f50e761bdc48d2","a501189caef0344a","5feffe564d270e72","162b6028d534a4be","df98884081457b02","2055bfb5c25ba6ed","54075482d7186aba","95413d9922f0c163","c656773673ae5e30","525051f92bb89929","46428ac2bcbeaf06","8dcb8eb3b115ec77","52b116d43ea2edf6","102a7dab8cc0f4e7","264228a9fc683525","32c131192d886b7d","3e9f1b0fa2e97525","642b7b112ca9d4f1","6ba0cbcb0ef7ad55","35d49f7072d356a0","b16f404d1f28940d","7a5460c8cb9b8fd6","51060e694e7cf643","8ef5c54c07ce905c","c129af8db99761d9","15e6039e38d64d6a","6f16a8ce27d5e8b8","c640a2ebefbae5d7","75df16a34aec7da7","1bd744433d1abe7f","e3888e4f17e37c95","953a14f9d9afd5e1","115b912d5d7bf5d7","794a8f66c1579f22","3347346f6dacdc8f","027c7cbe85193a58","d62ba8639d013ec5","d632cfea5652d8de","b2e908af081baa5b","931ffc4c875a95ec","f343a577e59b6e6b","bf7fef32b7299d3c","4d9e1ca0df281a7a","ad82a064b390fa92","b839d75e1cd1d53a","1786b8f065a22f06","b31007fa4be2faaa","3f0f542dfb7fb675","7a183ccc16fd4562","2b0835b1929b55ab","c5f350602b7cfc98","d1e138311dcb7231","e3ab550cae750d2e","946749db0c92d83f","489f598918c6a1d5","9edbdfed6463faa1","2c3129b8548bd704","60775a3e4c229b3c","15851769d1a52a5f","c1681a775b658a2b","2290b08ab90a5534","6ea5c68b985b27df","52430c2ccf5812ec","0dee66ef5618c3d5","4d65f978e938bbe2","70969d07ccbd991b","65f4ac6cb7a09a38","bed23ef91ebcf7e9","f22df63197022d25","0be96a55fde65929","040d5ab691cf908c","d32f63e3f1adf359","96760f2aa96ce1c4","036699c9d8cdc711","16ecc7b74a682525","9acf242efed6f212","4c919ae617121600","62ba96096145c55d","4e9e38a1f8d1efe9","e52d0cba46b6e6f8","f2c05f0dfe82cf6d","0d7609e62d97abd0","17e3a7a6899883f6","5045d8a0d268ddc2","cc2d62abf24a699d","5d341ef2aa095808","56af43d9d96a3d55","ad1912c774289f69","1562c23eff736856","8deb6b9617ae8c44","89c42f1961e23ba1","e0333f545cfa6892","c451b0c4f32f2374","e36abb205b69d4c6","c059fac6fe484298","0fd39f49739b50bb","7ccc6004c21b3844","a11892920aeb9210","0f5babead92fb080","131a0398e0980d94","b31dd5cdff38db81","3dfe89a51773ff6f","2923e22a61a7aecc","8a18c83f5cbfdbbd","4fd51ea98af12251","8f2685126798b9e0","d47a8ce5b2a855d5","5988985e039d2b38","535d1a1a662dfbb0","b993f929498b29bd","8ca5f68ffc7724d1","78d054ae299ba07e","3714afc64340f0ec","939ed4693f172509","e75d3074bbad61ba","6313fd2545f952bf","9de189ab08473137","435a3ccd5d33e783","00f5345a1fab6966","dea870a791d3f875","656bc6295021f541","4199cc5e03b3459e","950a60f91870096b","1054938309e3ff7f","b5cdb77a2528ccec","35d4e4c26d1037da","10bc9f39fe164db7","0733ee24f26d8b28","11e04da22a21fe96","25bf72aea91c00ae","aa0ab018b67ae9fa","83bf451788e9901d","e671c6027a03a4ac","6c55a9e4dcdf37f8","4dba63723d6e962a","55afe8b5472970b5","282fb73438466ee2","36e58bda852b0c76","6ea515b1a5444643","e584f5992b530b71","2a11f6748ccf59ae","845754a3e98c2cff","8ee6f7b041741bbc","2798b903e4b5b167","a12d938afdd489e0","626cc7c58a7f5203","16d03f570cbc3525","54e714b154c28571","17772874f19c2410","39c8a295a95b127b","768d221ed8bbf7c8","f0bfaf2cf27b1cdc","b6d33fa9fec522c9","c1d136e1170046b7","a727a45e6133f614","adce647b5c4c2305","dab2194d8d7b02db","8f9b1b5e4e12dc46","634b8a2dfe2bba1f","3b9be9b257631d02","23e7ffb217f96d44","c85ea13c5fffbd90","52b5332ff1f3544f","539f98e6a9b242ba","095d9ec9d9132807","8b06d7cb59a21c1b","ba39d2e2ff1c5308","d4037b6a175776f6","2325d509618b2653","3e461c645ca35344","24ba6d89a669a5b7","6463517e90e02d62","1f4f762dc74c88fb","df17d63e8e261b5e","e4f238569000dde0","33579674d8d137ac","ee41d028e3a424f6","3d15de51ff21b3e3","4e42c5ece6503f04","819fb21405efe0b2","1206109196997baf","f4a19d32f4b746c0","d446e8aa65671696","f0b43551d152cac1","9dc09a7cfded977a","4e10292f2cd1a81d","221a99fd0ff6f5ff","9f6d1acb57fd464b","d3e01ec2f1b531aa","672e768ba9742015","48107c90d8d50562","a8b55382602d2476","96ad053ffede3063","ba9d863717195451","8e17c3d0614d03ae","ca909e255c65309f","aba905ff2e5bb77d","1db2842456aaac7a","8aa5d1c0222ece3e","1cc79adc145a65e4","77b2feac39ed5678","95a3add6c1faecc4","f2975cb68798006e","f66a64d98d0dc47d","df1f13b013219ee6","5d75dc24fc99f3c8","4e91ba87e77cf4e5","a27404a9b76871e3","8fb4149c3b83cebc","888dcd6bf4b8273d","7549477307becefd","cfe2ff31c6856503","f0aff60b6f0c24fb","fe18e31114239bc7","643c8af516e3e32d","c0291446c801a978","aca359503fe06fdc","77e0a0e3855a96a5","fb2a3e97cecfd647","038eb0865f797144","f7af358431655782","afa202c00af369b0","bc3327d545d7a85d","7d84d58f07b1a771","c514ff5583e85e77","229718d90f10e09b","4bbfaccf571730e7","2f66816916d6bba1","caf254622bec08ac","7570a272c7f481ec","9e60225cd98e7c50","409891bf854d6f19","d062ea9bcec2aebb","b8d63eb25f6c49b8","af32a55031582ff6","7012e362847559ea","5a2fedcaa44952a4","491a111f3df72fcb","e75673d72da855f1","6adb79d023417e6e","366a3919420e15fb","71bc69f0e5424b26","781c48e0a6c73c66","2dd3979a42164d4a","bde3992f072db673","710c72a3fb676ad5","5b8dff208c6d80b2","0c72450618b9a630","1853ce3bd66ae275","0be51b522d4687aa","6f9a8154d2f80236","23c26f68be4eefdc","852383de07981328","82dd8908c5e60ff4","6219e82e38613466","72d3309f79776051","1d86a50faffda191","1147216d99e77075","51d35f24c3ead2de","76860cf8ad6327c0","06664e4f984628dd","f879f06d6831a5db","25b1e6f5efbaddf5","40bf7a0cd0d7506a","b41e46a273246c76","b1433caa019e5b5c","30b32504081deae8","e0dcafae376150b4","d6a60c54d21682a6","dcde9cadbd96b2d1","c5069d1d0898e411","8831dcf38365fbf5","5e86c2b2a72b1b1e","b4e8cfdedb7c1180","557d7e5dd734b45d","1bea40ab411577db","ca4ff6bcc403e236","1c541b5d7d256e55","c0399e45e5d36165","f5c1fbd15f07e7bd","27f43fd10debaf93","b7f794ffcfb808df","87cd536bf862d995","850bcf605c3e82e0","d17b8e310893c04d","fc95c2f0728efc16","ad7da40537e82283","6f5a9674f139bc9c","45b23e71a3028e19","ac8bf43a224179aa","ed360c0f13795cc1","d60725abd6b1208d","d17511f00fd015d0","d9dbffac9d2cb3a8","fccbd4e3441291cb","bd010a61a6ee2517","efb6584296c3c200","426c08fda07e9c8b","f050e4b4919b9ab8","f6e8d3493ea9d141","e141b4b0c4e5f76e","46f42a0984a83747","a88a41f4e6248584","449184eb42e158d5","816d1c530c660075","4741d3efbd558141","7e6bafcc58dd1f04","72304150b3adcddc","35aec44faec0c17f","432aad45119c54cb","56f10a41e98ba5bf","8acb8848daa8a3ec","038faba54df6ce75","a164c98c0df300a2","f427a295cdb5407b","6cbdcd882f318eb8","eb18d9af8bee6209","a3c0d3ef4274c4b3","694f258bb2264cff","cebea046aec9fa62","d654408cab9519da","2639794b0a403a3d","734d54b9c88e3709","875241d814332c92","39c638055549587d","379c25d26a061c4a","0900f729e2ff02f3","55d35406069c0fc0","f2d8b629bea64ab9","40a9a8124fac6096","5483f6ab44039e07","3647f03f3b5b5e63","0fc6a04a2c1f2a34","d4688b7e561b6e12","a921ee1cc14ee98a","f59d2afe13c483b2","7b13a6909bd219fe","84d24a00bb84a042","9d64e5fdfc9acc2d","b5ce4a5211578ffa","8309b71947a126a3","f926443eaded8370","63cb28d965f7be69","cead0192f6fdd446","5f29dd33eb5511b7","766cb4b08f5e53c2","c0956bacdfafdbce","fbef5cadeee95fb1","d9f54ec595b08ac9","c362f8f4065517cc","b91962166930ab18","326dfe1375dd0be1","f495ad647f97e66c","b753309170b4e499","d0ed1e2c045b6c22","3574e76da3ff414f","f0bee39063c18128","8618fed1c53dcf65","2d29448e21faa2b6","22b91d57d7531ef7","1e58f8715375bdef","1ec2c67f2d11bdbb","dc26f7c4dc3ebc9e","438c9a550c34ea2d","c32dd283550543f9","afae4b653128a3eb","25c622a4d45cd916","2eefbaf35f8c45a3","077e8091449924b7","b030da682c8c34e4","dd39d73040200c52","d004f233e5fd06ef","e813630e07d43420","7306ec1ad7c5860a","825f0043a7bbcbe7","d8fc6708fe4a346e","653cd21feafe0611","806261db1be72fa5","245220e963ed7ff1","ca034f62f211ce9e","37ab22f3a9d0bd09","de292dbcd931a256","2abc14d2d801756a","53f5bcc7ff3acd57","5f2558ff1775f145","0ec3affc61a9a0a2","fde296415cc1cd93","b761b75b0d255adb","33ae66576d54f42d","805bbb5be70a7c9f","69227108cc587502","769863d3a581d26b","4bfcaf352d8f68b7","37a934716dfe28cf","4fa7da8677b9035a","5a29f8ff68d60187","c29a310de161741b","36c70a1ad5d3d8e8","c766c9425be29e16","6ed1533fbd5eec53","63e43b781a1bbfa4","bd8e984fa98d52e7","dacf11a4949f55d2","294f8e275e7e43ab","167dfcecf5bf6e8e","8eb24ab8f1cf7cd0","f683d30654ab101c","cf818f7d629529db","5b446d4405c95f06","05a7878b90f8cb93","db405d89fd649aa7","e43769f85df8bad4","55831e20718c9242","bc6f5ecb17698cdf","49d9d3de3940ba10","fe014157f3ef388f","eb54e8dada58a68a","20384969504d9aad","d8edd4d26c193864","992270bf7a625f05","28cffadf2b80b881","dd6b6fb70cb00589","186638e73bc1ec57","f059f59308056ec1","bd1ebf7140d0d3fb","434b60200f93aa3c","566500aef1a57726","9789e5c4f154b2a6","665af83b3de263bb","b33d1e32192f18f0","0ef6a7bae9fb380a","bde8336122a178f1","80b80f53bd9e91cf","d73f2a06f5d225c0","4ae681284526b062","b8227767e384bfbb","14357b7451bcb990","673b0af8bb4a9ad2","b3ad432334324325","0c1648e80f554ef8","c5ce7830b03c3dac","195c098a3b3992c0","b4c7b33a32f70f44","581c416435e41850","11fbb71a48ed7d6c","f230763af7ed6228","34a9837a8335d288","5a872e501fec4766","343f4f602652ef7a","ff9ea9c81f33463e","41f3b780aa0bf604","962e1dd6a031612c","68712a279a995de3","5e98c600613d492a","1b0e574a0067c156","254771a9ebc5479b","6eba79fd7c510957","2b9dc6e14e91db1d","23b89192862bd918","3ef7e1107b7c4b3a","69cc1f53e3cbadc1","614874d310b56b93","a868888d1d53a181","2a585e44420fd510","ccb75b8b3d49b6a7","d7b17c01a25acafd","7c060562ee8b19f0","667ba12769ad5c8d","1094f19d750ba22f","3c12c6736ccd7c3f","d882f68717f21899","fc454a2fe1453009","81fab72822158002","c56196b651176280","fb7d066e6396223e","83659a331c6d0205","107840d7eb3f8d25","292f0ecb6cc74221","84971987b0e7b90d","31f3d76f8274a2dd","da5c746b0063cd21","e32e5ce6bb92b510","04b5c9781dac8dc8","2610365671f70a04","b27ae34571810c65","a157d069b9806a31","c336853b740e3027","52f68eff51b72125","8a83e08cc91f46e8","8d458b1c7474889c","73dde96beeac06a5","ffe7b628dce16814","3e71832b4209e245","c167baf88701bf86","e0f60998ba2c2d62","347cc8895121b0ed","101b89a9a6bc9a29","788bd2a9274f4319","a5fcec2148d8d0d5","d4f8202f389197dd","c3b45541e65deb3d","60c5b6cb63b1e5b9","33d9a6aa6689182e","04a2ff9b4eaf1915","36d9aa5f974a1795","b0f58d2bab950edf","64b9d56688f72e38","49635cee4381a788","14482c9840442560","117fc0d5ee6ab965","9d3a26fc8e6a9b5c","e7719b60cfb74566","2afa062357eea797","6fa0f72a38003410","30a60ee90656f659","e6650cf38f353911","bec5e99ef417d452","28ece8735667edb9","8a137767043212af","36bc0f276e95f9f9","29e9e1fb138ade3d","ff91730e57c5a752","95c88d1b969d7655","f2d5a32bb8d2b821","e58a36ea9694298a","9c71ed6b43f356c1","24a802d5f531acd9","71b08212498fda50","e3c8897a63279cc4","4b856ee433efe140","6286acba1fe7a9b6","4ef62a5e56cbb272","1af7106bcbd8e159","8340798f324259e9","d7f42f2b4f9da2bd","435c632cab37c060","96311d5aaeda791c","fe08cdc69d03b614","5ab13b774c543ad5","6917591c2f46b5cc","8d685da445e85c40","0a8550f8531c2384","f6f4ec8a0650701a","cba60ab3d9e1c185","32a55695c2efe6a5","2808b03d007d03c5","3bce116094af4c9a","4e925c20def27a32","12d8361fe2f1af67","27822caf2a378031","a29a6755f69b3c75","b517328c07905972","ba334df08451260a","cd55eb018cd38641","bf25452865f84592","6131a789d1c96547","01228eb1e1bde7ff","383e2cf9dbcf4a8f","7ed48e79ca3a48cf","54edcac9eac61d63","293a0581a87aee7b","b99f338c2bf7ea44","2f02d4b632d86704","9efeeedec39b24e4","f9a5504c4f824004","ff0998109e8ca7ac","01d81320dd54df18","e4421ef4a493d728","39ae4b2eb44d4964","753261fa23ee333a","4a1bb9dc9631d8ac","189190e53f7a22e9","200d41a8e00bb34e","bb95444191f7cea7","33bfb80780805b2d","fb689014bd355aa6","8a7468dad905db64","f2bb661c2639f2ea","9edbde8d2236d84b","2e6e718cddc274e2","fd139edc46e2646c","925867c74cc3d0b1","f2d511891bc39323","c0543c5c6baad840","22fa846aeabbebb4","a0acf4679f36ea31","fc93b34a60131fe0","7ad6701a8a89501c","e16d176a3546436c","a152df6872cf52f4","7d1d11ce0bf48c00","4f0d3f0df9f9b367","fbdb3a24f8e1eae8","78ad0ed80a0efd84","adb023802af449fe","6dfab6c8b0560b0e","3de37cad9e1b854b","cfb0b0ce46d04754","8ba627038cc7758d","5bd45b60fc792860","af4f0b9ee49a1324","981e87b81061891c","d07b89b4606199d8","7bcf36b09ee24384","afbda22acf2a28bc","619daeb8834db59c","d361ded0b2ab7288","9061ae643e481f18","f24c0a0c7e7729f8","fdfd1842cadc290c","dffc470c56b24350","b4cd71a2d5fac5c0","df21679cec6a62dc","112353bcfcedcf74","b9ec220251c7138c","c612e30a81e4c498","11c7d0329ce1319c","4348c2e3d577c103","9026019384242bcd","dbef35061d0d8eea","bba799d1a8e9f6af","6c422f820a08bd96","a0366735e5065dc9","4cc390f4784a645e","41c8f44660cbe706","4f0df4d19e1ff9bf","4c732e892ec36647","010057bb4027a559","5fe047b32ae36b73","7f537875c1213079","aba6d881b0837c3d","79072d03eca01d1f","719be02e5baa7a32","57003c21770e3465","6ba5ac8136b25d73","6dd62b2ffaa6dc25","dbc745f908ddc01d","0a2f9973e983031f","d3bd1aea39b6c1ea","286740ac10eedcb0","4bacb12e2022324c","024a9955ac47c7bb","98cb698299ca6f92","40c8788bd1109745","4add214d7a94e77d","0ba0ec39e34e0e89","a5eeaf56baed1efc","d94fb94e6783dccc","90fd6904766836b2","d716e11f17db4ead","29b974b298601c38","a678b7d6ef155a16","c062c41dcfd013e3","cd7277497729705b","514cb0e484abbd02","287141b3ffccec37","af574f99d918835d","3ff02390cb452736","b0b9ec82978fda1e","a1c99657c8ddcf0f","be4ab2d6ba958670","7aa65769dc0f7b19","1ff83f99c046dde1","7d5968efd671a77d","b034e7da44e3fa30","2e73852e8f4a2574","e1317cd56e98bd97","5d922a9ed865d69c","1df9b89dbab691dd","aa4ba577a4936dbd","3e71bddd76458ee9","476feca0a471e656","b8974e921e6b9e08","20b32c20f20c70b6","56c52f06be84e524","ccb5e4d8f95eba16","f929b6e47b7538b8","15fd9abdc0a6caa7","eacf0d69fbd38489","3579eae38c8831a5","21f8553867e11308","c16d2023ae5446ad","f244b024bf8ef0d8","561cca2c6fdd9f3c","c2ee8d1dc39c4d99","c8885885e9c651e9","6580ed615239faef","edc4256932d3d8e5","60d76596ad0aabd0","b5bb7ebd42666ea3","970ceaf14727cf5b","b439848dd1f25d2f","2af34bfa9a2306c6","c3101ee5fec5f9b3","8652ce5ebf9ee018","81cefd5c908b28c6","c432743bd61e94a1","c2af95db73cd1c5d","356f8c17f2fc8fa5","32c6c076979599e2","8da909c9eaa8adff","d68afab2dfcecc6a","8ad81c5e57ee6f8c","6f19d515bcf9c9d7","282c1cfc2668f4d2","3061be8d34c6e9e3","7bee48a917c19c81","1ae710a65a276f34","0ea48fbbb74312e7","6edb5576c4bb289a","4ea457f7ce1f5d65","3e1369b20d91deec","57490c6acc4fa4be","6a128efd587ac5d3","835023d9b775087f","f19a654f82328f59","32d94b16ffb88708","e125691020aa8a4a","db526e00fb4c68da","b60b839a0f6f7e4e","644a9c6fc9c4a8d9","3f81c41fd22a0ef7","21b8673767f1cbfd","a4da38441e1d1146","31882d90875da27e","e2bcb8ac1c5a25b6","e18ea7ef8f8c4757","7739c94ba65ad9b9","5445f6b0f9328e4e","a6b719c488978de8","d9ec2d288dff53e8","9897077dca9dffbb","27a3c103ff52a673","ee0f2e70f84ee778","08e1d3bfd434a6c3","e90ddb80a624f140","0013f93ae2e336c0","f8411800f229c876","321ac6bd8e5ef40d","b6220571bd1ba471","b4777df8cd76f21e","8231470037ec1e1e","33c4f5492e3c4587","9d265a94e0f526a8","55d6833401d53278","b63e188362e09b8d","3966d8ea49c93310","959a2a0a7a656f82","aa29d356d24687e8","36a394306bd6a2e8","f5ac000b26fe89f3","8874eb82977b74aa","32a257f75d1a1701","60fb467ff136380d","a51f8624d22ed114","e2c03bd18ab99323","0e501904ffa547a8","fd1e722a522c1eb8","4be416ceb2a357e8","f091843d7370c23d","a9f6f2a40270e6c0","ae77fd6ed48ce698","5cc39a90eb464c80","0fbedd9845aa841a","6b3d2126a80da3be","7bfc872db065bde3","fe211043a0146b13","485eb6cc1278a128","ec68d0a8f3b12df6","03c4efe73d9f6b45","0da78e215a1ce1bd","c8c9d8ec36f83d68","a9c5d500f22b6c40","070123e30d2ac193"]);
+    const AUDIO_KEYS = new Set(["ef1573eccb903442","ca3b2371d220b25d","37987e0eb0baf316","4ee467d9f9c0f63b","cc5b412700ebce7f","1e8fccad9ae11535","57b4e076f8e94c5a","f09cc9f5e137ba8f","50f06f45efe4a47b","563570d4d97d9870","aecbd3902433429e","537f3a3a764039ee","40981f608e8875dc","8a90527c302ca88e","a1c124dc0359116e","4de976cb87b224e3","fa52bacc8a024ad8","290aa698f6dfbe66","b55f8e3e2d019154","9e58d34c61cce862","6c2971a71231f2c5","d9579a36a5c52fda","8959353b44191917","88673c285ffafddc","9dd912a8b7f19b16","502ded8b064a95d7","be254c5eaa9e2804","80a18e5f6f364e5f","61bcc80896fb6388","ecba749476daa5fa","97db3a3c633512c6","b93a9c6f382fc9e5","2c8afc6c5bd68dea","c0fac0ffd1b82445","d25f8ed333ed333d","9c8afd65462055f5","afc2858987cd5247","0cf8967c43544502","ffb02cce6ce294d8","f8285d7030948778","05b7ed5814d3eed0","7b487cde8069e024","42a71ca3b4d15c2f","cfd3e461fef72e5b","599ebc4c4970a3b0","54a02b5a942c7c02","92cb922a093ad0be","cdccd37a30944bae","ea60051330921787","49a23aac41e04088","b700e739431dd8f5","23f7b7df30968e93","77fc58e40b07e6e4","bb727a655339d5ed","31c7d9ee51cc51dc","c03118160b7b2124","3fa3d358ca81ccb2","42fbe6a6fef77854","2353a8c3f83dd1ab","6db5d38bfef750bf","4cb28d10fff8077e","1ce8e268a976af88","be7f17160a96c692","5bf6e1cdd806b18d","eed966efd504b931","ebaea59a413cdb10","5d7eff0975412e03","42b27dba9039b168","cd5b277ed4ef164e","c55e82f840bb2d1c","c926e19e308d4d88","51a056574334727b","72623f89a7bccbdd","3ad0a6ebfef7837f","fc7554775f040099","d50490a3de49bd91","88ae3fc37cc5f8a1","dd2421fe0b342bee","b13ca1bdcbd0f1fd","a850a5ab4554db17","5cecb436461f1640","772d8ae299fbf99e","76f8214cc1716e40","9ffa1870ea96a6c8","5c1ff9fa6b3d39dc","878498ceb5f5782c","810acc2460e7199e","5098de5bfab130e1","935c2e1bafad1105","7b2f70c8e3d487ca","ff5db5a1c56300e9","3b4361688a49306a","1848a3bed1cfbe8a","0e8832421b5fa020","d413be366b9d76a2","96ab288584f91e89","7157280e632f89de","194ed8f7b5d8d759","acb85a7cd88e9570","20e34fe631b067aa","985246339b380a1d","00baf9a308ccd5f9","7fcc2b3c615ad740","d2f0078e41ccbf5c","34a306726b2c8aea","27101e53b21b1eb7","87162431739fa9c7","9f1c4f591e958cc3","d16a465ac3f5cc1e","38c73c8ada9c1a98","5bf11d2ec27f9f94","d5c02982186f1570","f0c9512b1dbb3673","55cebd01484a01cb","f6d9ed0a4d7ccc88","2608496389ae4b71","4928252f7fe6b9df","b9a58b4d8dbd7cff","c7fff1220ede68ee","0f95504f3a093741","4f9aa65149c3f3c9","54b2adef0f6a3525","8014bf9ef4513aac","328ecd44522066ae","2ad2c4c00be6c5a8","29447f9acc311c68","9191f3002991cc1e","a37d58c799b9633f","6b3b5a0d47e9919d","b8de15750378130f","e6e0a7f16e7bb9f1","559f396d6492e8c9","f2d16b4cfd6a8ea0","44af302b83afe4dd","f4add1631bc40473","6754591189fd9bcb","fd81e49b228ca155","65ab272b906e8ff1","0f964e1c67a63ff0","e6401d5864efd832","2bb227539a01eb61","1ea9a9875bbd2537","adfa714f6137ff29","8d206566a3db0364","223460032bd21379","a3ad57ab190293eb","c2b2c12a5ded8330","d6e93ba15239efff","4d200b0d3bbaf307","5fe392363ccdb48e","5edebc8d86289623","a2e349113ace0f55","912b27c6a7086d1e","c175cf19fda470bb","f4810681f193dfd1","e69efc64fa132452","c9ca8cb8e9f57ab2","a860af919df77689","edb6c1112a6d08cb","5e46a868a96cf61e","3bc8258e170a5a78","4d35ecc126888033","157582f39678ef43","6aa851b120e17c7d","943a6dea3bcdd2b8","9f620c878e21b8ef","20a313fab3dc25d6","e86349b77c9e059f","4af0284126d2a585","fae065ce5a9f95fe","d9d60ea378bdd1ad","228cb62215d3bfea","06d90da9bfd44635","24f34b22237bd186","39f9338df6fb4015","e1ac642b99546d5b","fe03d3f0bc14c74e","64bb5741f9e0221b","493890ea8b2561d6","3de969b987fcda47","63b63883c91260e9","152e309e4a814fa6","1e7321290b0369c7","f6dc907e66a06228","5fa17941be3adc99","097d57788d5aabf0","89ceef270c4a7e5f","7b19ed5fde6f2ca7","b90f137ac4e33dd8","4e5ab7f80d470764","f21ed799558adc03","6f532059de18b933","b90166ed7b46d845","d129df2c39b64f90","7f15711cff560d70","8f390375377440a5","239a1ac5d86221e5","91fdccc6ff119f80","22e57c5b1f2e5d3f","45e06ef038217d28","f796461e4ea7525c","4724427044a55b88","f5276521606b9307","80ef7eb3a499d98b","1561bc05c89b25cd","89818b8d6fbf2069","76d72b0e9cf668fa","a17bfa7a67939c2a","2ebf351a3b8d376c","f54c694eefc4d126","8ef8290efc15128a","a31ba4f2272658a4","00ddaed7dd5ec231","f64827d2c5ea69de","421d89a65920ae38","3a16f0162fbd5c2a","0842582a95eb1658","aa9b72458870104b","d99b3531eabac4ed","b6200adff2c425a9","883404fc7201996e","f04f811f14e64eb1","e45d61edf511370d","0ca81a86d108e23a","8e777f2ddd98944d","3660cf79f73e95ad","94e8948a4511d912","dc4d98fc12930ad4","cfba3b20a906ffb0","a419019a7bfa9552","d64947c51a040799","260f92013e2dc08f","a1b4de900a8ccefe","21552292548f8bb2","422de188f7a84cf2","ddc281f0aa5b625a","fccc667d1ce97649","cff58f82173b773a","454073f4d75f6226","e5974e810440b317","bdc5428e20f46be0","dc8629847ca490a2","b8d44ebec0281f6c","f6385f844c955d36","c37aa85ffb0cd095","48ca091ecfb257aa","7709aa6c7e09b1a6","53a2e0cbc32d1f0d","d9d5ce2e547e67cc","e8e28ab8ff97cf6e","0bb6b158058c9246","aac2488814a319d6","461a6d69005977bd","2643fe13ab9a67fd","ce3dc185b07e478b","92c8c1b17310bd6f","f5e79110ed96a8a4","59920118ddff58da","6f7339470198524b","87ede5820b887f68","00daad4625e18f6e","9587a33cfedfc482","24ac151d7f74993b","7926639af35d7130","989f7f30cea53b9e","de90a6841a4d6a9c","9df3c4913c557113","699a9006aeec95f4","3da5e2788988602e","c958d611c5680ffb","cc3589d68a068d10","229b94ce37fe711a","9e31f82370a2f5b3","979d309859aee46c","14174041c8e5660f","9ab789b63c269fba","ad4c937e028f91a2","9d15f215e9292b0d","ef794966d8ba0132","00753278ecfd1de0","d0adcf9e6c2d459c","fb2379121fe49086","09cca65c96d141f8","3764896d78776fd7","e6a73899ba3d3531","3ede96c5e02fe44d","7f8b4a71d40d419b","2ef7d3e170509f6d","f3ae8ad25a5ae1a0","fd0dc98d6ff4e555","24609857245c8cb9","85245c53ae86822b","8e9a380889dd78da","ce7887a7dd0213e3","8193a8c9a7721be9","8f7b9b6b7ab2e02b","12df9952ac8aff00","c0c7e78f5739b0d3","ed61ac819721eaeb","9bbf559b7fb13047","4a61099dd5bc2add","ecde86196aaeab01","475874ad754e8999","0f459d7204692f76","e20a3e996a1dfffb","febf2fea683f3e8a","15275e30fbdf8c3a","3b177d266ffdc79c","c1057efc2f91d49a","a2e7f772925823f2","bcf5a974c230627c","0bdf6d131940ab13","d715624bbcaff9d3","9fe1062b7bd5df35","3d104b7773f06245","a496d741e0bbde13","252c068c41227a18","009defd60b24c54a","9a8ef36d9b24340d","420996e2c03bf98e","03969a66ea760af0","ec70a194a740009c","92525d4cc5adbbbc","6db776024cd8491c","fd1e4adf5df734b1","21bc02b5b4ea32e5","9f7f93ec3751a072","6f6b81f67c1e2106","fa688008dce3bb32","41c380d80678cd08","8cc642b94d9af323","1af3e2124702c658","e445860320d8a1fb","96ec644860a663e2","07e82961626d78c3","648ec9f0cc448082","d2633caf54668eb5","4170d9f59a2a0f81","92fbb6c48010f63c","446ab34ccc0f9de6","ab4b6397221c7f53","25dff4457053d283","e4d2ad39ac9c875d","c9067ba3e8d0dfc3","ef6be751a906c1af","9715991f0a6f7d19","47121ca6a935f25c","b69e4b5465a53bdc","3780e1d62f866a40","fa19004acbf967ea","d6cf1352a361bd44","b6429cd5565e8817","063ab60d806d0103","8c544dd5850b69db","5d7aa72b375f25cd","f7632a6ef2e1b53e","c50f6e8ca498550e","b643579207ed155c","71682fe38e76e0d1","a1443b662934d8ee","df2d3d2bed427b47","0139aa601cd6f364","96e854b80a1d6822","fc9586c857ce477a","6e8a7b066a4ac50e","8bd171a2cce4d978","fb00d65929b57a1f","c1dd468ba2e31cdf","c278fce107ea4631","d2b93e897915c58b","6bfa2fd401b2c30a","0d859352e0658b22","e0e8c5b6d5696c36","1a505b6b4cda155d","6a4237ad9794215d","be3aa44e382fc9d8","d6cfaeacd4a878b2","f8603ca8941daef8","5049e4697bf62d3b","7f26b9dceca42734","d27f2b216f4e1865","ade44bf01dac6004","6e9008c44c644e14","0f1b7066edc20c78","162d89b920580a17","62447d48a2aca8d6","0939aef6d49b6470","69e4e37a255d832e","d2456f57d43e0eef","0598e0b1eb2b7f41","22bdebfa63d69452","217f3357f87e612f","77944af91f07ad2b","5abf747deb1322ad","994c3b782df367f0","baa07d4a14e163e0","eb3fdc9d709971f9","04561524d5de495e","8aa19663dc302cb1","8d69522c50207596","15c3dc1f0332164d","9a6c2246af89c466","a04601d93b320829","0998e1ee533393fe","3ceb46fe0dcf1780","bc8ffaff6ed7ec2b","afdd39891151c7c5","5a42a86aa7685506","c17425b5f7233303","ebffe5cf948f717d","449ecbabbe24c903","8730bfe69ecc39de","2fd542c920abc7ef","9f237c301f89a332","206240e05e8db4b0","3978ffa305b7c0a3","9a8bdc603acf9c44","806f944a551fde9e","3cda62af1306d291","6af7279e0c6ce380","b62ba0ce815b30ee","b8504b2a839590a4","8b76138452ba2080","8cb1923d537d1525","decb706b1573662d","e4cbd24633854980","e4cdca94f9d49e1c","4aa6bee3437f3ed7","627f81196c969df1","7c447706f96ec6c2","4814dc250be7eeb3","a90605715f5e2773","a6491db3989f03f5","0f6eaed120ee39cf","a2e1b3dd9b2e1eb7","abc58eb747e9246f","682d9469ebd26409","3cf37e8b8a04aa9f","ba8489822abf7866","9fd5f87dc5a9613d","7e4c01b481aec204","1aedbc61904c5221","11a3d6a1832f1d47","39ff4026feb43f62","b48a42eaf5dab36e","8e12fe88c5b4c046","77a07fac9f70e12c","ebc43a6249197bd8","5aa641249a84abf2","787ec9ca60d5f00c","a98ea81af61fb5b4","1c929cd138d5df63","6468bfce81902ac4","8a3e78a34ce40d61","917b25f396084009","1f1059a37e94999f","3bccedf1e2af57cd","a11adcbba555832b","1c99f933881904df","c5216ff796fd8963","f663c6bba66d3cf9","80f1e841518a921d","0fb19dcf1522685b","5dc9d8be64ed3dd8","3d591693f9f97711","2ae8254f5c7722a5","1f5d32225e9f058e","ed8cea1be28d2f03","76a02c92b75198d4","c9a440fa6440ebd8","24c7c81aa0114bba","ac9ab6052b2cf35d","64dbcec13d22e029","d0cd0eeb045f65cf","8e0113ea8e1d01de","efaad7e66bc6f238","0a2a8315530b9671","95dacb82e6748bb0","a278c36bb4b80fc1","d15991700b8869c0","ed48e20ac8228e4c","d784d94d54819563","e4f6549213750842","e5f06392fa345cee","ce099d24cec6a000","094c379e5fcb53de","5b98a77900961373","14d25e8b7c9dec53","548595c25c74de38","d4d305086f7b1436","88a6ca0488f18ef0","d36b5a531908ab77","31516c4e9d2241d2","e08783952cea313f","e42b26aaff8387c0","fc05e8b0cd2ca5ce","d3f86b7a4dbbbf70","a9b5f7a6395c8d40","350d621d5feb5bd9","1245155d7a2bc4c9","1039f3232ea08f3f","041713dc785b141e","09e172406845746a","9524bee6d13a90a8","84428ff236d5cf74","6a0e7b03633e7073","374230c7979687ff","1f0461a2510c43e2","95024ec0069733b4","76211faa3868ce82","cc69975ab7265f42","0b960e49e2089311","4b820bfc6d73b9c8","a8e569afaab5af7f","c0fac2cb28acb9d1","821319b0df74fdd2","4d2d5fd410d85a22","9777f565625fa495","28147890e8682d04","970e045ccefe34b6","3af96f86fa91de2e","b3a382ef3399d377","3dcadace4a3891c2","3909b5c0a27cd25a","12a91561224e5ba5","83fac2406d52ff20","d977232d09f6c6dd","12829bf1e58e2ca3","95dd69b086e743de","136e77016349695b","1f94c782eaeab39a","a1ac6ede6622327e","a32e6d480bf482f4","e637c85259d74ac0","405df850a8f62456","41269499b1992c09","bf9f4fbea60c2dcc","2f816258f6e4735c","82538605af0e5ff5","3a329f9bf98971cf","6dc68a7aced597fe","aaaa2589ec411961","5300306c01225dd2","bb440f5a5098cc32","e7d3acc979d7d1db","16fb20de62a6b7fc","cfcdc89afea89b72","ef85d5d085f3fc90","92726c4a68361204","12efcce2ead51900","d0e6218292ad2b54","41d2060c5b682cc4","e30fcb21d177c983","9dcceb93e87333cb","4c6f7dedb2966fe1","1cef2104e490517e","8f13920c52abd408","a8477de9cd0e449b","a5dd7159ab589aff","814717c33ebe9ff9","3fbf7f01878ef9c5","1ea23002347b9f68","b3945b5428233a20","fc805579c5f1c2c7","668898130881e45b","71ef012bbc058c09","96eea5b141fe4141","da4f123f0b88693d","f42ce32c6e3bec08","2a39f6ee2bc04c14","d059815c762f1c7e","ec5916b18480c8c9","74757f08885b0742","0b8b029abfd96592","d54cbab4024c2a36","83e3b2faba2d73ba","5beaf18e7e206be6","0a5384540aec7ed4","a0016807358b2f43","99d32c745c5df24e","690e2f6cb795b2d4","8d749f6e98dbb124","9820e5b87be026d8","aa8473c0d637d330","75a0421350b1e891","44aae396c3dc0aa6","7f9f869724be5bdf","dd5a8b94d45b17aa","6608436cbe540ccc","f3dfd321618841f7","642ee460f20fdcc8","9467a3d9a9cecb33","f0056795d65383d1","6ed74817392f171d","2252263f2aedd999","0518d80173be3365","13af45e1b8a0872f","7ad8633a9ad233fa","bd5fcd63df77afa1","f7888af08db3dc74","f82ec7f8000b8b46","4897ced824ecd016","f317eb57c29d19b3","cdd82777d51a3e77","1839dccbca63a405","3c1b46c66d3f7fde","7aae1c31151f0e15","ec859c7c3afe4f54","2f6fefeb7f663e6b","66fc6cc18ebcabd7","927a00f585d766c1","87dc99a112ad8f97","716c885d8ca4afb3","50dc1289db1e78d1","ef8e21ee29281780","fa88ae3a2ffd95b2","9a14bb20f04fbe8c","f5a4fc09ecdb7645","7859380ac01322f4","86db457cd4bdde74","633aac930b2278a7","b471f2433cd9ce8b","844c6afe59481f7a","fd15c30db6a9bb13","474d6f23793388cb","9a95ff2974dc8601","5cc55247ff346d99","53aa3365e4b08d99","cb9f9efafe5e5da6","674a815d716febd3","4de95c3100006d27","fdb39564c0c166f0","ebb863bbf46d1841","8f9cd7a9d84fc47f","5e0eefe31524fc65","9f27121e9279a0d0","eeae4ed210303c72","406b412f25c90e61","2ca9fdc6b6e989c6","e833021a399c09ac","e28c0722c1bd7ac2","a157ad795a0f54e1","142f6bccd8d9ae60","ac84ffbe95a531fa","817f24eaa58baa00","caa726fcda09fdfc","f6b1e76c4ed7a620","29b4e92fa1ac9d67","d52a3c200f5e2034","4f6da86f19717079","07438107e6561d03","0c68a012eb400cca","fe86e4b12fc66207","cd598b240b8869bc","e2127efec3d2930a","42045a57ea8bc305","2f728b5dd2cdc177","50e507dad6f988b8","bc880df3faa40609","990e0e2f66da633f","58777e7bf1efe7bf","0d9e1bdd319642e3","c77611db50c2f5f1","120fe8dcb793d4b4","d904355554aca093","a6500746dfd0cb34","45afb832fc4fe4ba","63f9d3fb3407692b","31c105a1941a8105","58a032a4fb90a604","07ada783b0c2b0ff","a0f39cd01256f6aa","418bb6ce02317954","98b99457d58ac1ab","9ae391e5a2e5de69","7e390b292f3d0a37","6bd25b135efb63c1","6dd3ef9c62d95138","1c8b31836731f469","0c7ef6430cd0ee3d","15cd62762bf93038","2f580037543e3009","59d5c40474cca5d2","fae04e659e487bfb","30c5cbbdee6e7e4f","715bd596a4f9ad9e","ea3696a90cefc7eb","6b228777c8ae2c59","57ac41f2c065eb22","60cf29c7c24b58e7","f64eb700a2068892","de02d34af3744cf2","0989ade7f965b523","604c0b942a0e450e","fe35540d00aae4f9","4fd992cbb02395fd","0bf07ded5755f30f","1229525da5f89861","82d6488177d7403d","041c59a575f4aad5","309eaf714303bdb3","81cbe2537bd45db7","b3ebf9a320f10129","5ca00ec912c3b59b","ac20bf4aaa5886c6","5c852cf7f21f93a3","68ab3b730418e581","2c08e0a17481e785","e5a002b2e6672b52","007df446ae206764","e69c589307078a8b","663f18d10eb18e3b","0ac94bc6c5d21ec6","4cacb1606460f04a","e2a71d3b25dc2517","a542a6970ee6cf69","f975b9a8e7c9144a","9f9ed3141afef0b4","e18adbcb7d79037f","12c1d51501047883","c0fd07723a6efd36","39988c16fc3cc548","d748c751435f1893","e32654a7ca41219d","95374cb60446eb08","084b6664092ade8c","03cc1b2f5353cf7f","7f301aefaed7b291","7c8214b681ae16f8","cfce1679b50416e3","cda2cc86aa0d77ae","c8d719585f4e7632","df6ace022869bfc4","eb2ca11680395916","29bdaff49bf9f37e","fb4dd593d77ec669","c5e6187092e42db4","62c70e6a425cdeb8","078116860199396a","d99e03d0e20c909c","fcd47f1d3a7200ab","a0996f12799592d0","947c2c61baa8f11b","4e1f66fbc423a09f","699ebf2fb86b0d97","734440a5d55e7609","e706f48a026d46aa","423333c82ac7e888","4b6116325d3ff084","cb7736440cb8a188","0b4fb4515b8da71d","ed6b9b7b641e1a65","a1b2fc9fd1b4e8cd","abfdb9a9936bb5f9","b02958b4cf806ce4","8837aa22530be1e8","8b4d6279b1ec2379","414d63c02dc476d0","e6491741e218b2ed","a7b3d0038da65fa1","f0fd531f033ba0ff","aa6d3f0131ed3403","142727d3761d2059","e73b96d3f20f94eb","e540f24916eeb65f","2c10d1d88d54c0a6","8163e3214c83ac11","02c6c7bfeb127d95","d69639d78795e4cb","b50b1c6dbc5e477d","d83dd414db719a6c","ece81965cc7165b3","86205a5ef2ddc03e","692c8d580eb346c2","d7fddf16b59adc98","d3c68552e01292aa","31360527a3aee3b5","c5f7cfed2144913d","8e080d866aa92dbc","7763c11e42ff84e2","0290305552a12207","a40b3e9dee20942d","536feed75382d73b","fcc102f1f829ca41","2f85c2c75fece2c1","9b7672cb9f9c10a9","2638f34d20fafef3","c284dd9b809f0a7b","3b91a9468004cdb6","8fbf9124547a11fc","725c021779f9d061","b4cbefed3b708fa7","8a5b15ddebf39a95","4ac840013c4b343b","8553af550e9e27db","956bb62b867d5fa3","3de9b31395219ecd","e9a3f29bc1fda1b5","b108235c15bfc63c","395bc96018a9fa64","905ca1bf94caefe3","d728766154bfd2e9","a7707eaee00b494e","59f68a50d34c6754","3442e9d0120cdfc2","972be77c756280e8","e271c2482ac6a608","5ac4646214cd2650","05f93e82646062ba","282c08f2316634e2","d1de394bb5c76255","96b5ea099e0db3dd","7e82b4b61637c0dc","434556ecda238c62","eb3613b9c98347a7","0e4ab99958b020cd","cf538ba57191f87b","04c7b3e5fac63a61","7ff63695b05becc1","143c25639a30dfc9","001ec3add87b8e93","000fc253b6c9ee5b","8f4e248fcb55874d","6a6514fa28d367fa","bf5b4a61d171f2b9","24216bd1a519d8df","677dee8c0ec709a4","a81562ca9cbbe6ea","9bc94a4885f45878","26c7d3be4deaf1fe","7fc745cb3ea33f19","b81a12109b087266","b38acf3c81a2f910","92418540c8b128b8","d64640228d25b590","2e1192cafe28f4cc","f0ec46c9fba1e4f7","cc734deb57425d11","a03f6c28185e4522","d0ecc17a668555bc","199d105a827941d6","4d029d96b1b54e50","b5ba8efacf185d1c","9fa3dc80477061b8","9e284108065f698e","60b0511048d295ca","590efd22a19516d6","a8afa770601122b2","c2e1131900abaabd","5727b78f42db7e97","a6baf554faa0ad68","a746d5c008a1b1a2","003a9b12b77c165c","59bf61bc24d0e8b6","15d608c289c30822","dd6db0deb548811e","0120363c15c87bd4","d275574e60d10570","4a59e631d7d90e89","e3e8213d27129e05","6340bbf019c21f50","e24c8a7609dcf9ea","5c8c3dbb5257775b","ded1f7edcfa32cf5","e632b707f7482ab5","77be016b7c49fc71","820ccdffd2791347","774fe3bb27d280c3","1aa867c66f78f30e","0340ef56d1822b4a","8856b2c16dbe9835","2919d7572a9b938f","0d5e851cab13af20","2a80bd8639de8c3a","1fbd22a084940434","9fe6abba850e84ce","cd8a76506c19433a","181d5bc41ac99836","31e01fe01def9e8c","97605cd41c2bcc48","f5cbac4eeae0b8e2","a560347c8aec63b0","4cba12e87679d91a","12df207de405cbf5","12fd5c50a442f4b8","7c4a706cf348c4a0","c798d81af71bd2ac","e7be92083e78bd34","f26cbde6e34670ae","12bd36cad433d09c","7623e1bc682cd420","e60ce81ad59604ae","5d1760de7af0bf44","41a05c8735191e17","7a202553b8f2db8b","de0855e056d411bc","e6eb3e1c6d3b4116","225e4a5701f52107","93f4aae0a05e03ea","84b00b830bfe571b","4ad516a8177f3fb0","e6396c59b3709d83","1d02958c1b60f302","ac03d64994739755","0e03802375349ddf","da12723aeba49a26","dd7677e6cbf8d27c","1f3a487b5b9e622b","c286bf6265ff5c1a","a006ca6a2a61ef16","31b259d05c5891ce","2c2dfa76c85706aa","c93b9465dad4174b","5c43e4d8567d0812","fbad4475ae65e75d","67c97028974e81a4","e2d4638ede0d0f5e","00e69a3b62dd2625","13f8a8409c547a8e","aa30eeac132544ca","f31a713b3f0e53d9","7513ad4bfb1d3915","e8ffecad4995608d","f354c6771a2b9b29","6c415f148bbd05ca","1779a085b791f991","044c3f6cbac8cc9c","593f11b5e0294163","10e8417624bff524","c2a0cac51a9ccfc9","5b87ad531eb4f7cf","14ae44446ea02af4","49f7cdb7a2965723","cb56ac18eea2f988","e6648fe712abd529","bf58650e134c98f0","3241cd6f39dcc63b","9dd7ba3eba639402","13c90b8e1b8ee5e2","4a5758bfd22afe35","9efac3d02600818e","056eba884e716f1a","49c5fabd0cf6ff39","76fe990f46137d25","0cbbab29ca2637cd","8cd115e3f7428839","0aac2eb2a4b665ee","59628269446008a1","e10fbad5a68c79a5","670ca1997208bef3","8fd8c6805e1ed66e","e0f92b8c54574e68","07995799fe284d8f","ec12e4153c8162f5","ba13c25817886ce6","4cb31f265f8ebd32","2b6d5522a9aed62a","ce32db92c6c6776a","904dfc1c8e80494e","95f962ada75a3e19","6df0ced24d3738b6","c11e92105c9fe6b4","5272ff05ce030721","6d5f1163d74622bb","e75bde48e3ddec02","72478ebaa8ebaa08","05ed07c5003587fd","c2143a95c041513d","d0f444b8378a3daa","ae2fc324b34dedcc","c0e322d514ca3c09","1fa79e7b1148a9c7","3199b24c5f6fce36","b1e2b32991abe3d7","0f5012ebe250ff77","2370dba167f153bd","06bee2335def67e1","2ccad5c14f0bdfa7","7ef0988abeb464b2","4fed16a01a2d6816","9f5d303b35fd511f","dbcca4e7b1c10141","7b4517ca133d4f7e","d3ce11740fbbbd3c","cb2edc02bdfd896e","0f1b33ca45a1db46","5b238969b8037baf","b3213e77983675f5","270f20b23dedac44","161e19c49466e0ea","674da03a43d49c4e","9dd8afb90bafcd57","c7a5ce6587737d79","e8adf104e8efcbb6","93a198a6e56e3974","19582daefe2b3c5e","1283405543bfd11f","acc6c15fff16c57f","42390a23de1a86e5","143d49093fd0cedd","fa1b775787d71f29","94340559f2de5faf","eb9568e4aa9d4e1a","f86cfd74c7b4ef5a","bea6bb9eaa9fb13e","f272720f302b8227","02c5e12ba848b609","95b087b44e25b0a6","6e7444fa5d8e5ea4","55c8256cd93adbe8","20168e331292c5bd","c2cafdd5edb60c09","854d8bc11b1e17af","a99e469bccd9387b","f16b5d1915a99247","1a90912bf1ccf239","988b796295012764","ef303652568618a4","56214ac0f7148788","ed7c92e5b6ec92b1","60c264c9ab264713","3d3e6b923c2c5cf0","d8e42714c878826e","3bcac2f3c50c0303","74fc14549119f8d8","9851779a6677c624","191340f08114222a","085cac642f19f556","58abd14eb7278ba2","437193d479073e54","2dbaa0c7dce2e79f","2d601917e43150df","7d52c345157fb743","64d9a34a75c4abcc","d8ae5d9e8e479cee","c062deb7aa781697","43767a448c75842c","12c9834a1c8d19f8","2f9f31a41402a83e","447ffcb450b666aa","ae3ca746686685f6","2a9a616459c1f628","aafab6cbb5482bb3","27a4fb9b609084f3","4b2415f1052da857","0f68193ad1699da0","800ec1568fd96042","2d1f42db02a65ebf","ce6b03e1a89f91fd","018c7c68c872171e","ad7fb7dd810f5cfb","4a0af787fa203a1f","8171b14df13cb9a5","05ca012dfead4939","ce736957fa04cc05","d9cb9cbeb7d9a65a","d2b90daecc675f9a","c39bd7a4061633fe","a169ea97103d29c7","b9fe24a35540eb69","7abfb0ee79e03366","57453dd80a7577a4","6a61eda94376f4c7","e1d4018dfc74d213","e77cac027917df16","2532755eccdd4c6e","0e66460b09c665d1","78406de6fae363fe","2ae34b8f8db18087","f9c3b7c22e2dc0b4","ca64cea7edf0008d","83f75b264f6c4eca","1bc34295ac29221b","e14bb1fbd14537ed","7f3999f736e076b9","a17e90b2ba3d269c","29ee76281473f454","283c72051dea9843","1eb53826ecb7ae84","a358392ddf90f6ed","a1e8a772912e4c7a","9d84697dcd4b7533","66086d6673286fd0","2e5ea02f94ff9d01","e2e994e0c8636c54","56011e7c6e5d60e0","69c627f3d9975323","cf876075ef58b59b","b3875344dfb9fbde","b646de46288a55aa","5d33d629ddae3953","68db187480e26e7e","894782870c11db0b","72513d7c89f6ba74","b27088b3b0887901","e5352b80eca5a1ba","b74e02c792829c57","2620dadeb459c988","fceeab722d193fac","cb130e56d7d56a38","76215ccdd0fd437b","98005327eac8f3f3","2c82dd4ac3ddf736","1b6592ec0cae5102","29062d03d51429ab","8cda430278485ed6","c269c5490377cb63","2d02b68acb1382cc","4cc6cb8da7ee6959","d487cc26e40b9212","c431348989e88caf","909da484abbfb9e0","63b0abbf809e5123","0d900eca073e24f4","25f50e761bdc48d2","a501189caef0344a","5feffe564d270e72","162b6028d534a4be","df98884081457b02","2055bfb5c25ba6ed","54075482d7186aba","95413d9922f0c163","c656773673ae5e30","525051f92bb89929","46428ac2bcbeaf06","8dcb8eb3b115ec77","52b116d43ea2edf6","102a7dab8cc0f4e7","264228a9fc683525","32c131192d886b7d","3e9f1b0fa2e97525","642b7b112ca9d4f1","6ba0cbcb0ef7ad55","35d49f7072d356a0","b16f404d1f28940d","7a5460c8cb9b8fd6","51060e694e7cf643","8ef5c54c07ce905c","c129af8db99761d9","15e6039e38d64d6a","6f16a8ce27d5e8b8","c640a2ebefbae5d7","75df16a34aec7da7","1bd744433d1abe7f","e3888e4f17e37c95","953a14f9d9afd5e1","115b912d5d7bf5d7","794a8f66c1579f22","3347346f6dacdc8f","027c7cbe85193a58","d62ba8639d013ec5","d632cfea5652d8de","b2e908af081baa5b","931ffc4c875a95ec","f343a577e59b6e6b","bf7fef32b7299d3c","4d9e1ca0df281a7a","ad82a064b390fa92","b839d75e1cd1d53a","1786b8f065a22f06","b31007fa4be2faaa","3f0f542dfb7fb675","7a183ccc16fd4562","2b0835b1929b55ab","c5f350602b7cfc98","d1e138311dcb7231","e3ab550cae750d2e","946749db0c92d83f","489f598918c6a1d5","9edbdfed6463faa1","2c3129b8548bd704","60775a3e4c229b3c","15851769d1a52a5f","c1681a775b658a2b","2290b08ab90a5534","6ea5c68b985b27df","52430c2ccf5812ec","0dee66ef5618c3d5","4d65f978e938bbe2","70969d07ccbd991b","65f4ac6cb7a09a38","bed23ef91ebcf7e9","f22df63197022d25","0be96a55fde65929","040d5ab691cf908c","d32f63e3f1adf359","96760f2aa96ce1c4","036699c9d8cdc711","16ecc7b74a682525","9acf242efed6f212","4c919ae617121600","62ba96096145c55d","4e9e38a1f8d1efe9","e52d0cba46b6e6f8","f2c05f0dfe82cf6d","0d7609e62d97abd0","17e3a7a6899883f6","5045d8a0d268ddc2","cc2d62abf24a699d","5d341ef2aa095808","56af43d9d96a3d55","ad1912c774289f69","1562c23eff736856","8deb6b9617ae8c44","89c42f1961e23ba1","e0333f545cfa6892","c451b0c4f32f2374","e36abb205b69d4c6","c059fac6fe484298","0fd39f49739b50bb","7ccc6004c21b3844","a11892920aeb9210","0f5babead92fb080","131a0398e0980d94","b31dd5cdff38db81","3dfe89a51773ff6f","2923e22a61a7aecc","8a18c83f5cbfdbbd","4fd51ea98af12251","8f2685126798b9e0","d47a8ce5b2a855d5","5988985e039d2b38","535d1a1a662dfbb0","b993f929498b29bd","8ca5f68ffc7724d1","78d054ae299ba07e","3714afc64340f0ec","939ed4693f172509","e75d3074bbad61ba","6313fd2545f952bf","9de189ab08473137","435a3ccd5d33e783","00f5345a1fab6966","dea870a791d3f875","656bc6295021f541","4199cc5e03b3459e","950a60f91870096b","1054938309e3ff7f","b5cdb77a2528ccec","35d4e4c26d1037da","10bc9f39fe164db7","0733ee24f26d8b28","11e04da22a21fe96","25bf72aea91c00ae","aa0ab018b67ae9fa","83bf451788e9901d","e671c6027a03a4ac","6c55a9e4dcdf37f8","4dba63723d6e962a","55afe8b5472970b5","282fb73438466ee2","36e58bda852b0c76","6ea515b1a5444643","e584f5992b530b71","2a11f6748ccf59ae","845754a3e98c2cff","8ee6f7b041741bbc","2798b903e4b5b167","a12d938afdd489e0","626cc7c58a7f5203","16d03f570cbc3525","54e714b154c28571","17772874f19c2410","39c8a295a95b127b","768d221ed8bbf7c8","f0bfaf2cf27b1cdc","b6d33fa9fec522c9","c1d136e1170046b7","a727a45e6133f614","adce647b5c4c2305","dab2194d8d7b02db","8f9b1b5e4e12dc46","634b8a2dfe2bba1f","3b9be9b257631d02","23e7ffb217f96d44","c85ea13c5fffbd90","52b5332ff1f3544f","539f98e6a9b242ba","095d9ec9d9132807","8b06d7cb59a21c1b","ba39d2e2ff1c5308","d4037b6a175776f6","2325d509618b2653","3e461c645ca35344","24ba6d89a669a5b7","6463517e90e02d62","1f4f762dc74c88fb","df17d63e8e261b5e","e4f238569000dde0","33579674d8d137ac","ee41d028e3a424f6","3d15de51ff21b3e3","4e42c5ece6503f04","819fb21405efe0b2","1206109196997baf","f4a19d32f4b746c0","d446e8aa65671696","f0b43551d152cac1","9dc09a7cfded977a","4e10292f2cd1a81d","221a99fd0ff6f5ff","9f6d1acb57fd464b","d3e01ec2f1b531aa","672e768ba9742015","48107c90d8d50562","a8b55382602d2476","96ad053ffede3063","ba9d863717195451","8e17c3d0614d03ae","ca909e255c65309f","aba905ff2e5bb77d","1db2842456aaac7a","8aa5d1c0222ece3e","1cc79adc145a65e4","77b2feac39ed5678","95a3add6c1faecc4","f2975cb68798006e","f66a64d98d0dc47d","df1f13b013219ee6","5d75dc24fc99f3c8","4e91ba87e77cf4e5","a27404a9b76871e3","8fb4149c3b83cebc","888dcd6bf4b8273d","7549477307becefd","cfe2ff31c6856503","f0aff60b6f0c24fb","fe18e31114239bc7","643c8af516e3e32d","c0291446c801a978","aca359503fe06fdc","77e0a0e3855a96a5","fb2a3e97cecfd647","038eb0865f797144","f7af358431655782","afa202c00af369b0","bc3327d545d7a85d","7d84d58f07b1a771","c514ff5583e85e77","229718d90f10e09b","4bbfaccf571730e7","2f66816916d6bba1","caf254622bec08ac","7570a272c7f481ec","9e60225cd98e7c50","409891bf854d6f19","d062ea9bcec2aebb","b8d63eb25f6c49b8","af32a55031582ff6","7012e362847559ea","5a2fedcaa44952a4","491a111f3df72fcb","e75673d72da855f1","6adb79d023417e6e","366a3919420e15fb","71bc69f0e5424b26","781c48e0a6c73c66","2dd3979a42164d4a","bde3992f072db673","710c72a3fb676ad5","5b8dff208c6d80b2","0c72450618b9a630","1853ce3bd66ae275","0be51b522d4687aa","6f9a8154d2f80236","23c26f68be4eefdc","852383de07981328","82dd8908c5e60ff4","6219e82e38613466","72d3309f79776051","1d86a50faffda191","1147216d99e77075","51d35f24c3ead2de","76860cf8ad6327c0","06664e4f984628dd","f879f06d6831a5db","25b1e6f5efbaddf5","40bf7a0cd0d7506a","b41e46a273246c76","b1433caa019e5b5c","30b32504081deae8","e0dcafae376150b4","d6a60c54d21682a6","dcde9cadbd96b2d1","c5069d1d0898e411","8831dcf38365fbf5","5e86c2b2a72b1b1e","b4e8cfdedb7c1180","557d7e5dd734b45d","1bea40ab411577db","ca4ff6bcc403e236","1c541b5d7d256e55","c0399e45e5d36165","f5c1fbd15f07e7bd","27f43fd10debaf93","b7f794ffcfb808df","87cd536bf862d995","850bcf605c3e82e0","d17b8e310893c04d","fc95c2f0728efc16","ad7da40537e82283","6f5a9674f139bc9c","45b23e71a3028e19","ac8bf43a224179aa","ed360c0f13795cc1","d60725abd6b1208d","d17511f00fd015d0","d9dbffac9d2cb3a8","fccbd4e3441291cb","bd010a61a6ee2517","efb6584296c3c200","426c08fda07e9c8b","f050e4b4919b9ab8","f6e8d3493ea9d141","e141b4b0c4e5f76e","46f42a0984a83747","a88a41f4e6248584","449184eb42e158d5","816d1c530c660075","4741d3efbd558141","7e6bafcc58dd1f04","72304150b3adcddc","35aec44faec0c17f","432aad45119c54cb","56f10a41e98ba5bf","8acb8848daa8a3ec","038faba54df6ce75","a164c98c0df300a2","f427a295cdb5407b","6cbdcd882f318eb8","eb18d9af8bee6209","a3c0d3ef4274c4b3","694f258bb2264cff","cebea046aec9fa62","d654408cab9519da","2639794b0a403a3d","734d54b9c88e3709","875241d814332c92","39c638055549587d","379c25d26a061c4a","0900f729e2ff02f3","55d35406069c0fc0","f2d8b629bea64ab9","40a9a8124fac6096","5483f6ab44039e07","3647f03f3b5b5e63","0fc6a04a2c1f2a34","d4688b7e561b6e12","a921ee1cc14ee98a","f59d2afe13c483b2","7b13a6909bd219fe","84d24a00bb84a042","9d64e5fdfc9acc2d","b5ce4a5211578ffa","8309b71947a126a3","f926443eaded8370","63cb28d965f7be69","cead0192f6fdd446","5f29dd33eb5511b7","766cb4b08f5e53c2","c0956bacdfafdbce","fbef5cadeee95fb1","d9f54ec595b08ac9","c362f8f4065517cc","b91962166930ab18","326dfe1375dd0be1","f495ad647f97e66c","b753309170b4e499","d0ed1e2c045b6c22","3574e76da3ff414f","f0bee39063c18128","8618fed1c53dcf65","2d29448e21faa2b6","22b91d57d7531ef7","1e58f8715375bdef","1ec2c67f2d11bdbb","dc26f7c4dc3ebc9e","438c9a550c34ea2d","c32dd283550543f9","afae4b653128a3eb","25c622a4d45cd916","2eefbaf35f8c45a3","077e8091449924b7","b030da682c8c34e4","dd39d73040200c52","d004f233e5fd06ef","e813630e07d43420","7306ec1ad7c5860a","825f0043a7bbcbe7","d8fc6708fe4a346e","653cd21feafe0611","806261db1be72fa5","245220e963ed7ff1","ca034f62f211ce9e","37ab22f3a9d0bd09","de292dbcd931a256","2abc14d2d801756a","53f5bcc7ff3acd57","5f2558ff1775f145","0ec3affc61a9a0a2","fde296415cc1cd93","b761b75b0d255adb","33ae66576d54f42d","805bbb5be70a7c9f","69227108cc587502","769863d3a581d26b","4bfcaf352d8f68b7","37a934716dfe28cf","4fa7da8677b9035a","5a29f8ff68d60187","c29a310de161741b","36c70a1ad5d3d8e8","c766c9425be29e16","6ed1533fbd5eec53","63e43b781a1bbfa4","bd8e984fa98d52e7","dacf11a4949f55d2","294f8e275e7e43ab","167dfcecf5bf6e8e","8eb24ab8f1cf7cd0","f683d30654ab101c","cf818f7d629529db","5b446d4405c95f06","05a7878b90f8cb93","db405d89fd649aa7","e43769f85df8bad4","55831e20718c9242","bc6f5ecb17698cdf","49d9d3de3940ba10","fe014157f3ef388f","eb54e8dada58a68a","20384969504d9aad","d8edd4d26c193864","992270bf7a625f05","28cffadf2b80b881","dd6b6fb70cb00589","186638e73bc1ec57","f059f59308056ec1","bd1ebf7140d0d3fb","434b60200f93aa3c","566500aef1a57726","9789e5c4f154b2a6","665af83b3de263bb","b33d1e32192f18f0","0ef6a7bae9fb380a","bde8336122a178f1","80b80f53bd9e91cf","d73f2a06f5d225c0","4ae681284526b062","b8227767e384bfbb","14357b7451bcb990","673b0af8bb4a9ad2","b3ad432334324325","0c1648e80f554ef8","c5ce7830b03c3dac","195c098a3b3992c0","b4c7b33a32f70f44","581c416435e41850","11fbb71a48ed7d6c","f230763af7ed6228","34a9837a8335d288","5a872e501fec4766","343f4f602652ef7a","ff9ea9c81f33463e","41f3b780aa0bf604","962e1dd6a031612c","68712a279a995de3","5e98c600613d492a","1b0e574a0067c156","254771a9ebc5479b","6eba79fd7c510957","2b9dc6e14e91db1d","23b89192862bd918","3ef7e1107b7c4b3a","69cc1f53e3cbadc1","614874d310b56b93","a868888d1d53a181","2a585e44420fd510","ccb75b8b3d49b6a7","d7b17c01a25acafd","7c060562ee8b19f0","667ba12769ad5c8d","1094f19d750ba22f","3c12c6736ccd7c3f","d882f68717f21899","fc454a2fe1453009","81fab72822158002","c56196b651176280","fb7d066e6396223e","83659a331c6d0205","107840d7eb3f8d25","292f0ecb6cc74221","84971987b0e7b90d","31f3d76f8274a2dd","da5c746b0063cd21","e32e5ce6bb92b510","04b5c9781dac8dc8","2610365671f70a04","b27ae34571810c65","a157d069b9806a31","c336853b740e3027","52f68eff51b72125","8a83e08cc91f46e8","8d458b1c7474889c","73dde96beeac06a5","ffe7b628dce16814","3e71832b4209e245","c167baf88701bf86","e0f60998ba2c2d62","347cc8895121b0ed","101b89a9a6bc9a29","788bd2a9274f4319","a5fcec2148d8d0d5","d4f8202f389197dd","c3b45541e65deb3d","60c5b6cb63b1e5b9","33d9a6aa6689182e","04a2ff9b4eaf1915","36d9aa5f974a1795","b0f58d2bab950edf","64b9d56688f72e38","49635cee4381a788","14482c9840442560","117fc0d5ee6ab965","9d3a26fc8e6a9b5c","e7719b60cfb74566","2afa062357eea797","6fa0f72a38003410","30a60ee90656f659","e6650cf38f353911","bec5e99ef417d452","28ece8735667edb9","8a137767043212af","36bc0f276e95f9f9","29e9e1fb138ade3d","ff91730e57c5a752","95c88d1b969d7655","f2d5a32bb8d2b821","e58a36ea9694298a","9c71ed6b43f356c1","24a802d5f531acd9","71b08212498fda50","e3c8897a63279cc4","4b856ee433efe140","6286acba1fe7a9b6","4ef62a5e56cbb272","1af7106bcbd8e159","8340798f324259e9","d7f42f2b4f9da2bd","435c632cab37c060","96311d5aaeda791c","fe08cdc69d03b614","5ab13b774c543ad5","6917591c2f46b5cc","8d685da445e85c40","0a8550f8531c2384","f6f4ec8a0650701a","cba60ab3d9e1c185","32a55695c2efe6a5","2808b03d007d03c5","3bce116094af4c9a","4e925c20def27a32","12d8361fe2f1af67","27822caf2a378031","a29a6755f69b3c75","b517328c07905972","ba334df08451260a","cd55eb018cd38641","bf25452865f84592","6131a789d1c96547","01228eb1e1bde7ff","383e2cf9dbcf4a8f","7ed48e79ca3a48cf","54edcac9eac61d63","293a0581a87aee7b","b99f338c2bf7ea44","2f02d4b632d86704","9efeeedec39b24e4","f9a5504c4f824004","ff0998109e8ca7ac","01d81320dd54df18","e4421ef4a493d728","39ae4b2eb44d4964","753261fa23ee333a","4a1bb9dc9631d8ac","189190e53f7a22e9","200d41a8e00bb34e","bb95444191f7cea7","33bfb80780805b2d","fb689014bd355aa6","8a7468dad905db64","f2bb661c2639f2ea","9edbde8d2236d84b","2e6e718cddc274e2","fd139edc46e2646c","925867c74cc3d0b1","f2d511891bc39323","c0543c5c6baad840","22fa846aeabbebb4","a0acf4679f36ea31","fc93b34a60131fe0","7ad6701a8a89501c","e16d176a3546436c","a152df6872cf52f4","7d1d11ce0bf48c00","4f0d3f0df9f9b367","fbdb3a24f8e1eae8","78ad0ed80a0efd84","adb023802af449fe","6dfab6c8b0560b0e","3de37cad9e1b854b","cfb0b0ce46d04754","8ba627038cc7758d","5bd45b60fc792860","af4f0b9ee49a1324","981e87b81061891c","d07b89b4606199d8","7bcf36b09ee24384","afbda22acf2a28bc","619daeb8834db59c","d361ded0b2ab7288","9061ae643e481f18","f24c0a0c7e7729f8","fdfd1842cadc290c","dffc470c56b24350","b4cd71a2d5fac5c0","df21679cec6a62dc","112353bcfcedcf74","b9ec220251c7138c","c612e30a81e4c498","11c7d0329ce1319c","4348c2e3d577c103","9026019384242bcd","dbef35061d0d8eea","bba799d1a8e9f6af","6c422f820a08bd96","a0366735e5065dc9","4cc390f4784a645e","41c8f44660cbe706","4f0df4d19e1ff9bf","4c732e892ec36647","010057bb4027a559","5fe047b32ae36b73","7f537875c1213079","aba6d881b0837c3d","79072d03eca01d1f","719be02e5baa7a32","57003c21770e3465","6ba5ac8136b25d73","6dd62b2ffaa6dc25","dbc745f908ddc01d","0e989394003f890e","87e985d138f671b5","03e1124b44d60d65","852543ac8c7e8924","51f20f8f9707aca3","23ff4d4d155166ab","51c4b7a4db9b0100","28ce3b949a03972e","f751db2520cdcbaf","7c469aae5de4de0c","683c1d7d373f930d","ddfd0f0d9f28316d","34fc26baa4bad7c8","d8354e473048ab81","08f899d05f5f81b6","ac8f3d24cd1809c0","45fe58c377d1bedb","1ce22b5e6f58c93e","ee6e137859d23e4e","0a2f9973e983031f","d3bd1aea39b6c1ea","286740ac10eedcb0","4bacb12e2022324c","024a9955ac47c7bb","98cb698299ca6f92","40c8788bd1109745","4add214d7a94e77d","0ba0ec39e34e0e89","a5eeaf56baed1efc","d94fb94e6783dccc","90fd6904766836b2","d716e11f17db4ead","29b974b298601c38","a678b7d6ef155a16","c062c41dcfd013e3","cd7277497729705b","514cb0e484abbd02","287141b3ffccec37","af574f99d918835d","3ff02390cb452736","b0b9ec82978fda1e","a1c99657c8ddcf0f","be4ab2d6ba958670","7aa65769dc0f7b19","1ff83f99c046dde1","7d5968efd671a77d","b034e7da44e3fa30","2e73852e8f4a2574","e1317cd56e98bd97","5d922a9ed865d69c","1df9b89dbab691dd","aa4ba577a4936dbd","3e71bddd76458ee9","476feca0a471e656","b8974e921e6b9e08","20b32c20f20c70b6","56c52f06be84e524","ccb5e4d8f95eba16","f929b6e47b7538b8","15fd9abdc0a6caa7","eacf0d69fbd38489","3579eae38c8831a5","21f8553867e11308","c16d2023ae5446ad","f244b024bf8ef0d8","561cca2c6fdd9f3c","c2ee8d1dc39c4d99","c8885885e9c651e9","6580ed615239faef","edc4256932d3d8e5","60d76596ad0aabd0","b5bb7ebd42666ea3","970ceaf14727cf5b","b439848dd1f25d2f","2af34bfa9a2306c6","c3101ee5fec5f9b3","8652ce5ebf9ee018","81cefd5c908b28c6","c432743bd61e94a1","c2af95db73cd1c5d","356f8c17f2fc8fa5","32c6c076979599e2","8da909c9eaa8adff","d68afab2dfcecc6a","8ad81c5e57ee6f8c","6f19d515bcf9c9d7","282c1cfc2668f4d2","3061be8d34c6e9e3","7bee48a917c19c81","1ae710a65a276f34","0ea48fbbb74312e7","6edb5576c4bb289a","4ea457f7ce1f5d65","3e1369b20d91deec","57490c6acc4fa4be","6a128efd587ac5d3","835023d9b775087f","f19a654f82328f59","32d94b16ffb88708","e125691020aa8a4a","db526e00fb4c68da","b60b839a0f6f7e4e","644a9c6fc9c4a8d9","3f81c41fd22a0ef7","21b8673767f1cbfd","a4da38441e1d1146","31882d90875da27e","e2bcb8ac1c5a25b6","e18ea7ef8f8c4757","7739c94ba65ad9b9","5445f6b0f9328e4e","a6b719c488978de8","d9ec2d288dff53e8","9897077dca9dffbb","27a3c103ff52a673","ee0f2e70f84ee778","08e1d3bfd434a6c3","e90ddb80a624f140","0013f93ae2e336c0","f8411800f229c876","321ac6bd8e5ef40d","b6220571bd1ba471","b4777df8cd76f21e","8231470037ec1e1e","33c4f5492e3c4587","9d265a94e0f526a8","55d6833401d53278","b63e188362e09b8d","3966d8ea49c93310","959a2a0a7a656f82","aa29d356d24687e8","36a394306bd6a2e8","f5ac000b26fe89f3","8874eb82977b74aa","32a257f75d1a1701","60fb467ff136380d","a51f8624d22ed114","e2c03bd18ab99323","0e501904ffa547a8","fd1e722a522c1eb8","4be416ceb2a357e8","f091843d7370c23d","a9f6f2a40270e6c0","ae77fd6ed48ce698","5cc39a90eb464c80","0fbedd9845aa841a","6b3d2126a80da3be","7bfc872db065bde3","fe211043a0146b13","485eb6cc1278a128","ec68d0a8f3b12df6","03c4efe73d9f6b45","0da78e215a1ce1bd","c8c9d8ec36f83d68","a9c5d500f22b6c40","070123e30d2ac193"]);
 
     function normalizeSpeechText(str) {
       return String(str || '')
@@ -6062,6 +6157,14 @@
       if (muteBtn) muteBtn.addEventListener('click', muteCulturePopupToday);
     }
 
+    const UNTIMED_TOPICS = new Set(['nominativ', 'akkusativ']);
+    function isTimerAllowedForTopic(topicId = state.activeTopicId) {
+      return !UNTIMED_TOPICS.has(topicId);
+    }
+    function isTurboActiveForCurrentTopic() {
+      return Boolean(state.turboMode && isTimerAllowedForTopic());
+    }
+
     function clearQuestionTimer() {
       if (state.timerInterval) {
         clearInterval(state.timerInterval);
@@ -6072,7 +6175,7 @@
 
     function startQuestionTimer(onTimeout) {
       clearQuestionTimer();
-      if (!state.turboMode) return;
+      if (!isTurboActiveForCurrentTopic()) return;
       state.timerSeconds = 18;
       state.timerPaused = false;
       updateTimerUi();
@@ -6088,7 +6191,7 @@
     }
 
     function toggleTimerPause() {
-      if (!state.turboMode || !state.timerInterval) return;
+      if (!isTurboActiveForCurrentTopic() || !state.timerInterval) return;
       state.timerPaused = !state.timerPaused;
       updateTimerUi();
       renderHeaderMilo();
@@ -6123,7 +6226,7 @@
     // =========================================================================
     function currentMiloHeaderMood() {
       if (state.timerPaused) return 'sleepy';
-      if (state.waMiloTip || state.mixMiloTip || state.blitzMiloTip || state.avMiloTip || state.mirrorMiloTip || state.clfMiloTip || state.flippedMiloTip) return 'thinking';
+      if (state.waMiloTip || state.mixMiloTip || state.blitzMiloTip || state.avMiloTip || state.mirrorMiloTip || state.clfMiloTip || state.flippedMiloTip || state.einTagCoachActive) return 'thinking';
       if (state.streak >= 3) return 'celebrate';
       return 'idle';
     }
@@ -6171,8 +6274,17 @@
       }
 
       const modeBtn = document.getElementById('btn-mode-toggle');
-      modeBtn.textContent = state.turboMode ? '⚡ Modo Turbo (18s)' : '🎓 Modo Clase';
-      modeBtn.style.borderColor = state.turboMode ? 'var(--warning)' : 'var(--border)';
+      if (!isTimerAllowedForTopic()) {
+        modeBtn.textContent = '🧘 Sin límite de tiempo';
+        modeBtn.disabled = true;
+        modeBtn.style.borderColor = 'var(--success)';
+        modeBtn.title = 'En Nominativ y Akkusativ practicás tranquila, sin reloj ni límite de tiempo.';
+      } else {
+        modeBtn.disabled = false;
+        modeBtn.textContent = state.turboMode ? '⚡ Modo Turbo (18s)' : '🎓 Modo Clase';
+        modeBtn.style.borderColor = state.turboMode ? 'var(--warning)' : 'var(--border)';
+        modeBtn.title = 'Cambiar entre Modo Clase (sin límite) y Modo Turbo (18s)';
+      }
 
       const speedBtn = document.getElementById('btn-speed-toggle');
       if (!ttsSupported) {
@@ -6303,6 +6415,7 @@
       resetClfCardState();
       state.flippedCardFilter = 'blue';
       initFlippedSection('pre', false);
+      state.einTagVerbosOpen = false;
       saveState();
       renderHeaderStats();
       renderTabs();
@@ -6313,6 +6426,7 @@
       clearQuestionTimer();
       state.showBadgesPanel = false;
       state.showLehrerPanel = false;
+      if (tabId !== 'eintag') state.einTagVerbosOpen = false;
       state.activeTab = tabId;
       renderHeaderStats();
       renderTabs();
@@ -7355,7 +7469,7 @@
           state.waFirstTryFailed = true;
           state.waWrongIndices.push(idx);
           state.waMiloTip = getMiloAlltagCoach(topic, q, idx);
-          if (state.turboMode && state.timerInterval) {
+          if (isTurboActiveForCurrentTopic() && state.timerInterval) {
             state.timerPaused = true;
           }
           recordAttempt({
@@ -7476,7 +7590,9 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-              ${state.turboMode && !state.waResolved && (isInfinite || state.waDeck.length > 0) ? `
+              ${!isTimerAllowedForTopic() ? `
+                <span class="px-2.5 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--border)] text-xs font-semibold text-[var(--muted-foreground)]">🧘 Sin reloj</span>
+              ` : isTurboActiveForCurrentTopic() && !state.waResolved && (isInfinite || state.waDeck.length > 0) ? `
                 <span id="turbo-timer-badge" class="px-2.5 py-1 rounded-lg border text-xs font-bold tabular-nums">${state.timerPaused ? `⏸️ Pausado (${state.timerSeconds}s)` : `⏱️ ${state.timerSeconds}s`}</span>
                 <button type="button" id="btn-timer-pause"
                   class="px-2.5 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--border)] text-xs font-semibold cursor-pointer">
@@ -7687,7 +7803,7 @@
                 </div>
               </div>
             ` : `
-              <p class="text-xs text-[var(--muted-foreground)]">Atajos: teclas <code class="font-mono">1–4</code> para responder, <code class="font-mono">Enter</code> para avanzar${state.turboMode ? ', <code class="font-mono">P</code> para pausar el reloj' : ''}.</p>
+              <p class="text-xs text-[var(--muted-foreground)]">Atajos: teclas <code class="font-mono">1–4</code> para responder, <code class="font-mono">Enter</code> para avanzar${isTurboActiveForCurrentTopic() ? ', <code class="font-mono">P</code> para pausar el reloj' : ''}.</p>
             `}
           </section>
         </div>
@@ -7737,7 +7853,7 @@
         });
       }
 
-      if (!resolved && state.turboMode && !state.timerInterval) {
+      if (!resolved && isTurboActiveForCurrentTopic() && !state.timerInterval) {
         startQuestionTimer(() => {
           if (!state.waResolved) {
             state.waSelected = -1;
@@ -8170,7 +8286,7 @@
           state.blitzFirstTryFailed = true;
           state.blitzWrongIndices.push(optIdx);
           state.blitzMiloTip = getMiloBlitzCoach(topic, card, optIdx);
-          if (state.turboMode && state.timerInterval) {
+          if (isTurboActiveForCurrentTopic() && state.timerInterval) {
             state.timerPaused = true;
           }
           recordAttempt({
@@ -8232,7 +8348,9 @@
               <span class="text-xs font-semibold text-[var(--muted-foreground)]">Multiplicador: ${mult}</span>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              ${state.turboMode && !resolved ? `
+              ${!isTimerAllowedForTopic() ? `
+                <span class="px-2.5 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--border)] text-xs font-semibold text-[var(--muted-foreground)]">🧘 Sin reloj</span>
+              ` : isTurboActiveForCurrentTopic() && !resolved ? `
                 <span id="turbo-timer-badge" class="px-2.5 py-1 rounded-lg border text-xs font-bold tabular-nums">${state.timerPaused ? `⏸️ Pausado (${state.timerSeconds}s)` : `⏱️ ${state.timerSeconds}s`}</span>
                 <button type="button" id="btn-timer-pause"
                   class="px-2.5 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--border)] text-xs font-semibold cursor-pointer">
@@ -8378,7 +8496,7 @@
         });
       }
 
-      if (!resolved && state.turboMode && !state.timerInterval) {
+      if (!resolved && isTurboActiveForCurrentTopic() && !state.timerInterval) {
         startQuestionTimer(() => {
           if (!state.blitzResolved) {
             state.blitzSelected = -1;
@@ -9656,6 +9774,508 @@
           resetFlippedQuestionState();
           renderHeaderMilo();
           renderFlipped(container);
+        });
+      }
+    }
+
+    // =========================================================================
+    // 7C. VIEW 4C: "EIN TAG IN DEUTSCHLAND" (AKKUSATIV STORY + RUEDITA + VERBOS)
+    // =========================================================================
+    function resetEinTagSceneState() {
+      state.einTagSelected = null;
+      state.einTagWrongIndices = [];
+      state.einTagFirstTryFailed = false;
+      state.einTagResolved = false;
+      state.einTagCoachActive = false;
+      state.einTagCoachStep = 0;
+      state.einTagRevanchaReady = false;
+    }
+
+    function resetEinTagStory(preserveLevel = false) {
+      state.einTagIndex = 0;
+      state.einTagHits = 0;
+      state.einTagStreak = 0;
+      state.einTagFinished = false;
+      state.einTagVerbosOpen = false;
+      state.einTagVerbosTab = 'casa';
+      if (!preserveLevel) state.einTagLevel = 1;
+      resetEinTagSceneState();
+    }
+
+    function renderEinTagSentenceHtml(sc, resolved, useRueda) {
+      const mainGm = GENDER_COLOR_META[sc.nouns[0].gender] || GENDER_COLOR_META.m;
+      let html = '';
+      if (resolved) {
+        html = renderResolvedPromptHtml(sc.promptDe, sc.options[sc.correct], mainGm.colorVar);
+      } else {
+        html = escapeHtml(sc.promptDe).replace(/___/g, '<span class="inline-block min-w-[3.75rem] border-b-2 border-[var(--primary)] text-center text-[var(--primary)]">___</span>');
+      }
+      for (const n of sc.nouns) {
+        const gm = GENDER_COLOR_META[n.gender] || GENDER_COLOR_META.m;
+        const safeWord = escapeHtml(n.word);
+        const chipHtml = useRueda
+          ? `<span class="eintag-noun-chip" style="border-color: var(${gm.colorVar}); background: var(--card);">${gm.emoji} ${safeWord}</span>`
+          : `<strong>${safeWord}</strong>`;
+        html = html.replace(new RegExp(`\\b${safeWord}\\b`), chipHtml);
+      }
+      return html;
+    }
+
+    function renderEinTagVerbosDrawer() {
+      const root = document.getElementById('eintag-fab-root');
+      if (!root) return;
+      if (state.activeTab !== 'eintag' || state.activeTopicId !== 'akkusativ') {
+        root.innerHTML = '';
+        return;
+      }
+      const activeTabObj = EIN_TAG_VERBOS_TABS.find(t => t.id === state.einTagVerbosTab) || EIN_TAG_VERBOS_TABS[0];
+      root.innerHTML = `
+        <div class="eintag-fab-wrap">
+          ${state.einTagVerbosOpen ? `
+            <div id="eintag-verbos-drawer" class="eintag-drawer space-y-2.5 anim-pop" role="dialog" aria-label="Spickzettel de verbos Akkusativ">
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-xs font-bold">📘 Chuleta · Verbos de Akkusativ</div>
+                <button type="button" id="btn-eintag-verbos-close"
+                  class="px-2 py-0.5 rounded-lg bg-[var(--secondary)] border border-[var(--border)] text-xs font-bold cursor-pointer" aria-label="Cerrar">
+                  ✕
+                </button>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5">
+                ${EIN_TAG_VERBOS_TABS.map(tb => {
+                  const isAct = tb.id === activeTabObj.id;
+                  return `
+                    <button type="button" data-eintag-verbos-tab="${tb.id}"
+                      class="p-1.5 rounded-lg border text-xs font-bold cursor-pointer transition ${isAct ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--secondary)] border-[var(--border)] hover:border-[var(--primary)]'}">
+                      ${escapeHtml(tb.label)}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              <div class="text-xs font-bold text-[var(--primary)]">${escapeHtml(activeTabObj.title)}</div>
+              <div class="grid grid-cols-2 gap-1.5">
+                ${activeTabObj.verbs.map(v => `
+                  <div class="p-2 rounded-lg bg-[var(--secondary)] border border-[var(--border)] text-xs">
+                    <div class="font-bold">${escapeHtml(v.de)}</div>
+                    <div class="text-[var(--muted-foreground)]">${escapeHtml(v.es)}</div>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="p-2 rounded-lg bg-[var(--secondary)] border border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+                <strong>Regla:</strong> Verbo de Akkusativ + 💙 <em>der</em> = <strong>den / einen / keinen</strong> · 🩷/💚 quedan igual.
+              </div>
+            </div>
+          ` : ''}
+          <button type="button" id="btn-eintag-verbos-toggle" class="eintag-fab">
+            ${state.einTagVerbosOpen ? '✕ Cerrar Verbos' : '📘 Verbos'}
+          </button>
+        </div>
+      `;
+
+      const tog = document.getElementById('btn-eintag-verbos-toggle');
+      if (tog) {
+        tog.addEventListener('click', () => {
+          state.einTagVerbosOpen = !state.einTagVerbosOpen;
+          renderEinTagVerbosDrawer();
+        });
+      }
+      const cls = document.getElementById('btn-eintag-verbos-close');
+      if (cls) {
+        cls.addEventListener('click', () => {
+          state.einTagVerbosOpen = false;
+          renderEinTagVerbosDrawer();
+        });
+      }
+      root.querySelectorAll('[data-eintag-verbos-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.einTagVerbosTab = btn.dataset.eintagVerbosTab;
+          renderEinTagVerbosDrawer();
+        });
+      });
+    }
+
+    function handleEinTagChoice(optIdx, container) {
+      const sc = EIN_TAG_SCENES[state.einTagIndex];
+      if (!sc || state.einTagResolved || state.einTagWrongIndices.includes(optIdx)) return '';
+      if (state.einTagCoachActive && !state.einTagRevanchaReady) return '';
+
+      if (optIdx === sc.correct) {
+        state.einTagSelected = optIdx;
+        state.einTagResolved = true;
+        state.einTagCoachActive = false;
+        state.einTagCoachStep = 0;
+        state.einTagRevanchaReady = false;
+        state.einTagHits += 1;
+        state.einTagStreak += 1;
+        const fullDe = fillBlanks(sc.promptDe, sc.options[optIdx]);
+        recordAttempt({
+          skillId: sc.skillId,
+          isCorrect: true,
+          baseXp: state.einTagFirstTryFailed ? 12 : 18,
+          topicId: 'akkusativ',
+          countMastery: !state.einTagFirstTryFailed,
+          countDaily: !state.einTagFirstTryFailed,
+          modeType: 'alltag',
+          isMiloRescue: state.einTagFirstTryFailed,
+          detail: { mode: 'Ein Tag in Deutschland', prompt: sc.promptDe, chosen: sc.options[optIdx], correct: sc.options[optIdx] }
+        });
+        if (container) renderEinTag(container);
+        return fullDe;
+      }
+
+      // Segunda Oportunidad con el Amigo Gato: NEVER reveals answer, NEVER advances automatically!
+      state.einTagWrongIndices.push(optIdx);
+      state.einTagStreak = 0;
+      if (!state.einTagFirstTryFailed) {
+        state.einTagFirstTryFailed = true;
+        recordAttempt({
+          skillId: sc.skillId,
+          isCorrect: false,
+          baseXp: 0,
+          topicId: 'akkusativ',
+          countMastery: true,
+          countDaily: true,
+          modeType: 'alltag',
+          detail: { mode: 'Ein Tag in Deutschland', prompt: sc.promptDe, chosen: sc.options[optIdx], correct: sc.options[sc.correct] }
+        });
+        state.einTagCoachActive = true;
+        state.einTagCoachStep = 1;
+        state.einTagRevanchaReady = false;
+      } else {
+        playChime(false);
+        saveState();
+        renderHeaderStats();
+        state.einTagCoachActive = true;
+        state.einTagCoachStep = 2;
+        state.einTagRevanchaReady = false;
+      }
+      if (container) renderEinTag(container);
+      return '';
+    }
+
+    function renderEinTag(container) {
+      if (state.einTagIndex >= EIN_TAG_SCENES.length) state.einTagFinished = true;
+      const sc = EIN_TAG_SCENES[Math.min(state.einTagIndex, EIN_TAG_SCENES.length - 1)];
+      const curSectionId = sc ? sc.section : 'morgens';
+      const useRueda = state.einTagLevel === 1;
+      const resolved = state.einTagResolved;
+      const optionsLocked = Boolean(state.einTagCoachActive && !state.einTagRevanchaReady && !resolved);
+
+      const headerCardHtml = `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm sm:text-base font-bold">🇩🇪 Ein Tag in Deutschland · Un día en Alemania</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Tu vida real de intercambio con tu Gastfamilie, en el colegio secundario y con amigos (Akkusativ singular, tranquilo y sin reloj).</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 rounded-xl bg-[var(--secondary)] border border-[var(--border)] text-xs font-bold tabular-nums">
+                🧘 Sin reloj · ✓ ${state.einTagHits}/${EIN_TAG_SCENES.length} · 🔥 ${state.einTagStreak}
+              </span>
+              <button type="button" id="btn-eintag-restart"
+                class="px-3 py-1.5 rounded-xl bg-[var(--secondary)] border border-[var(--border)] text-xs font-semibold cursor-pointer hover:border-[var(--primary)] transition">
+                🔄 Reiniciar día
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            ${EIN_TAG_SECTIONS.map(sec => {
+              const active = !state.einTagFinished && sec.id === curSectionId;
+              const secCount = EIN_TAG_SCENES.filter(s => s.section === sec.id).length;
+              return `
+                <button type="button" data-eintag-section="${sec.id}"
+                  class="p-2.5 rounded-xl border text-left transition cursor-pointer ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--secondary)] border-[var(--border)] hover:border-[var(--primary)]'}">
+                  <div class="text-xs font-bold uppercase tracking-wider ${active ? '' : 'text-[var(--primary)]'}">${escapeHtml(sec.step)} (${secCount})</div>
+                  <div class="text-xs sm:text-sm font-bold">${escapeHtml(sec.label)}</div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[var(--border)]">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-xs font-semibold text-[var(--muted-foreground)]">Ruedita de Auxilio:</span>
+              <button type="button" data-eintag-level="1"
+                class="px-3 py-1 rounded-xl text-xs font-bold border transition cursor-pointer ${useRueda ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--secondary)] border-[var(--border)]'}">
+                🚲 Nivel 1: Con rueditas (colores)
+              </button>
+              <button type="button" data-eintag-level="2"
+                class="px-3 py-1 rounded-xl text-xs font-semibold border transition cursor-pointer ${!useRueda ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--secondary)] border-[var(--border)]'}">
+                🚴‍♀️ Nivel 2: Sin rueditas
+              </button>
+            </div>
+            <span class="text-xs text-[var(--muted-foreground)]">Regla: Verbo Akk. + 💙 = <strong>-en</strong></span>
+          </div>
+        </div>
+      `;
+
+      if (state.einTagFinished) {
+        container.innerHTML = `
+          <div class="space-y-4 anim-pop">
+            ${headerCardHtml}
+            <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 text-center space-y-4">
+              <div class="flex justify-center">${renderMiloSvg('celebrate', 76)}</div>
+              <h3 class="text-lg sm:text-xl font-bold">¡Superaste todo tu día en Alemania, Maite! 🎉🇩🇪</h3>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+                Completaste las ${EIN_TAG_SCENES.length} escenas (${state.einTagHits} resueltas con éxito) entre tu Gastfamilie, el colegio y tus amigos. ¡Milo está súper orgulloso de vos! 🐾
+              </p>
+              <div class="flex flex-wrap justify-center gap-2">
+                ${useRueda ? `
+                  <button type="button" id="btn-eintag-try-lvl2"
+                    class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold cursor-pointer">
+                    🚴‍♀️ Probar Nivel 2 (Sin rueditas) →
+                  </button>
+                ` : ''}
+                <button type="button" id="btn-eintag-replay"
+                  class="px-4 py-2 rounded-xl ${useRueda ? 'bg-[var(--secondary)] border border-[var(--border)] font-semibold' : 'bg-[var(--primary)] text-[var(--primary-foreground)] font-bold'} text-xs sm:text-sm cursor-pointer">
+                  🔄 Repetir el día
+                </button>
+              </div>
+            </section>
+          </div>
+          <div id="eintag-fab-root"></div>
+        `;
+        renderEinTagVerbosDrawer();
+        const rst = document.getElementById('btn-eintag-restart');
+        if (rst) rst.addEventListener('click', () => { resetEinTagStory(true); renderEinTag(container); });
+        const rep = document.getElementById('btn-eintag-replay');
+        if (rep) rep.addEventListener('click', () => { resetEinTagStory(true); renderEinTag(container); });
+        const lvl2 = document.getElementById('btn-eintag-try-lvl2');
+        if (lvl2) lvl2.addEventListener('click', () => { resetEinTagStory(true); state.einTagLevel = 2; renderEinTag(container); });
+        container.querySelectorAll('[data-eintag-section]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const firstIdx = EIN_TAG_SCENES.findIndex(s => s.section === btn.dataset.eintagSection);
+            if (firstIdx !== -1) {
+              state.einTagFinished = false;
+              state.einTagIndex = firstIdx;
+              resetEinTagSceneState();
+              renderEinTag(container);
+            }
+          });
+        });
+        container.querySelectorAll('[data-eintag-level]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.einTagLevel = Number(btn.dataset.eintagLevel) === 2 ? 2 : 1;
+            renderEinTag(container);
+          });
+        });
+        return;
+      }
+
+      const secMeta = EIN_TAG_SECTIONS.find(s => s.id === sc.section) || EIN_TAG_SECTIONS[0];
+      const fullDe = fillBlanks(sc.promptDe, sc.options[sc.correct]);
+      const nounColorHintsHtml = useRueda ? sc.nouns.map(n => {
+        const gm = GENDER_COLOR_META[n.gender] || GENDER_COLOR_META.m;
+        return `<span class="px-2.5 py-0.5 rounded-full bg-[var(--card)] border text-xs font-semibold" style="border-color: var(${gm.colorVar});">${gm.emoji} ${escapeHtml(n.word)} (<strong>${escapeHtml(n.article)}</strong>)</span>`;
+      }).join('') : `<span class="text-xs text-[var(--muted-foreground)]">🚴‍♀️ Sin rueditas: recordá el género sin pistas de color</span>`;
+
+      const coachNounDesc = sc.nouns.map(n => {
+        const colorName = n.gender === 'm' ? '💙 azul (der)' : n.gender === 'f' ? '🩷 rosa (die)' : '💚 verde (das)';
+        return `<strong>${escapeHtml(n.word)}</strong> es ${colorName}`;
+      }).join(' y ');
+
+      const coachStepHtml = state.einTagCoachActive && !resolved ? `
+        <div id="eintag-coach-card" class="p-4 rounded-2xl border-2 space-y-3 anim-pop" style="border-color: var(--chart-4); background: var(--secondary);">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-xs font-bold">
+              ${renderMiloSvg('thinking', 42)}
+              <span>🐾 Segunda Oportunidad con Milo · Paso ${state.einTagCoachStep} de 3</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1 text-xs font-bold">
+              <span class="px-2 py-0.5 rounded-full border ${state.einTagCoachStep === 1 ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--card)] border-[var(--border)] text-[var(--muted-foreground)]'}">1. Verbo</span>
+              <span class="px-2 py-0.5 rounded-full border ${state.einTagCoachStep === 2 ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--card)] border-[var(--border)] text-[var(--muted-foreground)]'}">2. Color</span>
+              <span class="px-2 py-0.5 rounded-full border ${state.einTagCoachStep === 3 ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--card)] border-[var(--border)] text-[var(--muted-foreground)]'}">3. ¡Revancha!</span>
+            </div>
+          </div>
+          ${state.einTagCoachStep === 1 ? `
+            <p class="text-xs sm:text-sm">
+              <strong>Paso 1 · ¿Qué hace el verbo?</strong> Mirá tu Spickzettel: el verbo <strong>«${escapeHtml(sc.verb)}»</strong> pasa la acción directamente a algo o alguien. ¿Este verbo pide Akkusativ?
+            </p>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="btn-eintag-open-verbos"
+                class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-semibold cursor-pointer">
+                📘 Mirar en Verbos
+              </button>
+              <button type="button" id="btn-eintag-step-next"
+                class="px-3.5 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold cursor-pointer">
+                Sí, pide Akkusativ → Paso 2
+              </button>
+            </div>
+          ` : state.einTagCoachStep === 2 ? `
+            <p class="text-xs sm:text-sm">
+              <strong>Paso 2 · ¿Qué color es?</strong> ${coachNounDesc}. Acordate de la regla del Acusativo: ¿cambia a <strong>-en</strong> o queda igual?
+            </p>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="btn-eintag-step-next"
+                class="px-3.5 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold cursor-pointer">
+                Entendido → Paso 3: ¡Tu revancha!
+              </button>
+            </div>
+          ` : `
+            <p class="text-xs sm:text-sm font-bold" style="color: var(--primary);">
+              ✨ ¡Paso 3 · Tu revancha! Elegí la respuesta correcta arriba para continuar tu día en Alemania 🐾
+            </p>
+          `}
+        </div>
+      ` : '';
+
+      container.innerHTML = `
+        <div class="space-y-4 anim-pop" style="padding-bottom: 4.5rem;">
+          ${headerCardHtml}
+
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 space-y-4" data-rueda-active="${useRueda ? '1' : '0'}">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+              <span>${escapeHtml(secMeta.label)} · ${escapeHtml(secMeta.subtitle)}</span>
+              <span class="font-bold tabular-nums">Escena ${state.einTagIndex + 1} / ${EIN_TAG_SCENES.length}</span>
+            </div>
+
+            <div class="p-4 sm:p-5 rounded-2xl bg-[var(--secondary)] border border-[var(--border)] space-y-3">
+              <div class="p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs sm:text-sm font-semibold">
+                💬 ${escapeHtml(sc.context)}
+              </div>
+
+              <div class="text-lg sm:text-2xl font-bold leading-relaxed">
+                ${renderEinTagSentenceHtml(sc, resolved, useRueda)}
+              </div>
+
+              <div class="text-xs sm:text-sm text-[var(--muted-foreground)]">${escapeHtml(sc.promptEs)}</div>
+
+              <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                ${nounColorHintsHtml}
+              </div>
+            </div>
+
+            ${coachStepHtml}
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${sc.options.map((opt, optIdx) => {
+                const triedWrong = state.einTagWrongIndices.includes(optIdx);
+                const isDisabled = resolved || triedWrong || optionsLocked;
+                let styleAttr = '';
+                let cls = 'bg-[var(--secondary)] border-[var(--border)] hover:opacity-90';
+                if (resolved) {
+                  if (optIdx === sc.correct) {
+                    styleAttr = 'border-color: var(--success); background: var(--background);';
+                    cls = 'border-2 font-bold';
+                  } else if (triedWrong) {
+                    styleAttr = 'border-color: var(--error); opacity: 0.65;';
+                    cls = 'border-2';
+                  } else {
+                    cls = 'bg-[var(--secondary)] border-[var(--border)] opacity-50';
+                  }
+                } else if (triedWrong) {
+                  styleAttr = 'border-color: var(--error); opacity: 0.5;';
+                  cls = 'border-2';
+                } else if (optionsLocked) {
+                  cls = 'bg-[var(--secondary)] border-[var(--border)] opacity-60';
+                }
+                return `
+                  <button type="button" data-eintag-opt="${optIdx}" ${isDisabled ? 'disabled' : ''}
+                    class="p-3.5 rounded-xl border text-left flex items-center justify-between gap-2 transition cursor-pointer ${cls}"
+                    style="${styleAttr}">
+                    <span class="flex items-center gap-2.5">
+                      <span class="w-6 h-6 rounded-lg bg-[var(--card)] border border-[var(--border)] flex items-center justify-center text-xs font-bold">${optIdx + 1}</span>
+                      <span class="text-sm sm:text-base font-bold">${escapeHtml(opt)}</span>
+                    </span>
+                    ${resolved && optIdx === sc.correct ? '<span class="text-xs font-bold" style="color: var(--success);">✓</span>' : triedWrong ? '<span class="text-xs font-bold" style="color: var(--error);">✗</span>' : ''}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            ${resolved ? `
+              <div class="p-4 rounded-2xl border-2 flex flex-col sm:flex-row items-start gap-3 anim-pop"
+                style="border-color: var(--success); background: var(--secondary);">
+                <div class="shrink-0">${renderMiloSvg('celebrate', 56)}</div>
+                <div class="flex-1 min-w-0 space-y-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-sm font-bold" style="color: var(--success);">
+                      🎉 ${state.einTagFirstTryFailed ? '¡Gran revancha, Maite! Así se deduce el Acusativo.' : '¡Perfecto, Maite! ¡Seguimos tu día en Alemania!'}
+                    </span>
+                    ${ttsSupported ? `<button type="button" id="btn-eintag-speak" class="px-3 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-semibold cursor-pointer">🔊 Escuchar frase</button>` : ''}
+                  </div>
+                  <p class="text-xs sm:text-sm">${escapeHtml(sc.takeaway)}</p>
+                  <div class="flex justify-end">
+                    <button type="button" id="btn-eintag-next"
+                      class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold cursor-pointer">
+                      ${state.einTagIndex + 1 === EIN_TAG_SCENES.length ? 'Terminar el día 🎉' : 'Siguiente escena →'}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ` : ''}
+          </section>
+        </div>
+        <div id="eintag-fab-root"></div>
+      `;
+
+      renderEinTagVerbosDrawer();
+
+      const rstBtn = document.getElementById('btn-eintag-restart');
+      if (rstBtn) rstBtn.addEventListener('click', () => { resetEinTagStory(true); renderHeaderMilo(); renderEinTag(container); showToast('🔄 ¡Día reiniciado!'); });
+
+      container.querySelectorAll('[data-eintag-section]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const firstIdx = EIN_TAG_SCENES.findIndex(s => s.section === btn.dataset.eintagSection);
+          if (firstIdx !== -1) {
+            state.einTagFinished = false;
+            state.einTagIndex = firstIdx;
+            resetEinTagSceneState();
+            renderHeaderMilo();
+            renderEinTag(container);
+          }
+        });
+      });
+
+      container.querySelectorAll('[data-eintag-level]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.einTagLevel = Number(btn.dataset.eintagLevel) === 2 ? 2 : 1;
+          renderEinTag(container);
+        });
+      });
+
+      const openVerbosBtn = document.getElementById('btn-eintag-open-verbos');
+      if (openVerbosBtn) {
+        openVerbosBtn.addEventListener('click', () => {
+          state.einTagVerbosOpen = true;
+          state.einTagVerbosTab = sc.verbTab || 'casa';
+          renderEinTagVerbosDrawer();
+        });
+      }
+
+      const stepNextBtn = document.getElementById('btn-eintag-step-next');
+      if (stepNextBtn) {
+        stepNextBtn.addEventListener('click', () => {
+          if (state.einTagCoachStep === 1) {
+            state.einTagCoachStep = 2;
+          } else if (state.einTagCoachStep === 2) {
+            state.einTagCoachStep = 3;
+            state.einTagRevanchaReady = true;
+          }
+          renderEinTag(container);
+        });
+      }
+
+      container.querySelectorAll('[data-eintag-opt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          handleEinTagChoice(Number(btn.dataset.eintagOpt), container);
+        });
+      });
+
+      const speakBtn = document.getElementById('btn-eintag-speak');
+      if (speakBtn) speakBtn.addEventListener('click', () => speakDe(fullDe));
+
+      const nextBtn = document.getElementById('btn-eintag-next');
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          if (state.einTagIndex + 1 >= EIN_TAG_SCENES.length) {
+            state.einTagFinished = true;
+          } else {
+            state.einTagIndex += 1;
+          }
+          resetEinTagSceneState();
+          renderHeaderMilo();
+          renderEinTag(container);
         });
       }
     }
@@ -11306,6 +11926,7 @@
       else if (state.activeTab === 'mirror') renderMirror(container);
       else if (state.activeTab === 'classifier') renderClassifier(container);
       else if (state.activeTab === 'flipped') renderFlipped(container);
+      else if (state.activeTab === 'eintag') renderEinTag(container);
       else if (state.activeTab === 'aventura') renderAventura(container);
     }
 
@@ -11359,6 +11980,10 @@
     });
 
     document.getElementById('btn-mode-toggle').addEventListener('click', () => {
+      if (!isTimerAllowedForTopic()) {
+        showToast('🧘 En Nominativ y Akkusativ no hay límite de tiempo: respondé tranquila.');
+        return;
+      }
       state.turboMode = !state.turboMode;
       clearQuestionTimer();
       saveState();
@@ -11407,7 +12032,7 @@
         return;
       }
       if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
-      if ((e.key === 'p' || e.key === 'P') && state.turboMode && state.timerInterval) {
+      if ((e.key === 'p' || e.key === 'P') && isTurboActiveForCurrentTopic() && state.timerInterval) {
         toggleTimerPause();
         return;
       }
@@ -11446,6 +12071,14 @@
           if (btn && !btn.disabled) btn.click();
         } else if (e.key === 'Enter') {
           const next = document.getElementById('btn-flipped-next');
+          if (next) next.click();
+        }
+      } else if (state.activeTab === 'eintag') {
+        if (['1', '2', '3', '4'].includes(e.key)) {
+          const btn = document.querySelector(`[data-eintag-opt="${Number(e.key) - 1}"]`);
+          if (btn && !btn.disabled) btn.click();
+        } else if (e.key === 'Enter') {
+          const next = document.getElementById('btn-eintag-next');
           if (next) next.click();
         }
       } else if (state.activeTab === 'mirror' && e.key === 'Enter') {
