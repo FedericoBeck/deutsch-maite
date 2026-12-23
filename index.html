@@ -314,6 +314,11 @@
     .eintag-drawer { width: min(21rem, calc(100vw - 2rem)); background: var(--card); border: 1.5px solid var(--border); border-radius: 1.1rem; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.16); padding: 0.85rem; }
     .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     @media (min-width: 640px) { .sm\:flex-row { flex-direction: row; } }
+    .mx-1 { margin-left: 0.25rem; margin-right: 0.25rem; }
+    .leading-loose { line-height: 2; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .disabled\:cursor-default:disabled { cursor: default; }
+    .mr-1\.5 { margin-right: 0.375rem; }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
@@ -3682,6 +3687,901 @@
     }
 
     // =========================================================================
+    // 1C-BIS. TOPIC 10 — REPASO & MEJORA CONTINUA (BASADO EN ANALÍTICAS CSV)
+    // =========================================================================
+    const REPASO_SEMAFORO_WORDS = [
+      { article: 'das', word: 'Geschenk', es: 'regalo', gender: 'n', tip: 'Empieza con Ge- → neutro verde (no lleva -en).', speakDe: 'das Geschenk' },
+      { article: 'das', word: 'Wörterbuch', es: 'diccionario', gender: 'n', tip: 'Compuesta con -buch → neutro verde (no lleva -en).', speakDe: 'das Wörterbuch' },
+      { article: 'das', word: 'Blatt', es: 'hoja de papel', gender: 'n', tip: 'Objeto plano neutro verde → queda intacto en Akkusativ.', speakDe: 'das Blatt' },
+      { article: 'das', word: 'Wasser', es: 'agua', gender: 'n', tip: 'Líquido básico neutro verde → jamás cambia a -en.', speakDe: 'das Wasser' },
+      { article: 'das', word: 'Heft', es: 'cuaderno', gender: 'n', tip: 'Cuaderno escolar neutro verde → siempre cortito.', speakDe: 'das Heft' },
+      { article: 'das', word: 'Zimmer', es: 'habitación', gender: 'n', tip: 'Tu cuarto en Alemania: neutro verde, cero -en.', speakDe: 'das Zimmer' },
+      { article: 'die', word: 'Lampe', es: 'lámpara', gender: 'f', tip: 'Termina en -e → casi siempre femenino rosa (sin -en).', speakDe: 'die Lampe' },
+      { article: 'der', word: 'Bus', es: 'colectivo', gender: 'm', tip: '¡Camaleón azul! En Akkusativ muta a den Bus.', speakDe: 'der Bus' },
+      { article: 'der', word: 'Stift', es: 'lápiz o birome', gender: 'm', tip: '¡Camaleón azul! En Akkusativ muta a den Stift.', speakDe: 'der Stift' }
+    ];
+
+    const REPASO_MISSIONS = [
+      {
+        tabId: 'repaso_akk',
+        skillId: 'repaso-akk-genero',
+        icon: '🦎',
+        shortTitle: 'Freno al -en',
+        title: 'Freno al -en (Género + Akkusativ)',
+        badge: 'Prioridad #1 · Tus 7 palabras clave',
+        focusStat: '10/10 rescates exitosos con Milo en Ein Tag ∞',
+        trickTitle: 'Regla del Camaleón Azul 💙',
+        trickText: 'SOLO el masculino (💙 der) se disfraza con -en en Akkusativ (den / einen / keinen). El neutro (💚 das) y el femenino (❤️ die) JAMÁS cambian.',
+        exampleDe: 'Wir kaufen ein Geschenk.',
+        exampleEs: 'Compramos un regalo.'
+      },
+      {
+        tabId: 'repaso_neg',
+        skillId: 'repaso-negacion',
+        icon: '🧲',
+        shortTitle: 'nicht vs. kein',
+        title: 'El Imán de nicht vs. kein',
+        badge: 'Prioridad #2 · 33% / 56% histórico',
+        focusStat: 'Refuerzo de posición y elección rápida',
+        trickTitle: 'El Puente del Inglés + Imán',
+        trickText: 'Si en inglés dirías "not a / no + sustantivo" → usá kein-. Si negás verbo, adjetivo o posesivo (mein/der) → usá nicht pegado justo antes del adjetivo/lugar o al final.',
+        exampleDe: 'Das Essen ist heute nicht teuer.',
+        exampleEs: 'La comida hoy no está cara.'
+      },
+      {
+        tabId: 'repaso_modales',
+        skillId: 'repaso-modales-orden',
+        icon: '🥪',
+        shortTitle: 'Modales & Orden',
+        title: 'Modales & Sándwich TE-KA-MO-LO',
+        badge: 'Prioridad #3 · 67% sollen · 71% dürfen',
+        focusStat: 'Refuerzo de "willst" y orden de adverbios',
+        trickTitle: 'Gemelos + Regla del Reloj',
+        trickText: 'ich will / du willst / er will (¡nunca wollst!). Soll = debería (should), Darf = permiso (may). Y en el orden, 🕐 Tiempo (TE) siempre va ANTES que 📍 Lugar (LO).',
+        exampleDe: 'Er will morgen früh im Park joggen.',
+        exampleEs: 'Él quiere salir a correr mañana temprano en el parque.'
+      },
+      {
+        tabId: 'repaso_perfekt',
+        skillId: 'repaso-perfekt-base',
+        icon: '⏪',
+        shortTitle: 'Perfekt & Bases',
+        title: 'Perfekt con Rimas & Bases Frescas',
+        badge: 'Prioridad #4 · Irregulares & temas nuevos',
+        focusStat: 'Participios sin ge-, rimas en -en y cambio vocálico',
+        trickTitle: 'Sin Sombrero + Rima en -en',
+        trickText: 'Verbos en -ieren, be- y ver- van SIN ge- (telefoniert, bestellt, bezahlt). Los irregulares terminan en -en (gegessen, getrunken, gelesen, gesehen).',
+        exampleDe: 'Gestern habe ich Pizza gegessen.',
+        exampleEs: 'Ayer comí pizza.'
+      }
+    ];
+
+    const REPASO_DRILLS = {
+      repaso_akk: [
+        {
+          id: 'rep-akk-1',
+          skillId: 'repaso-akk-genero',
+          kind: 'choice',
+          tag: '🦎 Freno al -en',
+          gender: 'n',
+          nounLabel: 'Geschenk',
+          context: 'Para el cumple de tu hermano anfitrión:',
+          promptDe: 'Wir kaufen ___ Geschenk.',
+          promptEs: 'Compramos un regalo.',
+          options: ['ein', 'einen', 'eine'],
+          correct: 0,
+          speakDe: 'Wir kaufen ein Geschenk.',
+          trickTitle: 'Truco "Ge- = Verde 💚"',
+          trickText: 'Casi todo sustantivo que empieza con Ge- (Geschenk, Gespräch, Gemüse) es neutro. En Akkusativ el verde se queda cortito y jamás suma -en.',
+          miloHint: '¡Frená el reflejo automático! Geschenk empieza con Ge-, así que es neutro verde. En Akkusativ, ¿el verde cambia o se queda igual que en Nominativ?'
+        },
+        {
+          id: 'rep-akk-2',
+          skillId: 'repaso-akk-genero',
+          kind: 'choice',
+          tag: '💙 Camaleón Azul',
+          gender: 'm',
+          nounLabel: 'Bus',
+          context: 'Saliendo del colegio con amigos:',
+          promptDe: 'Wir nehmen ___ Bus.',
+          promptEs: 'Nos tomamos el colectivo.',
+          options: ['der', 'den', 'das'],
+          correct: 1,
+          speakDe: 'Wir nehmen den Bus.',
+          trickTitle: '¡Acá sí muta el Azul!',
+          trickText: 'der Bus es masculino (azul 💙). Con el verbo nehmen (tomar transporte) se activa el Akkusativ y el azul se transforma en -en.',
+          miloHint: 'Revisá el verbo nehmen: pide Akkusativ. Y Bus es masculino azul. ¿Cuál es la única forma del artículo definido masculino que cambia en este caso?'
+        },
+        {
+          id: 'rep-akk-3',
+          skillId: 'repaso-akk-genero',
+          kind: 'choice',
+          tag: '❤️ Rosa Intacto',
+          gender: 'f',
+          nounLabel: 'Lampe',
+          context: 'Ordenando tu habitación en Alemania:',
+          promptDe: 'Ich habe ___ Lampe.',
+          promptEs: 'Tengo una lámpara.',
+          options: ['einen', 'eine', 'ein'],
+          correct: 1,
+          speakDe: 'Ich habe eine Lampe.',
+          trickTitle: 'Fórmula "-e = casi siempre Rosa ❤️"',
+          trickText: 'Las palabras terminadas en -e (Lampe, Tasche, Banane, Blume) casi siempre son femeninas. En Akkusativ el femenino NO se disfraza con -en.',
+          miloHint: 'Mirá la última letra de Lampe: termina en -e, pista típica de femenino rosa. ¿El rosa agrega -en o conserva su forma femenina?'
+        },
+        {
+          id: 'rep-akk-4',
+          skillId: 'repaso-akk-genero',
+          kind: 'choice',
+          tag: '💚 Compuesto Verde',
+          gender: 'n',
+          nounLabel: 'Wörterbuch',
+          context: 'En clase de alemán:',
+          promptDe: 'Jonas braucht ___ Wörterbuch.',
+          promptEs: 'Jonas necesita el diccionario.',
+          options: ['den', 'das', 'die'],
+          correct: 1,
+          speakDe: 'Jonas braucht das Wörterbuch.',
+          trickTitle: 'Manda la última palabra',
+          trickText: 'En palabras compuestas manda la final: das Buch (libro) es neutro verde, así que Wörterbuch también es neutro verde y NO cambia.',
+          miloHint: 'Partí la palabra en dos: Wörter + Buch. ¿De qué género es Buch? Ese mismo color manda en toda la palabra compuesta.'
+        },
+        {
+          id: 'rep-akk-5',
+          skillId: 'repaso-akk-genero',
+          kind: 'choice',
+          tag: '💙 Camaleón Azul',
+          gender: 'm',
+          nounLabel: 'Stift',
+          context: 'Buscando algo en tu mochila:',
+          promptDe: 'Ich suche ___ Stift.',
+          promptEs: 'Estoy buscando el lápiz.',
+          options: ['die', 'das', 'den'],
+          correct: 2,
+          speakDe: 'Ich suche den Stift.',
+          trickTitle: 'Utiles escolares: azul clásico',
+          trickText: 'der Stift, der Bleistift, der Kugelschreiber y der Rucksack son masculinos (azules 💙). Tras suchen se disfrazan con -en.',
+          miloHint: 'Stift es masculino azul y el verbo suchen exige Akkusativ. Acordate de la regla del camaleón: ¿en qué termina el artículo definido masculino acá?'
+        },
+        {
+          id: 'rep-akk-6',
+          skillId: 'repaso-akk-genero',
+          kind: 'choice',
+          tag: '🦎 Freno al -en',
+          gender: 'n',
+          nounLabel: 'Blatt',
+          context: 'Antes de empezar un ejercicio escrito:',
+          promptDe: 'Hast du ___ Blatt?',
+          promptEs: '¿Tenés una hoja?',
+          options: ['einen', 'ein', 'eine'],
+          correct: 1,
+          speakDe: 'Hast du ein Blatt?',
+          trickTitle: 'Foto mental: cuaderno y hoja',
+          trickText: 'Pensá en el combo escolar verde 💚: das Buch, das Heft, das Blatt. Los tres son neutros y nunca llevan -en en Akkusativ.',
+          miloHint: 'Juntá en tu cabeza el trío escolar (libro, cuaderno, hoja): los tres comparten el género neutro verde. ¿Cuál opción NO tiene -en ni -e?'
+        },
+        {
+          id: 'rep-akk-7',
+          skillId: 'repaso-akk-genero',
+          kind: 'choice',
+          tag: '⚔️ Dúo Mixto',
+          gender: 'm',
+          nounLabel: 'Salat + Suppe',
+          context: 'Pidiendo en el bistró con tu amiga:',
+          promptDe: 'Ich bestelle ___ Salat und ___ Suppe.',
+          promptEs: 'Pido una ensalada y una sopa.',
+          options: ['ein / eine', 'einen / eine', 'einen / einen'],
+          correct: 1,
+          speakDe: 'Ich bestelle einen Salat und eine Suppe.',
+          trickTitle: 'Uno muta, el otro descansa',
+          trickText: 'Salat es azul 💙 (sí cambia a -en). Suppe termina en -e, es rosa ❤️ (queda intacto). ¡No contagies el -en a toda la frase!',
+          miloHint: 'Analizá cada plato por separado: el primero es masculino azul y el segundo termina en -e (femenino rosa). ¿Cuál lleva -en y cuál no?'
+        },
+        {
+          id: 'rep-akk-8',
+          skillId: 'repaso-akk-genero',
+          kind: 'choice',
+          tag: '💚 Líquido Verde',
+          gender: 'n',
+          nounLabel: 'Wasser',
+          context: 'En el almuerzo con tu familia anfitriona:',
+          promptDe: 'Ich trinke ___ Wasser.',
+          promptEs: 'Tomo el agua.',
+          options: ['den', 'das', 'die'],
+          correct: 1,
+          speakDe: 'Ich trinke das Wasser.',
+          trickTitle: 'Bebidas: solo mirá la inicial',
+          trickText: 'Wasser, Bier y Eis son neutros verdes 💚 (¡cero -en!). En cambio Kaffee, Tee y Saft son masculinos azules 💙 (den Kaffee, den Tee, den Saft).',
+          miloHint: 'Ojo con no ponerle -en por automático: Wasser NO es como Kaffee ni Tee. Pertenece al grupo neutro verde junto con Bier y Eis.'
+        },
+        {
+          id: 'rep-akk-9',
+          skillId: 'repaso-akk-genero',
+          kind: 'choice',
+          tag: '❤️ Rosa Intacto',
+          gender: 'f',
+          nounLabel: 'Tasche',
+          context: 'De compras en el centro:',
+          promptDe: 'Mia kauft ___ Tasche.',
+          promptEs: 'Mia se compra un bolso.',
+          options: ['einen', 'ein', 'eine'],
+          correct: 2,
+          speakDe: 'Mia kauft eine Tasche.',
+          trickTitle: 'Otra -e femenina fiel',
+          trickText: 'Tasche (bolso/cartera) termina en -e → femenino rosa ❤️. Comprar activa Akkusativ, pero el rosa se mantiene igual.',
+          miloHint: 'Fijate en la última letra de Tasche: es una -e clásica de femenino rosa. ¿Qué forma indefinida mantiene intacta la -e?'
+        },
+        {
+          id: 'rep-akk-10',
+          skillId: 'repaso-akk-genero',
+          kind: 'choice',
+          tag: '🦎 Freno al -en',
+          gender: 'n',
+          nounLabel: 'Heft',
+          context: 'En el aula antes de copiar:',
+          promptDe: 'Tim hat ___ Heft dabei.',
+          promptEs: 'Tim no trajo ningún cuaderno.',
+          options: ['keinen', 'kein', 'keine'],
+          correct: 1,
+          speakDe: 'Tim hat kein Heft dabei.',
+          trickTitle: 'Con kein- es la misma regla',
+          trickText: 'Heft es neutro verde 💚 (como Buch y Blatt). En Akkusativ negativo, el verde tampoco suma -en.',
+          miloHint: 'Acordate del trío escolar neutro verde (Buch, Blatt, Heft). Si es neutro, ¿la negación termina en -en o queda sin terminación?'
+        },
+        {
+          id: 'rep-akk-11',
+          skillId: 'repaso-akk-genero',
+          kind: 'choice',
+          tag: '💙 Camaleón Azul',
+          gender: 'm',
+          nounLabel: 'Schlüssel',
+          context: 'Justo antes de salir de casa:',
+          promptDe: 'Ich brauche ___ Schlüssel.',
+          promptEs: 'Necesito la llave.',
+          options: ['der', 'das', 'den'],
+          correct: 2,
+          speakDe: 'Ich brauche den Schlüssel.',
+          trickTitle: 'Truco "-el = casi siempre Azul 💙"',
+          trickText: 'Schlüssel (llave), Teller (plato) y Apfel (manzana) terminan en -el y son masculinos azules. ¡Con brauchen sí mutan a -en!',
+          miloHint: 'Schlüssel termina en -el (pista muy fuerte de masculino azul) y brauchen activa el Akkusativ. ¿Cómo muta el artículo definido azul?'
+        },
+        {
+          id: 'rep-akk-12',
+          skillId: 'repaso-akk-genero',
+          kind: 'choice',
+          tag: '💚 Tu Cuarto',
+          gender: 'n',
+          nounLabel: 'Zimmer',
+          context: 'Mostrando tu habitación por videollamada:',
+          promptDe: 'Ich finde ___ Zimmer gemütlich.',
+          promptEs: 'Me parece muy acogedor el cuarto.',
+          options: ['den', 'die', 'das'],
+          correct: 2,
+          speakDe: 'Ich finde das Zimmer gemütlich.',
+          trickTitle: 'Ancla emocional: tu cuarto',
+          trickText: 'En alemán habitación se piensa en neutro verde 💚 (das Zimmer, como das Bett y das Sofa). ¡Mantené el verde sin -en!',
+          miloHint: 'Acordate de tu mapa del cuarto: cama (Bett), sillón (Sofa) y cuarto (Zimmer) son los tres neutros verdes. ¿Cuál es el artículo definido neutro?'
+        }
+      ],
+
+      repaso_neg: [
+        {
+          id: 'rep-neg-1',
+          skillId: 'repaso-negacion',
+          kind: 'choice',
+          tag: '🔍 Detector kein/nicht',
+          context: 'Cuando tenés que salir apurada:',
+          promptDe: 'Ich habe ___ Zeit.',
+          promptEs: 'No tengo tiempo.',
+          options: ['nicht', 'keine', 'kein'],
+          correct: 1,
+          speakDe: 'Ich habe keine Zeit.',
+          trickTitle: 'Puente del inglés: "no time"',
+          trickText: 'Zeit es sustantivo femenino (die Zeit) sin artículo adelante. En inglés decís "I have no time", así que en alemán va negativo de sustantivo femenino.',
+          miloHint: 'Preguntate: ¿estás negando un verbo o un sustantivo sin artículo? Zeit es femenino rosa, así que necesitás la forma femenina con -e.'
+        },
+        {
+          id: 'rep-neg-2',
+          skillId: 'repaso-negacion',
+          kind: 'choice',
+          tag: '🔍 Detector kein/nicht',
+          context: 'Alguien agarra un teléfono parecido al tuyo:',
+          promptDe: 'Das ist ___ mein Handy.',
+          promptEs: 'Ese no es mi celular.',
+          options: ['kein', 'nicht', 'keine'],
+          correct: 1,
+          speakDe: 'Das ist nicht mein Handy.',
+          trickTitle: 'Choque de posesivo: mein bloquea a kein',
+          trickText: 'Ya hay un posesivo (mein) delante del sustantivo. Dos determinantes no caben juntos, así que siempre usás la negación general.',
+          miloHint: 'Mirá justo después del espacio: ya aparece "mein". Nunca podés juntar dos determinantes (como "no my"). ¿Cuál negación sí se usa?'
+        },
+        {
+          id: 'rep-neg-3',
+          skillId: 'repaso-negacion',
+          kind: 'choice',
+          tag: '🔍 Detector kein/nicht',
+          context: 'En el desayuno con tu familia anfitriona:',
+          promptDe: 'Er trinkt ___ Kaffee.',
+          promptEs: 'Él no toma café.',
+          options: ['nicht', 'kein', 'keinen'],
+          correct: 2,
+          speakDe: 'Er trinkt keinen Kaffee.',
+          trickTitle: 'Doble filtro: kein + Azul 💙',
+          trickText: '1) Kaffee es sustantivo sin artículo → familia kein-. 2) trinken activa Akkusativ y der Kaffee es azul → lleva -en.',
+          miloHint: 'Hacé el doble paso: ¿negás un sustantivo sin artículo? Sí. Y ahora mirá el género de Kaffee (azul masculino) con el verbo trinken: ¿qué terminación lleva?'
+        },
+        {
+          id: 'rep-neg-4',
+          skillId: 'repaso-negacion',
+          kind: 'choice',
+          tag: '🔍 Detector kein/nicht',
+          context: 'Mirando por la ventana antes de salir:',
+          promptDe: 'Heute regnet es ___.',
+          promptEs: 'Hoy no llueve.',
+          options: ['kein', 'keine', 'nicht'],
+          correct: 2,
+          speakDe: 'Heute regnet es nicht.',
+          trickTitle: 'Sin sustantivo = Imán al final',
+          trickText: 'Acá no hay ningún sustantivo que negar: estás negando la acción de llover (regnen). La negación viaja al final de la frase.',
+          miloHint: '¿Dónde está el sustantivo después del espacio? ¡No hay ninguno! Estás negando un verbo (acción). ¿Cuál de las dos palabras niega verbos?'
+        },
+        {
+          id: 'rep-neg-5',
+          skillId: 'repaso-negacion',
+          kind: 'choice',
+          tag: '🔍 Detector kein/nicht',
+          context: 'Hablando de cómo se mueven por la ciudad:',
+          promptDe: 'Wir haben ___ Auto.',
+          promptEs: 'No tenemos auto.',
+          options: ['nicht', 'keinen', 'kein'],
+          correct: 2,
+          speakDe: 'Wir haben kein Auto.',
+          trickTitle: 'Auto es neutro verde 💚',
+          trickText: 'Sustantivo sin artículo + neutro verde (das Auto) → aunque haben pida Akkusativ, el neutro nunca suma -en.',
+          miloHint: 'Sí, negás un sustantivo con haben. Pero frená el -en: ¿de qué género es Auto? Es neutro verde, igual que Zimmer y Wasser.'
+        },
+        {
+          id: 'rep-neg-6',
+          skillId: 'repaso-negacion',
+          kind: 'choice',
+          tag: '🔍 Detector kein/nicht',
+          context: 'Viendo ropa en una vidriera:',
+          promptDe: 'Die Jacke ist ___ teuer.',
+          promptEs: 'La campera no está cara.',
+          options: ['kein', 'keine', 'nicht'],
+          correct: 2,
+          speakDe: 'Die Jacke ist nicht teuer.',
+          trickTitle: 'Adjetivo = siempre con escudo',
+          trickText: 'teuer (caro) es un adjetivo. A los adjetivos jamás se los niega con kein-; siempre se les pega la negación general justo adelante.',
+          miloHint: 'Mirá la palabra "teuer": ¿es una cosa (sustantivo) o una cualidad (adjetivo)? A las cualidades nunca les va la familia kein-.'
+        },
+        {
+          id: 'rep-neg-7',
+          skillId: 'repaso-negacion',
+          kind: 'slot',
+          tag: '🧲 Imán de nicht',
+          context: 'Tocá el imán 🧲 donde se pega "nicht":',
+          promptDe: 'Das Essen ist heute ___ teuer.',
+          promptEs: 'La comida hoy no está cara.',
+          slotSegments: ['Das Essen ist', 'heute', 'teuer', '.'],
+          options: ['Antes de "heute"', 'Justo antes de "teuer"', 'Después de "teuer"'],
+          correct: 1,
+          speakDe: 'Das Essen ist heute nicht teuer.',
+          trickTitle: 'El Escudo del Adjetivo',
+          trickText: 'Cuando querés negar un adjetivo (teuer, kalt, groß), "nicht" se pega como un imán justo DELANTE de ese adjetivo.',
+          miloHint: 'Preguntate qué palabra exacta estás negando: ¿el día "heute" o la cualidad "teuer"? El imán se pega justo delante de lo que negás.'
+        },
+        {
+          id: 'rep-neg-8',
+          skillId: 'repaso-negacion',
+          kind: 'slot',
+          tag: '🧲 Imán de nicht',
+          context: 'Tocá el imán 🧲 donde se pega "nicht":',
+          promptDe: 'Ich komme heute ___ zur Party.',
+          promptEs: 'Hoy no voy a la fiesta.',
+          slotSegments: ['Ich komme', 'heute', 'zur Party', '.'],
+          options: ['Antes de "heute"', 'Justo antes de "zur Party"', 'Al final de todo'],
+          correct: 1,
+          speakDe: 'Ich komme heute nicht zur Party.',
+          trickTitle: 'Escudo delante del Lugar',
+          trickText: 'Con lugares con preposición (zur Party, ins Kino, in die Schule), el imán "nicht" se para justo DELANTE del lugar.',
+          miloHint: 'El tiempo ("heute") pasa primero y tranquilo. El imán quiere frenar el destino ("zur Party"): ¿dónde debe pararse?'
+        },
+        {
+          id: 'rep-neg-9',
+          skillId: 'repaso-negacion',
+          kind: 'slot',
+          tag: '🧲 Imán de nicht',
+          context: 'Tocá el imán 🧲 donde se pega "nicht":',
+          promptDe: 'Tim wohnt ___ in Berlin.',
+          promptEs: 'Tim no vive en Berlín.',
+          slotSegments: ['Tim', 'wohnt', 'in Berlin', '.'],
+          options: ['Antes de "wohnt"', 'Justo antes de "in Berlin"', 'Al final de todo'],
+          correct: 1,
+          speakDe: 'Tim wohnt nicht in Berlin.',
+          trickTitle: 'Nunca antes del verbo en Pos. 2',
+          trickText: '¡El verbo conjugado SIEMPRE va en Posición 2! Por eso "nicht" nunca se mete entre Tim y wohnt: se pega justo antes de "in Berlin".',
+          miloHint: 'Recordá la Ley de Oro: Tim ocupa Pos. 1 y wohnt tiene que seguir en Pos. 2. Entonces, ¿cuál es el único lugar antes del complemento de lugar?'
+        },
+        {
+          id: 'rep-neg-10',
+          skillId: 'repaso-negacion',
+          kind: 'slot',
+          tag: '🧲 Imán de nicht',
+          context: 'Tocá el imán 🧲 donde se pega "nicht":',
+          promptDe: 'Wir gehen heute ___ ins Kino.',
+          promptEs: 'Hoy no vamos al cine.',
+          slotSegments: ['Wir', 'gehen heute', 'ins Kino', '.'],
+          options: ['Antes de "gehen"', 'Justo antes de "ins Kino"', 'Al final de todo'],
+          correct: 1,
+          speakDe: 'Wir gehen heute nicht ins Kino.',
+          trickTitle: 'Misma receta: después del Tiempo',
+          trickText: 'heute va antes, ins Kino va después y el imán "nicht" frena el lugar justo en el medio.',
+          miloHint: 'Igual que en la fiesta: primero decimos quién y cuándo (Wir gehen heute), y recién después ponemos el freno justo antes del lugar.'
+        },
+        {
+          id: 'rep-neg-11',
+          skillId: 'repaso-negacion',
+          kind: 'slot',
+          tag: '🧲 Imán de nicht',
+          context: 'Tocá el imán 🧲 donde se pega "nicht":',
+          promptDe: 'Ich kann morgen ___ kommen.',
+          promptEs: 'Mañana no puedo ir.',
+          slotSegments: ['Ich', 'kann morgen', 'kommen', '.'],
+          options: ['Antes de "kann"', 'Justo antes de "kommen"', 'Al final de todo'],
+          correct: 1,
+          speakDe: 'Ich kann morgen nicht kommen.',
+          trickTitle: 'Antes de la tapa del sándwich',
+          trickText: 'Con un modal (kann ... kommen), el infinitivo cierra la oración. "nicht" entra adentro del sándwich justo ANTES de kommen.',
+          miloHint: 'Acordate del sándwich: kann abre en Pos. 2 y kommen cierra el final. La negación se guarda justo delante del verbo que cierra.'
+        },
+        {
+          id: 'rep-neg-12',
+          skillId: 'repaso-negacion',
+          kind: 'slot',
+          tag: '🧲 Imán de nicht',
+          context: 'Tocá el imán 🧲 donde se pega "nicht":',
+          promptDe: 'Mein Bruder schläft ___ gut.',
+          promptEs: 'Mi hermano no duerme bien.',
+          slotSegments: ['Mein Bruder', 'schläft', 'gut', '.'],
+          options: ['Antes de "schläft"', 'Justo antes de "gut"', 'Al final de todo'],
+          correct: 1,
+          speakDe: 'Mein Bruder schläft nicht gut.',
+          trickTitle: 'Pareja inseparable: "nicht gut"',
+          trickText: 'Es como en inglés "not well": el imán se pega pegadito antes del adverbio (gut, gern, oft).',
+          miloHint: '¡No rompas Posición 2 entre el sujeto y el verbo! ¿Cómo decís "not well" traducido literal palabra por palabra?'
+        }
+      ],
+
+      repaso_modales: [
+        {
+          id: 'rep-mod-1',
+          skillId: 'repaso-modales-orden',
+          kind: 'choice',
+          tag: '👯 Gemelos Mutantes',
+          context: 'Organizando la cena del viernes:',
+          promptDe: '___ du heute Abend eine Pizza bestellen?',
+          promptEs: '¿Querés pedir una pizza hoy a la noche?',
+          options: ['Wollst', 'Willst', 'Wollen'],
+          correct: 1,
+          speakDe: 'Willst du heute Abend eine Pizza bestellen?',
+          trickTitle: '¡Chau "wollst" para siempre!',
+          trickText: 'En singular, wollen cambia la "o" por una "i" en las tres personas: ich will, du will-st, er/sie will. ¡La "o" solo vive en wir/ihr/sie!',
+          miloHint: '¡Ojo con la trampa que más se escapa! En singular (ich, du, er) la vocal "o" de wollen muta a "i". ¿Cuál forma usa esa "i" + "-st"?'
+        },
+        {
+          id: 'rep-mod-2',
+          skillId: 'repaso-modales-orden',
+          kind: 'choice',
+          tag: '🚦 Permiso vs. Orden',
+          context: 'Leyendo un cartel en el museo:',
+          promptDe: 'Hier ___ man nicht fotografieren.',
+          promptEs: 'Acá no se puede sacar fotos (está prohibido).',
+          options: ['kann', 'darf', 'will'],
+          correct: 1,
+          speakDe: 'Hier darf man nicht fotografieren.',
+          trickTitle: 'Prohibido = "may not" (dürfen)',
+          trickText: 'Si te lo prohíbe una regla o cartel, usá dürfen + nicht (= must not / not allowed).',
+          miloHint: 'No se trata de saber sacar fotos ni de querer sacarlas: ¡hay una regla que lo prohíbe! ¿Qué modal expresa permiso o prohibición?'
+        },
+        {
+          id: 'rep-mod-3',
+          skillId: 'repaso-modales-orden',
+          kind: 'choice',
+          tag: '📩 Encargo de Tercero',
+          context: 'Contándole un mensaje a una amiga:',
+          promptDe: 'Meine Gastmutter sagt, ich ___ früh nach Hause kommen.',
+          promptEs: 'Mi mamá anfitriona dice que tengo que volver temprano a casa.',
+          options: ['soll', 'will', 'möchte'],
+          correct: 0,
+          speakDe: 'Meine Gastmutter sagt, ich soll früh nach Hause kommen.',
+          trickTitle: '"Alguien me dijo..." → sollen',
+          trickText: 'Cada vez que ves "sagt, ..." (dice que...), es un encargo de otra persona. Para eso nació sollen (= debería / me encargaron).',
+          miloHint: 'No es un deseo propio tuyo, sino una indicación que te pasó otra persona ("Meine Gastmutter sagt..."). ¿Qué modal traduce ese "should / me dijeron"?'
+        },
+        {
+          id: 'rep-mod-4',
+          skillId: 'repaso-modales-orden',
+          kind: 'choice',
+          tag: '🤔 Pregunta "Should I?"',
+          context: 'Hace un poco de calor en el aula:',
+          promptDe: '___ ich das Fenster aufmachen?',
+          promptEs: '¿Abro la ventana? (¿Debería abrirla?)',
+          options: ['Soll', 'Will', 'Kannst'],
+          correct: 0,
+          speakDe: 'Soll ich das Fenster aufmachen?',
+          trickTitle: 'Fórmula de oro: "Should I...?"',
+          trickText: 'Cuando ofrecés ayuda preguntando "¿Querés que lo haga?" o "¿Debería...?", en alemán la fórmula mágica siempre arranca con sollen en primera persona.',
+          miloHint: 'El sujeto es "ich" y estás ofreciendo un favor pidiendo la opinión del otro ("Should I open the window?"). ¿Cuál verbo encaja con "ich" y ese sentido?'
+        },
+        {
+          id: 'rep-mod-5',
+          skillId: 'repaso-modales-orden',
+          kind: 'choice',
+          tag: '🚦 Regla Escolar',
+          context: 'Primer día en la secundaria alemana:',
+          promptDe: 'In der Schule ___ wir das Handy ausschalten.',
+          promptEs: 'En el colegio tenemos que apagar el celular.',
+          options: ['sollen', 'möchten', 'wollen'],
+          correct: 0,
+          speakDe: 'In der Schule sollen wir das Handy ausschalten.',
+          trickTitle: 'Consigna del cole = sollen',
+          trickText: 'Las indicaciones de los profes o de la escuela (se supone que / debemos) se expresan con sollen (wir → infinitivo).',
+          miloHint: 'No es que los alumnos tengan ganas de apagarlo (ni un deseo amable): es una consigna que pide la escuela. ¿Qué modal queda de las 3 opciones?'
+        },
+        {
+          id: 'rep-mod-6',
+          skillId: 'repaso-modales-orden',
+          kind: 'choice',
+          tag: '👯 Gemelos ich = er',
+          context: 'Presentando a tu nueva amiga:',
+          promptDe: 'Mia ___ sehr gut Gitarre spielen.',
+          promptEs: 'Mia toca muy bien la guitarra.',
+          options: ['könnt', 'kann', 'kannst'],
+          correct: 1,
+          speakDe: 'Mia kann sehr gut Gitarre spielen.',
+          trickTitle: 'Los modales pierden la -t en er/sie',
+          trickText: '¡Súper fácil! En TODOS los modales, la forma de "er/sie" es gemela exacta de "ich" (cero -t al final).',
+          miloHint: 'Mia equivale a "sie" (ella). En los verbos modales, ella copia exactamente la misma forma que "ich", ¡sin agregar -t ni -st!'
+        },
+        {
+          id: 'rep-mod-7',
+          skillId: 'repaso-modales-orden',
+          kind: 'order',
+          tag: '🥪 Sándwich TE→LO',
+          context: 'Ordená los bloques dentro del sándwich (Tiempo antes de Lugar):',
+          promptDe: 'Er will ___ joggen.',
+          promptEs: 'Él quiere salir a correr mañana temprano en el parque.',
+          orderPrefix: 'Er will',
+          orderSuffix: 'joggen.',
+          orderParts: [
+            { text: 'morgen früh', badge: '🕐 TE' },
+            { text: 'im Park', badge: '📍 LO' }
+          ],
+          options: [
+            'im Park morgen früh',
+            'morgen früh im Park',
+            'früh im Park morgen'
+          ],
+          correct: 1,
+          speakDe: 'Er will morgen früh im Park joggen.',
+          trickTitle: 'Ley TE → LO (Reloj gana al Mapa)',
+          trickText: 'En alemán el reloj (🕐 morgen früh) siempre entra primero en el sándwich, y el lugar (📍 im Park) va después, pegadito al verbo final.',
+          miloHint: 'Mirá las etiquetas: TEKAMOLO pone el Tiempo (TE = cuándo) antes que el Lugar (LO = dónde). ¿Qué opción arranca con el cuándo completo?'
+        },
+        {
+          id: 'rep-mod-8',
+          skillId: 'repaso-modales-orden',
+          kind: 'order',
+          tag: '🥪 Sándwich TE→LO',
+          context: 'Ordená los bloques dentro de la pregunta:',
+          promptDe: 'Kann Lukas ___ helfen?',
+          promptEs: '¿Lukas puede ayudar mañana a ordenar?',
+          orderPrefix: 'Kann Lukas',
+          orderSuffix: 'helfen?',
+          orderParts: [
+            { text: 'morgen', badge: '🕐 TE' },
+            { text: 'beim Aufräumen', badge: '📍 Situación' }
+          ],
+          options: [
+            'beim Aufräumen morgen',
+            'morgen beim Aufräumen',
+            'helfen morgen beim'
+          ],
+          correct: 1,
+          speakDe: 'Kann Lukas morgen beim Aufräumen helfen?',
+          trickTitle: 'Cuándo primero, tarea después',
+          trickText: 'Igual que en todas las frases alemanas: primero la palabra de tiempo (morgen) y después la actividad o lugar (beim Aufräumen).',
+          miloHint: 'Aplicá el radar TEKAMOLO: el reloj siempre va pegado al sujeto antes que el resto. ¿Cuál opción empieza con el momento?'
+        },
+        {
+          id: 'rep-mod-9',
+          skillId: 'repaso-modales-orden',
+          kind: 'order',
+          tag: '🥪 Sándwich TE→LO',
+          context: 'Pregunta sobre tus planes de hoy:',
+          promptDe: 'Will ich ___ gehen?',
+          promptEs: '¿Quiero ir hoy a la tarde al centro?',
+          orderPrefix: 'Will ich',
+          orderSuffix: 'gehen?',
+          orderParts: [
+            { text: 'heute Nachmittag', badge: '🕐 TE' },
+            { text: 'in die Stadt', badge: '📍 LO' }
+          ],
+          options: [
+            'in die Stadt heute Nachmittag',
+            'heute in Nachmittag die Stadt',
+            'heute Nachmittag in die Stadt'
+          ],
+          correct: 2,
+          speakDe: 'Will ich heute Nachmittag in die Stadt gehen?',
+          trickTitle: '¡No mezcles los ladrillos!',
+          trickText: 'Mantené cada bloque unido: "heute Nachmittag" (cuándo) + "in die Stadt" (a dónde). No partas "in die" de "Stadt".',
+          miloHint: 'Primero va el bloque de tiempo entero sin cortarlo, y después la preposición junto a su artículo y sustantivo ("a la ciudad").'
+        },
+        {
+          id: 'rep-mod-10',
+          skillId: 'repaso-modales-orden',
+          kind: 'order',
+          tag: '🥪 Orden natural',
+          context: 'Contando qué talento extra tiene tu hermano anfitrión:',
+          promptDe: 'Tim kann ___ Klavier spielen.',
+          promptEs: 'Tim también sabe tocar bien el piano.',
+          orderPrefix: 'Tim kann',
+          orderSuffix: 'Klavier spielen.',
+          orderParts: [
+            { text: 'auch', badge: '➕ también' },
+            { text: 'gut', badge: '🎭 modo' }
+          ],
+          options: [
+            'gut auch',
+            'auch gut',
+            'Klavier auch gut'
+          ],
+          correct: 1,
+          speakDe: 'Tim kann auch gut Klavier spielen.',
+          trickTitle: '"auch" va delante de lo que suma',
+          trickText: 'Pensalo en inglés: "also well" (jamás "well also"). Por eso en alemán "auch" siempre abraza al adverbio de modo.',
+          miloHint: 'Pasalo un segundo al inglés: ¿decís "also well" o "well also"? En alemán funciona igual: primero "también", después "bien".'
+        },
+        {
+          id: 'rep-mod-11',
+          skillId: 'repaso-modales-orden',
+          kind: 'order',
+          tag: '🥪 Cortesía + Objeto',
+          context: 'Pidiendo permiso en el aula:',
+          promptDe: 'Wir dürfen ___ öffnen.',
+          promptEs: '¿Podemos abrir un ratito la ventana, por favor? (Nos dejan abrir...)',
+          orderPrefix: 'Wir dürfen',
+          orderSuffix: 'öffnen.',
+          orderParts: [
+            { text: 'bitte', badge: '🙏 cortesía' },
+            { text: 'kurz', badge: '🕐 duración' },
+            { text: 'das Fenster', badge: '🎯 objeto' }
+          ],
+          options: [
+            'das Fenster kurz bitte',
+            'bitte kurz das Fenster',
+            'kurz das Fenster bitte'
+          ],
+          correct: 1,
+          speakDe: 'Wir dürfen bitte kurz das Fenster öffnen.',
+          trickTitle: 'bitte → kurz → cosa',
+          trickText: 'Las palabritas cortas de cortesía y tiempo ("bitte", "kurz") van enseguida después del verbo y el objeto ("das Fenster") queda cerca del verbo final.',
+          miloHint: 'Dejá el objeto ("das Fenster") lo más cerca posible del cierre (öffnen), y poné primero la cortesía seguida de la duración.'
+        },
+        {
+          id: 'rep-mod-12',
+          skillId: 'repaso-modales-orden',
+          kind: 'order',
+          tag: '🥪 Grande → Límite',
+          context: 'Permiso para salir el finde:',
+          promptDe: 'Ihr dürft ___ bleiben.',
+          promptEs: 'El sábado se pueden quedar hasta medianoche.',
+          orderPrefix: 'Ihr dürft',
+          orderSuffix: 'bleiben.',
+          orderParts: [
+            { text: 'am Samstag', badge: '📅 día' },
+            { text: 'bis Mitternacht', badge: '🕛 hasta' }
+          ],
+          options: [
+            'bis Mitternacht am Samstag',
+            'am Samstag bis Mitternacht',
+            'Mitternacht am Samstag bis'
+          ],
+          correct: 1,
+          speakDe: 'Ihr dürft am Samstag bis Mitternacht bleiben.',
+          trickTitle: 'Zoom de cámara: Día → Hora límite',
+          trickText: 'Cuando tenés dos expresiones de tiempo, en alemán siempre hacés zoom desde lo más grande (día) hacia lo más chico (hasta qué hora).',
+          miloHint: 'Imaginá una cámara haciendo zoom: primero enfocá el marco grande (el día) y después acercate al detalle (hasta qué hora).'
+        }
+      ],
+
+      repaso_perfekt: [
+        {
+          id: 'rep-perf-1',
+          skillId: 'repaso-perfekt-base',
+          kind: 'choice',
+          tag: '🎵 Irregular -en',
+          context: 'Contando qué cenaste ayer:',
+          promptDe: 'Gestern habe ich eine leckere Pizza ___.',
+          promptEs: 'Ayer comí una pizza riquísima.',
+          options: ['geesst', 'gegessen', 'geessen'],
+          correct: 1,
+          speakDe: 'Gestern habe ich eine leckere Pizza gegessen.',
+          trickTitle: 'Truco de la doble "g": ge-g-essen',
+          trickText: '¡El único participio con una "g" extra de regalo para que suene suave! Pensá en la rima graciosa: "ayer me comí doble G".',
+          miloHint: 'essen es irregular (termina en -en, no en -t) y agrega una consonante puente para que no choquen las dos vocales "e".'
+        },
+        {
+          id: 'rep-perf-2',
+          skillId: 'repaso-perfekt-base',
+          kind: 'choice',
+          tag: '🎵 Rima en -unken',
+          context: 'Hablando de la merienda:',
+          promptDe: 'Am Abend haben wir Apfelsaft ___.',
+          promptEs: 'A la noche tomamos jugo de manzana.',
+          options: ['getrinkt', 'getrunken', 'getränkt'],
+          correct: 1,
+          speakDe: 'Am Abend haben wir Apfelsaft getrunken.',
+          trickTitle: 'Rima del dúo i → u',
+          trickText: 'Recordalos juntos como canción: trinken → getrunken · finden → gefunden. Los dos cambian "i" por "u" y terminan en -en.',
+          miloHint: 'trinken es primo de finden (gefunden): los dos cambian la vocal interna a "u" y cierran en -en.'
+        },
+        {
+          id: 'rep-perf-3',
+          skillId: 'repaso-perfekt-base',
+          kind: 'choice',
+          tag: '🎵 Irregular -en',
+          context: 'Contando qué hiciste en el colectivo:',
+          promptDe: 'Ich habe gestern ein spannendes Buch ___.',
+          promptEs: 'Ayer leí un libro re atrapante.',
+          options: ['gelest', 'gelesen', 'gelieste'],
+          correct: 1,
+          speakDe: 'Ich habe gestern ein spannendes Buch gelesen.',
+          trickTitle: 'Fácil: solo agregás ge- al infinitivo',
+          trickText: 'lesen es un irregular amable: la raíz casi no se mueve, solo le ponés sombrero ge- y conservás la terminación -en.',
+          miloHint: 'Este participio irregular NO lleva cambio vocálico ni termina en -t: es prácticamente el infinitivo con el prefijo de pasado adelante.'
+        },
+        {
+          id: 'rep-perf-4',
+          skillId: 'repaso-perfekt-base',
+          kind: 'choice',
+          tag: '🎵 Rima lesen / sehen',
+          context: 'Charlando de series con tu grupo:',
+          promptDe: 'Hast du den neuen Film ___?',
+          promptEs: '¿Viste la peli nueva?',
+          options: ['geseht', 'gesehen', 'gesiehst'],
+          correct: 1,
+          speakDe: 'Hast du den neuen Film gesehen?',
+          trickTitle: 'Dúo espejo: gelesen / gesehen',
+          trickText: 'Los gemelos del ocio: leer (gelesen) y mirar (gesehen) solo le suman ge- adelante al infinitivo.',
+          miloHint: 'Hace pareja exacta con gelesen: no muta la vocal a "ie" y termina en -en.'
+        },
+        {
+          id: 'rep-perf-5',
+          skillId: 'repaso-perfekt-base',
+          kind: 'choice',
+          tag: '🎩 Sin sombrero ge-',
+          context: 'Contando cómo hablaste con tu familia:',
+          promptDe: 'Gestern habe ich lange mit Mama ___.',
+          promptEs: 'Ayer hablé largo por teléfono con mamá.',
+          options: ['getelefoniert', 'telefoniert', 'telefonieren'],
+          correct: 1,
+          speakDe: 'Gestern habe ich lange mit Mama telefoniert.',
+          trickTitle: 'Regla "-ieren = alérgico al ge-"',
+          trickText: 'Todos los verbos que terminan en -ieren (telefoniert, repariert, studiert, fotografiert) son alérgicos al prefijo ge- y terminan en -t.',
+          miloHint: '¡Cuidado con ponerle sombrero de más! Los verbos largos terminados en -ieren jamás aceptan "ge-" adelante.'
+        },
+        {
+          id: 'rep-perf-6',
+          skillId: 'repaso-perfekt-base',
+          kind: 'choice',
+          tag: '🎩 Sin sombrero ge-',
+          context: 'En el restaurante alemán:',
+          promptDe: 'Wir haben im Restaurant Suppe ___.',
+          promptEs: 'Pedimos sopa en el restaurante.',
+          options: ['gebestellt', 'bestellt', 'bestellen'],
+          correct: 1,
+          speakDe: 'Wir haben im Restaurant Suppe bestellt.',
+          trickTitle: 'Prefijos pegados (be-, ver-) = sin ge-',
+          trickText: 'bestellen empieza con el prefijo inseparable be-. Ese lugar ya está ocupado, así que NO entra "ge-".',
+          miloHint: 'El inicio de la palabra ya viene ocupado por el prefijo inseparable be-. Recordá: cuando ya hay be- o ver-, ¿entra "ge-" o no?'
+        },
+        {
+          id: 'rep-perf-7',
+          skillId: 'repaso-perfekt-base',
+          kind: 'choice',
+          tag: '🎩 Sin sombrero ge-',
+          context: 'Al terminar de cenar:',
+          promptDe: 'Mein Vater hat die Rechnung ___.',
+          promptEs: 'Mi papá pagó la cuenta.',
+          options: ['gebezahlt', 'bezahlt', 'bezahlen'],
+          correct: 1,
+          speakDe: 'Mein Vater hat die Rechnung bezahlt.',
+          trickTitle: 'Trío inseparable: bestellt · bezahlt · verkauft',
+          trickText: 'Memorizalos de corrido como rap: "bestellt, bezahlt, verkauft — ¡nunca ge-!". Todos terminan en -t y no llevan ge-.',
+          miloHint: 'Igual que bestellt, este verbo (pagar) arranca con el prefijo inseparable be-. Pensá en el trío inseparable y elegí la forma con -t final pero sin prefijo extra.'
+        },
+        {
+          id: 'rep-perf-8',
+          skillId: 'repaso-perfekt-base',
+          kind: 'choice',
+          tag: '🪞 Presente e → i',
+          context: 'Presentando a tu compañero de intercambio:',
+          promptDe: 'Er ___ sehr gut Deutsch und Englisch.',
+          promptEs: 'Él habla muy bien alemán e inglés.',
+          options: ['sprecht', 'spricht', 'spreche'],
+          correct: 1,
+          speakDe: 'Er spricht sehr gut Deutsch und Englisch.',
+          trickTitle: 'Cambio vocálico: solo du y er/sie',
+          trickText: 'sprechen muta la "e" en "i" únicamente en du y er/sie/es (du sprichst, er spricht). ¡Es como "geben → gibt"!',
+          miloHint: 'Es un verbo con cambio vocálico (e → i) en singular. Como el sujeto es "er", además de sumar -t final, la vocal del medio también cambia.'
+        },
+        {
+          id: 'rep-perf-9',
+          skillId: 'repaso-perfekt-base',
+          kind: 'choice',
+          tag: '🪞 Presente e → ie',
+          context: 'Contando la rutina de Mia:',
+          promptDe: 'Mia ___ jeden Abend ein Buch.',
+          promptEs: 'Mia lee un libro todas las noches.',
+          options: ['lest', 'liest', 'lesen'],
+          correct: 1,
+          speakDe: 'Mia liest jeden Abend ein Buch.',
+          trickTitle: 'Estirá la "e" en "ie"',
+          trickText: 'lesen y sehen son gemelos de estiramiento en du y er/sie: lesen → liest · sehen → sieht.',
+          miloHint: 'El sujeto es Mia (sie). lesen forma parte del club e → ie junto con sehen: estirá la vocal antes de cerrar con la terminación.'
+        },
+        {
+          id: 'rep-perf-10',
+          skillId: 'repaso-perfekt-base',
+          kind: 'choice',
+          tag: '🪞 Presente a → ä',
+          context: 'Planes del fin de semana:',
+          promptDe: 'Jonas ___ am Wochenende nach Hamburg.',
+          promptEs: 'Jonas viaja el fin de semana a Hamburgo.',
+          options: ['fahrt', 'fährt', 'fahren'],
+          correct: 1,
+          speakDe: 'Jonas fährt am Wochenende nach Hamburg.',
+          trickTitle: 'Los puntitos (ä) solo en du y er/sie',
+          trickText: 'fahren (viajar/manejar) y schlafen (dormir) se ponen dos puntitos en la "a" para du y er/sie: fährt, schläft.',
+          miloHint: '¡No te olvides del Umlaut! Igual que schlafen en tercera persona, fahren se pone los dos puntitos sobre la vocal cuando habla de él (Jonas).'
+        },
+        {
+          id: 'rep-perf-11',
+          skillId: 'repaso-perfekt-base',
+          kind: 'choice',
+          tag: '🧩 La Pinza Separable',
+          context: 'Tu rutina de todas las mañanas:',
+          promptDe: 'Ich ___ morgens um sieben Uhr ___.',
+          promptEs: 'Me levanto a la mañana a las siete.',
+          options: ['aufstehe / ...', 'stehe / auf', 'stehen / auf'],
+          correct: 1,
+          speakDe: 'Ich stehe morgens um sieben Uhr auf.',
+          trickTitle: 'El prefijo viaja al final',
+          trickText: 'aufstehen se parte en dos como una pinza: la parte conjugada para "ich" (stehe) va en Pos. 2 y el prefijo tónico (auf) cierra el final.',
+          miloHint: 'Es un verbo separable: jamás queda pegado en una sola pieza. Poné el verbo conjugado para "ich" en Pos. 2 y mandá el prefijo al fondo.'
+        },
+        {
+          id: 'rep-perf-12',
+          skillId: 'repaso-perfekt-base',
+          kind: 'choice',
+          tag: '🤝 Imperativo Cortés',
+          context: 'En la estación cuando te hablan muy rápido:',
+          promptDe: '___ bitte etwas langsamer!',
+          promptEs: '¡Hable un poco más despacio, por favor!',
+          options: ['Sprich', 'Sprechen Sie', 'Sprecht'],
+          correct: 1,
+          speakDe: 'Sprechen Sie bitte etwas langsamer!',
+          trickTitle: 'Frase salvavidas en Alemania',
+          trickText: 'Con desconocidos o profes (trato de usted), usás infinitivo + Sie + bitte. ¡Es la frase más útil de tus primeros días allá!',
+          miloHint: 'Estás pidiéndole algo con respeto a un adulto que no conocés (trato formal de usted). ¿Qué forma lleva el pronombre formal pegado atrás?'
+        }
+      ]
+    };
+
+    // =========================================================================
     // 1D. EXTENSIBLE TOPICS REGISTRY
     // =========================================================================
     const TOPICS = [
@@ -3983,6 +4883,34 @@
           nextMirror: generateAkkusativMirror,
           nextBlitz: generateAkkusativBlitz
         }
+      },
+      {
+        id: 'repaso',
+        title: '10. Repaso · Mejora Continua',
+        shortTitle: 'Repaso',
+        icon: '🚀',
+        isCore: false,
+        badge: 'Plan Personalizado de Maite · Sin reloj',
+        subtitle: 'Entrenamiento a medida según tus métricas reales: trucos de memoria rápida, juegos sin presión y repaso inteligente con Milo.',
+        skills: [
+          { id: 'repaso-akk-genero', label: '🦎 Freno al -en (Género)', colorVar: '--chart-1' },
+          { id: 'repaso-negacion', label: '🧲 Imán nicht / kein', colorVar: '--chart-2' },
+          { id: 'repaso-modales-orden', label: '🥪 Modales & TEKAMOLO', colorVar: '--chart-3' },
+          { id: 'repaso-perfekt-base', label: '⏪ Perfekt & Bases', colorVar: '--chart-4' }
+        ],
+        tabs: [
+          { id: 'repaso_mapa', label: '🗺️ Mi Plan & Trucos' },
+          { id: 'repaso_akk', label: '🦎 Freno al -en (Akk)' },
+          { id: 'repaso_neg', label: '🧲 nicht vs. kein' },
+          { id: 'repaso_modales', label: '🥪 Modales & Orden' },
+          { id: 'repaso_perfekt', label: '⏪ Perfekt & Bases' }
+        ],
+        alltag: [
+          ...REPASO_DRILLS.repaso_akk,
+          ...REPASO_DRILLS.repaso_neg,
+          ...REPASO_DRILLS.repaso_modales,
+          ...REPASO_DRILLS.repaso_perfekt
+        ]
       }
     ];
 
@@ -5209,6 +6137,22 @@
       einTagHits: 0,
       einTagStreak: 0,
       einTagFinished: false,
+      // Repaso & Mejora Continua (Topic 10) state
+      repasoDecks: { repaso_akk: [], repaso_neg: [], repaso_modales: [], repaso_perfekt: [] },
+      repasoIndex: { repaso_akk: 0, repaso_neg: 0, repaso_modales: 0, repaso_perfekt: 0 },
+      repasoReviewQueue: { repaso_akk: [], repaso_neg: [], repaso_modales: [], repaso_perfekt: [] },
+      repasoActiveItem: null,
+      repasoActiveIsReview: false,
+      repasoSelected: null,
+      repasoWrongIndices: [],
+      repasoFirstTryFailed: false,
+      repasoResolved: false,
+      repasoMiloTip: null,
+      repasoShowTrick: false,
+      repasoColorHint: true,
+      repasoHits: { repaso_akk: 0, repaso_neg: 0, repaso_modales: 0, repaso_perfekt: 0 },
+      repasoStreak: 0,
+      repasoFinished: { repaso_akk: false, repaso_neg: false, repaso_modales: false, repaso_perfekt: false },
       flippedQIndex: 0,
       flippedSelected: null,
       flippedWrongIndices: [],
@@ -5974,7 +6918,7 @@
     }
 
     const AUDIO_BASE = 'audio/';
-    const AUDIO_KEYS = new Set(["ef1573eccb903442","ca3b2371d220b25d","37987e0eb0baf316","4ee467d9f9c0f63b","cc5b412700ebce7f","1e8fccad9ae11535","57b4e076f8e94c5a","f09cc9f5e137ba8f","50f06f45efe4a47b","563570d4d97d9870","aecbd3902433429e","537f3a3a764039ee","40981f608e8875dc","8a90527c302ca88e","a1c124dc0359116e","4de976cb87b224e3","fa52bacc8a024ad8","290aa698f6dfbe66","b55f8e3e2d019154","9e58d34c61cce862","6c2971a71231f2c5","d9579a36a5c52fda","8959353b44191917","88673c285ffafddc","9dd912a8b7f19b16","502ded8b064a95d7","be254c5eaa9e2804","80a18e5f6f364e5f","61bcc80896fb6388","ecba749476daa5fa","97db3a3c633512c6","b93a9c6f382fc9e5","2c8afc6c5bd68dea","c0fac0ffd1b82445","d25f8ed333ed333d","9c8afd65462055f5","afc2858987cd5247","0cf8967c43544502","ffb02cce6ce294d8","f8285d7030948778","05b7ed5814d3eed0","7b487cde8069e024","42a71ca3b4d15c2f","cfd3e461fef72e5b","599ebc4c4970a3b0","54a02b5a942c7c02","92cb922a093ad0be","cdccd37a30944bae","ea60051330921787","49a23aac41e04088","b700e739431dd8f5","23f7b7df30968e93","77fc58e40b07e6e4","bb727a655339d5ed","31c7d9ee51cc51dc","c03118160b7b2124","3fa3d358ca81ccb2","42fbe6a6fef77854","2353a8c3f83dd1ab","6db5d38bfef750bf","4cb28d10fff8077e","1ce8e268a976af88","be7f17160a96c692","5bf6e1cdd806b18d","eed966efd504b931","ebaea59a413cdb10","5d7eff0975412e03","42b27dba9039b168","cd5b277ed4ef164e","c55e82f840bb2d1c","c926e19e308d4d88","51a056574334727b","72623f89a7bccbdd","3ad0a6ebfef7837f","fc7554775f040099","d50490a3de49bd91","88ae3fc37cc5f8a1","dd2421fe0b342bee","b13ca1bdcbd0f1fd","a850a5ab4554db17","5cecb436461f1640","772d8ae299fbf99e","76f8214cc1716e40","9ffa1870ea96a6c8","5c1ff9fa6b3d39dc","878498ceb5f5782c","810acc2460e7199e","5098de5bfab130e1","935c2e1bafad1105","7b2f70c8e3d487ca","ff5db5a1c56300e9","3b4361688a49306a","1848a3bed1cfbe8a","0e8832421b5fa020","d413be366b9d76a2","96ab288584f91e89","7157280e632f89de","194ed8f7b5d8d759","acb85a7cd88e9570","20e34fe631b067aa","985246339b380a1d","00baf9a308ccd5f9","7fcc2b3c615ad740","d2f0078e41ccbf5c","34a306726b2c8aea","27101e53b21b1eb7","87162431739fa9c7","9f1c4f591e958cc3","d16a465ac3f5cc1e","38c73c8ada9c1a98","5bf11d2ec27f9f94","d5c02982186f1570","f0c9512b1dbb3673","55cebd01484a01cb","f6d9ed0a4d7ccc88","2608496389ae4b71","4928252f7fe6b9df","b9a58b4d8dbd7cff","c7fff1220ede68ee","0f95504f3a093741","4f9aa65149c3f3c9","54b2adef0f6a3525","8014bf9ef4513aac","328ecd44522066ae","2ad2c4c00be6c5a8","29447f9acc311c68","9191f3002991cc1e","a37d58c799b9633f","6b3b5a0d47e9919d","b8de15750378130f","e6e0a7f16e7bb9f1","559f396d6492e8c9","f2d16b4cfd6a8ea0","44af302b83afe4dd","f4add1631bc40473","6754591189fd9bcb","fd81e49b228ca155","65ab272b906e8ff1","0f964e1c67a63ff0","e6401d5864efd832","2bb227539a01eb61","1ea9a9875bbd2537","adfa714f6137ff29","8d206566a3db0364","223460032bd21379","a3ad57ab190293eb","c2b2c12a5ded8330","d6e93ba15239efff","4d200b0d3bbaf307","5fe392363ccdb48e","5edebc8d86289623","a2e349113ace0f55","912b27c6a7086d1e","c175cf19fda470bb","f4810681f193dfd1","e69efc64fa132452","c9ca8cb8e9f57ab2","a860af919df77689","edb6c1112a6d08cb","5e46a868a96cf61e","3bc8258e170a5a78","4d35ecc126888033","157582f39678ef43","6aa851b120e17c7d","943a6dea3bcdd2b8","9f620c878e21b8ef","20a313fab3dc25d6","e86349b77c9e059f","4af0284126d2a585","fae065ce5a9f95fe","d9d60ea378bdd1ad","228cb62215d3bfea","06d90da9bfd44635","24f34b22237bd186","39f9338df6fb4015","e1ac642b99546d5b","fe03d3f0bc14c74e","64bb5741f9e0221b","493890ea8b2561d6","3de969b987fcda47","63b63883c91260e9","152e309e4a814fa6","1e7321290b0369c7","f6dc907e66a06228","5fa17941be3adc99","097d57788d5aabf0","89ceef270c4a7e5f","7b19ed5fde6f2ca7","b90f137ac4e33dd8","4e5ab7f80d470764","f21ed799558adc03","6f532059de18b933","b90166ed7b46d845","d129df2c39b64f90","7f15711cff560d70","8f390375377440a5","239a1ac5d86221e5","91fdccc6ff119f80","22e57c5b1f2e5d3f","45e06ef038217d28","f796461e4ea7525c","4724427044a55b88","f5276521606b9307","80ef7eb3a499d98b","1561bc05c89b25cd","89818b8d6fbf2069","76d72b0e9cf668fa","a17bfa7a67939c2a","2ebf351a3b8d376c","f54c694eefc4d126","8ef8290efc15128a","a31ba4f2272658a4","00ddaed7dd5ec231","f64827d2c5ea69de","421d89a65920ae38","3a16f0162fbd5c2a","0842582a95eb1658","aa9b72458870104b","d99b3531eabac4ed","b6200adff2c425a9","883404fc7201996e","f04f811f14e64eb1","e45d61edf511370d","0ca81a86d108e23a","8e777f2ddd98944d","3660cf79f73e95ad","94e8948a4511d912","dc4d98fc12930ad4","cfba3b20a906ffb0","a419019a7bfa9552","d64947c51a040799","260f92013e2dc08f","a1b4de900a8ccefe","21552292548f8bb2","422de188f7a84cf2","ddc281f0aa5b625a","fccc667d1ce97649","cff58f82173b773a","454073f4d75f6226","e5974e810440b317","bdc5428e20f46be0","dc8629847ca490a2","b8d44ebec0281f6c","f6385f844c955d36","c37aa85ffb0cd095","48ca091ecfb257aa","7709aa6c7e09b1a6","53a2e0cbc32d1f0d","d9d5ce2e547e67cc","e8e28ab8ff97cf6e","0bb6b158058c9246","aac2488814a319d6","461a6d69005977bd","2643fe13ab9a67fd","ce3dc185b07e478b","92c8c1b17310bd6f","f5e79110ed96a8a4","59920118ddff58da","6f7339470198524b","87ede5820b887f68","00daad4625e18f6e","9587a33cfedfc482","24ac151d7f74993b","7926639af35d7130","989f7f30cea53b9e","de90a6841a4d6a9c","9df3c4913c557113","699a9006aeec95f4","3da5e2788988602e","c958d611c5680ffb","cc3589d68a068d10","229b94ce37fe711a","9e31f82370a2f5b3","979d309859aee46c","14174041c8e5660f","9ab789b63c269fba","ad4c937e028f91a2","9d15f215e9292b0d","ef794966d8ba0132","00753278ecfd1de0","d0adcf9e6c2d459c","fb2379121fe49086","09cca65c96d141f8","3764896d78776fd7","e6a73899ba3d3531","3ede96c5e02fe44d","7f8b4a71d40d419b","2ef7d3e170509f6d","f3ae8ad25a5ae1a0","fd0dc98d6ff4e555","24609857245c8cb9","85245c53ae86822b","8e9a380889dd78da","ce7887a7dd0213e3","8193a8c9a7721be9","8f7b9b6b7ab2e02b","12df9952ac8aff00","c0c7e78f5739b0d3","ed61ac819721eaeb","9bbf559b7fb13047","4a61099dd5bc2add","ecde86196aaeab01","475874ad754e8999","0f459d7204692f76","e20a3e996a1dfffb","febf2fea683f3e8a","15275e30fbdf8c3a","3b177d266ffdc79c","c1057efc2f91d49a","a2e7f772925823f2","bcf5a974c230627c","0bdf6d131940ab13","d715624bbcaff9d3","9fe1062b7bd5df35","3d104b7773f06245","a496d741e0bbde13","252c068c41227a18","009defd60b24c54a","9a8ef36d9b24340d","420996e2c03bf98e","03969a66ea760af0","ec70a194a740009c","92525d4cc5adbbbc","6db776024cd8491c","fd1e4adf5df734b1","21bc02b5b4ea32e5","9f7f93ec3751a072","6f6b81f67c1e2106","fa688008dce3bb32","41c380d80678cd08","8cc642b94d9af323","1af3e2124702c658","e445860320d8a1fb","96ec644860a663e2","07e82961626d78c3","648ec9f0cc448082","d2633caf54668eb5","4170d9f59a2a0f81","92fbb6c48010f63c","446ab34ccc0f9de6","ab4b6397221c7f53","25dff4457053d283","e4d2ad39ac9c875d","c9067ba3e8d0dfc3","ef6be751a906c1af","9715991f0a6f7d19","47121ca6a935f25c","b69e4b5465a53bdc","3780e1d62f866a40","fa19004acbf967ea","d6cf1352a361bd44","b6429cd5565e8817","063ab60d806d0103","8c544dd5850b69db","5d7aa72b375f25cd","f7632a6ef2e1b53e","c50f6e8ca498550e","b643579207ed155c","71682fe38e76e0d1","a1443b662934d8ee","df2d3d2bed427b47","0139aa601cd6f364","96e854b80a1d6822","fc9586c857ce477a","6e8a7b066a4ac50e","8bd171a2cce4d978","fb00d65929b57a1f","c1dd468ba2e31cdf","c278fce107ea4631","d2b93e897915c58b","6bfa2fd401b2c30a","0d859352e0658b22","e0e8c5b6d5696c36","1a505b6b4cda155d","6a4237ad9794215d","be3aa44e382fc9d8","d6cfaeacd4a878b2","f8603ca8941daef8","5049e4697bf62d3b","7f26b9dceca42734","d27f2b216f4e1865","ade44bf01dac6004","6e9008c44c644e14","0f1b7066edc20c78","162d89b920580a17","62447d48a2aca8d6","0939aef6d49b6470","69e4e37a255d832e","d2456f57d43e0eef","0598e0b1eb2b7f41","22bdebfa63d69452","217f3357f87e612f","77944af91f07ad2b","5abf747deb1322ad","994c3b782df367f0","baa07d4a14e163e0","eb3fdc9d709971f9","04561524d5de495e","8aa19663dc302cb1","8d69522c50207596","15c3dc1f0332164d","9a6c2246af89c466","a04601d93b320829","0998e1ee533393fe","3ceb46fe0dcf1780","bc8ffaff6ed7ec2b","afdd39891151c7c5","5a42a86aa7685506","c17425b5f7233303","ebffe5cf948f717d","449ecbabbe24c903","8730bfe69ecc39de","2fd542c920abc7ef","9f237c301f89a332","206240e05e8db4b0","3978ffa305b7c0a3","9a8bdc603acf9c44","806f944a551fde9e","3cda62af1306d291","6af7279e0c6ce380","b62ba0ce815b30ee","b8504b2a839590a4","8b76138452ba2080","8cb1923d537d1525","decb706b1573662d","e4cbd24633854980","e4cdca94f9d49e1c","4aa6bee3437f3ed7","627f81196c969df1","7c447706f96ec6c2","4814dc250be7eeb3","a90605715f5e2773","a6491db3989f03f5","0f6eaed120ee39cf","a2e1b3dd9b2e1eb7","abc58eb747e9246f","682d9469ebd26409","3cf37e8b8a04aa9f","ba8489822abf7866","9fd5f87dc5a9613d","7e4c01b481aec204","1aedbc61904c5221","11a3d6a1832f1d47","39ff4026feb43f62","b48a42eaf5dab36e","8e12fe88c5b4c046","77a07fac9f70e12c","ebc43a6249197bd8","5aa641249a84abf2","787ec9ca60d5f00c","a98ea81af61fb5b4","1c929cd138d5df63","6468bfce81902ac4","8a3e78a34ce40d61","917b25f396084009","1f1059a37e94999f","3bccedf1e2af57cd","a11adcbba555832b","1c99f933881904df","c5216ff796fd8963","f663c6bba66d3cf9","80f1e841518a921d","0fb19dcf1522685b","5dc9d8be64ed3dd8","3d591693f9f97711","2ae8254f5c7722a5","1f5d32225e9f058e","ed8cea1be28d2f03","76a02c92b75198d4","c9a440fa6440ebd8","24c7c81aa0114bba","ac9ab6052b2cf35d","64dbcec13d22e029","d0cd0eeb045f65cf","8e0113ea8e1d01de","efaad7e66bc6f238","0a2a8315530b9671","95dacb82e6748bb0","a278c36bb4b80fc1","d15991700b8869c0","ed48e20ac8228e4c","d784d94d54819563","e4f6549213750842","e5f06392fa345cee","ce099d24cec6a000","094c379e5fcb53de","5b98a77900961373","14d25e8b7c9dec53","548595c25c74de38","d4d305086f7b1436","88a6ca0488f18ef0","d36b5a531908ab77","31516c4e9d2241d2","e08783952cea313f","e42b26aaff8387c0","fc05e8b0cd2ca5ce","d3f86b7a4dbbbf70","a9b5f7a6395c8d40","350d621d5feb5bd9","1245155d7a2bc4c9","1039f3232ea08f3f","041713dc785b141e","09e172406845746a","9524bee6d13a90a8","84428ff236d5cf74","6a0e7b03633e7073","374230c7979687ff","1f0461a2510c43e2","95024ec0069733b4","76211faa3868ce82","cc69975ab7265f42","0b960e49e2089311","4b820bfc6d73b9c8","a8e569afaab5af7f","c0fac2cb28acb9d1","821319b0df74fdd2","4d2d5fd410d85a22","9777f565625fa495","28147890e8682d04","970e045ccefe34b6","3af96f86fa91de2e","b3a382ef3399d377","3dcadace4a3891c2","3909b5c0a27cd25a","12a91561224e5ba5","83fac2406d52ff20","d977232d09f6c6dd","12829bf1e58e2ca3","95dd69b086e743de","136e77016349695b","1f94c782eaeab39a","a1ac6ede6622327e","a32e6d480bf482f4","e637c85259d74ac0","405df850a8f62456","41269499b1992c09","bf9f4fbea60c2dcc","2f816258f6e4735c","82538605af0e5ff5","3a329f9bf98971cf","6dc68a7aced597fe","aaaa2589ec411961","5300306c01225dd2","bb440f5a5098cc32","e7d3acc979d7d1db","16fb20de62a6b7fc","cfcdc89afea89b72","ef85d5d085f3fc90","92726c4a68361204","12efcce2ead51900","d0e6218292ad2b54","41d2060c5b682cc4","e30fcb21d177c983","9dcceb93e87333cb","4c6f7dedb2966fe1","1cef2104e490517e","8f13920c52abd408","a8477de9cd0e449b","a5dd7159ab589aff","814717c33ebe9ff9","3fbf7f01878ef9c5","1ea23002347b9f68","b3945b5428233a20","fc805579c5f1c2c7","668898130881e45b","71ef012bbc058c09","96eea5b141fe4141","da4f123f0b88693d","f42ce32c6e3bec08","2a39f6ee2bc04c14","d059815c762f1c7e","ec5916b18480c8c9","74757f08885b0742","0b8b029abfd96592","d54cbab4024c2a36","83e3b2faba2d73ba","5beaf18e7e206be6","0a5384540aec7ed4","a0016807358b2f43","99d32c745c5df24e","690e2f6cb795b2d4","8d749f6e98dbb124","9820e5b87be026d8","aa8473c0d637d330","75a0421350b1e891","44aae396c3dc0aa6","7f9f869724be5bdf","dd5a8b94d45b17aa","6608436cbe540ccc","f3dfd321618841f7","642ee460f20fdcc8","9467a3d9a9cecb33","f0056795d65383d1","6ed74817392f171d","2252263f2aedd999","0518d80173be3365","13af45e1b8a0872f","7ad8633a9ad233fa","bd5fcd63df77afa1","f7888af08db3dc74","f82ec7f8000b8b46","4897ced824ecd016","f317eb57c29d19b3","cdd82777d51a3e77","1839dccbca63a405","3c1b46c66d3f7fde","7aae1c31151f0e15","ec859c7c3afe4f54","2f6fefeb7f663e6b","87dc99a112ad8f97","716c885d8ca4afb3","66fc6cc18ebcabd7","50dc1289db1e78d1","ef8e21ee29281780","9a14bb20f04fbe8c","927a00f585d766c1","fa88ae3a2ffd95b2","f5a4fc09ecdb7645","7859380ac01322f4","86db457cd4bdde74","633aac930b2278a7","b471f2433cd9ce8b","844c6afe59481f7a","fd15c30db6a9bb13","474d6f23793388cb","9a95ff2974dc8601","5cc55247ff346d99","53aa3365e4b08d99","cb9f9efafe5e5da6","674a815d716febd3","4de95c3100006d27","fdb39564c0c166f0","ebb863bbf46d1841","8f9cd7a9d84fc47f","5e0eefe31524fc65","9f27121e9279a0d0","eeae4ed210303c72","406b412f25c90e61","2ca9fdc6b6e989c6","e833021a399c09ac","e28c0722c1bd7ac2","a157ad795a0f54e1","142f6bccd8d9ae60","ac84ffbe95a531fa","817f24eaa58baa00","caa726fcda09fdfc","f6b1e76c4ed7a620","29b4e92fa1ac9d67","d52a3c200f5e2034","4f6da86f19717079","07438107e6561d03","0c68a012eb400cca","fe86e4b12fc66207","cd598b240b8869bc","e2127efec3d2930a","42045a57ea8bc305","2f728b5dd2cdc177","50e507dad6f988b8","bc880df3faa40609","990e0e2f66da633f","58777e7bf1efe7bf","0d9e1bdd319642e3","c77611db50c2f5f1","120fe8dcb793d4b4","d904355554aca093","a6500746dfd0cb34","45afb832fc4fe4ba","63f9d3fb3407692b","31c105a1941a8105","58a032a4fb90a604","07ada783b0c2b0ff","a0f39cd01256f6aa","418bb6ce02317954","98b99457d58ac1ab","9ae391e5a2e5de69","7e390b292f3d0a37","6bd25b135efb63c1","6dd3ef9c62d95138","1c8b31836731f469","0c7ef6430cd0ee3d","15cd62762bf93038","2f580037543e3009","59d5c40474cca5d2","fae04e659e487bfb","30c5cbbdee6e7e4f","715bd596a4f9ad9e","ea3696a90cefc7eb","6b228777c8ae2c59","57ac41f2c065eb22","60cf29c7c24b58e7","f64eb700a2068892","de02d34af3744cf2","0989ade7f965b523","604c0b942a0e450e","fe35540d00aae4f9","4fd992cbb02395fd","0bf07ded5755f30f","1229525da5f89861","82d6488177d7403d","041c59a575f4aad5","309eaf714303bdb3","81cbe2537bd45db7","b3ebf9a320f10129","5ca00ec912c3b59b","ac20bf4aaa5886c6","5c852cf7f21f93a3","68ab3b730418e581","2c08e0a17481e785","e5a002b2e6672b52","007df446ae206764","e69c589307078a8b","663f18d10eb18e3b","0ac94bc6c5d21ec6","4cacb1606460f04a","e2a71d3b25dc2517","a542a6970ee6cf69","f975b9a8e7c9144a","9f9ed3141afef0b4","e18adbcb7d79037f","12c1d51501047883","c0fd07723a6efd36","39988c16fc3cc548","d748c751435f1893","e32654a7ca41219d","95374cb60446eb08","084b6664092ade8c","03cc1b2f5353cf7f","7f301aefaed7b291","7c8214b681ae16f8","cfce1679b50416e3","cda2cc86aa0d77ae","c8d719585f4e7632","df6ace022869bfc4","eb2ca11680395916","29bdaff49bf9f37e","fb4dd593d77ec669","c5e6187092e42db4","62c70e6a425cdeb8","078116860199396a","d99e03d0e20c909c","fcd47f1d3a7200ab","a0996f12799592d0","947c2c61baa8f11b","4e1f66fbc423a09f","699ebf2fb86b0d97","734440a5d55e7609","e706f48a026d46aa","423333c82ac7e888","4b6116325d3ff084","cb7736440cb8a188","0b4fb4515b8da71d","ed6b9b7b641e1a65","a1b2fc9fd1b4e8cd","abfdb9a9936bb5f9","b02958b4cf806ce4","8837aa22530be1e8","8b4d6279b1ec2379","414d63c02dc476d0","e6491741e218b2ed","a7b3d0038da65fa1","f0fd531f033ba0ff","aa6d3f0131ed3403","142727d3761d2059","e73b96d3f20f94eb","e540f24916eeb65f","2c10d1d88d54c0a6","8163e3214c83ac11","02c6c7bfeb127d95","d69639d78795e4cb","b50b1c6dbc5e477d","d83dd414db719a6c","ece81965cc7165b3","86205a5ef2ddc03e","692c8d580eb346c2","d7fddf16b59adc98","d3c68552e01292aa","31360527a3aee3b5","c5f7cfed2144913d","8e080d866aa92dbc","7763c11e42ff84e2","0290305552a12207","a40b3e9dee20942d","536feed75382d73b","fcc102f1f829ca41","2f85c2c75fece2c1","9b7672cb9f9c10a9","2638f34d20fafef3","c284dd9b809f0a7b","3b91a9468004cdb6","8fbf9124547a11fc","725c021779f9d061","b4cbefed3b708fa7","8a5b15ddebf39a95","4ac840013c4b343b","8553af550e9e27db","956bb62b867d5fa3","3de9b31395219ecd","e9a3f29bc1fda1b5","b108235c15bfc63c","395bc96018a9fa64","905ca1bf94caefe3","d728766154bfd2e9","a7707eaee00b494e","59f68a50d34c6754","3442e9d0120cdfc2","972be77c756280e8","e271c2482ac6a608","5ac4646214cd2650","05f93e82646062ba","282c08f2316634e2","d1de394bb5c76255","96b5ea099e0db3dd","7e82b4b61637c0dc","434556ecda238c62","eb3613b9c98347a7","0e4ab99958b020cd","cf538ba57191f87b","04c7b3e5fac63a61","7ff63695b05becc1","143c25639a30dfc9","001ec3add87b8e93","000fc253b6c9ee5b","8f4e248fcb55874d","6a6514fa28d367fa","bf5b4a61d171f2b9","24216bd1a519d8df","677dee8c0ec709a4","a81562ca9cbbe6ea","9bc94a4885f45878","26c7d3be4deaf1fe","7fc745cb3ea33f19","b81a12109b087266","b38acf3c81a2f910","92418540c8b128b8","d64640228d25b590","2e1192cafe28f4cc","f0ec46c9fba1e4f7","cc734deb57425d11","a03f6c28185e4522","d0ecc17a668555bc","199d105a827941d6","4d029d96b1b54e50","b5ba8efacf185d1c","9fa3dc80477061b8","9e284108065f698e","60b0511048d295ca","590efd22a19516d6","a8afa770601122b2","c2e1131900abaabd","5727b78f42db7e97","a6baf554faa0ad68","a746d5c008a1b1a2","003a9b12b77c165c","59bf61bc24d0e8b6","15d608c289c30822","dd6db0deb548811e","0120363c15c87bd4","d275574e60d10570","4a59e631d7d90e89","e3e8213d27129e05","6340bbf019c21f50","e24c8a7609dcf9ea","5c8c3dbb5257775b","ded1f7edcfa32cf5","e632b707f7482ab5","77be016b7c49fc71","820ccdffd2791347","774fe3bb27d280c3","1aa867c66f78f30e","0340ef56d1822b4a","8856b2c16dbe9835","2919d7572a9b938f","0d5e851cab13af20","2a80bd8639de8c3a","1fbd22a084940434","9fe6abba850e84ce","cd8a76506c19433a","181d5bc41ac99836","31e01fe01def9e8c","97605cd41c2bcc48","f5cbac4eeae0b8e2","a560347c8aec63b0","4cba12e87679d91a","12df207de405cbf5","12fd5c50a442f4b8","7c4a706cf348c4a0","c798d81af71bd2ac","e7be92083e78bd34","f26cbde6e34670ae","12bd36cad433d09c","7623e1bc682cd420","e60ce81ad59604ae","5d1760de7af0bf44","41a05c8735191e17","7a202553b8f2db8b","de0855e056d411bc","e6eb3e1c6d3b4116","225e4a5701f52107","93f4aae0a05e03ea","84b00b830bfe571b","4ad516a8177f3fb0","e6396c59b3709d83","1d02958c1b60f302","ac03d64994739755","0e03802375349ddf","da12723aeba49a26","dd7677e6cbf8d27c","1f3a487b5b9e622b","c286bf6265ff5c1a","a006ca6a2a61ef16","31b259d05c5891ce","2c2dfa76c85706aa","c93b9465dad4174b","5c43e4d8567d0812","fbad4475ae65e75d","67c97028974e81a4","e2d4638ede0d0f5e","00e69a3b62dd2625","13f8a8409c547a8e","aa30eeac132544ca","f31a713b3f0e53d9","7513ad4bfb1d3915","e8ffecad4995608d","f354c6771a2b9b29","6c415f148bbd05ca","1779a085b791f991","044c3f6cbac8cc9c","593f11b5e0294163","10e8417624bff524","c2a0cac51a9ccfc9","5b87ad531eb4f7cf","14ae44446ea02af4","49f7cdb7a2965723","cb56ac18eea2f988","e6648fe712abd529","bf58650e134c98f0","3241cd6f39dcc63b","9dd7ba3eba639402","13c90b8e1b8ee5e2","4a5758bfd22afe35","9efac3d02600818e","056eba884e716f1a","49c5fabd0cf6ff39","76fe990f46137d25","0cbbab29ca2637cd","8cd115e3f7428839","0aac2eb2a4b665ee","59628269446008a1","e10fbad5a68c79a5","670ca1997208bef3","8fd8c6805e1ed66e","e0f92b8c54574e68","07995799fe284d8f","ec12e4153c8162f5","ba13c25817886ce6","4cb31f265f8ebd32","2b6d5522a9aed62a","ce32db92c6c6776a","904dfc1c8e80494e","95f962ada75a3e19","6df0ced24d3738b6","c11e92105c9fe6b4","5272ff05ce030721","6d5f1163d74622bb","e75bde48e3ddec02","72478ebaa8ebaa08","05ed07c5003587fd","c2143a95c041513d","d0f444b8378a3daa","ae2fc324b34dedcc","c0e322d514ca3c09","1fa79e7b1148a9c7","3199b24c5f6fce36","b1e2b32991abe3d7","0f5012ebe250ff77","2370dba167f153bd","06bee2335def67e1","2ccad5c14f0bdfa7","7ef0988abeb464b2","4fed16a01a2d6816","9f5d303b35fd511f","dbcca4e7b1c10141","7b4517ca133d4f7e","d3ce11740fbbbd3c","cb2edc02bdfd896e","0f1b33ca45a1db46","5b238969b8037baf","b3213e77983675f5","270f20b23dedac44","161e19c49466e0ea","674da03a43d49c4e","9dd8afb90bafcd57","c7a5ce6587737d79","e8adf104e8efcbb6","93a198a6e56e3974","19582daefe2b3c5e","1283405543bfd11f","acc6c15fff16c57f","42390a23de1a86e5","143d49093fd0cedd","fa1b775787d71f29","94340559f2de5faf","eb9568e4aa9d4e1a","f86cfd74c7b4ef5a","bea6bb9eaa9fb13e","f272720f302b8227","02c5e12ba848b609","95b087b44e25b0a6","6e7444fa5d8e5ea4","55c8256cd93adbe8","20168e331292c5bd","c2cafdd5edb60c09","854d8bc11b1e17af","a99e469bccd9387b","f16b5d1915a99247","1a90912bf1ccf239","988b796295012764","ef303652568618a4","56214ac0f7148788","ed7c92e5b6ec92b1","60c264c9ab264713","3d3e6b923c2c5cf0","d8e42714c878826e","3bcac2f3c50c0303","74fc14549119f8d8","9851779a6677c624","191340f08114222a","085cac642f19f556","58abd14eb7278ba2","437193d479073e54","2dbaa0c7dce2e79f","2d601917e43150df","7d52c345157fb743","64d9a34a75c4abcc","d8ae5d9e8e479cee","c062deb7aa781697","43767a448c75842c","12c9834a1c8d19f8","2f9f31a41402a83e","447ffcb450b666aa","ae3ca746686685f6","2a9a616459c1f628","aafab6cbb5482bb3","27a4fb9b609084f3","4b2415f1052da857","0f68193ad1699da0","800ec1568fd96042","2d1f42db02a65ebf","ce6b03e1a89f91fd","018c7c68c872171e","ad7fb7dd810f5cfb","4a0af787fa203a1f","8171b14df13cb9a5","05ca012dfead4939","ce736957fa04cc05","d9cb9cbeb7d9a65a","d2b90daecc675f9a","c39bd7a4061633fe","a169ea97103d29c7","b9fe24a35540eb69","7abfb0ee79e03366","57453dd80a7577a4","6a61eda94376f4c7","e1d4018dfc74d213","e77cac027917df16","2532755eccdd4c6e","0e66460b09c665d1","78406de6fae363fe","2ae34b8f8db18087","f9c3b7c22e2dc0b4","ca64cea7edf0008d","83f75b264f6c4eca","1bc34295ac29221b","e14bb1fbd14537ed","7f3999f736e076b9","a17e90b2ba3d269c","29ee76281473f454","283c72051dea9843","1eb53826ecb7ae84","a358392ddf90f6ed","a1e8a772912e4c7a","9d84697dcd4b7533","66086d6673286fd0","2e5ea02f94ff9d01","e2e994e0c8636c54","56011e7c6e5d60e0","69c627f3d9975323","cf876075ef58b59b","b3875344dfb9fbde","b646de46288a55aa","5d33d629ddae3953","68db187480e26e7e","894782870c11db0b","72513d7c89f6ba74","b27088b3b0887901","e5352b80eca5a1ba","b74e02c792829c57","2620dadeb459c988","fceeab722d193fac","cb130e56d7d56a38","76215ccdd0fd437b","98005327eac8f3f3","2c82dd4ac3ddf736","1b6592ec0cae5102","29062d03d51429ab","8cda430278485ed6","c269c5490377cb63","2d02b68acb1382cc","4cc6cb8da7ee6959","d487cc26e40b9212","c431348989e88caf","909da484abbfb9e0","63b0abbf809e5123","0d900eca073e24f4","25f50e761bdc48d2","a501189caef0344a","5feffe564d270e72","162b6028d534a4be","df98884081457b02","2055bfb5c25ba6ed","54075482d7186aba","95413d9922f0c163","c656773673ae5e30","525051f92bb89929","46428ac2bcbeaf06","8dcb8eb3b115ec77","52b116d43ea2edf6","102a7dab8cc0f4e7","264228a9fc683525","32c131192d886b7d","3e9f1b0fa2e97525","642b7b112ca9d4f1","6ba0cbcb0ef7ad55","35d49f7072d356a0","b16f404d1f28940d","7a5460c8cb9b8fd6","51060e694e7cf643","8ef5c54c07ce905c","c129af8db99761d9","15e6039e38d64d6a","6f16a8ce27d5e8b8","c640a2ebefbae5d7","75df16a34aec7da7","1bd744433d1abe7f","e3888e4f17e37c95","953a14f9d9afd5e1","115b912d5d7bf5d7","794a8f66c1579f22","3347346f6dacdc8f","027c7cbe85193a58","d62ba8639d013ec5","d632cfea5652d8de","b2e908af081baa5b","931ffc4c875a95ec","f343a577e59b6e6b","bf7fef32b7299d3c","4d9e1ca0df281a7a","ad82a064b390fa92","b839d75e1cd1d53a","1786b8f065a22f06","b31007fa4be2faaa","3f0f542dfb7fb675","7a183ccc16fd4562","2b0835b1929b55ab","c5f350602b7cfc98","d1e138311dcb7231","e3ab550cae750d2e","946749db0c92d83f","489f598918c6a1d5","9edbdfed6463faa1","2c3129b8548bd704","60775a3e4c229b3c","15851769d1a52a5f","c1681a775b658a2b","2290b08ab90a5534","6ea5c68b985b27df","52430c2ccf5812ec","0dee66ef5618c3d5","4d65f978e938bbe2","70969d07ccbd991b","65f4ac6cb7a09a38","bed23ef91ebcf7e9","f22df63197022d25","0be96a55fde65929","040d5ab691cf908c","d32f63e3f1adf359","96760f2aa96ce1c4","036699c9d8cdc711","16ecc7b74a682525","9acf242efed6f212","4c919ae617121600","62ba96096145c55d","4e9e38a1f8d1efe9","e52d0cba46b6e6f8","f2c05f0dfe82cf6d","0d7609e62d97abd0","17e3a7a6899883f6","5045d8a0d268ddc2","cc2d62abf24a699d","5d341ef2aa095808","56af43d9d96a3d55","ad1912c774289f69","1562c23eff736856","8deb6b9617ae8c44","89c42f1961e23ba1","e0333f545cfa6892","c451b0c4f32f2374","e36abb205b69d4c6","c059fac6fe484298","0fd39f49739b50bb","7ccc6004c21b3844","a11892920aeb9210","0f5babead92fb080","131a0398e0980d94","b31dd5cdff38db81","3dfe89a51773ff6f","2923e22a61a7aecc","8a18c83f5cbfdbbd","4fd51ea98af12251","8f2685126798b9e0","d47a8ce5b2a855d5","5988985e039d2b38","535d1a1a662dfbb0","b993f929498b29bd","8ca5f68ffc7724d1","78d054ae299ba07e","3714afc64340f0ec","939ed4693f172509","e75d3074bbad61ba","6313fd2545f952bf","9de189ab08473137","435a3ccd5d33e783","00f5345a1fab6966","dea870a791d3f875","656bc6295021f541","4199cc5e03b3459e","950a60f91870096b","1054938309e3ff7f","b5cdb77a2528ccec","35d4e4c26d1037da","10bc9f39fe164db7","0733ee24f26d8b28","11e04da22a21fe96","25bf72aea91c00ae","aa0ab018b67ae9fa","83bf451788e9901d","e671c6027a03a4ac","6c55a9e4dcdf37f8","4dba63723d6e962a","55afe8b5472970b5","282fb73438466ee2","36e58bda852b0c76","6ea515b1a5444643","e584f5992b530b71","2a11f6748ccf59ae","845754a3e98c2cff","8ee6f7b041741bbc","2798b903e4b5b167","a12d938afdd489e0","626cc7c58a7f5203","16d03f570cbc3525","54e714b154c28571","17772874f19c2410","39c8a295a95b127b","768d221ed8bbf7c8","f0bfaf2cf27b1cdc","b6d33fa9fec522c9","c1d136e1170046b7","a727a45e6133f614","adce647b5c4c2305","dab2194d8d7b02db","8f9b1b5e4e12dc46","634b8a2dfe2bba1f","3b9be9b257631d02","23e7ffb217f96d44","c85ea13c5fffbd90","52b5332ff1f3544f","539f98e6a9b242ba","095d9ec9d9132807","8b06d7cb59a21c1b","ba39d2e2ff1c5308","d4037b6a175776f6","2325d509618b2653","3e461c645ca35344","24ba6d89a669a5b7","6463517e90e02d62","1f4f762dc74c88fb","df17d63e8e261b5e","e4f238569000dde0","33579674d8d137ac","ee41d028e3a424f6","3d15de51ff21b3e3","4e42c5ece6503f04","819fb21405efe0b2","1206109196997baf","f4a19d32f4b746c0","d446e8aa65671696","f0b43551d152cac1","9dc09a7cfded977a","4e10292f2cd1a81d","221a99fd0ff6f5ff","9f6d1acb57fd464b","d3e01ec2f1b531aa","672e768ba9742015","48107c90d8d50562","a8b55382602d2476","96ad053ffede3063","ba9d863717195451","8e17c3d0614d03ae","ca909e255c65309f","aba905ff2e5bb77d","1db2842456aaac7a","8aa5d1c0222ece3e","1cc79adc145a65e4","77b2feac39ed5678","95a3add6c1faecc4","f2975cb68798006e","f66a64d98d0dc47d","df1f13b013219ee6","5d75dc24fc99f3c8","4e91ba87e77cf4e5","a27404a9b76871e3","8fb4149c3b83cebc","888dcd6bf4b8273d","7549477307becefd","cfe2ff31c6856503","f0aff60b6f0c24fb","fe18e31114239bc7","643c8af516e3e32d","c0291446c801a978","aca359503fe06fdc","77e0a0e3855a96a5","fb2a3e97cecfd647","038eb0865f797144","f7af358431655782","afa202c00af369b0","bc3327d545d7a85d","7d84d58f07b1a771","c514ff5583e85e77","229718d90f10e09b","4bbfaccf571730e7","2f66816916d6bba1","caf254622bec08ac","7570a272c7f481ec","9e60225cd98e7c50","409891bf854d6f19","d062ea9bcec2aebb","b8d63eb25f6c49b8","af32a55031582ff6","7012e362847559ea","5a2fedcaa44952a4","491a111f3df72fcb","e75673d72da855f1","6adb79d023417e6e","366a3919420e15fb","71bc69f0e5424b26","781c48e0a6c73c66","2dd3979a42164d4a","bde3992f072db673","710c72a3fb676ad5","5b8dff208c6d80b2","0c72450618b9a630","1853ce3bd66ae275","0be51b522d4687aa","6f9a8154d2f80236","23c26f68be4eefdc","852383de07981328","82dd8908c5e60ff4","6219e82e38613466","72d3309f79776051","1d86a50faffda191","1147216d99e77075","51d35f24c3ead2de","76860cf8ad6327c0","06664e4f984628dd","f879f06d6831a5db","25b1e6f5efbaddf5","40bf7a0cd0d7506a","b41e46a273246c76","b1433caa019e5b5c","30b32504081deae8","e0dcafae376150b4","d6a60c54d21682a6","dcde9cadbd96b2d1","c5069d1d0898e411","8831dcf38365fbf5","5e86c2b2a72b1b1e","b4e8cfdedb7c1180","557d7e5dd734b45d","1bea40ab411577db","ca4ff6bcc403e236","1c541b5d7d256e55","c0399e45e5d36165","f5c1fbd15f07e7bd","27f43fd10debaf93","b7f794ffcfb808df","87cd536bf862d995","850bcf605c3e82e0","d17b8e310893c04d","fc95c2f0728efc16","ad7da40537e82283","6f5a9674f139bc9c","45b23e71a3028e19","ac8bf43a224179aa","ed360c0f13795cc1","d60725abd6b1208d","d17511f00fd015d0","d9dbffac9d2cb3a8","fccbd4e3441291cb","bd010a61a6ee2517","efb6584296c3c200","426c08fda07e9c8b","f050e4b4919b9ab8","f6e8d3493ea9d141","e141b4b0c4e5f76e","46f42a0984a83747","a88a41f4e6248584","449184eb42e158d5","816d1c530c660075","4741d3efbd558141","7e6bafcc58dd1f04","72304150b3adcddc","35aec44faec0c17f","432aad45119c54cb","56f10a41e98ba5bf","8acb8848daa8a3ec","038faba54df6ce75","a164c98c0df300a2","f427a295cdb5407b","6cbdcd882f318eb8","eb18d9af8bee6209","a3c0d3ef4274c4b3","694f258bb2264cff","cebea046aec9fa62","d654408cab9519da","2639794b0a403a3d","734d54b9c88e3709","875241d814332c92","39c638055549587d","379c25d26a061c4a","0900f729e2ff02f3","55d35406069c0fc0","f2d8b629bea64ab9","40a9a8124fac6096","5483f6ab44039e07","3647f03f3b5b5e63","0fc6a04a2c1f2a34","d4688b7e561b6e12","a921ee1cc14ee98a","f59d2afe13c483b2","7b13a6909bd219fe","84d24a00bb84a042","9d64e5fdfc9acc2d","b5ce4a5211578ffa","8309b71947a126a3","f926443eaded8370","63cb28d965f7be69","cead0192f6fdd446","5f29dd33eb5511b7","766cb4b08f5e53c2","c0956bacdfafdbce","fbef5cadeee95fb1","d9f54ec595b08ac9","c362f8f4065517cc","b91962166930ab18","326dfe1375dd0be1","f495ad647f97e66c","b753309170b4e499","d0ed1e2c045b6c22","3574e76da3ff414f","f0bee39063c18128","8618fed1c53dcf65","2d29448e21faa2b6","22b91d57d7531ef7","1e58f8715375bdef","1ec2c67f2d11bdbb","dc26f7c4dc3ebc9e","438c9a550c34ea2d","c32dd283550543f9","afae4b653128a3eb","25c622a4d45cd916","2eefbaf35f8c45a3","077e8091449924b7","b030da682c8c34e4","dd39d73040200c52","d004f233e5fd06ef","e813630e07d43420","7306ec1ad7c5860a","825f0043a7bbcbe7","d8fc6708fe4a346e","653cd21feafe0611","806261db1be72fa5","245220e963ed7ff1","ca034f62f211ce9e","37ab22f3a9d0bd09","de292dbcd931a256","2abc14d2d801756a","53f5bcc7ff3acd57","5f2558ff1775f145","0ec3affc61a9a0a2","fde296415cc1cd93","b761b75b0d255adb","33ae66576d54f42d","805bbb5be70a7c9f","69227108cc587502","769863d3a581d26b","4bfcaf352d8f68b7","37a934716dfe28cf","4fa7da8677b9035a","5a29f8ff68d60187","c29a310de161741b","36c70a1ad5d3d8e8","c766c9425be29e16","6ed1533fbd5eec53","63e43b781a1bbfa4","bd8e984fa98d52e7","dacf11a4949f55d2","294f8e275e7e43ab","167dfcecf5bf6e8e","8eb24ab8f1cf7cd0","f683d30654ab101c","cf818f7d629529db","5b446d4405c95f06","05a7878b90f8cb93","db405d89fd649aa7","e43769f85df8bad4","55831e20718c9242","bc6f5ecb17698cdf","49d9d3de3940ba10","fe014157f3ef388f","eb54e8dada58a68a","20384969504d9aad","d8edd4d26c193864","992270bf7a625f05","28cffadf2b80b881","dd6b6fb70cb00589","186638e73bc1ec57","f059f59308056ec1","bd1ebf7140d0d3fb","434b60200f93aa3c","566500aef1a57726","9789e5c4f154b2a6","665af83b3de263bb","b33d1e32192f18f0","0ef6a7bae9fb380a","bde8336122a178f1","80b80f53bd9e91cf","d73f2a06f5d225c0","4ae681284526b062","b8227767e384bfbb","14357b7451bcb990","673b0af8bb4a9ad2","b3ad432334324325","0c1648e80f554ef8","c5ce7830b03c3dac","195c098a3b3992c0","b4c7b33a32f70f44","581c416435e41850","11fbb71a48ed7d6c","f230763af7ed6228","34a9837a8335d288","5a872e501fec4766","343f4f602652ef7a","ff9ea9c81f33463e","41f3b780aa0bf604","962e1dd6a031612c","68712a279a995de3","5e98c600613d492a","1b0e574a0067c156","254771a9ebc5479b","6eba79fd7c510957","2b9dc6e14e91db1d","23b89192862bd918","3ef7e1107b7c4b3a","69cc1f53e3cbadc1","614874d310b56b93","a868888d1d53a181","2a585e44420fd510","ccb75b8b3d49b6a7","d7b17c01a25acafd","7c060562ee8b19f0","667ba12769ad5c8d","1094f19d750ba22f","3c12c6736ccd7c3f","d882f68717f21899","fc454a2fe1453009","81fab72822158002","c56196b651176280","fb7d066e6396223e","83659a331c6d0205","107840d7eb3f8d25","292f0ecb6cc74221","84971987b0e7b90d","31f3d76f8274a2dd","da5c746b0063cd21","e32e5ce6bb92b510","04b5c9781dac8dc8","2610365671f70a04","b27ae34571810c65","a157d069b9806a31","c336853b740e3027","52f68eff51b72125","8a83e08cc91f46e8","8d458b1c7474889c","73dde96beeac06a5","ffe7b628dce16814","3e71832b4209e245","c167baf88701bf86","e0f60998ba2c2d62","347cc8895121b0ed","101b89a9a6bc9a29","788bd2a9274f4319","a5fcec2148d8d0d5","d4f8202f389197dd","c3b45541e65deb3d","60c5b6cb63b1e5b9","33d9a6aa6689182e","04a2ff9b4eaf1915","36d9aa5f974a1795","b0f58d2bab950edf","64b9d56688f72e38","49635cee4381a788","14482c9840442560","117fc0d5ee6ab965","9d3a26fc8e6a9b5c","e7719b60cfb74566","2afa062357eea797","6fa0f72a38003410","30a60ee90656f659","e6650cf38f353911","bec5e99ef417d452","28ece8735667edb9","8a137767043212af","36bc0f276e95f9f9","29e9e1fb138ade3d","ff91730e57c5a752","95c88d1b969d7655","f2d5a32bb8d2b821","e58a36ea9694298a","9c71ed6b43f356c1","24a802d5f531acd9","71b08212498fda50","e3c8897a63279cc4","4b856ee433efe140","6286acba1fe7a9b6","4ef62a5e56cbb272","1af7106bcbd8e159","8340798f324259e9","d7f42f2b4f9da2bd","435c632cab37c060","96311d5aaeda791c","fe08cdc69d03b614","5ab13b774c543ad5","6917591c2f46b5cc","8d685da445e85c40","0a8550f8531c2384","f6f4ec8a0650701a","cba60ab3d9e1c185","32a55695c2efe6a5","2808b03d007d03c5","3bce116094af4c9a","4e925c20def27a32","12d8361fe2f1af67","27822caf2a378031","a29a6755f69b3c75","b517328c07905972","ba334df08451260a","cd55eb018cd38641","bf25452865f84592","6131a789d1c96547","01228eb1e1bde7ff","383e2cf9dbcf4a8f","7ed48e79ca3a48cf","54edcac9eac61d63","293a0581a87aee7b","b99f338c2bf7ea44","2f02d4b632d86704","9efeeedec39b24e4","f9a5504c4f824004","ff0998109e8ca7ac","01d81320dd54df18","e4421ef4a493d728","39ae4b2eb44d4964","753261fa23ee333a","4a1bb9dc9631d8ac","189190e53f7a22e9","200d41a8e00bb34e","bb95444191f7cea7","33bfb80780805b2d","fb689014bd355aa6","8a7468dad905db64","f2bb661c2639f2ea","9edbde8d2236d84b","2e6e718cddc274e2","fd139edc46e2646c","925867c74cc3d0b1","f2d511891bc39323","c0543c5c6baad840","22fa846aeabbebb4","a0acf4679f36ea31","fc93b34a60131fe0","7ad6701a8a89501c","e16d176a3546436c","a152df6872cf52f4","7d1d11ce0bf48c00","4f0d3f0df9f9b367","fbdb3a24f8e1eae8","78ad0ed80a0efd84","adb023802af449fe","6dfab6c8b0560b0e","3de37cad9e1b854b","cfb0b0ce46d04754","8ba627038cc7758d","5bd45b60fc792860","af4f0b9ee49a1324","981e87b81061891c","d07b89b4606199d8","7bcf36b09ee24384","afbda22acf2a28bc","619daeb8834db59c","d361ded0b2ab7288","9061ae643e481f18","f24c0a0c7e7729f8","fdfd1842cadc290c","dffc470c56b24350","b4cd71a2d5fac5c0","df21679cec6a62dc","112353bcfcedcf74","b9ec220251c7138c","c612e30a81e4c498","11c7d0329ce1319c","4348c2e3d577c103","9026019384242bcd","dbef35061d0d8eea","bba799d1a8e9f6af","6c422f820a08bd96","a0366735e5065dc9","4cc390f4784a645e","41c8f44660cbe706","4f0df4d19e1ff9bf","4c732e892ec36647","010057bb4027a559","5fe047b32ae36b73","7f537875c1213079","aba6d881b0837c3d","79072d03eca01d1f","719be02e5baa7a32","57003c21770e3465","6ba5ac8136b25d73","6dd62b2ffaa6dc25","dbc745f908ddc01d","0e989394003f890e","852543ac8c7e8924","51f20f8f9707aca3","87e985d138f671b5","23ff4d4d155166ab","03e1124b44d60d65","28ce3b949a03972e","51c4b7a4db9b0100","7c469aae5de4de0c","ddfd0f0d9f28316d","f751db2520cdcbaf","683c1d7d373f930d","34fc26baa4bad7c8","1ce22b5e6f58c93e","d8354e473048ab81","08f899d05f5f81b6","758a584a10e654b8","45fe58c377d1bedb","506c86549456f5e6","ac8f3d24cd1809c0","428335daf5e99a56","4b2ac59eb8a4ee04","6f8243d18013b2bf","88d42d8570b43593","5c620db5026695c1","83116f92c62f9bb6","5cf1c91acf20c52a","cf8f53d73231d4b9","c1e80b1353cf3647","a617e54f68791deb","aa4c94980c401d8c","67c0baebca6bd9b3","e2a8b249b3474459","b5cb2ec1dc8d8cbd","d3f8fb0d8626e4a3","8caf1d498115ae09","b37415199222f355","96e9496f60694e85","5ecb0b0c361271cc","b055f1cff75fe567","0544cd753e707271","c81ead4e29693dee","133bf3ac145a7806","c0bfb7e9ff5db60f","f2377418ddbb934a","643e3ef8b7861052","8bb9b7598e98f561","81574ae18bf48aeb","376c713542d91091","bacdd87e530d8682","fa260a4296e44dcc","779fd4766bbcf8e2","8f3db4088e1fdefe","42037dd77f402d8b","600d4fa3fa040837","b0b928dfa4d184b5","169e3c60d8918e16","2924e479d196ffa7","ef19e532685a3e72","b82f7f28d3364518","da79fdab79ff48c7","6adc297cba015bb2","1c9b32420f1e5df4","5d8e761fb325bdb1","9cb7302f1dee1645","a91b5b56d4ab390a","7a511a7610902b34","5298da2cea8dd750","e48e9a10c0620d50","df2681c488fd60c6","6ebb6042a6d1630c","2388df30b33a2efc","0a432b65cf782ecd","474019d6bb4de5e4","ed431e27c249c631","de0c962223683dc8","f78254ef6a935e9b","6995d670edf81dd2","bff36f40cf9175a8","d2b9aab538d632dd","19138fe8cf904120","9644c9c2f13dd74a","bf0a618617a29140","855e53dd7c36b2a9","09538b55082ec77f","0f22b625075f8f71","11cf650c901163e4","a08f3433cd20025b","c5e846a83575c01e","5311cb2d3af4caf7","ee6ba82cb00cd756","ee6e137859d23e4e","0bbe720c87e21be2","5f46116fcd1c14c5","a994add727bf4185","08ed56ccc59ebdae","704df4ff394dcbdf","8715254801cd3a4c","5d7af63368938585","a1cee6951ebec387","49ebf1ffee3aae3f","524bb83ef7f4e5e6","2846662c7af06a70","be17516c78ebf228","45907c7675578d7e","52a82676b846074a","d07f37f22c622650","f20e18a3b0527583","b6774c121201a728","dfce057dbad596d5","0446af0f2a4abd3f","77622883168511e3","0a2f9973e983031f","d3bd1aea39b6c1ea","286740ac10eedcb0","4bacb12e2022324c","024a9955ac47c7bb","98cb698299ca6f92","40c8788bd1109745","4add214d7a94e77d","0ba0ec39e34e0e89","a5eeaf56baed1efc","d94fb94e6783dccc","90fd6904766836b2","d716e11f17db4ead","29b974b298601c38","a678b7d6ef155a16","c062c41dcfd013e3","cd7277497729705b","514cb0e484abbd02","287141b3ffccec37","af574f99d918835d","3ff02390cb452736","b0b9ec82978fda1e","a1c99657c8ddcf0f","be4ab2d6ba958670","7aa65769dc0f7b19","1ff83f99c046dde1","7d5968efd671a77d","b034e7da44e3fa30","2e73852e8f4a2574","e1317cd56e98bd97","5d922a9ed865d69c","1df9b89dbab691dd","aa4ba577a4936dbd","3e71bddd76458ee9","476feca0a471e656","b8974e921e6b9e08","20b32c20f20c70b6","56c52f06be84e524","ccb5e4d8f95eba16","f929b6e47b7538b8","15fd9abdc0a6caa7","eacf0d69fbd38489","3579eae38c8831a5","21f8553867e11308","c16d2023ae5446ad","f244b024bf8ef0d8","561cca2c6fdd9f3c","c2ee8d1dc39c4d99","c8885885e9c651e9","6580ed615239faef","edc4256932d3d8e5","60d76596ad0aabd0","b5bb7ebd42666ea3","970ceaf14727cf5b","b439848dd1f25d2f","2af34bfa9a2306c6","c3101ee5fec5f9b3","8652ce5ebf9ee018","81cefd5c908b28c6","c432743bd61e94a1","c2af95db73cd1c5d","356f8c17f2fc8fa5","32c6c076979599e2","8da909c9eaa8adff","d68afab2dfcecc6a","8ad81c5e57ee6f8c","6f19d515bcf9c9d7","282c1cfc2668f4d2","3061be8d34c6e9e3","7bee48a917c19c81","1ae710a65a276f34","0ea48fbbb74312e7","6edb5576c4bb289a","4ea457f7ce1f5d65","3e1369b20d91deec","57490c6acc4fa4be","6a128efd587ac5d3","835023d9b775087f","f19a654f82328f59","32d94b16ffb88708","e125691020aa8a4a","db526e00fb4c68da","b60b839a0f6f7e4e","644a9c6fc9c4a8d9","3f81c41fd22a0ef7","21b8673767f1cbfd","a4da38441e1d1146","31882d90875da27e","e2bcb8ac1c5a25b6","e18ea7ef8f8c4757","7739c94ba65ad9b9","5445f6b0f9328e4e","a6b719c488978de8","d9ec2d288dff53e8","9897077dca9dffbb","27a3c103ff52a673","ee0f2e70f84ee778","08e1d3bfd434a6c3","e90ddb80a624f140","0013f93ae2e336c0","f8411800f229c876","321ac6bd8e5ef40d","b6220571bd1ba471","b4777df8cd76f21e","8231470037ec1e1e","33c4f5492e3c4587","9d265a94e0f526a8","55d6833401d53278","b63e188362e09b8d","3966d8ea49c93310","959a2a0a7a656f82","aa29d356d24687e8","36a394306bd6a2e8","f5ac000b26fe89f3","8874eb82977b74aa","32a257f75d1a1701","60fb467ff136380d","a51f8624d22ed114","e2c03bd18ab99323","0e501904ffa547a8","fd1e722a522c1eb8","4be416ceb2a357e8","f091843d7370c23d","a9f6f2a40270e6c0","ae77fd6ed48ce698","5cc39a90eb464c80","0fbedd9845aa841a","6b3d2126a80da3be","7bfc872db065bde3","fe211043a0146b13","485eb6cc1278a128","ec68d0a8f3b12df6","03c4efe73d9f6b45","0da78e215a1ce1bd","c8c9d8ec36f83d68","a9c5d500f22b6c40","070123e30d2ac193"]);
+    const AUDIO_KEYS = new Set(["ef1573eccb903442","ca3b2371d220b25d","37987e0eb0baf316","4ee467d9f9c0f63b","cc5b412700ebce7f","1e8fccad9ae11535","57b4e076f8e94c5a","f09cc9f5e137ba8f","50f06f45efe4a47b","563570d4d97d9870","aecbd3902433429e","537f3a3a764039ee","40981f608e8875dc","8a90527c302ca88e","a1c124dc0359116e","4de976cb87b224e3","fa52bacc8a024ad8","290aa698f6dfbe66","b55f8e3e2d019154","9e58d34c61cce862","6c2971a71231f2c5","d9579a36a5c52fda","8959353b44191917","88673c285ffafddc","9dd912a8b7f19b16","502ded8b064a95d7","be254c5eaa9e2804","80a18e5f6f364e5f","61bcc80896fb6388","ecba749476daa5fa","97db3a3c633512c6","b93a9c6f382fc9e5","2c8afc6c5bd68dea","c0fac0ffd1b82445","d25f8ed333ed333d","9c8afd65462055f5","afc2858987cd5247","0cf8967c43544502","ffb02cce6ce294d8","f8285d7030948778","05b7ed5814d3eed0","7b487cde8069e024","42a71ca3b4d15c2f","cfd3e461fef72e5b","599ebc4c4970a3b0","54a02b5a942c7c02","92cb922a093ad0be","cdccd37a30944bae","ea60051330921787","49a23aac41e04088","b700e739431dd8f5","23f7b7df30968e93","77fc58e40b07e6e4","bb727a655339d5ed","31c7d9ee51cc51dc","c03118160b7b2124","3fa3d358ca81ccb2","42fbe6a6fef77854","2353a8c3f83dd1ab","6db5d38bfef750bf","4cb28d10fff8077e","1ce8e268a976af88","be7f17160a96c692","5bf6e1cdd806b18d","eed966efd504b931","ebaea59a413cdb10","5d7eff0975412e03","42b27dba9039b168","cd5b277ed4ef164e","c55e82f840bb2d1c","c926e19e308d4d88","51a056574334727b","72623f89a7bccbdd","3ad0a6ebfef7837f","fc7554775f040099","d50490a3de49bd91","88ae3fc37cc5f8a1","dd2421fe0b342bee","b13ca1bdcbd0f1fd","a850a5ab4554db17","5cecb436461f1640","772d8ae299fbf99e","76f8214cc1716e40","9ffa1870ea96a6c8","5c1ff9fa6b3d39dc","878498ceb5f5782c","810acc2460e7199e","5098de5bfab130e1","935c2e1bafad1105","7b2f70c8e3d487ca","ff5db5a1c56300e9","3b4361688a49306a","1848a3bed1cfbe8a","0e8832421b5fa020","d413be366b9d76a2","96ab288584f91e89","7157280e632f89de","194ed8f7b5d8d759","acb85a7cd88e9570","20e34fe631b067aa","985246339b380a1d","00baf9a308ccd5f9","7fcc2b3c615ad740","d2f0078e41ccbf5c","34a306726b2c8aea","27101e53b21b1eb7","87162431739fa9c7","9f1c4f591e958cc3","d16a465ac3f5cc1e","38c73c8ada9c1a98","5bf11d2ec27f9f94","d5c02982186f1570","f0c9512b1dbb3673","55cebd01484a01cb","f6d9ed0a4d7ccc88","2608496389ae4b71","4928252f7fe6b9df","b9a58b4d8dbd7cff","c7fff1220ede68ee","0f95504f3a093741","4f9aa65149c3f3c9","54b2adef0f6a3525","8014bf9ef4513aac","328ecd44522066ae","2ad2c4c00be6c5a8","29447f9acc311c68","9191f3002991cc1e","a37d58c799b9633f","6b3b5a0d47e9919d","b8de15750378130f","e6e0a7f16e7bb9f1","559f396d6492e8c9","f2d16b4cfd6a8ea0","44af302b83afe4dd","f4add1631bc40473","6754591189fd9bcb","fd81e49b228ca155","65ab272b906e8ff1","0f964e1c67a63ff0","e6401d5864efd832","2bb227539a01eb61","1ea9a9875bbd2537","adfa714f6137ff29","8d206566a3db0364","223460032bd21379","a3ad57ab190293eb","c2b2c12a5ded8330","d6e93ba15239efff","4d200b0d3bbaf307","5fe392363ccdb48e","5edebc8d86289623","a2e349113ace0f55","912b27c6a7086d1e","c175cf19fda470bb","f4810681f193dfd1","e69efc64fa132452","c9ca8cb8e9f57ab2","a860af919df77689","edb6c1112a6d08cb","5e46a868a96cf61e","3bc8258e170a5a78","4d35ecc126888033","157582f39678ef43","6aa851b120e17c7d","943a6dea3bcdd2b8","9f620c878e21b8ef","20a313fab3dc25d6","e86349b77c9e059f","4af0284126d2a585","fae065ce5a9f95fe","d9d60ea378bdd1ad","228cb62215d3bfea","06d90da9bfd44635","24f34b22237bd186","39f9338df6fb4015","e1ac642b99546d5b","fe03d3f0bc14c74e","64bb5741f9e0221b","493890ea8b2561d6","3de969b987fcda47","63b63883c91260e9","152e309e4a814fa6","1e7321290b0369c7","f6dc907e66a06228","5fa17941be3adc99","097d57788d5aabf0","89ceef270c4a7e5f","7b19ed5fde6f2ca7","b90f137ac4e33dd8","4e5ab7f80d470764","f21ed799558adc03","6f532059de18b933","b90166ed7b46d845","d129df2c39b64f90","7f15711cff560d70","8f390375377440a5","239a1ac5d86221e5","91fdccc6ff119f80","22e57c5b1f2e5d3f","45e06ef038217d28","f796461e4ea7525c","4724427044a55b88","f5276521606b9307","80ef7eb3a499d98b","1561bc05c89b25cd","89818b8d6fbf2069","76d72b0e9cf668fa","a17bfa7a67939c2a","2ebf351a3b8d376c","f54c694eefc4d126","8ef8290efc15128a","a31ba4f2272658a4","00ddaed7dd5ec231","f64827d2c5ea69de","421d89a65920ae38","3a16f0162fbd5c2a","0842582a95eb1658","aa9b72458870104b","d99b3531eabac4ed","b6200adff2c425a9","883404fc7201996e","f04f811f14e64eb1","e45d61edf511370d","0ca81a86d108e23a","8e777f2ddd98944d","3660cf79f73e95ad","94e8948a4511d912","dc4d98fc12930ad4","cfba3b20a906ffb0","a419019a7bfa9552","d64947c51a040799","260f92013e2dc08f","a1b4de900a8ccefe","21552292548f8bb2","422de188f7a84cf2","ddc281f0aa5b625a","fccc667d1ce97649","cff58f82173b773a","454073f4d75f6226","e5974e810440b317","bdc5428e20f46be0","dc8629847ca490a2","b8d44ebec0281f6c","f6385f844c955d36","c37aa85ffb0cd095","48ca091ecfb257aa","7709aa6c7e09b1a6","53a2e0cbc32d1f0d","d9d5ce2e547e67cc","e8e28ab8ff97cf6e","0bb6b158058c9246","aac2488814a319d6","461a6d69005977bd","2643fe13ab9a67fd","ce3dc185b07e478b","92c8c1b17310bd6f","f5e79110ed96a8a4","59920118ddff58da","6f7339470198524b","87ede5820b887f68","00daad4625e18f6e","9587a33cfedfc482","24ac151d7f74993b","7926639af35d7130","989f7f30cea53b9e","de90a6841a4d6a9c","9df3c4913c557113","699a9006aeec95f4","3da5e2788988602e","c958d611c5680ffb","cc3589d68a068d10","229b94ce37fe711a","9e31f82370a2f5b3","979d309859aee46c","14174041c8e5660f","9ab789b63c269fba","ad4c937e028f91a2","9d15f215e9292b0d","ef794966d8ba0132","00753278ecfd1de0","d0adcf9e6c2d459c","fb2379121fe49086","09cca65c96d141f8","3764896d78776fd7","e6a73899ba3d3531","3ede96c5e02fe44d","7f8b4a71d40d419b","2ef7d3e170509f6d","f3ae8ad25a5ae1a0","fd0dc98d6ff4e555","24609857245c8cb9","85245c53ae86822b","8e9a380889dd78da","ce7887a7dd0213e3","8193a8c9a7721be9","8f7b9b6b7ab2e02b","12df9952ac8aff00","c0c7e78f5739b0d3","ed61ac819721eaeb","9bbf559b7fb13047","4a61099dd5bc2add","ecde86196aaeab01","475874ad754e8999","0f459d7204692f76","e20a3e996a1dfffb","febf2fea683f3e8a","15275e30fbdf8c3a","3b177d266ffdc79c","c1057efc2f91d49a","a2e7f772925823f2","bcf5a974c230627c","0bdf6d131940ab13","d715624bbcaff9d3","9fe1062b7bd5df35","3d104b7773f06245","a496d741e0bbde13","252c068c41227a18","009defd60b24c54a","9a8ef36d9b24340d","420996e2c03bf98e","03969a66ea760af0","ec70a194a740009c","92525d4cc5adbbbc","6db776024cd8491c","fd1e4adf5df734b1","21bc02b5b4ea32e5","9f7f93ec3751a072","6f6b81f67c1e2106","fa688008dce3bb32","41c380d80678cd08","8cc642b94d9af323","1af3e2124702c658","e445860320d8a1fb","96ec644860a663e2","07e82961626d78c3","648ec9f0cc448082","d2633caf54668eb5","4170d9f59a2a0f81","92fbb6c48010f63c","446ab34ccc0f9de6","ab4b6397221c7f53","25dff4457053d283","e4d2ad39ac9c875d","c9067ba3e8d0dfc3","ef6be751a906c1af","9715991f0a6f7d19","47121ca6a935f25c","b69e4b5465a53bdc","3780e1d62f866a40","fa19004acbf967ea","d6cf1352a361bd44","b6429cd5565e8817","063ab60d806d0103","8c544dd5850b69db","5d7aa72b375f25cd","f7632a6ef2e1b53e","c50f6e8ca498550e","b643579207ed155c","71682fe38e76e0d1","a1443b662934d8ee","df2d3d2bed427b47","0139aa601cd6f364","96e854b80a1d6822","fc9586c857ce477a","6e8a7b066a4ac50e","8bd171a2cce4d978","fb00d65929b57a1f","c1dd468ba2e31cdf","c278fce107ea4631","d2b93e897915c58b","6bfa2fd401b2c30a","0d859352e0658b22","e0e8c5b6d5696c36","1a505b6b4cda155d","6a4237ad9794215d","be3aa44e382fc9d8","d6cfaeacd4a878b2","f8603ca8941daef8","5049e4697bf62d3b","7f26b9dceca42734","d27f2b216f4e1865","ade44bf01dac6004","6e9008c44c644e14","0f1b7066edc20c78","162d89b920580a17","62447d48a2aca8d6","0939aef6d49b6470","69e4e37a255d832e","d2456f57d43e0eef","0598e0b1eb2b7f41","22bdebfa63d69452","217f3357f87e612f","77944af91f07ad2b","5abf747deb1322ad","994c3b782df367f0","baa07d4a14e163e0","eb3fdc9d709971f9","04561524d5de495e","8aa19663dc302cb1","8d69522c50207596","15c3dc1f0332164d","9a6c2246af89c466","a04601d93b320829","0998e1ee533393fe","3ceb46fe0dcf1780","bc8ffaff6ed7ec2b","afdd39891151c7c5","5a42a86aa7685506","c17425b5f7233303","ebffe5cf948f717d","449ecbabbe24c903","8730bfe69ecc39de","2fd542c920abc7ef","9f237c301f89a332","206240e05e8db4b0","3978ffa305b7c0a3","9a8bdc603acf9c44","806f944a551fde9e","3cda62af1306d291","6af7279e0c6ce380","b62ba0ce815b30ee","b8504b2a839590a4","8b76138452ba2080","8cb1923d537d1525","decb706b1573662d","e4cbd24633854980","e4cdca94f9d49e1c","4aa6bee3437f3ed7","627f81196c969df1","7c447706f96ec6c2","4814dc250be7eeb3","a90605715f5e2773","a6491db3989f03f5","0f6eaed120ee39cf","a2e1b3dd9b2e1eb7","abc58eb747e9246f","682d9469ebd26409","3cf37e8b8a04aa9f","ba8489822abf7866","9fd5f87dc5a9613d","7e4c01b481aec204","1aedbc61904c5221","11a3d6a1832f1d47","39ff4026feb43f62","b48a42eaf5dab36e","8e12fe88c5b4c046","77a07fac9f70e12c","ebc43a6249197bd8","5aa641249a84abf2","787ec9ca60d5f00c","a98ea81af61fb5b4","1c929cd138d5df63","6468bfce81902ac4","8a3e78a34ce40d61","917b25f396084009","1f1059a37e94999f","3bccedf1e2af57cd","a11adcbba555832b","1c99f933881904df","c5216ff796fd8963","f663c6bba66d3cf9","80f1e841518a921d","0fb19dcf1522685b","5dc9d8be64ed3dd8","3d591693f9f97711","2ae8254f5c7722a5","1f5d32225e9f058e","ed8cea1be28d2f03","76a02c92b75198d4","c9a440fa6440ebd8","24c7c81aa0114bba","ac9ab6052b2cf35d","64dbcec13d22e029","d0cd0eeb045f65cf","8e0113ea8e1d01de","efaad7e66bc6f238","0a2a8315530b9671","95dacb82e6748bb0","a278c36bb4b80fc1","d15991700b8869c0","ed48e20ac8228e4c","d784d94d54819563","e4f6549213750842","e5f06392fa345cee","ce099d24cec6a000","094c379e5fcb53de","5b98a77900961373","14d25e8b7c9dec53","548595c25c74de38","d4d305086f7b1436","88a6ca0488f18ef0","d36b5a531908ab77","31516c4e9d2241d2","e08783952cea313f","e42b26aaff8387c0","fc05e8b0cd2ca5ce","d3f86b7a4dbbbf70","a9b5f7a6395c8d40","350d621d5feb5bd9","1245155d7a2bc4c9","1039f3232ea08f3f","041713dc785b141e","09e172406845746a","9524bee6d13a90a8","84428ff236d5cf74","6a0e7b03633e7073","374230c7979687ff","1f0461a2510c43e2","95024ec0069733b4","76211faa3868ce82","cc69975ab7265f42","0b960e49e2089311","4b820bfc6d73b9c8","a8e569afaab5af7f","c0fac2cb28acb9d1","821319b0df74fdd2","4d2d5fd410d85a22","9777f565625fa495","28147890e8682d04","970e045ccefe34b6","3af96f86fa91de2e","b3a382ef3399d377","3dcadace4a3891c2","3909b5c0a27cd25a","12a91561224e5ba5","83fac2406d52ff20","d977232d09f6c6dd","12829bf1e58e2ca3","95dd69b086e743de","136e77016349695b","1f94c782eaeab39a","a1ac6ede6622327e","a32e6d480bf482f4","e637c85259d74ac0","405df850a8f62456","41269499b1992c09","bf9f4fbea60c2dcc","2f816258f6e4735c","82538605af0e5ff5","3a329f9bf98971cf","6dc68a7aced597fe","aaaa2589ec411961","5300306c01225dd2","bb440f5a5098cc32","e7d3acc979d7d1db","16fb20de62a6b7fc","cfcdc89afea89b72","ef85d5d085f3fc90","92726c4a68361204","12efcce2ead51900","d0e6218292ad2b54","41d2060c5b682cc4","e30fcb21d177c983","9dcceb93e87333cb","4c6f7dedb2966fe1","1cef2104e490517e","8f13920c52abd408","a8477de9cd0e449b","a5dd7159ab589aff","814717c33ebe9ff9","3fbf7f01878ef9c5","1ea23002347b9f68","b3945b5428233a20","fc805579c5f1c2c7","668898130881e45b","71ef012bbc058c09","96eea5b141fe4141","da4f123f0b88693d","f42ce32c6e3bec08","2a39f6ee2bc04c14","d059815c762f1c7e","ec5916b18480c8c9","74757f08885b0742","0b8b029abfd96592","d54cbab4024c2a36","83e3b2faba2d73ba","5beaf18e7e206be6","0a5384540aec7ed4","a0016807358b2f43","99d32c745c5df24e","690e2f6cb795b2d4","8d749f6e98dbb124","9820e5b87be026d8","aa8473c0d637d330","75a0421350b1e891","44aae396c3dc0aa6","7f9f869724be5bdf","dd5a8b94d45b17aa","6608436cbe540ccc","f3dfd321618841f7","642ee460f20fdcc8","9467a3d9a9cecb33","f0056795d65383d1","6ed74817392f171d","2252263f2aedd999","0518d80173be3365","13af45e1b8a0872f","7ad8633a9ad233fa","bd5fcd63df77afa1","f7888af08db3dc74","f82ec7f8000b8b46","4897ced824ecd016","f317eb57c29d19b3","cdd82777d51a3e77","1839dccbca63a405","3c1b46c66d3f7fde","7aae1c31151f0e15","ec859c7c3afe4f54","2f6fefeb7f663e6b","87dc99a112ad8f97","716c885d8ca4afb3","66fc6cc18ebcabd7","50dc1289db1e78d1","ef8e21ee29281780","9a14bb20f04fbe8c","927a00f585d766c1","fa88ae3a2ffd95b2","f5a4fc09ecdb7645","7859380ac01322f4","86db457cd4bdde74","633aac930b2278a7","b471f2433cd9ce8b","844c6afe59481f7a","fd15c30db6a9bb13","474d6f23793388cb","9a95ff2974dc8601","5cc55247ff346d99","53aa3365e4b08d99","cb9f9efafe5e5da6","674a815d716febd3","4de95c3100006d27","fdb39564c0c166f0","ebb863bbf46d1841","8f9cd7a9d84fc47f","5e0eefe31524fc65","9f27121e9279a0d0","eeae4ed210303c72","406b412f25c90e61","2ca9fdc6b6e989c6","e833021a399c09ac","e28c0722c1bd7ac2","a157ad795a0f54e1","142f6bccd8d9ae60","ac84ffbe95a531fa","817f24eaa58baa00","caa726fcda09fdfc","f6b1e76c4ed7a620","29b4e92fa1ac9d67","d52a3c200f5e2034","4f6da86f19717079","07438107e6561d03","0c68a012eb400cca","fe86e4b12fc66207","cd598b240b8869bc","e2127efec3d2930a","42045a57ea8bc305","2f728b5dd2cdc177","50e507dad6f988b8","bc880df3faa40609","990e0e2f66da633f","58777e7bf1efe7bf","0d9e1bdd319642e3","c77611db50c2f5f1","120fe8dcb793d4b4","d904355554aca093","a6500746dfd0cb34","45afb832fc4fe4ba","63f9d3fb3407692b","31c105a1941a8105","58a032a4fb90a604","07ada783b0c2b0ff","a0f39cd01256f6aa","418bb6ce02317954","98b99457d58ac1ab","9ae391e5a2e5de69","7e390b292f3d0a37","6bd25b135efb63c1","6dd3ef9c62d95138","1c8b31836731f469","0c7ef6430cd0ee3d","15cd62762bf93038","2f580037543e3009","59d5c40474cca5d2","fae04e659e487bfb","30c5cbbdee6e7e4f","715bd596a4f9ad9e","ea3696a90cefc7eb","6b228777c8ae2c59","57ac41f2c065eb22","60cf29c7c24b58e7","f64eb700a2068892","de02d34af3744cf2","f20e18a3b0527583","d8354e473048ab81","b055f1cff75fe567","f78254ef6a935e9b","51c4b7a4db9b0100","bf0a618617a29140","2a585e44420fd510","8bb9b7598e98f561","1ce22b5e6f58c93e","d2b9aab538d632dd","87e985d138f671b5","779fd4766bbcf8e2","86fd6160017565e2","bce8875f64124521","b44bda07ef6127a3","df11404ad3796c2e","e2f07551cd63ddf7","13688a1cbfb9e036","ccc6521cc07a60ac","d655ae5419307636","f69fcec4bcad1dfe","c73cabcb0e475421","0276e194261e669e","53dfcadbaab86b6d","b0363b5d1b993689","7743fcf13640812f","93cc44e831177b72","9257ef90c16c0d64","13d2066e931774ca","907eccb9a83620fb","a3b07696d9ed8e34","f735712eab385ae6","4db0b9e47bc81c92","dc52c7ea3cadbb6a","b258704045466934","f2d711c986992c5f","647b447ad5745526","e218b5a345bb14bd","c4c24fb8fd21ed6e","680a52a92b3491b1","b70c819f93f0660d","7126c0f3577e4f49","7b6c34f8da09b4b4","5dc214aa09f277fe","44957dad9a845cf5","0989ade7f965b523","604c0b942a0e450e","fe35540d00aae4f9","4fd992cbb02395fd","0bf07ded5755f30f","1229525da5f89861","82d6488177d7403d","041c59a575f4aad5","309eaf714303bdb3","81cbe2537bd45db7","b3ebf9a320f10129","5ca00ec912c3b59b","ac20bf4aaa5886c6","5c852cf7f21f93a3","68ab3b730418e581","2c08e0a17481e785","e5a002b2e6672b52","007df446ae206764","e69c589307078a8b","663f18d10eb18e3b","0ac94bc6c5d21ec6","4cacb1606460f04a","e2a71d3b25dc2517","a542a6970ee6cf69","f975b9a8e7c9144a","9f9ed3141afef0b4","e18adbcb7d79037f","12c1d51501047883","c0fd07723a6efd36","39988c16fc3cc548","d748c751435f1893","e32654a7ca41219d","95374cb60446eb08","084b6664092ade8c","03cc1b2f5353cf7f","7f301aefaed7b291","7c8214b681ae16f8","cfce1679b50416e3","cda2cc86aa0d77ae","c8d719585f4e7632","df6ace022869bfc4","eb2ca11680395916","29bdaff49bf9f37e","fb4dd593d77ec669","c5e6187092e42db4","62c70e6a425cdeb8","078116860199396a","d99e03d0e20c909c","fcd47f1d3a7200ab","a0996f12799592d0","947c2c61baa8f11b","4e1f66fbc423a09f","699ebf2fb86b0d97","734440a5d55e7609","e706f48a026d46aa","423333c82ac7e888","4b6116325d3ff084","cb7736440cb8a188","0b4fb4515b8da71d","ed6b9b7b641e1a65","a1b2fc9fd1b4e8cd","abfdb9a9936bb5f9","b02958b4cf806ce4","8837aa22530be1e8","8b4d6279b1ec2379","414d63c02dc476d0","e6491741e218b2ed","a7b3d0038da65fa1","f0fd531f033ba0ff","aa6d3f0131ed3403","142727d3761d2059","e73b96d3f20f94eb","e540f24916eeb65f","2c10d1d88d54c0a6","8163e3214c83ac11","02c6c7bfeb127d95","d69639d78795e4cb","b50b1c6dbc5e477d","d83dd414db719a6c","ece81965cc7165b3","86205a5ef2ddc03e","692c8d580eb346c2","d7fddf16b59adc98","d3c68552e01292aa","31360527a3aee3b5","c5f7cfed2144913d","8e080d866aa92dbc","7763c11e42ff84e2","0290305552a12207","a40b3e9dee20942d","536feed75382d73b","fcc102f1f829ca41","2f85c2c75fece2c1","9b7672cb9f9c10a9","2638f34d20fafef3","c284dd9b809f0a7b","3b91a9468004cdb6","8fbf9124547a11fc","725c021779f9d061","b4cbefed3b708fa7","8a5b15ddebf39a95","4ac840013c4b343b","8553af550e9e27db","956bb62b867d5fa3","3de9b31395219ecd","e9a3f29bc1fda1b5","b108235c15bfc63c","395bc96018a9fa64","905ca1bf94caefe3","d728766154bfd2e9","a7707eaee00b494e","59f68a50d34c6754","3442e9d0120cdfc2","972be77c756280e8","e271c2482ac6a608","5ac4646214cd2650","05f93e82646062ba","282c08f2316634e2","d1de394bb5c76255","96b5ea099e0db3dd","7e82b4b61637c0dc","434556ecda238c62","eb3613b9c98347a7","0e4ab99958b020cd","cf538ba57191f87b","04c7b3e5fac63a61","7ff63695b05becc1","143c25639a30dfc9","001ec3add87b8e93","000fc253b6c9ee5b","8f4e248fcb55874d","6a6514fa28d367fa","bf5b4a61d171f2b9","24216bd1a519d8df","677dee8c0ec709a4","a81562ca9cbbe6ea","9bc94a4885f45878","26c7d3be4deaf1fe","7fc745cb3ea33f19","b81a12109b087266","b38acf3c81a2f910","92418540c8b128b8","d64640228d25b590","2e1192cafe28f4cc","f0ec46c9fba1e4f7","cc734deb57425d11","a03f6c28185e4522","d0ecc17a668555bc","199d105a827941d6","4d029d96b1b54e50","b5ba8efacf185d1c","9fa3dc80477061b8","9e284108065f698e","60b0511048d295ca","590efd22a19516d6","a8afa770601122b2","c2e1131900abaabd","5727b78f42db7e97","a6baf554faa0ad68","a746d5c008a1b1a2","003a9b12b77c165c","59bf61bc24d0e8b6","15d608c289c30822","dd6db0deb548811e","0120363c15c87bd4","d275574e60d10570","4a59e631d7d90e89","e3e8213d27129e05","6340bbf019c21f50","e24c8a7609dcf9ea","5c8c3dbb5257775b","ded1f7edcfa32cf5","e632b707f7482ab5","77be016b7c49fc71","820ccdffd2791347","774fe3bb27d280c3","1aa867c66f78f30e","0340ef56d1822b4a","8856b2c16dbe9835","2919d7572a9b938f","0d5e851cab13af20","2a80bd8639de8c3a","1fbd22a084940434","9fe6abba850e84ce","cd8a76506c19433a","181d5bc41ac99836","31e01fe01def9e8c","97605cd41c2bcc48","f5cbac4eeae0b8e2","a560347c8aec63b0","4cba12e87679d91a","12df207de405cbf5","12fd5c50a442f4b8","7c4a706cf348c4a0","c798d81af71bd2ac","e7be92083e78bd34","f26cbde6e34670ae","12bd36cad433d09c","7623e1bc682cd420","e60ce81ad59604ae","5d1760de7af0bf44","41a05c8735191e17","7a202553b8f2db8b","de0855e056d411bc","e6eb3e1c6d3b4116","225e4a5701f52107","93f4aae0a05e03ea","84b00b830bfe571b","4ad516a8177f3fb0","e6396c59b3709d83","1d02958c1b60f302","ac03d64994739755","0e03802375349ddf","da12723aeba49a26","dd7677e6cbf8d27c","1f3a487b5b9e622b","c286bf6265ff5c1a","a006ca6a2a61ef16","31b259d05c5891ce","2c2dfa76c85706aa","c93b9465dad4174b","5c43e4d8567d0812","fbad4475ae65e75d","67c97028974e81a4","e2d4638ede0d0f5e","00e69a3b62dd2625","13f8a8409c547a8e","aa30eeac132544ca","f31a713b3f0e53d9","7513ad4bfb1d3915","e8ffecad4995608d","f354c6771a2b9b29","6c415f148bbd05ca","1779a085b791f991","044c3f6cbac8cc9c","593f11b5e0294163","10e8417624bff524","c2a0cac51a9ccfc9","5b87ad531eb4f7cf","14ae44446ea02af4","49f7cdb7a2965723","cb56ac18eea2f988","e6648fe712abd529","bf58650e134c98f0","3241cd6f39dcc63b","9dd7ba3eba639402","13c90b8e1b8ee5e2","4a5758bfd22afe35","9efac3d02600818e","056eba884e716f1a","49c5fabd0cf6ff39","76fe990f46137d25","0cbbab29ca2637cd","8cd115e3f7428839","0aac2eb2a4b665ee","59628269446008a1","e10fbad5a68c79a5","670ca1997208bef3","8fd8c6805e1ed66e","e0f92b8c54574e68","07995799fe284d8f","ec12e4153c8162f5","ba13c25817886ce6","4cb31f265f8ebd32","2b6d5522a9aed62a","ce32db92c6c6776a","904dfc1c8e80494e","95f962ada75a3e19","6df0ced24d3738b6","c11e92105c9fe6b4","5272ff05ce030721","6d5f1163d74622bb","e75bde48e3ddec02","72478ebaa8ebaa08","05ed07c5003587fd","c2143a95c041513d","d0f444b8378a3daa","ae2fc324b34dedcc","c0e322d514ca3c09","1fa79e7b1148a9c7","3199b24c5f6fce36","b1e2b32991abe3d7","0f5012ebe250ff77","2370dba167f153bd","06bee2335def67e1","2ccad5c14f0bdfa7","7ef0988abeb464b2","4fed16a01a2d6816","9f5d303b35fd511f","dbcca4e7b1c10141","7b4517ca133d4f7e","d3ce11740fbbbd3c","cb2edc02bdfd896e","0f1b33ca45a1db46","5b238969b8037baf","b3213e77983675f5","270f20b23dedac44","161e19c49466e0ea","674da03a43d49c4e","9dd8afb90bafcd57","c7a5ce6587737d79","e8adf104e8efcbb6","93a198a6e56e3974","19582daefe2b3c5e","1283405543bfd11f","acc6c15fff16c57f","42390a23de1a86e5","143d49093fd0cedd","fa1b775787d71f29","94340559f2de5faf","eb9568e4aa9d4e1a","f86cfd74c7b4ef5a","bea6bb9eaa9fb13e","f272720f302b8227","02c5e12ba848b609","95b087b44e25b0a6","6e7444fa5d8e5ea4","55c8256cd93adbe8","20168e331292c5bd","c2cafdd5edb60c09","854d8bc11b1e17af","a99e469bccd9387b","f16b5d1915a99247","1a90912bf1ccf239","988b796295012764","ef303652568618a4","56214ac0f7148788","ed7c92e5b6ec92b1","60c264c9ab264713","3d3e6b923c2c5cf0","d8e42714c878826e","3bcac2f3c50c0303","74fc14549119f8d8","9851779a6677c624","191340f08114222a","085cac642f19f556","58abd14eb7278ba2","437193d479073e54","2dbaa0c7dce2e79f","2d601917e43150df","7d52c345157fb743","64d9a34a75c4abcc","d8ae5d9e8e479cee","c062deb7aa781697","43767a448c75842c","12c9834a1c8d19f8","2f9f31a41402a83e","447ffcb450b666aa","ae3ca746686685f6","2a9a616459c1f628","aafab6cbb5482bb3","27a4fb9b609084f3","4b2415f1052da857","0f68193ad1699da0","800ec1568fd96042","2d1f42db02a65ebf","ce6b03e1a89f91fd","018c7c68c872171e","ad7fb7dd810f5cfb","4a0af787fa203a1f","8171b14df13cb9a5","05ca012dfead4939","ce736957fa04cc05","d9cb9cbeb7d9a65a","d2b90daecc675f9a","c39bd7a4061633fe","a169ea97103d29c7","b9fe24a35540eb69","7abfb0ee79e03366","57453dd80a7577a4","6a61eda94376f4c7","e1d4018dfc74d213","e77cac027917df16","2532755eccdd4c6e","0e66460b09c665d1","78406de6fae363fe","2ae34b8f8db18087","f9c3b7c22e2dc0b4","ca64cea7edf0008d","83f75b264f6c4eca","1bc34295ac29221b","e14bb1fbd14537ed","7f3999f736e076b9","a17e90b2ba3d269c","29ee76281473f454","283c72051dea9843","1eb53826ecb7ae84","a358392ddf90f6ed","a1e8a772912e4c7a","9d84697dcd4b7533","66086d6673286fd0","2e5ea02f94ff9d01","e2e994e0c8636c54","56011e7c6e5d60e0","69c627f3d9975323","cf876075ef58b59b","b3875344dfb9fbde","b646de46288a55aa","5d33d629ddae3953","68db187480e26e7e","894782870c11db0b","72513d7c89f6ba74","b27088b3b0887901","e5352b80eca5a1ba","b74e02c792829c57","2620dadeb459c988","fceeab722d193fac","cb130e56d7d56a38","76215ccdd0fd437b","98005327eac8f3f3","2c82dd4ac3ddf736","1b6592ec0cae5102","29062d03d51429ab","8cda430278485ed6","c269c5490377cb63","2d02b68acb1382cc","4cc6cb8da7ee6959","d487cc26e40b9212","c431348989e88caf","909da484abbfb9e0","63b0abbf809e5123","0d900eca073e24f4","25f50e761bdc48d2","a501189caef0344a","5feffe564d270e72","162b6028d534a4be","df98884081457b02","2055bfb5c25ba6ed","54075482d7186aba","95413d9922f0c163","c656773673ae5e30","525051f92bb89929","46428ac2bcbeaf06","8dcb8eb3b115ec77","52b116d43ea2edf6","102a7dab8cc0f4e7","264228a9fc683525","32c131192d886b7d","3e9f1b0fa2e97525","642b7b112ca9d4f1","6ba0cbcb0ef7ad55","35d49f7072d356a0","b16f404d1f28940d","7a5460c8cb9b8fd6","51060e694e7cf643","8ef5c54c07ce905c","c129af8db99761d9","15e6039e38d64d6a","6f16a8ce27d5e8b8","c640a2ebefbae5d7","75df16a34aec7da7","1bd744433d1abe7f","e3888e4f17e37c95","953a14f9d9afd5e1","115b912d5d7bf5d7","794a8f66c1579f22","3347346f6dacdc8f","027c7cbe85193a58","d62ba8639d013ec5","d632cfea5652d8de","b2e908af081baa5b","931ffc4c875a95ec","f343a577e59b6e6b","bf7fef32b7299d3c","4d9e1ca0df281a7a","ad82a064b390fa92","b839d75e1cd1d53a","1786b8f065a22f06","b31007fa4be2faaa","3f0f542dfb7fb675","7a183ccc16fd4562","2b0835b1929b55ab","c5f350602b7cfc98","d1e138311dcb7231","e3ab550cae750d2e","946749db0c92d83f","489f598918c6a1d5","9edbdfed6463faa1","2c3129b8548bd704","60775a3e4c229b3c","15851769d1a52a5f","c1681a775b658a2b","2290b08ab90a5534","6ea5c68b985b27df","52430c2ccf5812ec","0dee66ef5618c3d5","4d65f978e938bbe2","70969d07ccbd991b","65f4ac6cb7a09a38","bed23ef91ebcf7e9","f22df63197022d25","0be96a55fde65929","040d5ab691cf908c","d32f63e3f1adf359","96760f2aa96ce1c4","036699c9d8cdc711","16ecc7b74a682525","9acf242efed6f212","4c919ae617121600","62ba96096145c55d","4e9e38a1f8d1efe9","e52d0cba46b6e6f8","f2c05f0dfe82cf6d","0d7609e62d97abd0","17e3a7a6899883f6","5045d8a0d268ddc2","cc2d62abf24a699d","5d341ef2aa095808","56af43d9d96a3d55","ad1912c774289f69","1562c23eff736856","8deb6b9617ae8c44","89c42f1961e23ba1","e0333f545cfa6892","c451b0c4f32f2374","e36abb205b69d4c6","c059fac6fe484298","0fd39f49739b50bb","7ccc6004c21b3844","a11892920aeb9210","0f5babead92fb080","131a0398e0980d94","b31dd5cdff38db81","3dfe89a51773ff6f","2923e22a61a7aecc","8a18c83f5cbfdbbd","4fd51ea98af12251","8f2685126798b9e0","d47a8ce5b2a855d5","5988985e039d2b38","535d1a1a662dfbb0","b993f929498b29bd","8ca5f68ffc7724d1","78d054ae299ba07e","3714afc64340f0ec","939ed4693f172509","e75d3074bbad61ba","6313fd2545f952bf","9de189ab08473137","435a3ccd5d33e783","00f5345a1fab6966","dea870a791d3f875","656bc6295021f541","4199cc5e03b3459e","950a60f91870096b","1054938309e3ff7f","b5cdb77a2528ccec","35d4e4c26d1037da","10bc9f39fe164db7","0733ee24f26d8b28","11e04da22a21fe96","25bf72aea91c00ae","aa0ab018b67ae9fa","83bf451788e9901d","e671c6027a03a4ac","6c55a9e4dcdf37f8","4dba63723d6e962a","55afe8b5472970b5","282fb73438466ee2","36e58bda852b0c76","6ea515b1a5444643","e584f5992b530b71","2a11f6748ccf59ae","845754a3e98c2cff","8ee6f7b041741bbc","2798b903e4b5b167","a12d938afdd489e0","626cc7c58a7f5203","16d03f570cbc3525","54e714b154c28571","17772874f19c2410","39c8a295a95b127b","768d221ed8bbf7c8","f0bfaf2cf27b1cdc","b6d33fa9fec522c9","c1d136e1170046b7","a727a45e6133f614","adce647b5c4c2305","dab2194d8d7b02db","8f9b1b5e4e12dc46","634b8a2dfe2bba1f","3b9be9b257631d02","23e7ffb217f96d44","c85ea13c5fffbd90","52b5332ff1f3544f","539f98e6a9b242ba","095d9ec9d9132807","8b06d7cb59a21c1b","ba39d2e2ff1c5308","d4037b6a175776f6","2325d509618b2653","3e461c645ca35344","24ba6d89a669a5b7","6463517e90e02d62","1f4f762dc74c88fb","df17d63e8e261b5e","e4f238569000dde0","33579674d8d137ac","ee41d028e3a424f6","3d15de51ff21b3e3","4e42c5ece6503f04","819fb21405efe0b2","1206109196997baf","f4a19d32f4b746c0","d446e8aa65671696","f0b43551d152cac1","9dc09a7cfded977a","4e10292f2cd1a81d","221a99fd0ff6f5ff","9f6d1acb57fd464b","d3e01ec2f1b531aa","672e768ba9742015","48107c90d8d50562","a8b55382602d2476","96ad053ffede3063","ba9d863717195451","8e17c3d0614d03ae","ca909e255c65309f","aba905ff2e5bb77d","1db2842456aaac7a","8aa5d1c0222ece3e","1cc79adc145a65e4","77b2feac39ed5678","95a3add6c1faecc4","f2975cb68798006e","f66a64d98d0dc47d","df1f13b013219ee6","5d75dc24fc99f3c8","4e91ba87e77cf4e5","a27404a9b76871e3","8fb4149c3b83cebc","888dcd6bf4b8273d","7549477307becefd","cfe2ff31c6856503","f0aff60b6f0c24fb","fe18e31114239bc7","643c8af516e3e32d","c0291446c801a978","aca359503fe06fdc","77e0a0e3855a96a5","fb2a3e97cecfd647","038eb0865f797144","f7af358431655782","afa202c00af369b0","bc3327d545d7a85d","7d84d58f07b1a771","c514ff5583e85e77","229718d90f10e09b","4bbfaccf571730e7","2f66816916d6bba1","caf254622bec08ac","7570a272c7f481ec","9e60225cd98e7c50","409891bf854d6f19","d062ea9bcec2aebb","b8d63eb25f6c49b8","af32a55031582ff6","7012e362847559ea","5a2fedcaa44952a4","491a111f3df72fcb","e75673d72da855f1","6adb79d023417e6e","366a3919420e15fb","71bc69f0e5424b26","781c48e0a6c73c66","2dd3979a42164d4a","bde3992f072db673","710c72a3fb676ad5","5b8dff208c6d80b2","0c72450618b9a630","1853ce3bd66ae275","0be51b522d4687aa","6f9a8154d2f80236","23c26f68be4eefdc","852383de07981328","82dd8908c5e60ff4","6219e82e38613466","72d3309f79776051","1d86a50faffda191","1147216d99e77075","51d35f24c3ead2de","76860cf8ad6327c0","06664e4f984628dd","f879f06d6831a5db","25b1e6f5efbaddf5","40bf7a0cd0d7506a","b41e46a273246c76","b1433caa019e5b5c","30b32504081deae8","e0dcafae376150b4","d6a60c54d21682a6","dcde9cadbd96b2d1","c5069d1d0898e411","8831dcf38365fbf5","5e86c2b2a72b1b1e","b4e8cfdedb7c1180","557d7e5dd734b45d","1bea40ab411577db","ca4ff6bcc403e236","1c541b5d7d256e55","c0399e45e5d36165","f5c1fbd15f07e7bd","27f43fd10debaf93","b7f794ffcfb808df","87cd536bf862d995","850bcf605c3e82e0","d17b8e310893c04d","fc95c2f0728efc16","ad7da40537e82283","6f5a9674f139bc9c","45b23e71a3028e19","ac8bf43a224179aa","ed360c0f13795cc1","d60725abd6b1208d","d17511f00fd015d0","d9dbffac9d2cb3a8","fccbd4e3441291cb","bd010a61a6ee2517","efb6584296c3c200","426c08fda07e9c8b","f050e4b4919b9ab8","f6e8d3493ea9d141","e141b4b0c4e5f76e","46f42a0984a83747","a88a41f4e6248584","449184eb42e158d5","816d1c530c660075","4741d3efbd558141","7e6bafcc58dd1f04","72304150b3adcddc","35aec44faec0c17f","432aad45119c54cb","56f10a41e98ba5bf","8acb8848daa8a3ec","038faba54df6ce75","a164c98c0df300a2","f427a295cdb5407b","6cbdcd882f318eb8","eb18d9af8bee6209","a3c0d3ef4274c4b3","694f258bb2264cff","cebea046aec9fa62","d654408cab9519da","2639794b0a403a3d","734d54b9c88e3709","875241d814332c92","39c638055549587d","379c25d26a061c4a","0900f729e2ff02f3","55d35406069c0fc0","f2d8b629bea64ab9","40a9a8124fac6096","5483f6ab44039e07","3647f03f3b5b5e63","0fc6a04a2c1f2a34","d4688b7e561b6e12","a921ee1cc14ee98a","f59d2afe13c483b2","7b13a6909bd219fe","84d24a00bb84a042","9d64e5fdfc9acc2d","b5ce4a5211578ffa","8309b71947a126a3","f926443eaded8370","63cb28d965f7be69","cead0192f6fdd446","5f29dd33eb5511b7","766cb4b08f5e53c2","c0956bacdfafdbce","fbef5cadeee95fb1","d9f54ec595b08ac9","c362f8f4065517cc","b91962166930ab18","326dfe1375dd0be1","f495ad647f97e66c","b753309170b4e499","d0ed1e2c045b6c22","3574e76da3ff414f","f0bee39063c18128","8618fed1c53dcf65","2d29448e21faa2b6","22b91d57d7531ef7","1e58f8715375bdef","1ec2c67f2d11bdbb","dc26f7c4dc3ebc9e","438c9a550c34ea2d","c32dd283550543f9","afae4b653128a3eb","25c622a4d45cd916","2eefbaf35f8c45a3","077e8091449924b7","b030da682c8c34e4","dd39d73040200c52","d004f233e5fd06ef","e813630e07d43420","7306ec1ad7c5860a","825f0043a7bbcbe7","d8fc6708fe4a346e","653cd21feafe0611","806261db1be72fa5","245220e963ed7ff1","ca034f62f211ce9e","37ab22f3a9d0bd09","de292dbcd931a256","2abc14d2d801756a","53f5bcc7ff3acd57","5f2558ff1775f145","0ec3affc61a9a0a2","fde296415cc1cd93","b761b75b0d255adb","33ae66576d54f42d","805bbb5be70a7c9f","69227108cc587502","769863d3a581d26b","4bfcaf352d8f68b7","37a934716dfe28cf","4fa7da8677b9035a","5a29f8ff68d60187","c29a310de161741b","36c70a1ad5d3d8e8","c766c9425be29e16","6ed1533fbd5eec53","63e43b781a1bbfa4","bd8e984fa98d52e7","dacf11a4949f55d2","294f8e275e7e43ab","167dfcecf5bf6e8e","8eb24ab8f1cf7cd0","f683d30654ab101c","cf818f7d629529db","5b446d4405c95f06","05a7878b90f8cb93","db405d89fd649aa7","e43769f85df8bad4","55831e20718c9242","bc6f5ecb17698cdf","49d9d3de3940ba10","fe014157f3ef388f","eb54e8dada58a68a","20384969504d9aad","d8edd4d26c193864","992270bf7a625f05","28cffadf2b80b881","dd6b6fb70cb00589","186638e73bc1ec57","f059f59308056ec1","bd1ebf7140d0d3fb","434b60200f93aa3c","566500aef1a57726","9789e5c4f154b2a6","665af83b3de263bb","b33d1e32192f18f0","0ef6a7bae9fb380a","bde8336122a178f1","80b80f53bd9e91cf","d73f2a06f5d225c0","4ae681284526b062","b8227767e384bfbb","14357b7451bcb990","673b0af8bb4a9ad2","b3ad432334324325","0c1648e80f554ef8","c5ce7830b03c3dac","195c098a3b3992c0","b4c7b33a32f70f44","581c416435e41850","11fbb71a48ed7d6c","f230763af7ed6228","34a9837a8335d288","5a872e501fec4766","343f4f602652ef7a","ff9ea9c81f33463e","41f3b780aa0bf604","962e1dd6a031612c","68712a279a995de3","5e98c600613d492a","1b0e574a0067c156","254771a9ebc5479b","6eba79fd7c510957","2b9dc6e14e91db1d","23b89192862bd918","3ef7e1107b7c4b3a","69cc1f53e3cbadc1","614874d310b56b93","a868888d1d53a181","ccb75b8b3d49b6a7","d7b17c01a25acafd","7c060562ee8b19f0","667ba12769ad5c8d","1094f19d750ba22f","3c12c6736ccd7c3f","d882f68717f21899","fc454a2fe1453009","81fab72822158002","c56196b651176280","fb7d066e6396223e","83659a331c6d0205","107840d7eb3f8d25","292f0ecb6cc74221","84971987b0e7b90d","31f3d76f8274a2dd","da5c746b0063cd21","e32e5ce6bb92b510","04b5c9781dac8dc8","2610365671f70a04","b27ae34571810c65","a157d069b9806a31","c336853b740e3027","52f68eff51b72125","8a83e08cc91f46e8","8d458b1c7474889c","73dde96beeac06a5","ffe7b628dce16814","3e71832b4209e245","c167baf88701bf86","e0f60998ba2c2d62","347cc8895121b0ed","101b89a9a6bc9a29","788bd2a9274f4319","a5fcec2148d8d0d5","d4f8202f389197dd","c3b45541e65deb3d","60c5b6cb63b1e5b9","33d9a6aa6689182e","04a2ff9b4eaf1915","36d9aa5f974a1795","b0f58d2bab950edf","64b9d56688f72e38","49635cee4381a788","14482c9840442560","117fc0d5ee6ab965","9d3a26fc8e6a9b5c","e7719b60cfb74566","2afa062357eea797","6fa0f72a38003410","30a60ee90656f659","e6650cf38f353911","bec5e99ef417d452","28ece8735667edb9","8a137767043212af","36bc0f276e95f9f9","29e9e1fb138ade3d","ff91730e57c5a752","95c88d1b969d7655","f2d5a32bb8d2b821","e58a36ea9694298a","9c71ed6b43f356c1","24a802d5f531acd9","71b08212498fda50","e3c8897a63279cc4","4b856ee433efe140","6286acba1fe7a9b6","4ef62a5e56cbb272","1af7106bcbd8e159","8340798f324259e9","d7f42f2b4f9da2bd","435c632cab37c060","96311d5aaeda791c","fe08cdc69d03b614","5ab13b774c543ad5","6917591c2f46b5cc","8d685da445e85c40","0a8550f8531c2384","f6f4ec8a0650701a","cba60ab3d9e1c185","32a55695c2efe6a5","2808b03d007d03c5","3bce116094af4c9a","4e925c20def27a32","12d8361fe2f1af67","27822caf2a378031","a29a6755f69b3c75","b517328c07905972","ba334df08451260a","cd55eb018cd38641","bf25452865f84592","6131a789d1c96547","01228eb1e1bde7ff","383e2cf9dbcf4a8f","7ed48e79ca3a48cf","54edcac9eac61d63","293a0581a87aee7b","b99f338c2bf7ea44","2f02d4b632d86704","9efeeedec39b24e4","f9a5504c4f824004","ff0998109e8ca7ac","01d81320dd54df18","e4421ef4a493d728","39ae4b2eb44d4964","753261fa23ee333a","4a1bb9dc9631d8ac","189190e53f7a22e9","200d41a8e00bb34e","bb95444191f7cea7","33bfb80780805b2d","fb689014bd355aa6","8a7468dad905db64","f2bb661c2639f2ea","9edbde8d2236d84b","2e6e718cddc274e2","fd139edc46e2646c","925867c74cc3d0b1","f2d511891bc39323","c0543c5c6baad840","22fa846aeabbebb4","a0acf4679f36ea31","fc93b34a60131fe0","7ad6701a8a89501c","e16d176a3546436c","a152df6872cf52f4","7d1d11ce0bf48c00","4f0d3f0df9f9b367","fbdb3a24f8e1eae8","78ad0ed80a0efd84","adb023802af449fe","6dfab6c8b0560b0e","3de37cad9e1b854b","cfb0b0ce46d04754","8ba627038cc7758d","5bd45b60fc792860","af4f0b9ee49a1324","981e87b81061891c","d07b89b4606199d8","7bcf36b09ee24384","afbda22acf2a28bc","619daeb8834db59c","d361ded0b2ab7288","9061ae643e481f18","f24c0a0c7e7729f8","fdfd1842cadc290c","dffc470c56b24350","b4cd71a2d5fac5c0","df21679cec6a62dc","112353bcfcedcf74","b9ec220251c7138c","c612e30a81e4c498","11c7d0329ce1319c","4348c2e3d577c103","9026019384242bcd","dbef35061d0d8eea","bba799d1a8e9f6af","6c422f820a08bd96","a0366735e5065dc9","4cc390f4784a645e","41c8f44660cbe706","4f0df4d19e1ff9bf","4c732e892ec36647","010057bb4027a559","5fe047b32ae36b73","7f537875c1213079","aba6d881b0837c3d","79072d03eca01d1f","719be02e5baa7a32","57003c21770e3465","6ba5ac8136b25d73","6dd62b2ffaa6dc25","dbc745f908ddc01d","0e989394003f890e","852543ac8c7e8924","51f20f8f9707aca3","23ff4d4d155166ab","03e1124b44d60d65","28ce3b949a03972e","7c469aae5de4de0c","ddfd0f0d9f28316d","f751db2520cdcbaf","683c1d7d373f930d","34fc26baa4bad7c8","08f899d05f5f81b6","758a584a10e654b8","45fe58c377d1bedb","506c86549456f5e6","ac8f3d24cd1809c0","428335daf5e99a56","4b2ac59eb8a4ee04","6f8243d18013b2bf","88d42d8570b43593","5c620db5026695c1","83116f92c62f9bb6","5cf1c91acf20c52a","cf8f53d73231d4b9","c1e80b1353cf3647","a617e54f68791deb","aa4c94980c401d8c","67c0baebca6bd9b3","e2a8b249b3474459","b5cb2ec1dc8d8cbd","d3f8fb0d8626e4a3","8caf1d498115ae09","b37415199222f355","96e9496f60694e85","5ecb0b0c361271cc","0544cd753e707271","c81ead4e29693dee","133bf3ac145a7806","c0bfb7e9ff5db60f","f2377418ddbb934a","643e3ef8b7861052","81574ae18bf48aeb","376c713542d91091","bacdd87e530d8682","fa260a4296e44dcc","8f3db4088e1fdefe","42037dd77f402d8b","600d4fa3fa040837","b0b928dfa4d184b5","169e3c60d8918e16","2924e479d196ffa7","ef19e532685a3e72","b82f7f28d3364518","da79fdab79ff48c7","6adc297cba015bb2","1c9b32420f1e5df4","5d8e761fb325bdb1","9cb7302f1dee1645","a91b5b56d4ab390a","7a511a7610902b34","5298da2cea8dd750","e48e9a10c0620d50","df2681c488fd60c6","6ebb6042a6d1630c","2388df30b33a2efc","0a432b65cf782ecd","474019d6bb4de5e4","ed431e27c249c631","de0c962223683dc8","6995d670edf81dd2","bff36f40cf9175a8","19138fe8cf904120","9644c9c2f13dd74a","855e53dd7c36b2a9","09538b55082ec77f","0f22b625075f8f71","11cf650c901163e4","a08f3433cd20025b","c5e846a83575c01e","5311cb2d3af4caf7","ee6ba82cb00cd756","ee6e137859d23e4e","0bbe720c87e21be2","5f46116fcd1c14c5","a994add727bf4185","08ed56ccc59ebdae","704df4ff394dcbdf","8715254801cd3a4c","5d7af63368938585","a1cee6951ebec387","49ebf1ffee3aae3f","524bb83ef7f4e5e6","2846662c7af06a70","be17516c78ebf228","45907c7675578d7e","52a82676b846074a","d07f37f22c622650","b6774c121201a728","dfce057dbad596d5","0446af0f2a4abd3f","77622883168511e3","f89ba433e0d35a85","ab04b1bfc87abf29","88b85626dde2fd74","50259e44fefa8a24","2662edb5d20ea6d1","1e31cafc0af17146","91419d5e093a864a","255abba04328380a","f8f79ee31a001c0f","25a111dc6fdba4a2","deba8dece2fc9536","9a9ca4da7f9b3d74","9d77cc063522cece","0a2f9973e983031f","d3bd1aea39b6c1ea","286740ac10eedcb0","4bacb12e2022324c","024a9955ac47c7bb","98cb698299ca6f92","40c8788bd1109745","4add214d7a94e77d","0ba0ec39e34e0e89","a5eeaf56baed1efc","d94fb94e6783dccc","90fd6904766836b2","d716e11f17db4ead","29b974b298601c38","a678b7d6ef155a16","c062c41dcfd013e3","cd7277497729705b","514cb0e484abbd02","287141b3ffccec37","af574f99d918835d","3ff02390cb452736","b0b9ec82978fda1e","a1c99657c8ddcf0f","be4ab2d6ba958670","7aa65769dc0f7b19","1ff83f99c046dde1","7d5968efd671a77d","b034e7da44e3fa30","2e73852e8f4a2574","e1317cd56e98bd97","5d922a9ed865d69c","1df9b89dbab691dd","aa4ba577a4936dbd","3e71bddd76458ee9","476feca0a471e656","b8974e921e6b9e08","20b32c20f20c70b6","56c52f06be84e524","ccb5e4d8f95eba16","f929b6e47b7538b8","15fd9abdc0a6caa7","eacf0d69fbd38489","3579eae38c8831a5","21f8553867e11308","c16d2023ae5446ad","f244b024bf8ef0d8","561cca2c6fdd9f3c","c2ee8d1dc39c4d99","c8885885e9c651e9","6580ed615239faef","edc4256932d3d8e5","60d76596ad0aabd0","b5bb7ebd42666ea3","970ceaf14727cf5b","b439848dd1f25d2f","2af34bfa9a2306c6","c3101ee5fec5f9b3","8652ce5ebf9ee018","81cefd5c908b28c6","c432743bd61e94a1","c2af95db73cd1c5d","356f8c17f2fc8fa5","32c6c076979599e2","8da909c9eaa8adff","d68afab2dfcecc6a","8ad81c5e57ee6f8c","6f19d515bcf9c9d7","282c1cfc2668f4d2","3061be8d34c6e9e3","7bee48a917c19c81","1ae710a65a276f34","0ea48fbbb74312e7","6edb5576c4bb289a","4ea457f7ce1f5d65","3e1369b20d91deec","57490c6acc4fa4be","6a128efd587ac5d3","835023d9b775087f","f19a654f82328f59","32d94b16ffb88708","e125691020aa8a4a","db526e00fb4c68da","b60b839a0f6f7e4e","644a9c6fc9c4a8d9","3f81c41fd22a0ef7","21b8673767f1cbfd","a4da38441e1d1146","31882d90875da27e","e2bcb8ac1c5a25b6","e18ea7ef8f8c4757","7739c94ba65ad9b9","5445f6b0f9328e4e","a6b719c488978de8","d9ec2d288dff53e8","9897077dca9dffbb","27a3c103ff52a673","ee0f2e70f84ee778","08e1d3bfd434a6c3","e90ddb80a624f140","0013f93ae2e336c0","f8411800f229c876","321ac6bd8e5ef40d","b6220571bd1ba471","b4777df8cd76f21e","8231470037ec1e1e","33c4f5492e3c4587","9d265a94e0f526a8","55d6833401d53278","b63e188362e09b8d","3966d8ea49c93310","959a2a0a7a656f82","aa29d356d24687e8","36a394306bd6a2e8","f5ac000b26fe89f3","8874eb82977b74aa","32a257f75d1a1701","60fb467ff136380d","a51f8624d22ed114","e2c03bd18ab99323","0e501904ffa547a8","fd1e722a522c1eb8","4be416ceb2a357e8","f091843d7370c23d","a9f6f2a40270e6c0","ae77fd6ed48ce698","5cc39a90eb464c80","0fbedd9845aa841a","6b3d2126a80da3be","7bfc872db065bde3","fe211043a0146b13","485eb6cc1278a128","ec68d0a8f3b12df6","03c4efe73d9f6b45","0da78e215a1ce1bd","c8c9d8ec36f83d68","a9c5d500f22b6c40","070123e30d2ac193"]);
 
     function normalizeSpeechText(str) {
       return String(str || '')
@@ -6396,7 +7340,7 @@
       if (muteBtn) muteBtn.addEventListener('click', muteCulturePopupToday);
     }
 
-    const UNTIMED_TOPICS = new Set(['nominativ', 'akkusativ']);
+    const UNTIMED_TOPICS = new Set(['nominativ', 'akkusativ', 'repaso']);
     function isTimerAllowedForTopic(topicId = state.activeTopicId) {
       return !UNTIMED_TOPICS.has(topicId);
     }
@@ -6465,7 +7409,7 @@
     // =========================================================================
     function currentMiloHeaderMood() {
       if (state.timerPaused) return 'sleepy';
-      if (state.waMiloTip || state.mixMiloTip || state.blitzMiloTip || state.avMiloTip || state.mirrorMiloTip || state.clfMiloTip || state.flippedMiloTip || state.einTagCoachActive) return 'thinking';
+      if (state.waMiloTip || state.mixMiloTip || state.blitzMiloTip || state.avMiloTip || state.mirrorMiloTip || state.clfMiloTip || state.flippedMiloTip || state.einTagCoachActive || state.repasoMiloTip) return 'thinking';
       if (state.streak >= 3) return 'celebrate';
       return 'idle';
     }
@@ -6517,7 +7461,7 @@
         modeBtn.textContent = '🧘 Sin límite de tiempo';
         modeBtn.disabled = true;
         modeBtn.style.borderColor = 'var(--success)';
-        modeBtn.title = 'En Nominativ y Akkusativ practicás tranquila, sin reloj ni límite de tiempo.';
+        modeBtn.title = 'En Nominativ, Akkusativ y Repaso practicás tranquila, sin reloj ni límite de tiempo.';
       } else {
         modeBtn.disabled = false;
         modeBtn.textContent = state.turboMode ? '⚡ Modo Turbo (18s)' : '🎓 Modo Clase';
@@ -6659,6 +7603,10 @@
       if (state.einTagMode === 'infinite' && !state.einTagCurrent) {
         state.einTagCurrent = drawNextEinTagScene();
       }
+      resetRepasoCardState();
+      if (topicId === 'repaso' && ['repaso_akk', 'repaso_neg', 'repaso_modales', 'repaso_perfekt'].includes(state.activeTab)) {
+        initRepasoTab(state.activeTab, false);
+      }
       saveState();
       renderHeaderStats();
       renderTabs();
@@ -6671,6 +7619,10 @@
       state.showLehrerPanel = false;
       if (tabId !== 'eintag') state.einTagVerbosOpen = false;
       state.activeTab = tabId;
+      resetRepasoCardState();
+      if (['repaso_akk', 'repaso_neg', 'repaso_modales', 'repaso_perfekt'].includes(tabId)) {
+        initRepasoTab(tabId, false);
+      }
       renderHeaderStats();
       renderTabs();
       renderView();
@@ -10599,6 +11551,531 @@
     }
 
     // =========================================================================
+    // 7C. VIEW: TOPIC 10 — REPASO & MEJORA CONTINUA
+    // =========================================================================
+    function isRepasoDrillTab(tabId) {
+      return Boolean(tabId && REPASO_DRILLS[tabId]);
+    }
+
+    function resetRepasoCardState() {
+      state.repasoSelected = null;
+      state.repasoWrongIndices = [];
+      state.repasoFirstTryFailed = false;
+      state.repasoResolved = false;
+      state.repasoMiloTip = null;
+      state.repasoShowTrick = false;
+    }
+
+    function initRepasoTab(tabId, forceReset = false, reshuffle = false) {
+      if (!isRepasoDrillTab(tabId)) return;
+      if (!state.repasoDecks) state.repasoDecks = { repaso_akk: [], repaso_neg: [], repaso_modales: [], repaso_perfekt: [] };
+      if (!state.repasoIndex) state.repasoIndex = { repaso_akk: 0, repaso_neg: 0, repaso_modales: 0, repaso_perfekt: 0 };
+      if (!state.repasoReviewQueue) state.repasoReviewQueue = { repaso_akk: [], repaso_neg: [], repaso_modales: [], repaso_perfekt: [] };
+      if (!state.repasoHits) state.repasoHits = { repaso_akk: 0, repaso_neg: 0, repaso_modales: 0, repaso_perfekt: 0 };
+      if (!state.repasoFinished) state.repasoFinished = { repaso_akk: false, repaso_neg: false, repaso_modales: false, repaso_perfekt: false };
+
+      if (forceReset || !Array.isArray(state.repasoDecks[tabId]) || state.repasoDecks[tabId].length === 0) {
+        const base = REPASO_DRILLS[tabId].slice();
+        state.repasoDecks[tabId] = reshuffle ? shuffle(base) : base;
+        state.repasoIndex[tabId] = 0;
+        state.repasoReviewQueue[tabId] = [];
+        state.repasoHits[tabId] = 0;
+        state.repasoFinished[tabId] = false;
+        state.repasoActiveItem = state.repasoDecks[tabId][0] || null;
+        state.repasoActiveIsReview = false;
+        resetRepasoCardState();
+      } else if (!state.repasoActiveItem || !REPASO_DRILLS[tabId].some(d => d.id === state.repasoActiveItem.id)) {
+        const idx = state.repasoIndex[tabId] || 0;
+        state.repasoActiveItem = state.repasoDecks[tabId][idx] || state.repasoDecks[tabId][0] || null;
+        state.repasoActiveIsReview = false;
+        resetRepasoCardState();
+      }
+    }
+
+    function getCurrentRepasoCard(tabId) {
+      initRepasoTab(tabId, false);
+      return {
+        item: state.repasoActiveItem,
+        isReview: Boolean(state.repasoActiveIsReview)
+      };
+    }
+
+    function handleRepasoChoice(tabId, idx, container) {
+      if (!isRepasoDrillTab(tabId) || state.repasoResolved) return null;
+      const { item } = getCurrentRepasoCard(tabId);
+      if (!item || !Array.isArray(item.options) || idx < 0 || idx >= item.options.length) return null;
+      if (state.repasoWrongIndices.includes(idx)) return null;
+
+      const mission = REPASO_MISSIONS.find(m => m.tabId === tabId);
+      const missionLabel = mission ? mission.shortTitle : tabId;
+      const isRight = idx === item.correct;
+
+      if (!isRight) {
+        state.repasoWrongIndices = [...state.repasoWrongIndices, idx];
+        const wasFirstFail = !state.repasoFirstTryFailed;
+        state.repasoFirstTryFailed = true;
+        state.repasoMiloTip = item.miloHint;
+        state.repasoStreak = 0;
+
+        if (wasFirstFail) {
+          const queue = state.repasoReviewQueue[tabId] || [];
+          if (!queue.some(q => q.item && q.item.id === item.id)) {
+            queue.push({ item, dueAfter: 2 });
+            state.repasoReviewQueue[tabId] = queue;
+          }
+          recordAttempt({
+            skillId: item.skillId,
+            isCorrect: false,
+            isMiloRescue: false,
+            topicId: 'repaso',
+            modeType: 'alltag',
+            detail: {
+              mode: `Repaso · ${missionLabel}`,
+              prompt: item.promptDe,
+              chosen: item.options[idx],
+              correct: item.options[item.correct]
+            }
+          });
+        }
+        playChime(false);
+        renderHeaderStats();
+        renderHeaderMilo();
+        if (container) renderRepasoTrainer(container, tabId);
+        return null;
+      }
+
+      // Correct (1st try or Milo rescue on 2nd try)
+      const isRescue = Boolean(state.repasoFirstTryFailed);
+      state.repasoResolved = true;
+      state.repasoSelected = idx;
+      state.repasoMiloTip = null;
+      state.repasoShowTrick = true;
+      state.repasoHits[tabId] = (state.repasoHits[tabId] || 0) + 1;
+      state.repasoStreak = (state.repasoStreak || 0) + 1;
+
+      if (!Array.isArray(state.seenByTopic.repaso)) state.seenByTopic.repaso = [];
+      if (!state.seenByTopic.repaso.includes(item.id)) {
+        state.seenByTopic.repaso.push(item.id);
+      }
+
+      recordAttempt({
+        skillId: item.skillId,
+        isCorrect: true,
+        isMiloRescue: isRescue,
+        topicId: 'repaso',
+        modeType: 'alltag',
+        detail: {
+          mode: `Repaso · ${missionLabel}`,
+          prompt: item.promptDe,
+          chosen: item.options[idx],
+          correct: item.options[item.correct]
+        }
+      });
+
+      playChime(true);
+      saveState();
+      renderHeaderStats();
+      renderHeaderMilo();
+      if (container) renderRepasoTrainer(container, tabId);
+      return item.speakDe;
+    }
+
+    function advanceRepasoCard(tabId, container) {
+      if (!isRepasoDrillTab(tabId)) return;
+      initRepasoTab(tabId, false);
+      const deck = state.repasoDecks[tabId] || [];
+      const queue = (state.repasoReviewQueue[tabId] || []).map(q => ({ item: q.item, dueAfter: q.dueAfter - 1 }));
+      const readyIdx = queue.findIndex(q => q.dueAfter <= 0);
+      const wasReview = Boolean(state.repasoActiveIsReview);
+
+      if (readyIdx !== -1) {
+        const ready = queue.splice(readyIdx, 1)[0];
+        state.repasoReviewQueue[tabId] = queue;
+        state.repasoActiveItem = ready.item;
+        state.repasoActiveIsReview = true;
+        resetRepasoCardState();
+        renderHeaderMilo();
+        if (container) renderRepasoTrainer(container, tabId);
+        return;
+      }
+
+      state.repasoReviewQueue[tabId] = queue;
+      const nextIdx = wasReview ? (state.repasoIndex[tabId] || 0) : ((state.repasoIndex[tabId] || 0) + 1);
+      if (nextIdx < deck.length) {
+        state.repasoIndex[tabId] = nextIdx;
+        state.repasoActiveItem = deck[nextIdx];
+        state.repasoActiveIsReview = false;
+        resetRepasoCardState();
+      } else if (queue.length > 0) {
+        const remaining = queue.shift();
+        state.repasoReviewQueue[tabId] = queue;
+        state.repasoActiveItem = remaining.item;
+        state.repasoActiveIsReview = true;
+        resetRepasoCardState();
+      } else {
+        state.repasoFinished[tabId] = true;
+        state.repasoActiveItem = null;
+        state.repasoActiveIsReview = false;
+        resetRepasoCardState();
+      }
+      renderHeaderMilo();
+      if (container) renderRepasoTrainer(container, tabId);
+    }
+
+    function renderRepasoMapa(container) {
+      const seenSet = new Set(state.seenByTopic.repaso || []);
+      const totalDone = REPASO_MISSIONS.reduce((acc, m) => acc + REPASO_DRILLS[m.tabId].filter(d => seenSet.has(d.id)).length, 0);
+      const totalAll = REPASO_MISSIONS.reduce((acc, m) => acc + REPASO_DRILLS[m.tabId].length, 0);
+      const repMastery = state.masteryByTopic.repaso || {};
+
+      const genderMeta = {
+        n: { icon: '💚', label: 'Neutro (sin -en)', colorVar: '--success' },
+        f: { icon: '❤️', label: 'Femenino (sin -en)', colorVar: '--chart-2' },
+        m: { icon: '💙', label: 'Masc. → muta a -en', colorVar: '--chart-1' }
+      };
+
+      container.innerHTML = `
+        <div class="space-y-4 anim-pop">
+          <section class="bg-[var(--card)] border-2 rounded-2xl p-5 sm:p-6 space-y-3" style="border-color: var(--primary);">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="shrink-0">${renderMiloSvg('celebrate', 60)}</div>
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">🚀 Plan de Mejora Continua · A medida</div>
+                  <h2 class="text-lg sm:text-xl font-bold">¡Tu ruta de repaso, Maite!</h2>
+                  <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+                    Armamos estas 4 misiones mirando tus aciertos y errores reales. Sin reloj, con trucos visuales para memorizar rápido y revancha automática con Milo cuando algo duda.
+                  </p>
+                </div>
+              </div>
+              <span class="px-3 py-1.5 rounded-xl bg-[var(--secondary)] border border-[var(--border)] text-xs font-bold tabular-nums">
+                Progreso total: ${totalDone}/${totalAll}
+              </span>
+            </div>
+          </section>
+
+          <section class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${REPASO_MISSIONS.map(m => {
+              const items = REPASO_DRILLS[m.tabId] || [];
+              const done = items.filter(d => seenSet.has(d.id)).length;
+              const pctDone = items.length > 0 ? Math.round((done / items.length) * 100) : 0;
+              const skillStat = repMastery[m.skillId] || { right: 0, total: 0 };
+              const accLabel = skillStat.total > 0 ? `${Math.round((skillStat.right / skillStat.total) * 100)}% acierto` : 'Sin empezar';
+              return `
+                <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3">
+                  <div class="space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[var(--secondary)] border border-[var(--border)] text-[var(--primary)]">
+                        ${escapeHtml(m.badge)}
+                      </span>
+                      <span class="text-xs font-semibold text-[var(--muted-foreground)] tabular-nums">${done}/${items.length} · ${accLabel}</span>
+                    </div>
+                    <h3 class="text-base font-bold">${m.icon} ${escapeHtml(m.title)}</h3>
+                    <div class="text-xs text-[var(--muted-foreground)]">📊 ${escapeHtml(m.focusStat)}</div>
+                    <div class="p-3 rounded-xl bg-[var(--secondary)] border border-[var(--border)] space-y-1">
+                      <div class="text-xs font-bold">🧠 ${escapeHtml(m.trickTitle)}</div>
+                      <p class="text-xs leading-relaxed text-[var(--muted-foreground)]">${escapeHtml(m.trickText)}</p>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+                      <div class="min-w-0">
+                        <div class="text-xs font-bold">${escapeHtml(m.exampleDe)}</div>
+                        <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(m.exampleEs)}</div>
+                      </div>
+                      <button type="button" data-repaso-speak="${escapeHtml(m.exampleDe)}"
+                        class="shrink-0 px-2.5 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--border)] text-xs font-semibold cursor-pointer">
+                        🔊 Escuchar
+                      </button>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
+                      <div class="h-full rounded-full transition-all" style="width: ${pctDone}%; background: var(--primary);"></div>
+                    </div>
+                  </div>
+                  <button type="button" data-repaso-open="${m.tabId}"
+                    class="w-full px-4 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold cursor-pointer">
+                    ${m.icon} Entrenar ${escapeHtml(m.shortTitle)} →
+                  </button>
+                </article>
+              `;
+            }).join('')}
+          </section>
+
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm sm:text-base font-bold">🎨 Semáforo de Género — Tus 9 palabras ancla</h3>
+              <span class="text-xs text-[var(--muted-foreground)]">Tocá cualquiera para escucharla en alemán real</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              ${REPASO_SEMAFORO_WORDS.map(w => {
+                const meta = genderMeta[w.gender];
+                return `
+                  <button type="button" data-repaso-speak="${escapeHtml(w.speakDe)}"
+                    class="text-left p-3 rounded-xl bg-[var(--secondary)] border-2 space-y-1 cursor-pointer transition hover:opacity-90"
+                    style="border-color: var(${meta.colorVar});">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-sm font-bold">${meta.icon} ${escapeHtml(w.article)} ${escapeHtml(w.word)}</span>
+                      <span class="text-xs text-[var(--muted-foreground)]">🔊</span>
+                    </div>
+                    <div class="text-xs font-semibold" style="color: var(${meta.colorVar});">${escapeHtml(w.es)} · ${meta.label}</div>
+                    <div class="text-xs text-[var(--muted-foreground)] leading-snug">${escapeHtml(w.tip)}</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+
+      container.querySelectorAll('[data-repaso-open]').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.repasoOpen));
+      });
+      container.querySelectorAll('[data-repaso-speak]').forEach(btn => {
+        btn.addEventListener('click', () => speakDe(btn.dataset.repasoSpeak));
+      });
+    }
+
+    function renderRepasoTrainer(container, tabId) {
+      initRepasoTab(tabId, false);
+      const mission = REPASO_MISSIONS.find(m => m.tabId === tabId) || REPASO_MISSIONS[0];
+      const deck = state.repasoDecks[tabId] || [];
+      const queue = state.repasoReviewQueue[tabId] || [];
+      const finished = Boolean(state.repasoFinished[tabId]);
+      const hits = state.repasoHits[tabId] || 0;
+      const curPos = Math.min((state.repasoIndex[tabId] || 0) + 1, deck.length);
+
+      if (finished) {
+        container.innerHTML = `
+          <div class="space-y-4 anim-pop">
+            <section class="bg-[var(--card)] border-2 rounded-2xl p-6 text-center space-y-4" style="border-color: var(--success);">
+              <div class="flex justify-center">${renderMiloSvg('proud', 74)}</div>
+              <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--success);">🎉 ¡Tanda completada!</div>
+              <h2 class="text-xl font-bold">${mission.icon} ${escapeHtml(mission.title)}</h2>
+              <p class="text-sm text-[var(--muted-foreground)]">
+                Completaste las ${deck.length} tarjetas (incluyendo tus revanchas inteligentes). Lograste <strong>${hits}</strong> aciertos en esta vuelta.
+              </p>
+              <div class="flex flex-wrap justify-center gap-2">
+                <button type="button" id="btn-repaso-restart-shuffle"
+                  class="px-4 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold cursor-pointer">
+                  🔄 Otra vuelta mezclada (∞)
+                </button>
+                <button type="button" id="btn-repaso-back-map"
+                  class="px-4 py-2.5 rounded-xl bg-[var(--secondary)] border border-[var(--border)] text-xs sm:text-sm font-semibold cursor-pointer">
+                  🗺️ Volver a Mi Plan
+                </button>
+              </div>
+            </section>
+          </div>
+        `;
+        document.getElementById('btn-repaso-restart-shuffle').addEventListener('click', () => {
+          initRepasoTab(tabId, true, true);
+          renderRepasoTrainer(container, tabId);
+        });
+        document.getElementById('btn-repaso-back-map').addEventListener('click', () => switchTab('repaso_mapa'));
+        return;
+      }
+
+      const { item, isReview } = getCurrentRepasoCard(tabId);
+      if (!item) return;
+
+      const resolved = Boolean(state.repasoResolved);
+      const genderMeta = {
+        n: { icon: '💚', label: 'Neutro verde (no muta)', colorVar: '--success' },
+        f: { icon: '❤️', label: 'Femenino rosa (no muta)', colorVar: '--chart-2' },
+        m: { icon: '💙', label: 'Masculino azul (¡muta a -en!)', colorVar: '--chart-1' }
+      };
+      const showGenderChip = tabId === 'repaso_akk' && state.repasoColorHint && item.gender && genderMeta[item.gender];
+
+      const sentenceBlock = (() => {
+        if (item.kind === 'slot' && Array.isArray(item.slotSegments)) {
+          const segs = item.slotSegments;
+          if (resolved) {
+            return `<div class="text-lg sm:text-2xl font-bold leading-relaxed">${escapeHtml(item.speakDe)}</div>`;
+          }
+          const parts = [];
+          for (let i = 0; i < segs.length; i++) {
+            parts.push(`<span>${escapeHtml(segs[i])}</span>`);
+            if (i < 3) {
+              const isWrong = state.repasoWrongIndices.includes(i);
+              parts.push(`
+                <button type="button" data-repaso-opt="${i}" ${isWrong ? 'disabled' : ''}
+                  class="inline-flex items-center px-2.5 py-1 mx-1 rounded-xl border-2 text-xs sm:text-sm font-bold cursor-pointer transition disabled:opacity-40"
+                  style="border-color: ${isWrong ? 'var(--error)' : 'var(--primary)'}; background: var(--secondary);">
+                  ${isWrong ? '✕' : '🧲'} ${i + 1}
+                </button>
+              `);
+            }
+          }
+          return `<div class="text-base sm:text-xl font-bold leading-loose">${parts.join(' ')}</div>`;
+        }
+        if (item.kind === 'order' && item.orderPrefix) {
+          if (resolved) {
+            return `<div class="text-lg sm:text-2xl font-bold leading-relaxed">${escapeHtml(item.speakDe)}</div>`;
+          }
+          return `
+            <div class="space-y-3">
+              <div class="text-lg sm:text-2xl font-bold leading-relaxed">
+                ${escapeHtml(item.orderPrefix)} <span class="px-3 py-0.5 rounded-lg border-2 border-dashed border-[var(--primary)] bg-[var(--secondary)] text-[var(--primary)]">___</span> ${escapeHtml(item.orderSuffix || '')}
+              </div>
+              ${Array.isArray(item.orderParts) ? `
+                <div class="flex flex-wrap gap-2">
+                  ${item.orderParts.map(p => `
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--secondary)] border border-[var(--border)] text-xs font-semibold">
+                      <span class="text-[var(--primary)] font-bold">${escapeHtml(p.badge)}</span>
+                      <span>${escapeHtml(p.text)}</span>
+                    </span>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }
+        return `<div class="text-lg sm:text-2xl font-bold leading-relaxed">${escapeHtml(resolved ? item.speakDe : item.promptDe)}</div>`;
+      })();
+
+      container.innerHTML = `
+        <div class="space-y-4 anim-pop">
+          <!-- Mission Bar -->
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-sm sm:text-base font-bold">${mission.icon} ${escapeHtml(mission.title)}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-[var(--secondary)] border border-[var(--border)] text-xs font-semibold text-[var(--muted-foreground)]">🧘 Sin reloj</span>
+              ${isReview ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold text-[var(--primary-foreground)]" style="background: var(--chart-4);">🔁 Revancha de memoria</span>` : ''}
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--border)] font-bold tabular-nums">Tarjeta ${curPos}/${deck.length}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--border)] font-bold tabular-nums">✅ ${hits} · 🔥 ${state.repasoStreak || 0}</span>
+              ${queue.length > 0 ? `<span class="px-2.5 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--border)] font-bold tabular-nums">🔁 ${queue.length}</span>` : ''}
+              ${tabId === 'repaso_akk' ? `
+                <button type="button" id="btn-repaso-color-toggle"
+                  class="px-2.5 py-1 rounded-lg border text-xs font-semibold cursor-pointer ${state.repasoColorHint ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent' : 'bg-[var(--secondary)] border-[var(--border)] text-[var(--muted-foreground)]'}">
+                  🎨 Rueditas: ${state.repasoColorHint ? 'ON' : 'OFF'}
+                </button>
+              ` : ''}
+              <button type="button" id="btn-repaso-reset"
+                class="px-2.5 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--border)] font-semibold cursor-pointer">
+                🔄 Reiniciar tanda
+              </button>
+            </div>
+          </section>
+
+          <!-- Exercise Card -->
+          <section class="bg-[var(--card)] border-2 rounded-2xl p-5 sm:p-6 space-y-4" style="border-color: ${resolved ? 'var(--success)' : (state.repasoMiloTip ? 'var(--chart-4)' : 'var(--border)')};">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-[var(--secondary)] border border-[var(--border)] text-xs font-bold text-[var(--primary)]">${escapeHtml(item.tag)}</span>
+                ${showGenderChip ? `
+                  <span class="px-2.5 py-0.5 rounded-full border-2 text-xs font-bold" style="border-color: var(${genderMeta[item.gender].colorVar}); color: var(${genderMeta[item.gender].colorVar});">
+                    ${genderMeta[item.gender].icon} ${escapeHtml(genderMeta[item.gender].label)}
+                  </span>
+                ` : ''}
+              </div>
+              <button type="button" id="btn-repaso-trick-toggle"
+                class="px-2.5 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--border)] text-xs font-semibold cursor-pointer">
+                ${state.repasoShowTrick ? '🙈 Ocultar truco' : '💡 Ver truco de memoria'}
+              </button>
+            </div>
+
+            <div class="text-xs sm:text-sm text-[var(--muted-foreground)]">${escapeHtml(item.context)}</div>
+
+            <div class="p-4 sm:p-5 rounded-2xl bg-[var(--secondary)] border border-[var(--border)] space-y-2">
+              ${sentenceBlock}
+              <div class="text-xs sm:text-sm text-[var(--muted-foreground)]">💬 ${escapeHtml(item.promptEs)}</div>
+            </div>
+
+            <!-- Options Grid -->
+            <div class="grid grid-cols-1 ${item.kind === 'order' ? 'sm:grid-cols-1' : 'sm:grid-cols-3'} gap-2.5">
+              ${item.options.map((opt, idx) => {
+                const isWrong = state.repasoWrongIndices.includes(idx);
+                const isCorrectSel = resolved && idx === item.correct;
+                const borderCol = isCorrectSel ? 'var(--success)' : (isWrong ? 'var(--error)' : 'var(--border)');
+                const bg = isCorrectSel ? 'var(--secondary)' : 'var(--card)';
+                return `
+                  <button type="button" data-repaso-opt="${idx}" ${(resolved || isWrong) ? 'disabled' : ''}
+                    class="w-full px-4 py-3 rounded-xl border-2 text-sm font-bold text-left flex items-center justify-between gap-2 cursor-pointer transition disabled:cursor-default ${isWrong ? 'opacity-50' : ''}"
+                    style="border-color: ${borderCol}; background: ${bg};">
+                    <span><span class="text-xs text-[var(--muted-foreground)] mr-1.5">${idx + 1}.</span>${escapeHtml(opt)}</span>
+                    ${isCorrectSel ? '<span style="color: var(--success);">✓</span>' : (isWrong ? '<span style="color: var(--error);">✕</span>' : '')}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Milo Socratic Coaching Bubble -->
+            ${state.repasoMiloTip && !resolved ? `
+              <div class="p-4 rounded-2xl border-2 flex items-start gap-3 anim-pop" style="border-color: var(--chart-4); background: var(--secondary);">
+                <div class="shrink-0">${renderMiloSvg('thinking', 52)}</div>
+                <div class="space-y-1">
+                  <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--chart-4);">🐾 Pista de Milo · ¡Segundo intento!</div>
+                  <p class="text-xs sm:text-sm leading-relaxed">${escapeHtml(state.repasoMiloTip)}</p>
+                  <div class="text-xs text-[var(--muted-foreground)]">Esta tarjeta volverá en 2 turnos para asegurar que ya quedó fija.</div>
+                </div>
+              </div>
+            ` : ''}
+
+            <!-- Memory Trick Box -->
+            ${(state.repasoShowTrick || resolved) ? `
+              <div class="p-4 rounded-2xl border-2 space-y-1.5 anim-pop" style="border-color: ${resolved ? 'var(--success)' : 'var(--primary)'}; background: var(--secondary);">
+                <div class="text-xs font-bold uppercase tracking-wider" style="color: ${resolved ? 'var(--success)' : 'var(--primary)'};">
+                  ${resolved ? (state.repasoFirstTryFailed ? '🐾 ¡Rescatada con Milo! · ' : '✅ ¡Excelente! · ') : ''}🧠 ${escapeHtml(item.trickTitle)}
+                </div>
+                <p class="text-xs sm:text-sm leading-relaxed">${escapeHtml(item.trickText)}</p>
+              </div>
+            ` : ''}
+
+            <!-- Resolved Action Bar -->
+            ${resolved ? `
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)]">
+                <button type="button" id="btn-repaso-speak"
+                  class="px-3.5 py-2 rounded-xl bg-[var(--secondary)] border border-[var(--border)] text-xs sm:text-sm font-semibold cursor-pointer">
+                  🔊 Escuchar en alemán
+                </button>
+                <button type="button" id="btn-repaso-next"
+                  class="px-4 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold cursor-pointer">
+                  Siguiente tarjeta →
+                </button>
+              </div>
+            ` : ''}
+          </section>
+        </div>
+      `;
+
+      container.querySelectorAll('[data-repaso-opt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const spoken = handleRepasoChoice(tabId, Number(btn.dataset.repasoOpt), container);
+          if (spoken) speakDe(spoken);
+        });
+      });
+      const trickBtn = document.getElementById('btn-repaso-trick-toggle');
+      if (trickBtn) {
+        trickBtn.addEventListener('click', () => {
+          state.repasoShowTrick = !state.repasoShowTrick;
+          renderRepasoTrainer(container, tabId);
+        });
+      }
+      const colorBtn = document.getElementById('btn-repaso-color-toggle');
+      if (colorBtn) {
+        colorBtn.addEventListener('click', () => {
+          state.repasoColorHint = !state.repasoColorHint;
+          renderRepasoTrainer(container, tabId);
+        });
+      }
+      const resetBtn = document.getElementById('btn-repaso-reset');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          initRepasoTab(tabId, true, true);
+          renderRepasoTrainer(container, tabId);
+        });
+      }
+      const speakBtn = document.getElementById('btn-repaso-speak');
+      if (speakBtn) {
+        speakBtn.addEventListener('click', () => speakDe(item.speakDe));
+      }
+      const nextBtn = document.getElementById('btn-repaso-next');
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => advanceRepasoCard(tabId, container));
+      }
+    }
+
+    // =========================================================================
     // 8. VIEW 5: MI PRIMER DÍA EN ALEMANIA + AUSTAUSCH-PASS
     // =========================================================================
     function renderAventura(container) {
@@ -11498,7 +12975,11 @@
       'akk-maskulin': 'Cap. 19–20 (Akkusativ Masc.): entrenar el reflejo de cambiar SOLO masculino singular (der → den, ein → einen, kein → keinen) tras haben/kaufen/brauchen/sehen.',
       'akk-unchanged': 'Cap. 19–20 (Sin cambio): frenar la hipercorrección — femenino (die/eine), neutro (das/ein) y plural (die/keine) JAMÁS toman "-en" en Akkusativ.',
       'nom-vs-akk': 'Duelo Nom vs. Akk: contrastar en voz alta parejas "Das ist ein... (sein = Nom.) vs. Ich habe einen... (Akk.)" y preguntas "¿Wer? vs. ¿Wen?".',
-      'akk-verben': 'Cap. 19–20 (Imanes): fijar "es gibt + Akk.", "für + Akk." y distinguirlos de "sein / heißen" (que siempre van en Nominativ).'
+      'akk-verben': 'Cap. 19–20 (Imanes): fijar "es gibt + Akk.", "für + Akk." y distinguirlos de "sein / heißen" (que siempre van en Nominativ).',
+      'repaso-akk-genero': 'Plan Repaso (Freno al -en): frenar hipercorrección de -en en das Geschenk, das Wörterbuch, das Blatt, das Wasser, das Heft, das Zimmer y die Lampe.',
+      'repaso-negacion': 'Plan Repaso (nicht/kein): fijar el puente inglés "no + noun = kein-" y el imán de nicht delante de adjetivos, lugares con preposición y verbos finales.',
+      'repaso-modales-orden': 'Plan Repaso (Modales & TEKAMOLO): atacar "du willst" (nunca wollst), dürfen/sollen y la regla Tiempo (TE) antes que Lugar (LO).',
+      'repaso-perfekt-base': 'Plan Repaso (Perfekt & Bases): consolidar participios sin ge- (-ieren, be-), irregulares en -en y cambio vocálico en Presente.'
     };
 
     function computeWeakestSkills(snap, events) {
@@ -12290,6 +13771,8 @@
       else if (state.activeTab === 'classifier') renderClassifier(container);
       else if (state.activeTab === 'flipped') renderFlipped(container);
       else if (state.activeTab === 'eintag') renderEinTag(container);
+      else if (state.activeTab === 'repaso_mapa') renderRepasoMapa(container);
+      else if (['repaso_akk', 'repaso_neg', 'repaso_modales', 'repaso_perfekt'].includes(state.activeTab)) renderRepasoTrainer(container, state.activeTab);
       else if (state.activeTab === 'aventura') renderAventura(container);
     }
 
@@ -12442,6 +13925,14 @@
           if (btn && !btn.disabled) btn.click();
         } else if (e.key === 'Enter') {
           const next = document.getElementById('btn-eintag-next');
+          if (next) next.click();
+        }
+      } else if (['repaso_akk', 'repaso_neg', 'repaso_modales', 'repaso_perfekt'].includes(state.activeTab)) {
+        if (['1', '2', '3', '4'].includes(e.key)) {
+          const btn = document.querySelector(`[data-repaso-opt="${Number(e.key) - 1}"]`);
+          if (btn && !btn.disabled) btn.click();
+        } else if (e.key === 'Enter') {
+          const next = document.getElementById('btn-repaso-next');
           if (next) next.click();
         }
       } else if (state.activeTab === 'mirror' && e.key === 'Enter') {
