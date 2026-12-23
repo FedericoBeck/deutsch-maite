@@ -14,32 +14,17 @@ Esta carpeta almacena las métricas de aprendizaje de Maite en formato CSV dentr
 Desde la raíz del repositorio:
 
 ```bash
-LEHRER_PIN="TU_PIN" node scripts/sync_analytics_csv.cjs
-```
-
-También podés guardar tu PIN en un archivo local `.env.local` (ignorado por Git):
-
-```env
-LEHRER_PIN=TU_PIN
-```
-
-Y luego ejecutar simplemente:
-
-```bash
 node scripts/sync_analytics_csv.cjs
 ```
 
-> Nunca subas tu PIN ni `.env.local` al repositorio.
+*(Ya no requiere `LEHRER_PIN` una vez que quites la validación del PIN en `doGet(e)` de tu Google Apps Script.)*
 
 ## Sincronización automática (GitHub Actions)
 
 Dejamos una plantilla lista en [`scripts/sync-analytics.github-workflow.yml`](../scripts/sync-analytics.github-workflow.yml) para actualizar estos CSV automáticamente dos veces por día (00:00 y 12:00 hora Argentina) o de forma manual desde la pestaña **Actions**.
 
 Para activarla:
-1. En GitHub, ir a **Settings → Secrets and variables → Actions** y crear un secreto llamado **`LEHRER_PIN`** con el PIN de Google Apps Script.
-2. Copiar el contenido de `scripts/sync-analytics.github-workflow.yml` a **`.github/workflows/sync-analytics.yml`** desde la web de GitHub (**Add file → Create new file**), o habilitar el permiso `workflow` en local (`gh auth refresh -s workflow`) y mover el archivo.
-
-Si el secreto todavía no está configurado, el workflow termina limpiamente sin errores ni cambios.
+- Copiar el contenido de `scripts/sync-analytics.github-workflow.yml` a **`.github/workflows/sync-analytics.yml`** desde la web de GitHub (**Add file → Create new file**), o habilitar el permiso `workflow` en local (`gh auth refresh -s workflow`) y mover el archivo.
 
 ## Exportación rápida desde el navegador
 

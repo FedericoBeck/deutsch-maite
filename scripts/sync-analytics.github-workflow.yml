@@ -15,32 +15,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check LEHRER_PIN secret
-        id: check_pin
-        env:
-          LEHRER_PIN: ${{ secrets.LEHRER_PIN }}
-        run: |
-          if [ -z "$LEHRER_PIN" ]; then
-            echo "LEHRER_PIN secret not configured yet; skipping sync."
-            echo "has_pin=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "has_pin=true" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Setup Node.js
-        if: steps.check_pin.outputs.has_pin == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: '22'
 
       - name: Run analytics CSV sync
-        if: steps.check_pin.outputs.has_pin == 'true'
-        env:
-          LEHRER_PIN: ${{ secrets.LEHRER_PIN }}
         run: node scripts/sync_analytics_csv.cjs
 
       - name: Commit and push updated CSV files
-        if: steps.check_pin.outputs.has_pin == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

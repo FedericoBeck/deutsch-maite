@@ -5255,7 +5255,6 @@
       lastSyncedAt: '',
       syncInFlight: false,
       showLehrerPanel: false,
-      lehrerPin: '',
       lehrerLoading: false,
       lehrerError: '',
       lehrerData: null,
@@ -5303,12 +5302,7 @@
     }
 
     function hasLehrerSession() {
-      if (isLehrerUrl() || state.showLehrerPanel || isLehrerDevice()) return true;
-      try {
-        return Boolean(typeof window !== 'undefined' && window.sessionStorage && window.sessionStorage.getItem('deutsch_lehrer_pin'));
-      } catch (e) {
-        return false;
-      }
+      return isLehrerUrl() || state.showLehrerPanel || isLehrerDevice();
     }
 
     function isMaitePersonalUrl() {
@@ -11407,7 +11401,7 @@
           state.lehrerLoading = false;
           if (res && res.ok) {
             showToast('✓ Accesos de prueba limpiados. A partir de ahora solo contará cuando entre Maite.');
-            fetchLehrerReport(state.lehrerPin, container);
+            fetchLehrerReport(container);
           } else {
             state.lehrerError = 'No se pudo limpiar el conteo de accesos.';
             if (container) renderLehrerDashboard(container);
@@ -11427,26 +11421,14 @@
       markAsLehrerDevice();
       state.showLehrerPanel = true;
       state.lehrerError = '';
-      try {
-        if (!state.lehrerPin && typeof window !== 'undefined' && window.sessionStorage) {
-          const savedPin = window.sessionStorage.getItem('deutsch_lehrer_pin') || '';
-          if (savedPin) state.lehrerPin = savedPin;
-        }
-      } catch (e) {}
       renderHeaderStats();
       renderView();
-      if (state.lehrerPin && !state.lehrerData && !state.lehrerLoading) {
-        fetchLehrerReport(state.lehrerPin, document.getElementById('view-container'));
+      if (!state.lehrerData && !state.lehrerLoading) {
+        fetchLehrerReport(document.getElementById('view-container'));
       }
     }
 
-    function fetchLehrerReport(pin, container) {
-      const cleanPin = String(pin || '').trim();
-      if (!cleanPin) {
-        state.lehrerError = 'Ingresa tu PIN de profesor.';
-        if (container) renderLehrerDashboard(container);
-        return;
-      }
+    function fetchLehrerReport(container) {
       if (typeof fetch !== 'function') {
         state.lehrerError = 'Navegador sin soporte de red.';
         if (container) renderLehrerDashboard(container);
@@ -11456,28 +11438,22 @@
       state.lehrerError = '';
       if (container) renderLehrerDashboard(container);
 
-      fetch(LEHRER_SYNC_URL + '?pin=' + encodeURIComponent(cleanPin))
+      fetch(LEHRER_SYNC_URL)
         .then(r => r.json())
         .then(data => {
           state.lehrerLoading = false;
           if (data && data.ok) {
             markAsLehrerDevice();
-            state.lehrerPin = cleanPin;
             state.lehrerData = data;
             state.lehrerError = '';
-            try {
-              if (typeof window !== 'undefined' && window.sessionStorage) {
-                window.sessionStorage.setItem('deutsch_lehrer_pin', cleanPin);
-              }
-            } catch (e) {}
           } else {
             state.lehrerData = null;
-            state.lehrerError = (data && data.error) || 'PIN incorrecto.';
-            try {
-              if (typeof window !== 'undefined' && window.sessionStorage) {
-                window.sessionStorage.removeItem('deutsch_lehrer_pin');
-              }
-            } catch (e) {}
+            const errStr = (data && data.error) ? String(data.error) : '';
+            if (errStr.toLowerCase().includes('pin')) {
+              state.lehrerError = 'Tu Google Apps Script todavía tiene el PIN activado. Quitalo en Apps Script (Implementar → Administrar implementaciones → Nueva versión) y tocá Reintentar.';
+            } else {
+              state.lehrerError = errStr || 'No se pudo cargar el reporte.';
+            }
           }
           if (state.showLehrerPanel) {
             renderLehrerDashboard(document.getElementById('view-container'));
@@ -11787,7 +11763,7 @@
     function renderLehrerDashboard(container) {
       if (!container) return;
 
-      // State A: PIN Gate
+      // State A: Direct loading / retry (no PIN)
       if (!state.lehrerData) {
         container.innerHTML = `
           <div class="space-y-4 anim-pop">
@@ -11797,7 +11773,7 @@
                   <div class="shrink-0">${renderMiloSvg('proud', 56)}</div>
                   <div>
                     <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Solo Docente</div>
-                    <h2 class="text-lg sm:text-xl font-bold">🎓 Acceso Modo Lehrer</h2>
+                    <h2 class="text-lg sm:text-xl font-bold">🎓 Modo Lehrer</h2>
                     <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Panel en vivo del progreso, análisis de fallos y tips didácticos para tus clases con Maite.</p>
                   </div>
                 </div>
@@ -11808,23 +11784,17 @@
               </div>
 
               <div class="p-4 rounded-2xl bg-[var(--secondary)] border border-[var(--border)] space-y-3">
-                <label for="lehrer-pin-input" class="block text-xs sm:text-sm font-semibold">
-                  Ingresa tu PIN privado de Google Apps Script:
-                </label>
-                <div class="flex flex-wrap items-center gap-2">
-                  <input id="lehrer-pin-input" type="password" autocomplete="off"
-                    value="${escapeHtml(state.lehrerPin || '')}" placeholder="PIN secreto..."
-                    class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-[var(--card)] border-2 border-[var(--border)] focus:outline-none text-sm font-bold" />
-                  <button type="button" id="btn-lehrer-login" ${state.lehrerLoading ? 'disabled' : ''}
-                    class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold cursor-pointer disabled:opacity-40">
-                    ${state.lehrerLoading ? '⏳ Cargando...' : 'Entrar 🔓'}
-                  </button>
+                <div class="text-xs sm:text-sm font-semibold">
+                  ${state.lehrerLoading ? '⏳ Cargando rendimiento de Maite en vivo...' : 'No se pudo cargar el reporte de Maite.'}
                 </div>
                 ${state.lehrerError ? `
                   <div class="text-xs font-bold" style="color: var(--error);">⚠️ ${escapeHtml(state.lehrerError)}</div>
                 ` : ''}
-                <div class="text-xs text-[var(--muted-foreground)]">
-                  Tu PIN no se guarda en GitHub; solo queda en esta pestaña mientras revisas la clase.
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" id="btn-lehrer-retry" ${state.lehrerLoading ? 'disabled' : ''}
+                    class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold cursor-pointer disabled:opacity-40">
+                    ${state.lehrerLoading ? '⏳ Cargando...' : '🔄 Reintentar'}
+                  </button>
                 </div>
               </div>
             </section>
@@ -11835,19 +11805,10 @@
           renderHeaderStats();
           renderView();
         });
-        const pinInput = document.getElementById('lehrer-pin-input');
-        const loginBtn = document.getElementById('btn-lehrer-login');
-        if (pinInput) {
-          pinInput.addEventListener('keydown', e => {
-            if (e.key === 'Enter') {
-              e.preventDefault();
-              fetchLehrerReport(pinInput.value, container);
-            }
-          });
-        }
-        if (loginBtn) {
-          loginBtn.addEventListener('click', () => {
-            fetchLehrerReport(pinInput ? pinInput.value : '', container);
+        const retryBtn = document.getElementById('btn-lehrer-retry');
+        if (retryBtn) {
+          retryBtn.addEventListener('click', () => {
+            fetchLehrerReport(container);
           });
         }
         return;
@@ -12219,7 +12180,7 @@
         renderView();
       });
       document.getElementById('btn-lehrer-refresh').addEventListener('click', () => {
-        fetchLehrerReport(state.lehrerPin, container);
+        fetchLehrerReport(container);
       });
       const copyMaiteBtn = document.getElementById('btn-lehrer-copy-maite-link');
       if (copyMaiteBtn) {

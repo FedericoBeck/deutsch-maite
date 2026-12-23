@@ -515,8 +515,9 @@ function syncAnalytics(remoteData, { outDir = DEFAULT_OUT_DIR, dryRun = false } 
   return result;
 }
 
-async function fetchRemoteReport(pin) {
-  const url = `${LEHRER_SYNC_URL}?pin=${encodeURIComponent(pin)}`;
+async function fetchRemoteReport(pin = '') {
+  const cleanPin = String(pin || '').trim();
+  const url = cleanPin ? `${LEHRER_SYNC_URL}?pin=${encodeURIComponent(cleanPin)}` : LEHRER_SYNC_URL;
   const res = await fetch(url, { method: 'GET', redirect: 'follow' });
   if (!res.ok) {
     throw new Error(`Error HTTP ${res.status} al consultar Google Apps Script.`);
@@ -533,16 +534,15 @@ async function main() {
     data = JSON.parse(raw);
   } else {
     const pin = resolvePin(opts.pin);
-    if (!pin) {
-      console.error('Falta LEHRER_PIN. Configúralo como variable de entorno, en .env.local o con --pin=<tu_pin>.');
-      process.exit(1);
-    }
     data = await fetchRemoteReport(pin);
   }
 
   if (!data || data.ok !== true) {
     const msg = (data && data.error) ? String(data.error) : 'Respuesta inválida desde Google Apps Script.';
-    console.error(`No se pudo sincronizar las analíticas: ${msg}`);
+    const hint = msg.toLowerCase().includes('pin')
+      ? '\nGoogle Apps Script todavía exige PIN en doGet(). Quitá la validación del PIN en tu Apps Script y reimplementalo como Nueva versión.'
+      : '';
+    console.error(`No se pudo sincronizar las analíticas: ${msg}${hint}`);
     process.exit(1);
   }
 
