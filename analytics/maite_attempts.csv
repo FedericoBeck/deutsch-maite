@@ -1,1 +1,95 @@
 timestamp,topic_id,skill_id,mode,prompt,chosen,correct,is_correct,is_milo_rescue
+2026-12-17T22:35:18.368Z,akkusativ,akk-unchanged,Ein Tag ∞,Hast du ___ Blatt?,ein,ein,true,false
+2026-12-17T22:35:39.623Z,akkusativ,akk-unchanged,Ein Tag ∞,Wir machen ___ Aufgabe.,die,die,true,false
+2026-12-17T22:35:44.707Z,akkusativ,akk-unchanged,Ein Tag ∞,Wir essen ___ Brot.,das,das,true,false
+2026-12-17T22:35:54.193Z,akkusativ,akk-maskulin,Ein Tag ∞,Tim trinkt ___ Saft.,einen,einen,true,false
+2026-12-17T22:36:04.732Z,akkusativ,akk-unchanged,Ein Tag ∞,Wir essen heute ___ Eis.,kein,kein,true,false
+2026-12-17T22:36:19.361Z,akkusativ,akk-unchanged,Ein Tag ∞,Ich finde ___ Freundin in der Klasse.,eine,eine,true,false
+2026-12-17T22:36:28.079Z,akkusativ,akk-maskulin,Ein Tag ∞,Wir suchen ___ Drucker.,den,den,true,false
+2026-12-17T22:36:55.071Z,akkusativ,akk-unchanged,Ein Tag ∞,Lena nimmt ___ Tasche.,eine,eine,true,false
+2026-12-17T22:37:33.703Z,akkusativ,akk-unchanged,Ein Tag ∞,Wir kaufen ___ Geschenk.,einen,ein,false,false
+2026-12-17T22:38:15.671Z,akkusativ,akk-unchanged,Ein Tag ∞,Wir kaufen ___ Geschenk.,ein,ein,true,true
+2026-12-17T22:38:40.218Z,akkusativ,akk-unchanged,Ein Tag ∞,Wir brauchen ___ Zeitung.,eine,eine,true,false
+2026-12-17T22:39:03.343Z,akkusativ,akk-maskulin,Ein Tag ∞,Ich brauche ___ Schlüssel.,den,den,true,false
+2026-12-17T22:39:23.857Z,akkusativ,akk-unchanged,Ein Tag ∞,Tim hat ___ Heft dabei.,kein,kein,true,false
+2026-12-17T22:39:59.898Z,akkusativ,akk-unchanged,Ein Tag ∞,"Nein, ich trinke ___ Milch.",keine,keine,true,false
+2026-12-17T22:40:15.486Z,akkusativ,akk-maskulin,Ein Tag ∞,Jonas bezahlt ___ Salat.,den,den,true,false
+2026-12-17T22:40:25.097Z,akkusativ,akk-unchanged,Ein Tag ∞,Tim isst ___ Ei.,ein,ein,true,false
+2026-12-17T22:40:30.986Z,akkusativ,akk-maskulin,Ein Tag ∞,Papa trinkt ___ Kaffee.,den,den,true,false
+2026-12-17T22:40:42.697Z,akkusativ,akk-unchanged,Ein Tag ∞,Ich finde ___ Projekt toll!,das,das,true,false
+2026-12-17T22:40:58.038Z,akkusativ,akk-maskulin,Ein Tag ∞,Ich bestelle ___ Salat und ___ Suppe.,ein / eine,einen / eine,false,false
+2026-12-17T22:41:42.361Z,akkusativ,akk-maskulin,Ein Tag ∞,Ich bestelle ___ Salat und ___ Suppe.,einen / eine,einen / eine,true,true
+2026-12-17T22:41:56.625Z,akkusativ,akk-unchanged,Ein Tag ∞,Ich habe ___ Frage!,eine,eine,true,false
+2026-12-17T22:42:23.713Z,akkusativ,akk-maskulin,Ein Tag ∞,Du nimmst ___ Rucksack.,den,den,true,false
+2026-12-17T22:42:31.872Z,akkusativ,akk-unchanged,Ein Tag ∞,Ich brauche ___ Butter.,die,die,true,false
+2026-12-17T22:43:26.682Z,akkusativ,akk-maskulin,Ein Tag ∞,Ich kaufe ___ Eis und ___ Kuchen.,ein / einen,ein / einen,true,false
+2026-12-17T22:44:29.012Z,akkusativ,akk-maskulin,Ein Tag ∞,"Aha, ich finde ___ Stift!",den,den,true,false
+2026-12-17T22:44:33.660Z,akkusativ,akk-unchanged,Ein Tag ∞,Jonas braucht ___ Wörterbuch.,den,das,false,false
+2026-12-17T22:44:46.688Z,akkusativ,akk-unchanged,Ein Tag ∞,Jonas braucht ___ Wörterbuch.,das,das,true,true
+2026-12-19T20:06:11.267Z,akkusativ,akk-maskulin,Ein Tag ∞,Wir nehmen ___ Bus.,der,den,false,false
+2026-12-19T20:06:26.774Z,akkusativ,akk-maskulin,Ein Tag ∞,Wir nehmen ___ Bus.,den,den,true,true
+2026-12-19T20:06:36.625Z,akkusativ,akk-unchanged,Ein Tag ∞,Jonas kauft ___ T-Shirt.,ein,ein,true,false
+2026-12-19T20:06:41.599Z,akkusativ,akk-maskulin,Ein Tag ∞,Ihr nehmt ___ Zug.,den,den,true,false
+2026-12-19T20:06:48.069Z,akkusativ,akk-unchanged,Ein Tag ∞,Ich finde ___ Café sofort.,das,das,true,false
+2026-12-19T20:06:56.264Z,akkusativ,akk-unchanged,Ein Tag ∞,Ich mache ___ Aufgabe.,eine,eine,true,false
+2026-12-19T20:07:05.472Z,akkusativ,akk-unchanged,Ein Tag ∞,Hast du ___ Blatt?,einen,ein,false,false
+2026-12-19T20:07:10.520Z,akkusativ,akk-unchanged,Ein Tag ∞,Hast du ___ Blatt?,ein,ein,true,true
+2026-12-19T20:07:17.627Z,akkusativ,akk-maskulin,Ein Tag ∞,Mama isst ___ Kuchen.,einen,einen,true,false
+2026-12-19T20:07:27.461Z,akkusativ,akk-unchanged,Ein Tag ∞,Ich habe ___ Lampe.,einen,eine,false,false
+2026-12-19T20:07:30.438Z,akkusativ,akk-unchanged,Ein Tag ∞,Ich habe ___ Lampe.,eine,eine,true,true
+2026-12-19T20:07:37.075Z,akkusativ,akk-maskulin,Ein Tag ∞,Ich suche ___ Stift.,die,den,false,false
+2026-12-19T20:07:42.248Z,akkusativ,akk-maskulin,Ein Tag ∞,Ich suche ___ Stift.,den,den,true,true
+2026-12-19T20:07:47.964Z,akkusativ,akk-unchanged,Ein Tag ∞,Ich trinke ___ Wasser.,den,das,false,false
+2026-12-19T20:07:52.686Z,akkusativ,akk-unchanged,Ein Tag ∞,Ich trinke ___ Wasser.,das,das,true,true
+2026-12-19T20:07:57.906Z,akkusativ,akk-maskulin,Ein Tag ∞,Ich trinke ___ Tee.,einen,einen,true,false
+2026-12-19T20:08:05.743Z,akkusativ,akk-unchanged,Ein Tag ∞,Ich suche ___ Handy.,das,das,true,false
+2026-12-19T20:08:10.761Z,akkusativ,akk-maskulin,Ein Tag ∞,Jonas braucht ___ Stuhl.,einen,einen,true,false
+2026-12-19T20:08:19.921Z,akkusativ,akk-unchanged,Ein Tag ∞,Die Familie hat ___ Sofa.,ein,ein,true,false
+2026-12-19T20:08:30.639Z,akkusativ,akk-unchanged,Ein Tag ∞,Ich finde ___ Schule super!,die,die,true,false
+2026-12-19T20:08:44.924Z,akkusativ,akk-unchanged,Ein Tag ∞,Tim hat ___ Heft dabei.,keinen,kein,false,false
+2026-12-19T20:08:47.607Z,akkusativ,akk-unchanged,Ein Tag ∞,Tim hat ___ Heft dabei.,kein,kein,true,true
+2026-12-19T20:08:56.276Z,akkusativ,akk-unchanged,Ein Tag ∞,Wir machen ___ Aufgabe.,die,die,true,false
+2026-12-19T20:09:16.129Z,akkusativ,akk-maskulin,Ein Tag ∞,Jonas bestellt ___ Salat.,einen,einen,true,false
+2026-12-19T20:09:23.832Z,akkusativ,akk-unchanged,Ein Tag ∞,Jonas sucht ___ Apotheke.,eine,eine,true,false
+2026-12-19T20:09:34.550Z,akkusativ,akk-unchanged,Ein Tag ∞,Ich finde ___ Zimmer gemütlich.,den,das,false,false
+2026-12-19T20:09:37.819Z,akkusativ,akk-unchanged,Ein Tag ∞,Ich finde ___ Zimmer gemütlich.,das,das,true,true
+2026-12-19T20:09:49.588Z,akkusativ,akk-maskulin,Ein Tag ∞,Jonas bezahlt ___ Salat.,den,den,true,false
+2026-12-19T20:09:54.193Z,akkusativ,akk-unchanged,Ein Tag ∞,Mia kauft ___ Tasche.,eine,eine,true,false
+2026-12-19T20:10:06.603Z,akkusativ,akk-maskulin,Ein Tag ∞,Ich brauche ___ Computer.,den,den,true,false
+2026-12-19T20:10:45.453Z,modalverben,können,Satz-Mixer ∞,Sobre tu Gastbruder Tim: arma esta oración aleatoria.,Tim kann gut auch Klavier spielen,Tim kann auch gut Klavier spielen,false,false
+2026-12-19T20:12:01.709Z,modalverben,dürfen,Satz-Mixer ∞,Hablando a dos amigos: arma esta oración aleatoria.,Ihr dürft am Samstag bis Mitternacht bleiben,Ihr dürft am Samstag bis Mitternacht bleiben,true,false
+2026-12-19T20:12:35.859Z,modalverben,sollen,Satz-Mixer ∞,Sobre Mia (17): arma esta oración aleatoria.,Mia soll das Buch bis Montag lesen,Mia soll das Buch bis Montag lesen,true,false
+2026-12-19T20:12:53.502Z,modalverben,können,Satz-Mixer ∞,Tú y tus amigos: arma esta oración aleatoria.,Wir können sehr gut Gitarre spielen,Wir können sehr gut Gitarre spielen,true,false
+2026-12-19T20:13:08.387Z,modalverben,können,Satz-Mixer ∞,Hablando a dos amigos: arma esta pregunta aleatoria.,Könnt ihr wirklich schnell schwimmen,Könnt ihr wirklich schnell schwimmen,true,false
+2026-12-19T20:13:30.633Z,modalverben,dürfen,Satz-Mixer ∞,Tú y tus amigos: arma esta oración aleatoria.,Wir dürfen das Fenster kurz bitte öffnen,Wir dürfen bitte kurz das Fenster öffnen,false,false
+2026-12-19T20:14:38.751Z,modalverben,können,Satz-Mixer ∞,Sobre Lukas (17): arma esta pregunta aleatoria.,Kann Lukas beim Aufräumen morgen helfen,Kann Lukas morgen beim Aufräumen helfen,false,false
+2026-12-19T20:15:04.795Z,modalverben,können,Satz-Mixer ∞,Sobre Lukas (17): arma esta pregunta aleatoria.,Kann Lukas morgen beim Aufräumen helfen,Kann Lukas morgen beim Aufräumen helfen,true,true
+2026-12-19T20:15:53.587Z,modalverben,wollen,Satz-Mixer ∞,Sobre tu compañero: arma esta oración aleatoria.,Er joggen im Park früh morgen will,Er will morgen früh im Park joggen,false,false
+2026-12-19T20:16:20.631Z,modalverben,wollen,Satz-Mixer ∞,Sobre tu compañero: arma esta oración aleatoria.,Er will morgen früh im Park joggen,Er will morgen früh im Park joggen,true,true
+2026-12-19T20:16:49.047Z,modalverben,können,Satz-Mixer ∞,Sobre tu amiga: arma esta oración aleatoria.,Sie kann morgen beim Aufräumen helfen,Sie kann morgen beim Aufräumen helfen,true,false
+2026-12-19T20:17:27.836Z,modalverben,wollen,Satz-Mixer ∞,Tú hablando de ti: arma esta pregunta aleatoria.,Will ich heute in Nachmittag die Stadt gehen,Will ich heute Nachmittag in die Stadt gehen,false,false
+2026-12-19T20:18:20.669Z,modalverben,wollen,Satz-Mixer ∞,Sobre tu compañero: arma esta oración aleatoria.,Er will heute Abend eine Pizza bestellen,Er will heute Abend eine Pizza bestellen,true,false
+2026-12-19T20:18:51.808Z,modalverben,können,Alltag ∞,___ wir heute zusammen Nudeln kochen?,Können,Können,true,false
+2026-12-19T20:19:13.729Z,modalverben,möchten,Alltag ∞,Du ___ gerne eine Tasse Tee trinken.,möchtest,möchtest,true,false
+2026-12-19T20:19:31.604Z,modalverben,können,Alltag ∞,Mia ___ heute zusammen Nudeln kochen.,kann,kann,true,false
+2026-12-19T20:19:41.110Z,modalverben,wollen,Alltag ∞,___ du heute Abend eine Pizza bestellen?,Wollst,Willst,false,false
+2026-12-19T20:20:02.878Z,modalverben,möchten,Alltag ∞,Er ___ am Freitag das Museum besuchen.,möchte,möchte,true,false
+2026-12-19T20:20:11.351Z,modalverben,sollen,Alltag ∞,Jonas und Mia ___ das Buch bis Montag lesen.,sollen,sollen,true,false
+2026-12-19T20:20:24.868Z,modalverben,können,Alltag ∞,Jonas und Mia ___ heute zusammen Nudeln kochen.,können,können,true,false
+2026-12-21T21:57:57.736Z,fundamentos,pronomen,Alltag,Das ist Mia. ___ kommt aus Hamburg und spielt Gitarre.,Sie,Sie,true,false
+2026-12-21T21:58:23.681Z,fundamentos,pronomen,Alltag,Das Baby ist drei Monate alt. ___ schläft gerade.,Es,Es,true,false
+2026-12-21T21:58:34.419Z,fundamentos,pos2,Satz-Mixer,"Empieza por ""El lunes"" (Pos. 1) y aplica inversión sujeto-verbo.",Am Montag wohne ich in Berlin,Am Montag wohne ich in Berlin,true,false
+2026-12-21T21:58:49.586Z,fundamentos,pos2,Satz-Mixer,Orden normal: Sujeto + Verbo (Pos. 2) + TEKAMOLO.,Ich lerne heute in der Schule Deutsch,Ich lerne heute in der Schule Deutsch,true,false
+2026-12-22T18:40:40.202Z,perfekt,perfekt-no-ge,Espejo,Heute repariert ihr ein altes Fahrrad.,habt ... repariert,habt ... repariert,true,false
+2026-12-22T18:41:15.480Z,perfekt,artikel-vocab,Clasificador,Teller,der,der,true,false
+2026-12-22T18:41:19.568Z,perfekt,artikel-vocab,Clasificador,Suppe,die,die,true,false
+2026-12-22T18:41:22.023Z,perfekt,artikel-vocab,Clasificador,Schwester,die,die,true,false
+2026-12-22T18:41:25.471Z,perfekt,artikel-vocab,Clasificador,Obstladen,der,der,true,false
+2026-12-22T18:41:30.336Z,perfekt,artikel-vocab,Clasificador,Butter,die,die,true,false
+2026-12-22T18:41:45.043Z,perfekt,artikel-vocab,Clasificador,Ei,das,das,true,false
+2026-12-22T18:41:51.265Z,perfekt,artikel-vocab,Clasificador,Flasche,die,die,true,false
+2026-12-22T18:41:54.240Z,perfekt,artikel-vocab,Clasificador,Eis,das,das,true,false
+2026-12-22T21:03:25.927Z,perfekt,artikel-vocab,Clasificador,Banane,die,die,true,false
+2026-12-23T19:48:24.676Z,akkusativ,nom-vs-akk,Alltag ∞,"Das ist ___ Zimmer, und ich brauche ___ Zimmer.",ein / ein,ein / ein,true,false
+2026-12-23T19:48:34.254Z,akkusativ,nom-vs-akk,Alltag ∞,___ Schlüssel ist neu. Wir sehen ___ Schlüssel sofort!,Der / den,Der / den,true,false
+2026-12-23T19:48:51.513Z,akkusativ,akk-verben,Alltag ∞,Hier gibt es leider ___ Lehrerin.,keine,keine,true,false

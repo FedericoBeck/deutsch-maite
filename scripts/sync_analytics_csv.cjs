@@ -4,7 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const LEHRER_SYNC_URL = 'https://script.google.com/macros/s/AKfycbzki-cvTPL3yj4pauvfidI2LBkdcexpwj_fKgSl_ODc8ndZkiTjuZdBU9QrmFiWbbu7/exec';
+const LEHRER_SYNC_URL = 'https://script.google.com/macros/s/AKfycby3jUxTLHLShF6Zp-i9IcjlmLJcSh22c_OUNTs3QzMx7kNmfo85-w_WfbZj9El793zi/exec';
 const REPO_ROOT = path.resolve(__dirname, '..');
 const DEFAULT_OUT_DIR = path.join(REPO_ROOT, 'analytics');
 
