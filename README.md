@@ -1,12 +1,41 @@
 # Deutsch-Studio · Maite
 
-Plataforma interactiva de alemán A1 para Maite, publicada en GitHub Pages:
+Plataforma interactiva de alemán A1 para Maite con **Milo 🐱** (tutor socrático), audios neurales en alemán (`de-DE-TanjaNeural`) y seguimiento docente (**Modo Lehrer**).
 
-👉 **Link permanente:** https://federicobeck.github.io/deutsch-maite/
+- **Link exclusivo para Maite:** https://federicobeck.github.io/deutsch-maite/?u=maite-2026
+- **Modo Lehrer (sin PIN):** https://federicobeck.github.io/deutsch-maite/?lehrer=1
 
-## Temas actuales
-- **1. Modalverben** (`können`, `wollen`, `möchten`, `dürfen`, `sollen`) — Spickzettel, 50 situaciones Alltag sin repetición + generador infinito, Satz-Mixer (12 + infinito), Blitz-Runde (12) y Mi Primer Día en Alemania.
-- **2. Negación: `kein` vs. `nicht`** — Spickzettel con reglas de posición, 18 situaciones Alltag sin repetición, 18 Satz-Mixer y 18 Blitz-Runde.
+## Temas actuales (10 módulos + Mejora Continua)
+1. **Modalverben** (`können`, `wollen`, `möchten`, `dürfen`, `sollen`)
+2. **Negación: `kein` vs. `nicht`**
+3. **Fundamentos y Pronombres** (`du/Sie`, `sein/haben`, `TEKAMOLO`)
+4. **Presente (`Präsens`)** (regulares y cambio vocálico)
+5. **Imperativo y Verbos Separables**
+6. **Perfekt con `haben`** (regulares, `-ieren`/`be-`/`ver-`, irregulares)
+7. **Genus & Plural** (`der/die/das` y plurales, sin reloj)
+8. **Nominativ** (Cap. 18, cartas reversibles y ejercicios infinitos, sin reloj)
+9. **Akkusativ** (Caps. 19–20, cartas "Solo Azules", `Ein Tag in Deutschland` con Spickzettel, sin reloj)
+10. **Dativ & `er / es / sie`** (MRMN, 7 preposiciones, verbos A1, pronombres Dativ y reemplazo de sustantivos, sin reloj)
+- **🚀 Mejora Continua** (acceso separado en el header, basado en las métricas reales de Maite en `analytics/`)
+
+## Estructura del repositorio
+- `index.html`: fuente única de verdad (HTML standalone sin CDN, con CSS utilitario en `<head><style>` y soporte claro/oscuro).
+- `audio/`: archivos MP3 neurales (`de-DE-TanjaNeural`).
+- `analytics/`: CSVs sincronizados desde Apps Script con el progreso y errores de Maite.
+- `scripts/`: extracción de frases, síntesis de audio, sincronización de analíticas y suites de verificación.
+
+## Comandos locales
+```bash
+# Verificar las 6 suites automáticas
+node scripts/verify_all.cjs
+
+# Sincronizar métricas de Maite a analytics/*.csv
+node scripts/sync_analytics_csv.cjs
+
+# Extraer frases alemanas y generar audios MP3 faltantes
+node scripts/extract_phrases.cjs
+uv run --with edge-tts python3 scripts/generate_audio.py
+```
 
 ## Cómo se actualiza
-Cualquier cambio guardado en `index.html` y subido con `git push origin main` actualiza automáticamente el mismo enlace sin borrar el historial guardado en el navegador de Maite (`localStorage`).
+Cualquier cambio en `index.html` subido con `git push origin main` actualiza automáticamente GitHub Pages sin borrar el historial guardado en el navegador de Maite (`localStorage`).

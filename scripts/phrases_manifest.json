@@ -1,0 +1,8726 @@
+[
+  {
+    "key": "ef1573eccb903442",
+    "text": "Ich kann ein bisschen Deutsch sprechen."
+  },
+  {
+    "key": "ca3b2371d220b25d",
+    "text": "Ich kann schon ein bisschen Deutsch sprechen."
+  },
+  {
+    "key": "37987e0eb0baf316",
+    "text": "Wir wollen am Samstag ins Kino gehen."
+  },
+  {
+    "key": "4ee467d9f9c0f63b",
+    "text": "Ich möchte bitte einen Kakao und ein Brötchen."
+  },
+  {
+    "key": "cc5b412700ebce7f",
+    "text": "Darf ich bitte das Fenster öffnen?"
+  },
+  {
+    "key": "1e8fccad9ae11535",
+    "text": "Soll ich Snacks zur Party mitbringen?"
+  },
+  {
+    "key": "57b4e076f8e94c5a",
+    "text": "Ich habe heute keine Zeit."
+  },
+  {
+    "key": "f09cc9f5e137ba8f",
+    "text": "Ich habe leider kein Geld."
+  },
+  {
+    "key": "50f06f45efe4a47b",
+    "text": "Wir haben morgen keine Schule."
+  },
+  {
+    "key": "563570d4d97d9870",
+    "text": "Ich trinke keinen Kaffee."
+  },
+  {
+    "key": "aecbd3902433429e",
+    "text": "Das Wetter ist heute nicht warm."
+  },
+  {
+    "key": "537f3a3a764039ee",
+    "text": "Ich komme nicht aus Deutschland."
+  },
+  {
+    "key": "40981f608e8875dc",
+    "text": "Ich kann heute leider nicht kommen."
+  },
+  {
+    "key": "8a90527c302ca88e",
+    "text": "Das ist nicht mein Handy."
+  },
+  {
+    "key": "a1c124dc0359116e",
+    "text": "Ich fahre heute wegen des Kurses mit dem Bus in die Schule."
+  },
+  {
+    "key": "4de976cb87b224e3",
+    "text": "Wir essen am Abend gern im Restaurant Suppe."
+  },
+  {
+    "key": "fa52bacc8a024ad8",
+    "text": "der Vorname"
+  },
+  {
+    "key": "290aa698f6dfbe66",
+    "text": "der Familienname"
+  },
+  {
+    "key": "b55f8e3e2d019154",
+    "text": "das Geburtsdatum"
+  },
+  {
+    "key": "9e58d34c61cce862",
+    "text": "die Nationalität"
+  },
+  {
+    "key": "6c2971a71231f2c5",
+    "text": "die Straße + Hausnummer"
+  },
+  {
+    "key": "d9579a36a5c52fda",
+    "text": "die Postleitzahl"
+  },
+  {
+    "key": "8959353b44191917",
+    "text": "der Wohnort / das Land"
+  },
+  {
+    "key": "88673c285ffafddc",
+    "text": "die Telefonnummer / E-Mail"
+  },
+  {
+    "key": "9dd912a8b7f19b16",
+    "text": "der Beruf / die Unterschrift"
+  },
+  {
+    "key": "502ded8b064a95d7",
+    "text": "ich bin, du bist, er ist, wir sind, ihr seid, sie sind"
+  },
+  {
+    "key": "be254c5eaa9e2804",
+    "text": "Ich stehe um 7 Uhr auf."
+  },
+  {
+    "key": "80a18e5f6f364e5f",
+    "text": "Wir kaufen im Supermarkt ein."
+  },
+  {
+    "key": "61bcc80896fb6388",
+    "text": "Ich rufe dich am Abend an."
+  },
+  {
+    "key": "ecba749476daa5fa",
+    "text": "Er sieht am Abend fern."
+  },
+  {
+    "key": "97db3a3c633512c6",
+    "text": "Räum bitte dein Zimmer auf!"
+  },
+  {
+    "key": "b93a9c6f382fc9e5",
+    "text": "Wir steigen hier aus."
+  },
+  {
+    "key": "2c8afc6c5bd68dea",
+    "text": "Steigen Sie bitte ein!"
+  },
+  {
+    "key": "c0fac0ffd1b82445",
+    "text": "Die Schule fängt um 8 an."
+  },
+  {
+    "key": "d25f8ed333ed333d",
+    "text": "Kommst du ins Kino mit?"
+  },
+  {
+    "key": "9c8afd65462055f5",
+    "text": "Mach bitte das Fenster zu!"
+  },
+  {
+    "key": "afc2858987cd5247",
+    "text": "Mia macht die Tür auf."
+  },
+  {
+    "key": "0cf8967c43544502",
+    "text": "der Vater"
+  },
+  {
+    "key": "ffb02cce6ce294d8",
+    "text": "die Mutter"
+  },
+  {
+    "key": "f8285d7030948778",
+    "text": "der Sohn"
+  },
+  {
+    "key": "05b7ed5814d3eed0",
+    "text": "die Tochter"
+  },
+  {
+    "key": "7b487cde8069e024",
+    "text": "der Bruder"
+  },
+  {
+    "key": "42a71ca3b4d15c2f",
+    "text": "die Schwester"
+  },
+  {
+    "key": "cfd3e461fef72e5b",
+    "text": "das Baby"
+  },
+  {
+    "key": "599ebc4c4970a3b0",
+    "text": "das Mädchen"
+  },
+  {
+    "key": "54a02b5a942c7c02",
+    "text": "der Kaffee"
+  },
+  {
+    "key": "92cb922a093ad0be",
+    "text": "der Tee"
+  },
+  {
+    "key": "cdccd37a30944bae",
+    "text": "der Saft"
+  },
+  {
+    "key": "ea60051330921787",
+    "text": "der Käse"
+  },
+  {
+    "key": "49a23aac41e04088",
+    "text": "der Apfel"
+  },
+  {
+    "key": "b700e739431dd8f5",
+    "text": "der Salat"
+  },
+  {
+    "key": "23f7b7df30968e93",
+    "text": "der Wein"
+  },
+  {
+    "key": "77fc58e40b07e6e4",
+    "text": "die Milch"
+  },
+  {
+    "key": "bb727a655339d5ed",
+    "text": "die Butter"
+  },
+  {
+    "key": "31c7d9ee51cc51dc",
+    "text": "die Banane"
+  },
+  {
+    "key": "c03118160b7b2124",
+    "text": "die Suppe"
+  },
+  {
+    "key": "3fa3d358ca81ccb2",
+    "text": "das Wasser"
+  },
+  {
+    "key": "42fbe6a6fef77854",
+    "text": "das Brot"
+  },
+  {
+    "key": "2353a8c3f83dd1ab",
+    "text": "das Ei"
+  },
+  {
+    "key": "6db5d38bfef750bf",
+    "text": "das Bier"
+  },
+  {
+    "key": "4cb28d10fff8077e",
+    "text": "das Eis"
+  },
+  {
+    "key": "1ce8e268a976af88",
+    "text": "der Teller"
+  },
+  {
+    "key": "be7f17160a96c692",
+    "text": "die Gabel"
+  },
+  {
+    "key": "5bf6e1cdd806b18d",
+    "text": "die Flasche"
+  },
+  {
+    "key": "eed966efd504b931",
+    "text": "die Rechnung"
+  },
+  {
+    "key": "ebaea59a413cdb10",
+    "text": "die Bäckerei"
+  },
+  {
+    "key": "5d7eff0975412e03",
+    "text": "die Metzgerei"
+  },
+  {
+    "key": "42b27dba9039b168",
+    "text": "die Apotheke"
+  },
+  {
+    "key": "cd5b277ed4ef164e",
+    "text": "der Supermarkt"
+  },
+  {
+    "key": "c55e82f840bb2d1c",
+    "text": "der Obstladen"
+  },
+  {
+    "key": "c926e19e308d4d88",
+    "text": "der Film"
+  },
+  {
+    "key": "51a056574334727b",
+    "text": "der Tisch"
+  },
+  {
+    "key": "72623f89a7bccbdd",
+    "text": "der Schlüssel"
+  },
+  {
+    "key": "3ad0a6ebfef7837f",
+    "text": "das Buch"
+  },
+  {
+    "key": "fc7554775f040099",
+    "text": "das Brötchen"
+  },
+  {
+    "key": "d50490a3de49bd91",
+    "text": "das Handy"
+  },
+  {
+    "key": "88ae3fc37cc5f8a1",
+    "text": "die Tomate"
+  },
+  {
+    "key": "dd2421fe0b342bee",
+    "text": "die Küche"
+  },
+  {
+    "key": "b13ca1bdcbd0f1fd",
+    "text": "die Zeitung"
+  },
+  {
+    "key": "a850a5ab4554db17",
+    "text": "Hier ist der Zimmerschlüssel."
+  },
+  {
+    "key": "5cecb436461f1640",
+    "text": "die Tomaten, die Zeitungen, die Freundinnen"
+  },
+  {
+    "key": "772d8ae299fbf99e",
+    "text": "die Filme, die Stühle"
+  },
+  {
+    "key": "76f8214cc1716e40",
+    "text": "die Bücher, die Häuser"
+  },
+  {
+    "key": "9ffa1870ea96a6c8",
+    "text": "die Handys, die Autos"
+  },
+  {
+    "key": "5c1ff9fa6b3d39dc",
+    "text": "die Brötchen, die Äpfel"
+  },
+  {
+    "key": "878498ceb5f5782c",
+    "text": "der Tisch, ein Tisch, kein Tisch"
+  },
+  {
+    "key": "810acc2460e7199e",
+    "text": "das Buch, ein Buch, kein Buch"
+  },
+  {
+    "key": "5098de5bfab130e1",
+    "text": "die Küche, eine Küche, keine Küche"
+  },
+  {
+    "key": "935c2e1bafad1105",
+    "text": "die Äpfel, keine Äpfel"
+  },
+  {
+    "key": "7b2f70c8e3d487ca",
+    "text": "Das ist eine Küche. Die Küche kostet nicht viel."
+  },
+  {
+    "key": "ff5db5a1c56300e9",
+    "text": "Das ist ein Apfel. Das sind Äpfel. Das sind keine Äpfel."
+  },
+  {
+    "key": "3b4361688a49306a",
+    "text": "Das ist ein Tisch. Das ist kein Tisch."
+  },
+  {
+    "key": "1848a3bed1cfbe8a",
+    "text": "Das ist ein Tisch. Ich kaufe einen Tisch."
+  },
+  {
+    "key": "0e8832421b5fa020",
+    "text": "Der Tisch ist neu. Ich kaufe einen Tisch. Ich habe keinen Tisch."
+  },
+  {
+    "key": "d413be366b9d76a2",
+    "text": "Das ist ein Buch. Ich lese ein Buch."
+  },
+  {
+    "key": "96ab288584f91e89",
+    "text": "Das ist eine Tasche. Ich brauche eine Tasche."
+  },
+  {
+    "key": "7157280e632f89de",
+    "text": "Das sind Äpfel. Wir kaufen Äpfel. Wir haben keine Äpfel."
+  },
+  {
+    "key": "194ed8f7b5d8d759",
+    "text": "Das ist ein Kaffee. Ich trinke einen Kaffee."
+  },
+  {
+    "key": "acb85a7cd88e9570",
+    "text": "Hier steht kein Stuhl. Es gibt keinen Stuhl."
+  },
+  {
+    "key": "20e34fe631b067aa",
+    "text": "Das ist für den Freund."
+  },
+  {
+    "key": "70684d44bec93eac",
+    "text": "Der Bus ist pünktlich. Er kommt gleich. Ich fahre mit dem Bus."
+  },
+  {
+    "key": "f770c2a02364ae9e",
+    "text": "Das Mädchen ist siebzehn. Es wohnt hier. Das Zimmer gefällt ihm."
+  },
+  {
+    "key": "45dac09e75ebd696",
+    "text": "Die Lampe ist schön. Sie ist neu. Ich danke der Mutter. Ich danke ihr."
+  },
+  {
+    "key": "d2a08ccea2dfbe08",
+    "text": "Wo sind die Freunde? Sie sind da. Ich gehe mit den Freunden."
+  },
+  {
+    "key": "90886a61017a6593",
+    "text": "Wie geht es dir? Es geht mir sehr gut!"
+  },
+  {
+    "key": "47092a992fb770b1",
+    "text": "Ich helfe ihm. Ich danke ihr."
+  },
+  {
+    "key": "985246339b380a1d",
+    "text": "Entschuldigung, Frau Klein, darf ich kurz auf die Toilette gehen?"
+  },
+  {
+    "key": "00baf9a308ccd5f9",
+    "text": "Guten Tag! Ich möchte bitte ein Käsebrötchen und einen Tee."
+  },
+  {
+    "key": "7fcc2b3c615ad740",
+    "text": "Ja, ich kann sehr gut Englisch sprechen!"
+  },
+  {
+    "key": "d2f0078e41ccbf5c",
+    "text": "Am Samstag ist Sonne! Wir wollen an den See fahren. Kommst du mit?"
+  },
+  {
+    "key": "34a306726b2c8aea",
+    "text": "Meine Gasteltern sagen, ich soll unter der Woche um 22 Uhr zu Hause sein."
+  },
+  {
+    "key": "27101e53b21b1eb7",
+    "text": "Im Unterricht darf man das Handy nicht benutzen."
+  },
+  {
+    "key": "87162431739fa9c7",
+    "text": "Hey Mia! Soll ich noch Chips oder Cola mitbringen?"
+  },
+  {
+    "key": "9f1c4f591e958cc3",
+    "text": "Kannst du eigentlich gut schwimmen?"
+  },
+  {
+    "key": "d16a465ac3f5cc1e",
+    "text": "Was wollen wir heute Nachmittag machen? Eis essen oder shoppen?"
+  },
+  {
+    "key": "38c73c8ada9c1a98",
+    "text": "Mein Fahrrad ist kaputt. Heute kann ich leider nicht mit dem Rad fahren."
+  },
+  {
+    "key": "5bf11d2ec27f9f94",
+    "text": "Entschuldigung, können Sie mir sagen, wo die Milch steht?"
+  },
+  {
+    "key": "d5c02982186f1570",
+    "text": "Oh nein, das WLAN geht nicht! Wir können gerade keine Videos schauen."
+  },
+  {
+    "key": "f0c9512b1dbb3673",
+    "text": "Nach der Schule wollen wir in der Stadt eine neue Jacke suchen."
+  },
+  {
+    "key": "55cebd01484a01cb",
+    "text": "Heute Abend bleibe ich zu Hause. Ich will einen deutschen Film sehen."
+  },
+  {
+    "key": "f6d9ed0a4d7ccc88",
+    "text": "Komm mit! Wir wollen zusammen ein Selfie vor dem Brandenburger Tor machen."
+  },
+  {
+    "key": "2608496389ae4b71",
+    "text": "Hallo! Ich möchte einmal einen Döner ohne Zwiebeln, bitte."
+  },
+  {
+    "key": "4928252f7fe6b9df",
+    "text": "Es ist so warm! Ich möchte gerne zwei Kugeln Erdbeereis im Becher."
+  },
+  {
+    "key": "b9a58b4d8dbd7cff",
+    "text": "Der Kellner fragt dich freundlich: Was möchtest du trinken, Maite?"
+  },
+  {
+    "key": "c7fff1220ede68ee",
+    "text": "Lena fragt: Noch Nudeln? · Danke, ich möchte gern noch ein bisschen."
+  },
+  {
+    "key": "0f95504f3a093741",
+    "text": "Schau mal das Schild! Hier dürfen wir leider keinen Rucksack mitnehmen."
+  },
+  {
+    "key": "4f9aa65149c3f3c9",
+    "text": "Oh, euer Hund ist so süß! Darf ich ihn streicheln?"
+  },
+  {
+    "key": "54b2adef0f6a3525",
+    "text": "Es ist schon 23 Uhr. Jetzt darfst du keine laute Musik mehr hören."
+  },
+  {
+    "key": "8014bf9ef4513aac",
+    "text": "Ich bin erkältet. Die Ärztin sagt, ich soll viel Tee trinken."
+  },
+  {
+    "key": "328ecd44522066ae",
+    "text": "Morgen ist der Mathetest. Herr Weber sagt, wir sollen einen Taschenrechner mitbringen."
+  },
+  {
+    "key": "2ad2c4c00be6c5a8",
+    "text": "Lena schreibt: Ich gehe gleich einkaufen. Soll ich dir Schokolade mitbringen?"
+  },
+  {
+    "key": "29447f9acc311c68",
+    "text": "Das ist Lukas. Er kann super Gitarre spielen!"
+  },
+  {
+    "key": "9191f3002991cc1e",
+    "text": "Hey Leute! Wollt ihr heute Nachmittag ins Café gehen?"
+  },
+  {
+    "key": "a37d58c799b9633f",
+    "text": "Darfst du am Freitag bei mir übernachten?"
+  },
+  {
+    "key": "6b3b5a0d47e9919d",
+    "text": "Mia hat großen Durst. Sie möchte eine Apfelschorle trinken."
+  },
+  {
+    "key": "b8de15750378130f",
+    "text": "Die Lehrerin sagt, wir sollen das Buch bis morgen lesen."
+  },
+  {
+    "key": "e6e0a7f16e7bb9f1",
+    "text": "Willst du wirklich bei dem Regen joggen gehen?"
+  },
+  {
+    "key": "559f396d6492e8c9",
+    "text": "Mädels, dürft ihr schon abends allein mit der U-Bahn fahren?"
+  },
+  {
+    "key": "f2d16b4cfd6a8ea0",
+    "text": "Möchtet ihr noch ein Stück Schokoladenkuchen?"
+  },
+  {
+    "key": "44af302b83afe4dd",
+    "text": "Entschuldigung, Frau Becker, können Sie mir bitte helfen?"
+  },
+  {
+    "key": "f4add1631bc40473",
+    "text": "Ich verstehe das Wort nicht. Kannst du es bitte noch einmal erklären?"
+  },
+  {
+    "key": "6754591189fd9bcb",
+    "text": "Leute, könnt ihr mir kurz beim Tischdecken helfen?"
+  },
+  {
+    "key": "fd81e49b228ca155",
+    "text": "Super! Am Freitag können wir zusammen ins Schwimmbad gehen."
+  },
+  {
+    "key": "65ab272b906e8ff1",
+    "text": "Jonas und Mia haben Hunger. Sie wollen jetzt eine Pizza bestellen."
+  },
+  {
+    "key": "0f964e1c67a63ff0",
+    "text": "Mein Gastbruder Tim hat ein Projekt. Er will am Wochenende sein Fahrrad reparieren."
+  },
+  {
+    "key": "e6401d5864efd832",
+    "text": "Nächsten Monat will ich unbedingt einmal nach Hamburg fahren!"
+  },
+  {
+    "key": "2bb227539a01eb61",
+    "text": "Wir gehen gleich zum Kiosk. Möchtest du auch eine Brezel?"
+  },
+  {
+    "key": "1ea9a9875bbd2537",
+    "text": "Entschuldigung, wir möchten bitte zahlen!"
+  },
+  {
+    "key": "adfa714f6137ff29",
+    "text": "Tim hat nach dem Fußballtraining Durst. Er möchte ein kaltes Wasser trinken."
+  },
+  {
+    "key": "8d206566a3db0364",
+    "text": "Im Bus darf man nicht ohne Ticket fahren."
+  },
+  {
+    "key": "223460032bd21379",
+    "text": "Frau Klein, dürfen wir heute draußen auf dem Schulhof lernen?"
+  },
+  {
+    "key": "a3ad57ab190293eb",
+    "text": "Meine Gasteltern sind nett. Ich darf am Samstag bis 24 Uhr auf der Party bleiben."
+  },
+  {
+    "key": "c2b2c12a5ded8330",
+    "text": "Du siehst müde aus, Maite! Du sollst heute früh schlafen gehen."
+  },
+  {
+    "key": "d6e93ba15239efff",
+    "text": "Der Zug fällt aus. Jonas soll deshalb die S-Bahn nehmen."
+  },
+  {
+    "key": "4d200b0d3bbaf307",
+    "text": "Der Lehrer sagt: Leute, ihr sollt bis Montag ein kurzes Video aufnehmen."
+  },
+  {
+    "key": "5fe392363ccdb48e",
+    "text": "Mia und Lea sind krank. Sie sollen heute zu Hause bleiben und sich ausruhen."
+  },
+  {
+    "key": "5edebc8d86289623",
+    "text": "Ich möchte einen Kakao und ein Brötchen."
+  },
+  {
+    "key": "a2e349113ace0f55",
+    "text": "Hier darf man nicht fotografieren."
+  },
+  {
+    "key": "912b27c6a7086d1e",
+    "text": "Kannst du mir bitte helfen?"
+  },
+  {
+    "key": "c175cf19fda470bb",
+    "text": "Ich soll um zehn Uhr zu Hause sein."
+  },
+  {
+    "key": "f4810681f193dfd1",
+    "text": "Wollt ihr nach der Schule Eis essen?"
+  },
+  {
+    "key": "e69efc64fa132452",
+    "text": "Möchtest du noch etwas trinken?"
+  },
+  {
+    "key": "c9ca8cb8e9f57ab2",
+    "text": "Er kann sehr gut Gitarre spielen."
+  },
+  {
+    "key": "a860af919df77689",
+    "text": "Quiere ir a Colonia mañana (deseo/intención)."
+  },
+  {
+    "key": "edb6c1112a6d08cb",
+    "text": "Ich möchte bitte eine Brezel."
+  },
+  {
+    "key": "5e46a868a96cf61e",
+    "text": "Jonas kann gut kochen."
+  },
+  {
+    "key": "3bc8258e170a5a78",
+    "text": "Darf ich kurz dein Ladegerät benutzen?"
+  },
+  {
+    "key": "4d35ecc126888033",
+    "text": "Wir wollen heute ins Kino gehen."
+  },
+  {
+    "key": "157582f39678ef43",
+    "text": "Soll ich dir helfen?"
+  },
+  {
+    "key": "6aa851b120e17c7d",
+    "text": "Aquí está prohibido estacionar."
+  },
+  {
+    "key": "943a6dea3bcdd2b8",
+    "text": "Sie darf heute länger ausgehen."
+  },
+  {
+    "key": "9f620c878e21b8ef",
+    "text": "Ich möchtet einen Tee."
+  },
+  {
+    "key": "20a313fab3dc25d6",
+    "text": "Kannst du bitte langsamer sprechen?"
+  },
+  {
+    "key": "e86349b77c9e059f",
+    "text": "soll"
+  },
+  {
+    "key": "4af0284126d2a585",
+    "text": "Wollt ihr Musik hören?"
+  },
+  {
+    "key": "fae065ce5a9f95fe",
+    "text": "Tut mir leid, heute habe ich leider keine Zeit."
+  },
+  {
+    "key": "d9d60ea378bdd1ad",
+    "text": "Ich gehe schlafen. Ich bin heute Abend nicht fit."
+  },
+  {
+    "key": "228cb62215d3bfea",
+    "text": "Oh nein, wir haben kein Bargeld dabei! Nur Karte."
+  },
+  {
+    "key": "06d90da9bfd44635",
+    "text": "Entschuldigung, Frau Klein, ich verstehe diese Aufgabe nicht."
+  },
+  {
+    "key": "24f34b22237bd186",
+    "text": "Lukas ist Einzelkind. Er hat keine Geschwister."
+  },
+  {
+    "key": "39f9338df6fb4015",
+    "text": "Hey Jonas, warte! Das ist nicht mein Rucksack!"
+  },
+  {
+    "key": "e1ac642b99546d5b",
+    "text": "Danke, ich möchte keinen Zucker in meinem Tee."
+  },
+  {
+    "key": "fe03d3f0bc14c74e",
+    "text": "Ich bin Austauschschülerin. Ich komme nicht aus Deutschland."
+  },
+  {
+    "key": "64bb5741f9e0221b",
+    "text": "Juhu! Morgen ist Feiertag, wir haben keine Schule."
+  },
+  {
+    "key": "493890ea8b2561d6",
+    "text": "Tim trinkt morgens keinen Kaffee, lieber Kakao."
+  },
+  {
+    "key": "3de969b987fcda47",
+    "text": "Danke, Lena! Ich habe jetzt keinen Hunger mehr."
+  },
+  {
+    "key": "63b63883c91260e9",
+    "text": "Leider haben wir zu Hause kein Haustier."
+  },
+  {
+    "key": "152e309e4a814fa6",
+    "text": "Mach dir keine Sorgen! Das ist kein Problem."
+  },
+  {
+    "key": "1e7321290b0369c7",
+    "text": "Brauchst du heute keinen Rucksack für den Ausflug?"
+  },
+  {
+    "key": "f6dc907e66a06228",
+    "text": "Es regnet stark. Wir gehen heute nicht ins Kino."
+  },
+  {
+    "key": "5fa17941be3adc99",
+    "text": "Nimm eine Jacke mit! Das Wetter ist heute nicht warm."
+  },
+  {
+    "key": "097d57788d5aabf0",
+    "text": "Tut mir leid, ich kann heute Abend nicht kommen."
+  },
+  {
+    "key": "89ceef270c4a7e5f",
+    "text": "Warte, Maite! Steig nicht ein, das ist nicht der richtige Bus."
+  },
+  {
+    "key": "7b19ed5fde6f2ca7",
+    "text": "Ich verstehe das Wort nicht."
+  },
+  {
+    "key": "b90f137ac4e33dd8",
+    "text": "Wir gehen heute nicht ins Kino."
+  },
+  {
+    "key": "4e5ab7f80d470764",
+    "text": "Ich habe leider kein Bargeld."
+  },
+  {
+    "key": "f21ed799558adc03",
+    "text": "Er wohnt nicht in Berlin."
+  },
+  {
+    "key": "6f532059de18b933",
+    "text": "Das ist kein Problem."
+  },
+  {
+    "key": "b90166ed7b46d845",
+    "text": "Sie hat keine Geschwister."
+  },
+  {
+    "key": "d129df2c39b64f90",
+    "text": "Ich bin noch nicht müde."
+  },
+  {
+    "key": "7f15711cff560d70",
+    "text": "Ich möchte keinen Zucker im Tee."
+  },
+  {
+    "key": "8f390375377440a5",
+    "text": "Das ist nicht der richtige Bus."
+  },
+  {
+    "key": "239a1ac5d86221e5",
+    "text": "Er hat heute keinen Hunger."
+  },
+  {
+    "key": "91fdccc6ff119f80",
+    "text": "Im Unterricht darf man nicht telefonieren."
+  },
+  {
+    "key": "22e57c5b1f2e5d3f",
+    "text": "Ich habe keine Zeit."
+  },
+  {
+    "key": "45e06ef038217d28",
+    "text": "Ich bin nicht müde."
+  },
+  {
+    "key": "f796461e4ea7525c",
+    "text": "Das ist nicht mein Buch."
+  },
+  {
+    "key": "4724427044a55b88",
+    "text": "Ich spreche kein Deutsch."
+  },
+  {
+    "key": "f5276521606b9307",
+    "text": "Ich kann heute nicht kommen."
+  },
+  {
+    "key": "80ef7eb3a499d98b",
+    "text": "Ich habe keine Geschwister."
+  },
+  {
+    "key": "1561bc05c89b25cd",
+    "text": "Ich kenne den Film nicht."
+  },
+  {
+    "key": "89818b8d6fbf2069",
+    "text": "Sie kommt nicht aus Spanien."
+  },
+  {
+    "key": "76d72b0e9cf668fa",
+    "text": "Ich habe keinen Hunger."
+  },
+  {
+    "key": "a17bfa7a67939c2a",
+    "text": "Das Handy ist nicht teuer."
+  },
+  {
+    "key": "2ebf351a3b8d376c",
+    "text": "Ich heiße nicht Laura."
+  },
+  {
+    "key": "f54c694eefc4d126",
+    "text": "Wir haben kein Geld."
+  },
+  {
+    "key": "8ef8290efc15128a",
+    "text": "Wir gehen heute nicht in die Schule."
+  },
+  {
+    "key": "a31ba4f2272658a4",
+    "text": "Ich habe keine Ahnung."
+  },
+  {
+    "key": "00ddaed7dd5ec231",
+    "text": "Ich spreche noch nicht so gut Deutsch."
+  },
+  {
+    "key": "f64827d2c5ea69de",
+    "text": "Das ist Mia. Sie kommt aus Hamburg und spielt Gitarre."
+  },
+  {
+    "key": "421d89a65920ae38",
+    "text": "Das Baby ist drei Monate alt. Es schläft gerade."
+  },
+  {
+    "key": "3a16f0162fbd5c2a",
+    "text": "Maite und ich lernen zusammen. Wir trinken einen Saft."
+  },
+  {
+    "key": "0842582a95eb1658",
+    "text": "Lukas und Mia, habt ihr heute Zeit für ein Eis?"
+  },
+  {
+    "key": "aa9b72458870104b",
+    "text": "Meine Gasteltern arbeiten viel, aber am Abend kochen sie zusammen."
+  },
+  {
+    "key": "d99b3531eabac4ed",
+    "text": "Guten Tag, Herr Weber! Wie geht es Ihnen?"
+  },
+  {
+    "key": "b6200adff2c425a9",
+    "text": "Guten Morgen! Was möchten Sie bitte?"
+  },
+  {
+    "key": "883404fc7201996e",
+    "text": "Hallo Maite! Woher kommst du genau?"
+  },
+  {
+    "key": "f04f811f14e64eb1",
+    "text": "Vielen Dank, Frau Klein. Auf Wiedersehen!"
+  },
+  {
+    "key": "e45d61edf511370d",
+    "text": "Vorname: Maite · Familienname: Fernández · Land: Argentinien."
+  },
+  {
+    "key": "0ca81a86d108e23a",
+    "text": "Wie ist Ihre Postleitzahl? — 10115 Berlin."
+  },
+  {
+    "key": "8e777f2ddd98944d",
+    "text": "Hier unten fehlt noch Ihre Unterschrift, bitte."
+  },
+  {
+    "key": "3660cf79f73e95ad",
+    "text": "En Geburts|datum, ¿qué hace esa -s- en el medio?"
+  },
+  {
+    "key": "94e8948a4511d912",
+    "text": "Am Montag wohne ich ich mit meiner Gastfamilie in Köln."
+  },
+  {
+    "key": "dc4d98fc12930ad4",
+    "text": "Heute lernen wir im Gymnasium viel Deutsch."
+  },
+  {
+    "key": "cfba3b20a906ffb0",
+    "text": "Jonas trinkt heute im Café Kaffee."
+  },
+  {
+    "key": "a419019a7bfa9552",
+    "text": "¿Por qué Sie lleva mayúscula obligatoria aquí?"
+  },
+  {
+    "key": "d64947c51a040799",
+    "text": "Wo wohnst du in Berlin?"
+  },
+  {
+    "key": "260f92013e2dc08f",
+    "text": "Am Montag wohne ich in Berlin."
+  },
+  {
+    "key": "a1b4de900a8ccefe",
+    "text": "Ich lerne heute in der Schule Deutsch."
+  },
+  {
+    "key": "21552292548f8bb2",
+    "text": "Guten Morgen Frau Klein!"
+  },
+  {
+    "key": "422de188f7a84cf2",
+    "text": "Wie heißen Sie?"
+  },
+  {
+    "key": "ddc281f0aa5b625a",
+    "text": "Sie kommt aus München."
+  },
+  {
+    "key": "fccc667d1ce97649",
+    "text": "Heute spielen wir im Park Fußball."
+  },
+  {
+    "key": "cff58f82173b773a",
+    "text": "Wo wohnen Sie?"
+  },
+  {
+    "key": "454073f4d75f6226",
+    "text": "Spielt ihr Gitarre?"
+  },
+  {
+    "key": "e5974e810440b317",
+    "text": "Ich koche am Abend zu Hause Pasta."
+  },
+  {
+    "key": "bdc5428e20f46be0",
+    "text": "Es ist sehr klein."
+  },
+  {
+    "key": "dc8629847ca490a2",
+    "text": "Wie ist Ihre Telefonnummer?"
+  },
+  {
+    "key": "b8d44ebec0281f6c",
+    "text": "Am Wochenende besucht Mia Hamburg."
+  },
+  {
+    "key": "f6385f844c955d36",
+    "text": "Wir sprechen am Tisch Deutsch."
+  },
+  {
+    "key": "c37aa85ffb0cd095",
+    "text": "Wie alt bist du?"
+  },
+  {
+    "key": "48ca091ecfb257aa",
+    "text": "Morgen schreibe ich eine E-Mail."
+  },
+  {
+    "key": "7709aa6c7e09b1a6",
+    "text": "Wohnen sie in Köln?"
+  },
+  {
+    "key": "53a2e0cbc32d1f0d",
+    "text": "Tschüs bis morgen!"
+  },
+  {
+    "key": "d9d5ce2e547e67cc",
+    "text": "Tim ist am Freitag in der Bibliothek."
+  },
+  {
+    "key": "e8e28ab8ff97cf6e",
+    "text": "Am Montag wohne ich in Köln."
+  },
+  {
+    "key": "0bb6b158058c9246",
+    "text": "Entschuldigung, wie spät ist es? Können Sie mir helfen?"
+  },
+  {
+    "key": "aac2488814a319d6",
+    "text": "Sie wohnen in Berlin."
+  },
+  {
+    "key": "461a6d69005977bd",
+    "text": "es"
+  },
+  {
+    "key": "2643fe13ab9a67fd",
+    "text": "Ich lerne heute zu Hause."
+  },
+  {
+    "key": "ce3dc185b07e478b",
+    "text": "Wie heißt du?"
+  },
+  {
+    "key": "92c8c1b17310bd6f",
+    "text": "Habt ihr Hunger?"
+  },
+  {
+    "key": "f5e79110ed96a8a4",
+    "text": "Auf Wiedersehen, Frau Weber!"
+  },
+  {
+    "key": "59920118ddff58da",
+    "text": "Geburtsdatum y Hausnummer"
+  },
+  {
+    "key": "6f7339470198524b",
+    "text": "Am Freitag ich gehe ins Kino."
+  },
+  {
+    "key": "87ede5820b887f68",
+    "text": "ihr"
+  },
+  {
+    "key": "00daad4625e18f6e",
+    "text": "Entschuldigung, können Sie bitte die Rechnung bringen?"
+  },
+  {
+    "key": "9587a33cfedfc482",
+    "text": "En Posición 2, justo después de Wo/Wann"
+  },
+  {
+    "key": "24ac151d7f74993b",
+    "text": "Sie spielt Gitarre vs. Sie spielen Gitarre"
+  },
+  {
+    "key": "7926639af35d7130",
+    "text": "Nationalität"
+  },
+  {
+    "key": "989f7f30cea53b9e",
+    "text": "Hallo! Ich bin Maite und komme aus Argentinien."
+  },
+  {
+    "key": "de90a6841a4d6a9c",
+    "text": "Lukas, hast du heute ein Wörterbuch?"
+  },
+  {
+    "key": "9df3c4913c557113",
+    "text": "Lea hat zwei Katzen zu Hause."
+  },
+  {
+    "key": "699a9006aeec95f4",
+    "text": "Seid ihr müde oder habt ihr am Nachmittag Zeit?"
+  },
+  {
+    "key": "3da5e2788988602e",
+    "text": "Mein Gastvater arbeitet bei einer Bank in Köln."
+  },
+  {
+    "key": "c958d611c5680ffb",
+    "text": "Entschuldigung, wie heißt du?"
+  },
+  {
+    "key": "cc3589d68a068d10",
+    "text": "Wir bestellen zwei Wasser und eine Suppe, bitte."
+  },
+  {
+    "key": "229b94ce37fe711a",
+    "text": "Was hörst du gern am Abend? Pop oder Rock?"
+  },
+  {
+    "key": "9e31f82370a2f5b3",
+    "text": "Am Sonntag telefoniere ich lange mit meiner Mutter."
+  },
+  {
+    "key": "979d309859aee46c",
+    "text": "Tim spricht sehr gut Spanisch und Deutsch."
+  },
+  {
+    "key": "14174041c8e5660f",
+    "text": "Was isst du heute in der Mensa, Mia?"
+  },
+  {
+    "key": "9ab789b63c269fba",
+    "text": "Jonas liest jeden Abend einen Krimi."
+  },
+  {
+    "key": "ad4c937e028f91a2",
+    "text": "Siehst du heute den neuen Film mit uns?"
+  },
+  {
+    "key": "9d15f215e9292b0d",
+    "text": "Mia fährt jeden Morgen mit dem Fahrrad zur Schule."
+  },
+  {
+    "key": "ef794966d8ba0132",
+    "text": "Wie lange schläfst du am Wochenende?"
+  },
+  {
+    "key": "00753278ecfd1de0",
+    "text": "Jonas trifft heute Nachmittag seine Freunde im Zentrum."
+  },
+  {
+    "key": "d0adcf9e6c2d459c",
+    "text": "Am Samstag fahren wir mit dem Zug nach München."
+  },
+  {
+    "key": "fb2379121fe49086",
+    "text": "Guten Morgen, Leute! Seid ihr alle da?"
+  },
+  {
+    "key": "09cca65c96d141f8",
+    "text": "Du hast Zeit."
+  },
+  {
+    "key": "3764896d78776fd7",
+    "text": "Er spricht Deutsch."
+  },
+  {
+    "key": "e6a73899ba3d3531",
+    "text": "Wir fahren Fahrrad."
+  },
+  {
+    "key": "3ede96c5e02fe44d",
+    "text": "Er arbeitet in Berlin."
+  },
+  {
+    "key": "7f8b4a71d40d419b",
+    "text": "Mia liest viel."
+  },
+  {
+    "key": "2ef7d3e170509f6d",
+    "text": "Seid ihr fertig?"
+  },
+  {
+    "key": "f3ae8ad25a5ae1a0",
+    "text": "Er schläft bis 10 Uhr."
+  },
+  {
+    "key": "fd0dc98d6ff4e555",
+    "text": "Du isst eine Banane."
+  },
+  {
+    "key": "24609857245c8cb9",
+    "text": "Sie buchstabiert ihren Namen."
+  },
+  {
+    "key": "85245c53ae86822b",
+    "text": "Siehst du die Tafel?"
+  },
+  {
+    "key": "8e9a380889dd78da",
+    "text": "Der Kaffee hat Milch."
+  },
+  {
+    "key": "ce7887a7dd0213e3",
+    "text": "Sie trifft ihre Schwester."
+  },
+  {
+    "key": "8193a8c9a7721be9",
+    "text": "Spielt ihr Tennis?"
+  },
+  {
+    "key": "8f7b9b6b7ab2e02b",
+    "text": "Er gibt mir ein Brot."
+  },
+  {
+    "key": "12df9952ac8aff00",
+    "text": "antwortest"
+  },
+  {
+    "key": "c0c7e78f5739b0d3",
+    "text": "Ich bin 17 Jahre alt."
+  },
+  {
+    "key": "ed61ac819721eaeb",
+    "text": "Wir bezahlen jetzt die Rechnung."
+  },
+  {
+    "key": "9bbf559b7fb13047",
+    "text": "Ich spreche schon ein bisschen Deutsch."
+  },
+  {
+    "key": "4a61099dd5bc2add",
+    "text": "Er spricht schon ein bisschen Deutsch."
+  },
+  {
+    "key": "ecde86196aaeab01",
+    "text": "Ich esse gern Käsebrot."
+  },
+  {
+    "key": "475874ad754e8999",
+    "text": "Du isst gern Käsebrot."
+  },
+  {
+    "key": "0f459d7204692f76",
+    "text": "Ich lese ein interessantes Buch."
+  },
+  {
+    "key": "e20a3e996a1dfffb",
+    "text": "Sie liest ein interessantes Buch."
+  },
+  {
+    "key": "febf2fea683f3e8a",
+    "text": "Ich sehe einen Film im Kino."
+  },
+  {
+    "key": "15275e30fbdf8c3a",
+    "text": "Du siehst einen Film im Kino."
+  },
+  {
+    "key": "3b177d266ffdc79c",
+    "text": "Ich fahre mit dem Bus zur Schule."
+  },
+  {
+    "key": "c1057efc2f91d49a",
+    "text": "Lukas fährt mit dem Bus zur Schule."
+  },
+  {
+    "key": "a2e7f772925823f2",
+    "text": "Ich schlafe am Wochenende lange."
+  },
+  {
+    "key": "bcf5a974c230627c",
+    "text": "Du schläfst am Wochenende lange."
+  },
+  {
+    "key": "0bdf6d131940ab13",
+    "text": "Ich gebe Mia meine Nummer."
+  },
+  {
+    "key": "d715624bbcaff9d3",
+    "text": "Jonas gibt Mia seine Nummer."
+  },
+  {
+    "key": "9fe1062b7bd5df35",
+    "text": "Ich treffe heute meine Freunde."
+  },
+  {
+    "key": "3d104b7773f06245",
+    "text": "Mia trifft heute ihre Freunde."
+  },
+  {
+    "key": "a496d741e0bbde13",
+    "text": "Ich habe am Montag Unterricht."
+  },
+  {
+    "key": "252c068c41227a18",
+    "text": "Du hast am Montag Unterricht."
+  },
+  {
+    "key": "009defd60b24c54a",
+    "text": "Ich habe eine Katze namens Milo."
+  },
+  {
+    "key": "9a8ef36d9b24340d",
+    "text": "Tim hat eine Katze namens Milo."
+  },
+  {
+    "key": "420996e2c03bf98e",
+    "text": "Ihr seid 17 Jahre alt."
+  },
+  {
+    "key": "03969a66ea760af0",
+    "text": "Ich arbeite am Projekt."
+  },
+  {
+    "key": "ec70a194a740009c",
+    "text": "Du arbeitest am Projekt."
+  },
+  {
+    "key": "92525d4cc5adbbbc",
+    "text": "Ich antworte sofort auf WhatsApp."
+  },
+  {
+    "key": "6db776024cd8491c",
+    "text": "Lukas antwortet sofort auf WhatsApp."
+  },
+  {
+    "key": "fd1e4adf5df734b1",
+    "text": "Ich heiße Maite."
+  },
+  {
+    "key": "21bc02b5b4ea32e5",
+    "text": "Du heißt Maite."
+  },
+  {
+    "key": "9f7f93ec3751a072",
+    "text": "Du fährst heute nach Hamburg."
+  },
+  {
+    "key": "6f6b81f67c1e2106",
+    "text": "Ihr fahrt heute nach Hamburg."
+  },
+  {
+    "key": "fa688008dce3bb32",
+    "text": "Er spricht sehr schnell Deutsch."
+  },
+  {
+    "key": "41c380d80678cd08",
+    "text": "Wir sprechen sehr schnell Deutsch."
+  },
+  {
+    "key": "8cc642b94d9af323",
+    "text": "Ich buchstabiere meinen Namen."
+  },
+  {
+    "key": "1af3e2124702c658",
+    "text": "Sie buchstabieren Ihren Namen."
+  },
+  {
+    "key": "e445860320d8a1fb",
+    "text": "Ich bestelle einen Salat."
+  },
+  {
+    "key": "96ec644860a663e2",
+    "text": "Du bestellst einen Salat."
+  },
+  {
+    "key": "07e82961626d78c3",
+    "text": "Komm bitte rein, Mia!"
+  },
+  {
+    "key": "648ec9f0cc448082",
+    "text": "Jonas, lies bitte den Satz vor!"
+  },
+  {
+    "key": "d2633caf54668eb5",
+    "text": "Iss bitte einen Apfel, Maite! Er ist sehr süß."
+  },
+  {
+    "key": "4170d9f59a2a0f81",
+    "text": "Trink bitte viel Wasser, Tim!"
+  },
+  {
+    "key": "92fbb6c48010f63c",
+    "text": "Lea, kauf bitte frisches Brot in der Bäckerei!"
+  },
+  {
+    "key": "446ab34ccc0f9de6",
+    "text": "Leute, fangt bitte jetzt mit der Übung an!"
+  },
+  {
+    "key": "ab4b6397221c7f53",
+    "text": "Entschuldigung, buchstabieren Sie bitte Ihren Namen!"
+  },
+  {
+    "key": "25dff4457053d283",
+    "text": "Herr Weber, sprechen Sie bitte langsamer!"
+  },
+  {
+    "key": "e4d2ad39ac9c875d",
+    "text": "Steigen Sie bitte am Hauptbahnhof aus!"
+  },
+  {
+    "key": "c9067ba3e8d0dfc3",
+    "text": "Ich stehe unter der Woche um 7 Uhr auf."
+  },
+  {
+    "key": "ef6be751a906c1af",
+    "text": "Meine Gasteltern kaufen heute im Supermarkt ein."
+  },
+  {
+    "key": "9715991f0a6f7d19",
+    "text": "Ich rufe dich am Abend an, okay?"
+  },
+  {
+    "key": "47121ca6a935f25c",
+    "text": "Mein Bruder sieht am Abend gern fern."
+  },
+  {
+    "key": "b69e4b5465a53bdc",
+    "text": "Tim, räum bitte dein Zimmer auf!"
+  },
+  {
+    "key": "3780e1d62f866a40",
+    "text": "Der Zug ist da! Wir steigen schnell ein."
+  },
+  {
+    "key": "fa19004acbf967ea",
+    "text": "Es ist kalt! Mach bitte das Fenster zu!"
+  },
+  {
+    "key": "d6cf1352a361bd44",
+    "text": "Wir gehen ins Kino. Kommst du mit?"
+  },
+  {
+    "key": "b6429cd5565e8817",
+    "text": "Hier ist es warm. Mia macht das Fenster auf."
+  },
+  {
+    "key": "063ab60d806d0103",
+    "text": "Ich stehe um sieben Uhr auf."
+  },
+  {
+    "key": "8c544dd5850b69db",
+    "text": "Ich rufe dich heute an."
+  },
+  {
+    "key": "5d7aa72b375f25cd",
+    "text": "Die Schule fängt um acht an."
+  },
+  {
+    "key": "f7632a6ef2e1b53e",
+    "text": "Jonas sieht am Abend fern."
+  },
+  {
+    "key": "c50f6e8ca498550e",
+    "text": "Mia steigt in den Bus ein."
+  },
+  {
+    "key": "b643579207ed155c",
+    "text": "Komm bitte mit!"
+  },
+  {
+    "key": "71682fe38e76e0d1",
+    "text": "Sprechen Sie bitte langsamer!"
+  },
+  {
+    "key": "a1443b662934d8ee",
+    "text": "Buchstabieren Sie bitte die Straße!"
+  },
+  {
+    "key": "df2d3d2bed427b47",
+    "text": "Lies bitte den Text!"
+  },
+  {
+    "key": "0139aa601cd6f364",
+    "text": "Räum bitte den Tisch auf!"
+  },
+  {
+    "key": "96e854b80a1d6822",
+    "text": "Mach bitte das Fenster auf!"
+  },
+  {
+    "key": "fc9586c857ce477a",
+    "text": "Mach bitte die Tür zu!"
+  },
+  {
+    "key": "6e8a7b066a4ac50e",
+    "text": "Fangt bitte jetzt an!"
+  },
+  {
+    "key": "8bd171a2cce4d978",
+    "text": "Iss bitte ein Stück Kuchen!"
+  },
+  {
+    "key": "fb00d65929b57a1f",
+    "text": "Am Samstag kaufe ich in der Stadt ein."
+  },
+  {
+    "key": "c1dd468ba2e31cdf",
+    "text": "Steigen Sie bitte hier aus!"
+  },
+  {
+    "key": "c278fce107ea4631",
+    "text": "Komm bitte her!"
+  },
+  {
+    "key": "d2b93e897915c58b",
+    "text": "Lies bitte!"
+  },
+  {
+    "key": "6bfa2fd401b2c30a",
+    "text": "Fahr langsam!"
+  },
+  {
+    "key": "0d859352e0658b22",
+    "text": "Buchstabieren Sie bitte das Wort!"
+  },
+  {
+    "key": "e0e8c5b6d5696c36",
+    "text": "Tim sieht jetzt fern."
+  },
+  {
+    "key": "1a505b6b4cda155d",
+    "text": "Fangt bitte an!"
+  },
+  {
+    "key": "6a4237ad9794215d",
+    "text": "Mach das Fenster zu!"
+  },
+  {
+    "key": "be3aa44e382fc9d8",
+    "text": "Wir steigen hier aus!"
+  },
+  {
+    "key": "d6cfaeacd4a878b2",
+    "text": "Rufst du heute Mia an?"
+  },
+  {
+    "key": "f8603ca8941daef8",
+    "text": "Iss langsam!"
+  },
+  {
+    "key": "5049e4697bf62d3b",
+    "text": "Ich räume am Samstag mein Zimmer auf."
+  },
+  {
+    "key": "7f26b9dceca42734",
+    "text": "Kommt ihr ins Kino mit?"
+  },
+  {
+    "key": "d27f2b216f4e1865",
+    "text": "Nehmen Sie bitte Platz!"
+  },
+  {
+    "key": "ade44bf01dac6004",
+    "text": "Trink viel und kauf Obst!"
+  },
+  {
+    "key": "6e9008c44c644e14",
+    "text": "Um 8 Uhr fängt die Schule an."
+  },
+  {
+    "key": "0f1b7066edc20c78",
+    "text": "Gestern Abend haben wir zusammen eine Suppe gekocht."
+  },
+  {
+    "key": "162d89b920580a17",
+    "text": "Ich habe gestern zwei Stunden neue Wörter gelernt."
+  },
+  {
+    "key": "62447d48a2aca8d6",
+    "text": "Was hast du am Wochenende gehört?"
+  },
+  {
+    "key": "0939aef6d49b6470",
+    "text": "Mein Gastvater hat am Montag bis 18 Uhr gearbeitet."
+  },
+  {
+    "key": "69e4e37a255d832e",
+    "text": "Am Sonntag habe ich lange mit meinem Vater telefoniert."
+  },
+  {
+    "key": "d2456f57d43e0eef",
+    "text": "Im Restaurant haben Mia und ich Pizza bestellt."
+  },
+  {
+    "key": "0598e0b1eb2b7f41",
+    "text": "Lukas hat schon die Rechnung bezahlt."
+  },
+  {
+    "key": "22bdebfa63d69452",
+    "text": "Mein Bruder hat sein Fahrrad repariert und den alten Helm verkauft."
+  },
+  {
+    "key": "217f3357f87e612f",
+    "text": "Heute Mittag haben wir Salat und Käsebrot gegessen."
+  },
+  {
+    "key": "77944af91f07ad2b",
+    "text": "Zum Frühstück habe ich Orangensaft getrunken."
+  },
+  {
+    "key": "5abf747deb1322ad",
+    "text": "Hast du meine Nachricht schon gelesen?"
+  },
+  {
+    "key": "994c3b782df367f0",
+    "text": "Am Samstag haben wir eine Komödie gesehen."
+  },
+  {
+    "key": "baa07d4a14e163e0",
+    "text": "Hat das Baby heute Nacht gut geschlafen?"
+  },
+  {
+    "key": "eb3fdc9d709971f9",
+    "text": "Ich habe eine Postkarte aus Berlin geschrieben."
+  },
+  {
+    "key": "04561524d5de495e",
+    "text": "Super! Meine Schwester hat meinen Schlüssel gefunden!"
+  },
+  {
+    "key": "8aa19663dc302cb1",
+    "text": "Meine Gastmutter hat mir ein Stück Eis gegeben."
+  },
+  {
+    "key": "8d69522c50207596",
+    "text": "Der Bus hat direkt vor der Schule gehalten."
+  },
+  {
+    "key": "15c3dc1f0332164d",
+    "text": "Gestern hat Jonas einen Kaffee mit die Milch und ein Ei bestellt."
+  },
+  {
+    "key": "9a6c2246af89c466",
+    "text": "Wir haben gestern im Restaurant Suppe bestellt."
+  },
+  {
+    "key": "a04601d93b320829",
+    "text": "Wir haben gestern zusammen Pasta gekocht."
+  },
+  {
+    "key": "0998e1ee533393fe",
+    "text": "Gestern habe ich Käsebrot gegessen."
+  },
+  {
+    "key": "3ceb46fe0dcf1780",
+    "text": "Ich habe in der Bäckerei Brot gekauft."
+  },
+  {
+    "key": "bc8ffaff6ed7ec2b",
+    "text": "Am Sonntag habe ich mit meiner Mutter telefoniert."
+  },
+  {
+    "key": "afdd39891151c7c5",
+    "text": "Hast du schon das Buch gelesen?"
+  },
+  {
+    "key": "5a42a86aa7685506",
+    "text": "Mein Bruder hat Apfelsaft getrunken."
+  },
+  {
+    "key": "c17425b5f7233303",
+    "text": "Der Vater hat die Rechnung bezahlt."
+  },
+  {
+    "key": "ebffe5cf948f717d",
+    "text": "Wir haben Mia im Supermarkt gesehen."
+  },
+  {
+    "key": "449ecbabbe24c903",
+    "text": "Am Wochenende haben wir Fußball gespielt."
+  },
+  {
+    "key": "8730bfe69ecc39de",
+    "text": "Das Baby hat gestern viel geschlafen."
+  },
+  {
+    "key": "2fd542c920abc7ef",
+    "text": "Heute haben wir viel Deutsch gelernt."
+  },
+  {
+    "key": "9f237c301f89a332",
+    "text": "Ich habe eine gute Bäckerei gefunden."
+  },
+  {
+    "key": "206240e05e8db4b0",
+    "text": "Lukas hat den Tisch repariert."
+  },
+  {
+    "key": "3978ffa305b7c0a3",
+    "text": "Ich habe meiner Schwester eine Nachricht geschrieben."
+  },
+  {
+    "key": "9a8bdc603acf9c44",
+    "text": "Am Abend haben wir Musik gehört."
+  },
+  {
+    "key": "806f944a551fde9e",
+    "text": "Tim hat gestern viel gearbeitet."
+  },
+  {
+    "key": "3cda62af1306d291",
+    "text": "Man hat im Obstladen Äpfel verkauft."
+  },
+  {
+    "key": "6af7279e0c6ce380",
+    "text": "Heute esse ich Pizza."
+  },
+  {
+    "key": "b62ba0ce815b30ee",
+    "text": "Gestern habe ich Pizza gegessen."
+  },
+  {
+    "key": "b8504b2a839590a4",
+    "text": "Heute liest Mia ein Buch."
+  },
+  {
+    "key": "8b76138452ba2080",
+    "text": "Gestern hat Mia ein Buch gelesen."
+  },
+  {
+    "key": "8cb1923d537d1525",
+    "text": "Heute kochen wir Suppe."
+  },
+  {
+    "key": "decb706b1573662d",
+    "text": "Gestern haben wir Suppe gekocht."
+  },
+  {
+    "key": "e4cbd24633854980",
+    "text": "Heute bestellen wir Kaffee."
+  },
+  {
+    "key": "e4cdca94f9d49e1c",
+    "text": "Gestern haben wir Kaffee bestellt."
+  },
+  {
+    "key": "4aa6bee3437f3ed7",
+    "text": "Heute telefonierst du mit Lea."
+  },
+  {
+    "key": "627f81196c969df1",
+    "text": "Gestern hast du mit Lea telefoniert."
+  },
+  {
+    "key": "7c447706f96ec6c2",
+    "text": "Heute trinkt Jonas kalten Tee."
+  },
+  {
+    "key": "4814dc250be7eeb3",
+    "text": "Gestern hat Jonas kalten Tee getrunken."
+  },
+  {
+    "key": "a90605715f5e2773",
+    "text": "Heute schläft das Baby lange."
+  },
+  {
+    "key": "a6491db3989f03f5",
+    "text": "Gestern hat das Baby lange geschlafen."
+  },
+  {
+    "key": "0f6eaed120ee39cf",
+    "text": "Heute lerne ich neue Wörter."
+  },
+  {
+    "key": "a2e1b3dd9b2e1eb7",
+    "text": "Gestern habe ich neue Wörter gelernt."
+  },
+  {
+    "key": "abc58eb747e9246f",
+    "text": "Heute bezahlt mein Vater die Rechnung."
+  },
+  {
+    "key": "682d9469ebd26409",
+    "text": "Gestern hat mein Vater die Rechnung bezahlt."
+  },
+  {
+    "key": "3cf37e8b8a04aa9f",
+    "text": "Heute seht ihr einen guten Film."
+  },
+  {
+    "key": "ba8489822abf7866",
+    "text": "Gestern habt ihr einen guten Film gesehen."
+  },
+  {
+    "key": "9fd5f87dc5a9613d",
+    "text": "Heute schreibe ich eine E-Mail."
+  },
+  {
+    "key": "7e4c01b481aec204",
+    "text": "Gestern habe ich eine E-Mail geschrieben."
+  },
+  {
+    "key": "1aedbc61904c5221",
+    "text": "Heute arbeitest du im Garten."
+  },
+  {
+    "key": "11a3d6a1832f1d47",
+    "text": "Gestern hast du im Garten gearbeitet."
+  },
+  {
+    "key": "39ff4026feb43f62",
+    "text": "Heute findet meine Schwester den Schlüssel."
+  },
+  {
+    "key": "b48a42eaf5dab36e",
+    "text": "Gestern hat meine Schwester den Schlüssel gefunden."
+  },
+  {
+    "key": "8e12fe88c5b4c046",
+    "text": "Heute kauft meine Mutter frisches Brot."
+  },
+  {
+    "key": "77a07fac9f70e12c",
+    "text": "Gestern hat meine Mutter frisches Brot gekauft."
+  },
+  {
+    "key": "ebc43a6249197bd8",
+    "text": "Heute repariert mein Bruder das Rad."
+  },
+  {
+    "key": "5aa641249a84abf2",
+    "text": "Gestern hat mein Bruder das Rad repariert."
+  },
+  {
+    "key": "787ec9ca60d5f00c",
+    "text": "Heute hören wir Musik."
+  },
+  {
+    "key": "a98ea81af61fb5b4",
+    "text": "Gestern haben wir Musik gehört."
+  },
+  {
+    "key": "1c929cd138d5df63",
+    "text": "Heute gibt Tim mir ein Eis."
+  },
+  {
+    "key": "6468bfce81902ac4",
+    "text": "Gestern hat Tim mir ein Eis gegeben."
+  },
+  {
+    "key": "8a3e78a34ce40d61",
+    "text": "Heute spielen wir Tennis."
+  },
+  {
+    "key": "917b25f396084009",
+    "text": "Gestern haben wir Tennis gespielt."
+  },
+  {
+    "key": "1f1059a37e94999f",
+    "text": "Der Film heute Abend im Kino ist sehr lustig!"
+  },
+  {
+    "key": "3bccedf1e2af57cd",
+    "text": "Das Mädchen neben mir heißt Mia und ist 17."
+  },
+  {
+    "key": "a11adcbba555832b",
+    "text": "Schau mal! Die Bäckerei dort hat noch frische Brötchen."
+  },
+  {
+    "key": "1c99f933881904df",
+    "text": "Hier ist der Zimmerschlüssel für dein Zimmer."
+  },
+  {
+    "key": "c5216ff796fd8963",
+    "text": "Die Küche ist groß, hell und super gemütlich."
+  },
+  {
+    "key": "f663c6bba66d3cf9",
+    "text": "Das Handy bleibt im Unterricht in der Tasche."
+  },
+  {
+    "key": "80f1e841518a921d",
+    "text": "Wo steht bitte der Orangensaft?"
+  },
+  {
+    "key": "0fb19dcf1522685b",
+    "text": "Die Zeitung von heute liegt auf dem Tisch."
+  },
+  {
+    "key": "5dc9d8be64ed3dd8",
+    "text": "Das Buch für Geschichte ist ziemlich dick."
+  },
+  {
+    "key": "3d591693f9f97711",
+    "text": "Wie viel kosten die Äpfel und die Birnen zusammen?"
+  },
+  {
+    "key": "2ae8254f5c7722a5",
+    "text": "Meine zwei Bücher für Deutsch liegen auf dem Tisch."
+  },
+  {
+    "key": "1f5d32225e9f058e",
+    "text": "Holst du bitte sechs Brötchen vom Bäcker?"
+  },
+  {
+    "key": "ed8cea1be28d2f03",
+    "text": "Meine zwei Freundinnen aus Hamburg kommen am Sonntag zu Besuch."
+  },
+  {
+    "key": "76a02c92b75198d4",
+    "text": "Wir stellen heute zehn Stühle in den Kreis."
+  },
+  {
+    "key": "c9a440fa6440ebd8",
+    "text": "Bitte schaltet eure Handys jetzt komplett aus!"
+  },
+  {
+    "key": "24c7c81aa0114bba",
+    "text": "Die alten Häuser in dieser Straße sind wunderschön."
+  },
+  {
+    "key": "ac9ab6052b2cf35d",
+    "text": "Kannst du bitte vier rote Tomaten schneiden?"
+  },
+  {
+    "key": "64dbcec13d22e029",
+    "text": "Am Wochenende laufen drei deutsche Filme im Kino."
+  },
+  {
+    "key": "d0cd0eeb045f65cf",
+    "text": "das Mädchen (termina en -chen)"
+  },
+  {
+    "key": "8e0113ea8e1d01de",
+    "text": "femeninas (die)"
+  },
+  {
+    "key": "efaad7e66bc6f238",
+    "text": "der Orangensaft"
+  },
+  {
+    "key": "0a2a8315530b9671",
+    "text": "der Zimmerschlüssel"
+  },
+  {
+    "key": "95dacb82e6748bb0",
+    "text": "neutras (das)"
+  },
+  {
+    "key": "a278c36bb4b80fc1",
+    "text": "-in (siempre die)"
+  },
+  {
+    "key": "d15991700b8869c0",
+    "text": "der"
+  },
+  {
+    "key": "ed48e20ac8228e4c",
+    "text": "siempre die"
+  },
+  {
+    "key": "d784d94d54819563",
+    "text": "die Bücher / die Häuser"
+  },
+  {
+    "key": "e4f6549213750842",
+    "text": "die Äpfel"
+  },
+  {
+    "key": "e5f06392fa345cee",
+    "text": "die Tomaten / die Birnen"
+  },
+  {
+    "key": "ce099d24cec6a000",
+    "text": "das Brötchen / der Schlüssel"
+  },
+  {
+    "key": "094c379e5fcb53de",
+    "text": "die Handys"
+  },
+  {
+    "key": "5b98a77900961373",
+    "text": "die Freundinnen"
+  },
+  {
+    "key": "14d25e8b7c9dec53",
+    "text": "sind"
+  },
+  {
+    "key": "548595c25c74de38",
+    "text": "die Stühle / die Söhne"
+  },
+  {
+    "key": "d4d305086f7b1436",
+    "text": "Der Film ist interessant."
+  },
+  {
+    "key": "88a6ca0488f18ef0",
+    "text": "Die Filme sind interessant."
+  },
+  {
+    "key": "d36b5a531908ab77",
+    "text": "Der Tisch steht im Wohnzimmer."
+  },
+  {
+    "key": "31516c4e9d2241d2",
+    "text": "Die Tische stehen im Wohnzimmer."
+  },
+  {
+    "key": "e08783952cea313f",
+    "text": "Der Stuhl ist sehr bequem."
+  },
+  {
+    "key": "e42b26aaff8387c0",
+    "text": "Die Stühle sind sehr bequem."
+  },
+  {
+    "key": "fc05e8b0cd2ca5ce",
+    "text": "Der Sohn spielt im Garten."
+  },
+  {
+    "key": "d3f86b7a4dbbbf70",
+    "text": "Die Söhne spielen im Garten."
+  },
+  {
+    "key": "a9b5f7a6395c8d40",
+    "text": "Der Apfel schmeckt richtig süß."
+  },
+  {
+    "key": "350d621d5feb5bd9",
+    "text": "Die Äpfel schmecken richtig süß."
+  },
+  {
+    "key": "1245155d7a2bc4c9",
+    "text": "Der Lehrer erklärt die Regel."
+  },
+  {
+    "key": "1039f3232ea08f3f",
+    "text": "Die Lehrer erklären die Regel."
+  },
+  {
+    "key": "041713dc785b141e",
+    "text": "Die Tomate ist frisch."
+  },
+  {
+    "key": "09e172406845746a",
+    "text": "Die Tomaten sind frisch."
+  },
+  {
+    "key": "9524bee6d13a90a8",
+    "text": "Die Birne ist grün."
+  },
+  {
+    "key": "84428ff236d5cf74",
+    "text": "Die Birnen sind grün."
+  },
+  {
+    "key": "6a0e7b03633e7073",
+    "text": "Die Lampe ist an."
+  },
+  {
+    "key": "374230c7979687ff",
+    "text": "Die Lampen sind an."
+  },
+  {
+    "key": "1f0461a2510c43e2",
+    "text": "Die Zeitung liegt auf dem Stuhl."
+  },
+  {
+    "key": "95024ec0069733b4",
+    "text": "Die Zeitungen liegen auf dem Stuhl."
+  },
+  {
+    "key": "76211faa3868ce82",
+    "text": "Meine Freundin kommt aus München."
+  },
+  {
+    "key": "cc69975ab7265f42",
+    "text": "Meine Freundinnen kommen aus München."
+  },
+  {
+    "key": "0b960e49e2089311",
+    "text": "Das Buch liegt in meiner Tasche."
+  },
+  {
+    "key": "4b820bfc6d73b9c8",
+    "text": "Die Bücher liegen in meiner Tasche."
+  },
+  {
+    "key": "a8e569afaab5af7f",
+    "text": "Das Haus ist sehr alt."
+  },
+  {
+    "key": "c0fac2cb28acb9d1",
+    "text": "Die Häuser sind sehr alt."
+  },
+  {
+    "key": "821319b0df74fdd2",
+    "text": "Das Kind lernt gern Deutsch."
+  },
+  {
+    "key": "4d2d5fd410d85a22",
+    "text": "Die Kinder lernen gern Deutsch."
+  },
+  {
+    "key": "9777f565625fa495",
+    "text": "Das Ei ist vom Bauernhof."
+  },
+  {
+    "key": "28147890e8682d04",
+    "text": "Die Eier sind vom Bauernhof."
+  },
+  {
+    "key": "970e045ccefe34b6",
+    "text": "Das Brötchen ist noch warm."
+  },
+  {
+    "key": "3af96f86fa91de2e",
+    "text": "Die Brötchen sind noch warm."
+  },
+  {
+    "key": "b3a382ef3399d377",
+    "text": "Das Handy ist neu."
+  },
+  {
+    "key": "3dcadace4a3891c2",
+    "text": "Die Handys sind neu."
+  },
+  {
+    "key": "3909b5c0a27cd25a",
+    "text": "Das Foto aus Berlin ist schön."
+  },
+  {
+    "key": "12a91561224e5ba5",
+    "text": "Die Fotos aus Berlin sind schön."
+  },
+  {
+    "key": "83fac2406d52ff20",
+    "text": "Guck mal: In der Ecke steht ein Tisch frei."
+  },
+  {
+    "key": "d977232d09f6c6dd",
+    "text": "Auf dem Schreibtisch steht eine Lampe aus Berlin."
+  },
+  {
+    "key": "12829bf1e58e2ca3",
+    "text": "Im Korb sind Tomaten und vier frische Eier."
+  },
+  {
+    "key": "95dd69b086e743de",
+    "text": "Dort drüben steht ein Haus. Das Haus ist 100 Jahre alt!"
+  },
+  {
+    "key": "136e77016349695b",
+    "text": "Das ist ein Film aus Deutschland. Der Film dauert 95 Minuten."
+  },
+  {
+    "key": "1f94c782eaeab39a",
+    "text": "Hier ist eine Küche. Die Küche kostet nicht viel."
+  },
+  {
+    "key": "a1ac6ede6622327e",
+    "text": "Das ist ein Buch für meinen Deutschkurs."
+  },
+  {
+    "key": "a32e6d480bf482f4",
+    "text": "In der Schale liegen Äpfel aus dem Garten."
+  },
+  {
+    "key": "e637c85259d74ac0",
+    "text": "Hier sind sechs Stühle, aber leider fehlt ein Tisch."
+  },
+  {
+    "key": "405df850a8f62456",
+    "text": "Schade! Das ist leider kein Handy mit guter Kamera."
+  },
+  {
+    "key": "41269499b1992c09",
+    "text": "Ich bin Einzelkind: das sind keine Schwestern auf dem Foto."
+  },
+  {
+    "key": "bf9f4fbea60c2dcc",
+    "text": "Moment, das ist kein Zimmerschlüssel! Der passt nicht."
+  },
+  {
+    "key": "2f816258f6e4735c",
+    "text": "Das ist keine Birne, das ist ein grüner Apfel!"
+  },
+  {
+    "key": "82538605af0e5ff5",
+    "text": "Am Sonntag fahren hier keine Autos durch die Straße."
+  },
+  {
+    "key": "3a329f9bf98971cf",
+    "text": "Die Lehrerin heißt Frau Weber und kommt aus Bonn."
+  },
+  {
+    "key": "6dc68a7aced597fe",
+    "text": "Oh je, hier steht kein Stuhl mehr frei."
+  },
+  {
+    "key": "aaaa2589ec411961",
+    "text": "Hier um die Ecke gibt es einen Park und dort ist ein Café."
+  },
+  {
+    "key": "5300306c01225dd2",
+    "text": "Nein, das sind keine Brötchen, das sind Croissants."
+  },
+  {
+    "key": "bb440f5a5098cc32",
+    "text": "Das ist ein Tisch."
+  },
+  {
+    "key": "e7d3acc979d7d1db",
+    "text": "Hier steht eine Küche."
+  },
+  {
+    "key": "16fb20de62a6b7fc",
+    "text": "Die Küche kostet nicht viel."
+  },
+  {
+    "key": "cfcdc89afea89b72",
+    "text": "Das ist kein Stuhl."
+  },
+  {
+    "key": "ef85d5d085f3fc90",
+    "text": "Das sind keine Äpfel."
+  },
+  {
+    "key": "92726c4a68361204",
+    "text": "Der Film dauert 90 Minuten."
+  },
+  {
+    "key": "12efcce2ead51900",
+    "text": "Das ist eine gute Lampe."
+  },
+  {
+    "key": "d0e6218292ad2b54",
+    "text": "Auf dem Tisch liegen Bücher."
+  },
+  {
+    "key": "41d2060c5b682cc4",
+    "text": "Mein Freund heißt Jonas."
+  },
+  {
+    "key": "e30fcb21d177c983",
+    "text": "Hier ist kein Zimmerschlüssel."
+  },
+  {
+    "key": "9dcceb93e87333cb",
+    "text": "Die Lehrerin kommt aus Berlin."
+  },
+  {
+    "key": "4c6f7dedb2966fe1",
+    "text": "Das ist eine neue Tasche."
+  },
+  {
+    "key": "1cef2104e490517e",
+    "text": "Die Äpfel sind sehr süß."
+  },
+  {
+    "key": "8f13920c52abd408",
+    "text": "Hier fehlen zwei Stühle."
+  },
+  {
+    "key": "a8477de9cd0e449b",
+    "text": "Dort steht ein schönes Haus."
+  },
+  {
+    "key": "a5dd7159ab589aff",
+    "text": "Die Kinder lernen schnell Deutsch."
+  },
+  {
+    "key": "814717c33ebe9ff9",
+    "text": "Das sind Tische."
+  },
+  {
+    "key": "3fbf7f01878ef9c5",
+    "text": "Das sind keine Tische."
+  },
+  {
+    "key": "1ea23002347b9f68",
+    "text": "ein Buch / eine Küche / kein Apfel"
+  },
+  {
+    "key": "b3945b5428233a20",
+    "text": "Porque con sein (Nominativ) masculino es kein"
+  },
+  {
+    "key": "fc805579c5f1c2c7",
+    "text": "eine / Die"
+  },
+  {
+    "key": "668898130881e45b",
+    "text": "Die Bücher sind hier."
+  },
+  {
+    "key": "71ef012bbc058c09",
+    "text": "Ist das ein"
+  },
+  {
+    "key": "96eea5b141fe4141",
+    "text": "ein Kuli / kein Kuli"
+  },
+  {
+    "key": "da4f123f0b88693d",
+    "text": "Das"
+  },
+  {
+    "key": "f42ce32c6e3bec08",
+    "text": "Esto no es un periódico."
+  },
+  {
+    "key": "2a39f6ee2bc04c14",
+    "text": "Porque ein / eine solo existe en singular"
+  },
+  {
+    "key": "d059815c762f1c7e",
+    "text": "Nominativ (es el sujeto que cuesta)"
+  },
+  {
+    "key": "ec5916b18480c8c9",
+    "text": "der Tisch y das Buch usan ambos ein / kein"
+  },
+  {
+    "key": "74757f08885b0742",
+    "text": "Das ist / das sind"
+  },
+  {
+    "key": "0b8b029abfd96592",
+    "text": "Hier sind keine Kinder."
+  },
+  {
+    "key": "d54cbab4024c2a36",
+    "text": "Femenino"
+  },
+  {
+    "key": "83e3b2faba2d73ba",
+    "text": "Hier steht ein Tisch."
+  },
+  {
+    "key": "5beaf18e7e206be6",
+    "text": "Der Tisch kostet 80 Euro."
+  },
+  {
+    "key": "0a5384540aec7ed4",
+    "text": "Dort ist eine Küche."
+  },
+  {
+    "key": "a0016807358b2f43",
+    "text": "Die Küche ist sehr hell."
+  },
+  {
+    "key": "99d32c745c5df24e",
+    "text": "Hier liegt ein Buch."
+  },
+  {
+    "key": "690e2f6cb795b2d4",
+    "text": "Das Buch ist spannend."
+  },
+  {
+    "key": "8d749f6e98dbb124",
+    "text": "Das ist ein Film aus Berlin."
+  },
+  {
+    "key": "9820e5b87be026d8",
+    "text": "Auf dem Tisch steht eine Lampe."
+  },
+  {
+    "key": "aa8473c0d637d330",
+    "text": "Die Lampe kostet 25 Euro."
+  },
+  {
+    "key": "75a0421350b1e891",
+    "text": "Dort liegt ein Handy."
+  },
+  {
+    "key": "44aae396c3dc0aa6",
+    "text": "Das Handy gehört Mia."
+  },
+  {
+    "key": "7f9f869724be5bdf",
+    "text": "Das ist ein Apfel."
+  },
+  {
+    "key": "dd5a8b94d45b17aa",
+    "text": "Das ist kein Apfel."
+  },
+  {
+    "key": "6608436cbe540ccc",
+    "text": "Das ist eine Birne."
+  },
+  {
+    "key": "f3dfd321618841f7",
+    "text": "Das ist keine Birne."
+  },
+  {
+    "key": "642ee460f20fdcc8",
+    "text": "Das ist ein Haus."
+  },
+  {
+    "key": "9467a3d9a9cecb33",
+    "text": "Das ist kein Haus."
+  },
+  {
+    "key": "f0056795d65383d1",
+    "text": "Das sind Tomaten."
+  },
+  {
+    "key": "6ed74817392f171d",
+    "text": "Das sind keine Tomaten."
+  },
+  {
+    "key": "2252263f2aedd999",
+    "text": "Das sind Bücher."
+  },
+  {
+    "key": "0518d80173be3365",
+    "text": "Das sind keine Bücher."
+  },
+  {
+    "key": "13af45e1b8a0872f",
+    "text": "Hier steht ein Stuhl."
+  },
+  {
+    "key": "7ad8633a9ad233fa",
+    "text": "Hier steht kein Stuhl."
+  },
+  {
+    "key": "bd5fcd63df77afa1",
+    "text": "Der Tisch ist neu."
+  },
+  {
+    "key": "f7888af08db3dc74",
+    "text": "Die Tomate ist rot."
+  },
+  {
+    "key": "f82ec7f8000b8b46",
+    "text": "Das ist eine Tomate."
+  },
+  {
+    "key": "4897ced824ecd016",
+    "text": "Das Brötchen ist frisch."
+  },
+  {
+    "key": "f317eb57c29d19b3",
+    "text": "Das ist ein Brötchen."
+  },
+  {
+    "key": "cdd82777d51a3e77",
+    "text": "Das sind Birnen."
+  },
+  {
+    "key": "1839dccbca63a405",
+    "text": "Das ist ein Ei."
+  },
+  {
+    "key": "3c1b46c66d3f7fde",
+    "text": "Das sind Eier."
+  },
+  {
+    "key": "7aae1c31151f0e15",
+    "text": "Das sind Stühle."
+  },
+  {
+    "key": "ec859c7c3afe4f54",
+    "text": "Die Stühle sind modern."
+  },
+  {
+    "key": "2f6fefeb7f663e6b",
+    "text": "Für die Schule kaufe ich morgen einen Rucksack."
+  },
+  {
+    "key": "87dc99a112ad8f97",
+    "text": "Ich finde das Buch über Berlin super interessant."
+  },
+  {
+    "key": "716c885d8ca4afb3",
+    "text": "Ich brauche eine neue Tasche für das Wochenende."
+  },
+  {
+    "key": "66fc6cc18ebcabd7",
+    "text": "Mia, siehst du irgendwo den Zimmerschlüssel?"
+  },
+  {
+    "key": "50dc1289db1e78d1",
+    "text": "Wir können keinen Kuchen backen, wir haben keine Eier!"
+  },
+  {
+    "key": "ef8e21ee29281780",
+    "text": "Gleich neben dem Gymnasium gibt es einen tollen Park."
+  },
+  {
+    "key": "9a14bb20f04fbe8c",
+    "text": "Ich habe einen grünen Apfel und eine Wasserflasche dabei."
+  },
+  {
+    "key": "927a00f585d766c1",
+    "text": "Sorry Jonas, heute haben wir leider keinen Kaffee mehr."
+  },
+  {
+    "key": "fa88ae3a2ffd95b2",
+    "text": "Diese Schokolade ist für den Gastbruder Tim."
+  },
+  {
+    "key": "f5a4fc09ecdb7645",
+    "text": "Das ist ein Tisch, aber ich brauche einen Stuhl."
+  },
+  {
+    "key": "7859380ac01322f4",
+    "text": "Hier steht ein Schrank. Wir kaufen den Schrank sofort!"
+  },
+  {
+    "key": "86db457cd4bdde74",
+    "text": "Der Lehrer fragt den Schüler (masculino)."
+  },
+  {
+    "key": "633aac930b2278a7",
+    "text": "Das ist kein Tee! Ich möchte keinen Kaffee, danke."
+  },
+  {
+    "key": "b471f2433cd9ce8b",
+    "text": "Ich suche ein Heft. Hast du einen Kugelschreiber (masc.)?"
+  },
+  {
+    "key": "844c6afe59481f7a",
+    "text": "Wen suchst du am Bahnhof? — Ich warte auf meinen Bruder."
+  },
+  {
+    "key": "fd15c30db6a9bb13",
+    "text": "In diesem kleinen Klassenzimmer gibt es keinen Computer."
+  },
+  {
+    "key": "474d6f23793388cb",
+    "text": "Ich nehme einen Orangensaft (masc.) und ein Brötchen (neutro)."
+  },
+  {
+    "key": "9a95ff2974dc8601",
+    "text": "Den neuen Film sehen wir heute Abend im Kino!"
+  },
+  {
+    "key": "5cc55247ff346d99",
+    "text": "Ich kaufe einen Rucksack."
+  },
+  {
+    "key": "53aa3365e4b08d99",
+    "text": "Mia sucht den Zimmerschlüssel."
+  },
+  {
+    "key": "cb9f9efafe5e5da6",
+    "text": "Jonas trinkt keinen Kaffee."
+  },
+  {
+    "key": "674a815d716febd3",
+    "text": "Sie liest ein Buch."
+  },
+  {
+    "key": "4de95c3100006d27",
+    "text": "Ich brauche eine neue Tasche."
+  },
+  {
+    "key": "fdb39564c0c166f0",
+    "text": "Es gibt heute einen Salat."
+  },
+  {
+    "key": "ebb863bbf46d1841",
+    "text": "Die Schokolade ist für den Freund."
+  },
+  {
+    "key": "8f9cd7a9d84fc47f",
+    "text": "Wir brauchen den Tisch."
+  },
+  {
+    "key": "5e0eefe31524fc65",
+    "text": "Du nimmst den Bus."
+  },
+  {
+    "key": "9f27121e9279a0d0",
+    "text": "Er bestellt einen Orangensaft."
+  },
+  {
+    "key": "eeae4ed210303c72",
+    "text": "Ich sehe die Lehrerin heute."
+  },
+  {
+    "key": "406b412f25c90e61",
+    "text": "Hier gibt es keine Stühle."
+  },
+  {
+    "key": "2ca9fdc6b6e989c6",
+    "text": "Ich möchte ein Käsebrot essen."
+  },
+  {
+    "key": "e833021a399c09ac",
+    "text": "Wir haben keinen Computer."
+  },
+  {
+    "key": "e28c0722c1bd7ac2",
+    "text": "Lukas kauft ein Fahrrad."
+  },
+  {
+    "key": "a157ad795a0f54e1",
+    "text": "Der Schüler sieht den Lehrer."
+  },
+  {
+    "key": "142f6bccd8d9ae60",
+    "text": "Sie sieht den Film am Freitag."
+  },
+  {
+    "key": "ac84ffbe95a531fa",
+    "text": "Wir finden die Bäckerei nicht."
+  },
+  {
+    "key": "817f24eaa58baa00",
+    "text": "Solo el masculino singular (der/ein/kein → den/einen/keinen)"
+  },
+  {
+    "key": "caa726fcda09fdfc",
+    "text": "einen Apfel"
+  },
+  {
+    "key": "f6b1e76c4ed7a620",
+    "text": "sein (ser/estar) y heißen (llamarse)"
+  },
+  {
+    "key": "29b4e92fa1ac9d67",
+    "text": "Ich habe ein Handy."
+  },
+  {
+    "key": "d52a3c200f5e2034",
+    "text": "einen"
+  },
+  {
+    "key": "4f6da86f19717079",
+    "text": "der → den (solo cuando recibe la acción)"
+  },
+  {
+    "key": "07438107e6561d03",
+    "text": "Ich möchte einen Kaffee, bitte."
+  },
+  {
+    "key": "0c68a012eb400cca",
+    "text": "Ich suche die Bäckerei."
+  },
+  {
+    "key": "fe86e4b12fc66207",
+    "text": "ein / den"
+  },
+  {
+    "key": "cd598b240b8869bc",
+    "text": "den"
+  },
+  {
+    "key": "e2127efec3d2930a",
+    "text": "kein Problem / keinen Bruder"
+  },
+  {
+    "key": "42045a57ea8bc305",
+    "text": "Wen rufst du heute an?"
+  },
+  {
+    "key": "2f728b5dd2cdc177",
+    "text": "Wir kaufen Tomaten."
+  },
+  {
+    "key": "50e507dad6f988b8",
+    "text": "Mia (Nominativ) opina sobre la película (Akkusativ)"
+  },
+  {
+    "key": "bc880df3faa40609",
+    "text": "Das ist ein Film / Ich habe einen Film."
+  },
+  {
+    "key": "990e0e2f66da633f",
+    "text": "sein / werden / heißen"
+  },
+  {
+    "key": "58777e7bf1efe7bf",
+    "text": "Das ist ein Film."
+  },
+  {
+    "key": "0d9e1bdd319642e3",
+    "text": "Ich sehe einen Film."
+  },
+  {
+    "key": "c77611db50c2f5f1",
+    "text": "Wir kaufen den Tisch."
+  },
+  {
+    "key": "120fe8dcb793d4b4",
+    "text": "Hier ist kein Kaffee."
+  },
+  {
+    "key": "d904355554aca093",
+    "text": "Ich habe keinen Kaffee."
+  },
+  {
+    "key": "a6500746dfd0cb34",
+    "text": "Das ist eine Tasche."
+  },
+  {
+    "key": "45afb832fc4fe4ba",
+    "text": "Ich brauche eine Tasche."
+  },
+  {
+    "key": "63f9d3fb3407692b",
+    "text": "Das ist ein Handy."
+  },
+  {
+    "key": "31c105a1941a8105",
+    "text": "Jonas sucht ein Handy."
+  },
+  {
+    "key": "58a032a4fb90a604",
+    "text": "Mia isst einen Apfel."
+  },
+  {
+    "key": "07ada783b0c2b0ff",
+    "text": "Der Bus fährt gleich ab."
+  },
+  {
+    "key": "a0f39cd01256f6aa",
+    "text": "Das sind keine Eier."
+  },
+  {
+    "key": "418bb6ce02317954",
+    "text": "Wir haben keine Eier."
+  },
+  {
+    "key": "98b99457d58ac1ab",
+    "text": "Ich suche einen Schlüssel."
+  },
+  {
+    "key": "9ae391e5a2e5de69",
+    "text": "Hier liegt ein Schlüssel."
+  },
+  {
+    "key": "7e390b292f3d0a37",
+    "text": "Wir sehen den Film."
+  },
+  {
+    "key": "6bd25b135efb63c1",
+    "text": "Der Film ist toll."
+  },
+  {
+    "key": "6dd3ef9c62d95138",
+    "text": "Es gibt hier einen Stuhl."
+  },
+  {
+    "key": "1c8b31836731f469",
+    "text": "Die Lampe ist modern."
+  },
+  {
+    "key": "0c7ef6430cd0ee3d",
+    "text": "Ich mag die Lampe."
+  },
+  {
+    "key": "15cd62762bf93038",
+    "text": "Das ist kein Zug."
+  },
+  {
+    "key": "2f580037543e3009",
+    "text": "Es gibt hier keinen Zug."
+  },
+  {
+    "key": "59d5c40474cca5d2",
+    "text": "Das Ticket ist billig."
+  },
+  {
+    "key": "fae04e659e487bfb",
+    "text": "Wir kaufen das Ticket."
+  },
+  {
+    "key": "30c5cbbdee6e7e4f",
+    "text": "Das ist ein Orangensaft."
+  },
+  {
+    "key": "715bd596a4f9ad9e",
+    "text": "Ich bestelle einen Orangensaft."
+  },
+  {
+    "key": "ea3696a90cefc7eb",
+    "text": "Tim hat keinen Rucksack."
+  },
+  {
+    "key": "6b228777c8ae2c59",
+    "text": "Das ist kein Rucksack."
+  },
+  {
+    "key": "57ac41f2c065eb22",
+    "text": "Das sind Freunde."
+  },
+  {
+    "key": "60cf29c7c24b58e7",
+    "text": "Ich treffe heute Freunde."
+  },
+  {
+    "key": "f64eb700a2068892",
+    "text": "Der Kuchen ist lecker."
+  },
+  {
+    "key": "de02d34af3744cf2",
+    "text": "Das Geschenk ist für den Freund."
+  },
+  {
+    "key": "1fd5837e797f247e",
+    "text": "Ich fahre jeden Tag mit dem Bus zur Schule."
+  },
+  {
+    "key": "cb9a8ddab4ff6290",
+    "text": "Ich komme gerade aus der Schule."
+  },
+  {
+    "key": "3a94347db6e8973b",
+    "text": "Ich wohne seit einem Monat bei der Gastfamilie."
+  },
+  {
+    "key": "8a80826eab209b96",
+    "text": "Ich telefoniere oft mit dem Handy."
+  },
+  {
+    "key": "7078a1769201616a",
+    "text": "Am Nachmittag treffe ich mich mit den Freunden."
+  },
+  {
+    "key": "b2989f165b526d26",
+    "text": "Ich helfe dem Bruder beim Lernen."
+  },
+  {
+    "key": "35a058ce3bc04358",
+    "text": "Am Abend helfe ich der Mutter in der Küche."
+  },
+  {
+    "key": "4c21704269083c24",
+    "text": "Hallo Maite! Wie geht es dir heute?"
+  },
+  {
+    "key": "cc17e188ac381d9a",
+    "text": "Danke, es geht mir heute sehr gut!"
+  },
+  {
+    "key": "48f9e62ddd48285d",
+    "text": "Das neue Zimmer gefällt mir total gut!"
+  },
+  {
+    "key": "5907433d9b5319df",
+    "text": "Vielen Dank, Frau Weber! Ich danke Ihnen sehr."
+  },
+  {
+    "key": "3639f8cf9623e229",
+    "text": "Das ist für Jonas. Ich schenke ihm eine Schokolade."
+  },
+  {
+    "key": "da0bb63f60e35baf",
+    "text": "Der Tisch ist neu. Er ist sehr groß."
+  },
+  {
+    "key": "494d8bf5bd14205d",
+    "text": "Das Buch ist spannend. Es kostet nur zwölf Euro."
+  },
+  {
+    "key": "4cd2e402d9e0bbda",
+    "text": "Die Lampe ist schön. Sie ist ganz modern."
+  },
+  {
+    "key": "7b39717e330b7764",
+    "text": "Das Mädchen heißt Lena. Es kommt aus Hamburg."
+  },
+  {
+    "key": "d8292dc0150e4f3a",
+    "text": "Wo sind die Bücher? Sie liegen auf dem Tisch."
+  },
+  {
+    "key": "9b8fd624e2ca5e40",
+    "text": "Ich danke der Mutter. Ich danke ihr sehr."
+  },
+  {
+    "key": "2dca913357c9d82b",
+    "text": "Das Zimmer gefällt mir sehr gut."
+  },
+  {
+    "key": "00c1c4c4d5e7a556",
+    "text": "Der Tisch ist groß und er ist neu."
+  },
+  {
+    "key": "7bd99bb9d797b02b",
+    "text": "Das Mädchen kommt aus Berlin."
+  },
+  {
+    "key": "53d437620de0bca2",
+    "text": "Es lernt seit einem Monat Deutsch."
+  },
+  {
+    "key": "d5d31462681885f0",
+    "text": "Die Tasche ist schön und sie ist praktisch."
+  },
+  {
+    "key": "13d4b62bba41c423",
+    "text": "Wie geht es dir heute?"
+  },
+  {
+    "key": "6a3fc27ecde7aad8",
+    "text": "Es geht mir heute sehr gut."
+  },
+  {
+    "key": "d6edb4d88a4b470c",
+    "text": "Ich danke der Lehrerin für die Hilfe."
+  },
+  {
+    "key": "cf35ac33eaf21487",
+    "text": "Das Handy gehört dem Vater."
+  },
+  {
+    "key": "fdc32d4d4c80ad99",
+    "text": "Die Suppe schmeckt der Schwester sehr gut."
+  },
+  {
+    "key": "0dcf5b6a2acd6a5c",
+    "text": "Wir kommen gerade aus der Schule."
+  },
+  {
+    "key": "8552d7cf43059cef",
+    "text": "Am Nachmittag spiele ich mit den Freunden."
+  },
+  {
+    "key": "b10abad09bd48052",
+    "text": "Ich gebe ihm das Buch."
+  },
+  {
+    "key": "4f9fd905a68c18a1",
+    "text": "Ich schenke ihr eine Blume."
+  },
+  {
+    "key": "56edb623f9c77bd9",
+    "text": "Das Geschenk gefällt ihnen sehr."
+  },
+  {
+    "key": "63c083a57ec10eff",
+    "text": "Er steht auf dem Tisch."
+  },
+  {
+    "key": "1a6cd1741a35bb2e",
+    "text": "Ambos a dem"
+  },
+  {
+    "key": "2c1c2845429f338f",
+    "text": "der Lampe"
+  },
+  {
+    "key": "bfe1da675dfcc961",
+    "text": "mit, bei, zu, aus, nach, von, seit"
+  },
+  {
+    "key": "1755b6226d13ec0e",
+    "text": "helfen (ayudar)"
+  },
+  {
+    "key": "cd8f4ba30b88908d",
+    "text": "mir"
+  },
+  {
+    "key": "e962b1940b886a44",
+    "text": "dir"
+  },
+  {
+    "key": "7aedd10b0b887f63",
+    "text": "ihm"
+  },
+  {
+    "key": "410d6f5d0fa5f5d7",
+    "text": "ihnen"
+  },
+  {
+    "key": "c038cc3e0ecfec06",
+    "text": "wir (uns) / ihr (euch)"
+  },
+  {
+    "key": "451a6bd6005977bc",
+    "text": "er"
+  },
+  {
+    "key": "d53018fc0b88aa06",
+    "text": "sie"
+  },
+  {
+    "key": "c89141005c2b299e",
+    "text": "der→er · das→es · die→sie"
+  },
+  {
+    "key": "d87605d471c12e02",
+    "text": "Er ist neu."
+  },
+  {
+    "key": "672c73de97deba78",
+    "text": "Das Buch ist toll."
+  },
+  {
+    "key": "e7e1e9602fb59436",
+    "text": "Es ist toll."
+  },
+  {
+    "key": "a0222140e9814026",
+    "text": "Die Lampe ist schön."
+  },
+  {
+    "key": "e36e3b40f0ab80e6",
+    "text": "Sie ist schön."
+  },
+  {
+    "key": "6d21b7be332a1be6",
+    "text": "Das Mädchen ist siebzehn."
+  },
+  {
+    "key": "7faddafb519682b3",
+    "text": "Es ist siebzehn."
+  },
+  {
+    "key": "13e8f2954b3bd2f5",
+    "text": "Der Kaffee ist heiß."
+  },
+  {
+    "key": "e0a70731a97a3f2f",
+    "text": "Er ist heiß."
+  },
+  {
+    "key": "a129c5dc76340934",
+    "text": "Das Handy ist modern."
+  },
+  {
+    "key": "81658106d8006560",
+    "text": "Es ist modern."
+  },
+  {
+    "key": "c74e3756136c6c40",
+    "text": "Die Schule ist groß."
+  },
+  {
+    "key": "7bfdebbf639177eb",
+    "text": "Sie ist groß."
+  },
+  {
+    "key": "5d484dff4571efe1",
+    "text": "Der Bus ist pünktlich."
+  },
+  {
+    "key": "44da028745239f13",
+    "text": "Er ist pünktlich."
+  },
+  {
+    "key": "481fe1297136b851",
+    "text": "Das Brot ist frisch."
+  },
+  {
+    "key": "e046728ac48a1d3a",
+    "text": "Es ist frisch."
+  },
+  {
+    "key": "e9698d22d91e756a",
+    "text": "Die Jacke ist warm."
+  },
+  {
+    "key": "8e74f0c964a9ab9b",
+    "text": "Sie ist warm."
+  },
+  {
+    "key": "ccd8ed653692cd9b",
+    "text": "Die Bücher sind neu."
+  },
+  {
+    "key": "dbe10c3c8195b9ea",
+    "text": "Sie sind neu."
+  },
+  {
+    "key": "837935945df2de9c",
+    "text": "Der Apfel ist lecker."
+  },
+  {
+    "key": "7dfbfaaa244483d0",
+    "text": "Er ist lecker."
+  },
+  {
+    "key": "094db33dee6180c5",
+    "text": "Ich helfe dem Bruder."
+  },
+  {
+    "key": "6c54230f78e7e3e9",
+    "text": "Ich helfe ihm."
+  },
+  {
+    "key": "2d66506e7d1a55a6",
+    "text": "Ich danke der Mutter."
+  },
+  {
+    "key": "d5c4abb1f032b58d",
+    "text": "Ich danke ihr."
+  },
+  {
+    "key": "d466911019e6df4a",
+    "text": "Das Zimmer gefällt dem Mädchen."
+  },
+  {
+    "key": "a26099930a71751f",
+    "text": "Das Zimmer gefällt ihm."
+  },
+  {
+    "key": "75acfd4329b1e46f",
+    "text": "Ich antworte der Lehrerin."
+  },
+  {
+    "key": "893679be19739bbe",
+    "text": "Ich antworte ihr."
+  },
+  {
+    "key": "1298254ba09a29f5",
+    "text": "Das Buch gehört dem Vater."
+  },
+  {
+    "key": "5fb5d3453cb1f15b",
+    "text": "Das Buch gehört ihm."
+  },
+  {
+    "key": "338ab5251ce79925",
+    "text": "Wir helfen den Freunden."
+  },
+  {
+    "key": "5d0d4aef5d475c09",
+    "text": "Wir helfen ihnen."
+  },
+  {
+    "key": "f20e18a3b0527583",
+    "text": "Wir kaufen ein Geschenk."
+  },
+  {
+    "key": "d8354e473048ab81",
+    "text": "Wir nehmen den Bus."
+  },
+  {
+    "key": "b055f1cff75fe567",
+    "text": "Ich habe eine Lampe."
+  },
+  {
+    "key": "f78254ef6a935e9b",
+    "text": "Jonas braucht das Wörterbuch."
+  },
+  {
+    "key": "51c4b7a4db9b0100",
+    "text": "Ich suche den Stift."
+  },
+  {
+    "key": "bf0a618617a29140",
+    "text": "Hast du ein Blatt?"
+  },
+  {
+    "key": "2a585e44420fd510",
+    "text": "Ich bestelle einen Salat und eine Suppe."
+  },
+  {
+    "key": "8bb9b7598e98f561",
+    "text": "Ich trinke das Wasser."
+  },
+  {
+    "key": "1ce22b5e6f58c93e",
+    "text": "Mia kauft eine Tasche."
+  },
+  {
+    "key": "d2b9aab538d632dd",
+    "text": "Tim hat kein Heft dabei."
+  },
+  {
+    "key": "87e985d138f671b5",
+    "text": "Ich brauche den Schlüssel."
+  },
+  {
+    "key": "779fd4766bbcf8e2",
+    "text": "Ich finde das Zimmer gemütlich."
+  },
+  {
+    "key": "86fd6160017565e2",
+    "text": "Er trinkt keinen Kaffee."
+  },
+  {
+    "key": "bce8875f64124521",
+    "text": "Heute regnet es nicht."
+  },
+  {
+    "key": "b44bda07ef6127a3",
+    "text": "Wir haben kein Auto."
+  },
+  {
+    "key": "df11404ad3796c2e",
+    "text": "Die Jacke ist nicht teuer."
+  },
+  {
+    "key": "e2f07551cd63ddf7",
+    "text": "Das Essen ist heute Justo antes de teuer teuer."
+  },
+  {
+    "key": "13688a1cbfb9e036",
+    "text": "Ich komme heute Justo antes de zur Party zur Party."
+  },
+  {
+    "key": "ccc6521cc07a60ac",
+    "text": "Tim wohnt Justo antes de in Berlin in Berlin."
+  },
+  {
+    "key": "d655ae5419307636",
+    "text": "Wir gehen heute Justo antes de ins Kino ins Kino."
+  },
+  {
+    "key": "f69fcec4bcad1dfe",
+    "text": "Ich kann morgen Justo antes de kommen kommen."
+  },
+  {
+    "key": "c73cabcb0e475421",
+    "text": "Mein Bruder schläft Justo antes de gut gut."
+  },
+  {
+    "key": "0276e194261e669e",
+    "text": "Willst du heute Abend eine Pizza bestellen?"
+  },
+  {
+    "key": "53dfcadbaab86b6d",
+    "text": "Meine Gastmutter sagt, ich soll früh nach Hause kommen."
+  },
+  {
+    "key": "b0363b5d1b993689",
+    "text": "Soll ich das Fenster aufmachen?"
+  },
+  {
+    "key": "7743fcf13640812f",
+    "text": "In der Schule sollen wir das Handy ausschalten."
+  },
+  {
+    "key": "93cc44e831177b72",
+    "text": "Mia kann sehr gut Gitarre spielen."
+  },
+  {
+    "key": "9257ef90c16c0d64",
+    "text": "Er will morgen früh im Park joggen."
+  },
+  {
+    "key": "13d2066e931774ca",
+    "text": "Kann Lukas morgen beim Aufräumen helfen?"
+  },
+  {
+    "key": "907eccb9a83620fb",
+    "text": "Will ich heute Nachmittag in die Stadt gehen?"
+  },
+  {
+    "key": "a3b07696d9ed8e34",
+    "text": "Tim kann auch gut Klavier spielen."
+  },
+  {
+    "key": "f735712eab385ae6",
+    "text": "Wir dürfen bitte kurz das Fenster öffnen."
+  },
+  {
+    "key": "4db0b9e47bc81c92",
+    "text": "Ihr dürft am Samstag bis Mitternacht bleiben."
+  },
+  {
+    "key": "dc52c7ea3cadbb6a",
+    "text": "Gestern habe ich eine leckere Pizza gegessen."
+  },
+  {
+    "key": "b258704045466934",
+    "text": "Am Abend haben wir Apfelsaft getrunken."
+  },
+  {
+    "key": "f2d711c986992c5f",
+    "text": "Ich habe gestern ein spannendes Buch gelesen."
+  },
+  {
+    "key": "647b447ad5745526",
+    "text": "Hast du den neuen Film gesehen?"
+  },
+  {
+    "key": "e218b5a345bb14bd",
+    "text": "Gestern habe ich lange mit Mama telefoniert."
+  },
+  {
+    "key": "c4c24fb8fd21ed6e",
+    "text": "Wir haben im Restaurant Suppe bestellt."
+  },
+  {
+    "key": "680a52a92b3491b1",
+    "text": "Mein Vater hat die Rechnung bezahlt."
+  },
+  {
+    "key": "b70c819f93f0660d",
+    "text": "Er spricht sehr gut Deutsch und Englisch."
+  },
+  {
+    "key": "7126c0f3577e4f49",
+    "text": "Mia liest jeden Abend ein Buch."
+  },
+  {
+    "key": "7b6c34f8da09b4b4",
+    "text": "Jonas fährt am Wochenende nach Hamburg."
+  },
+  {
+    "key": "5dc214aa09f277fe",
+    "text": "Ich stehe morgens um sieben Uhr auf."
+  },
+  {
+    "key": "44957dad9a845cf5",
+    "text": "Sprechen Sie bitte etwas langsamer!"
+  },
+  {
+    "key": "0989ade7f965b523",
+    "text": "Ich spreche sehr gut Deutsch."
+  },
+  {
+    "key": "604c0b942a0e450e",
+    "text": "Du sprichst sehr gut Deutsch."
+  },
+  {
+    "key": "fe35540d00aae4f9",
+    "text": "Mia spricht sehr gut Deutsch."
+  },
+  {
+    "key": "4fd992cbb02395fd",
+    "text": "Jonas spricht sehr gut Deutsch."
+  },
+  {
+    "key": "0bf07ded5755f30f",
+    "text": "Wir sprechen sehr gut Deutsch."
+  },
+  {
+    "key": "1229525da5f89861",
+    "text": "Ihr sprecht sehr gut Deutsch."
+  },
+  {
+    "key": "82d6488177d7403d",
+    "text": "Ich esse gern ein Käsebrot."
+  },
+  {
+    "key": "041c59a575f4aad5",
+    "text": "Du isst gern ein Käsebrot."
+  },
+  {
+    "key": "309eaf714303bdb3",
+    "text": "Mia isst gern ein Käsebrot."
+  },
+  {
+    "key": "81cbe2537bd45db7",
+    "text": "Jonas isst gern ein Käsebrot."
+  },
+  {
+    "key": "b3ebf9a320f10129",
+    "text": "Wir essen gern ein Käsebrot."
+  },
+  {
+    "key": "5ca00ec912c3b59b",
+    "text": "Ihr esst gern ein Käsebrot."
+  },
+  {
+    "key": "ac20bf4aaa5886c6",
+    "text": "Ich lese jeden Tag einen Text."
+  },
+  {
+    "key": "5c852cf7f21f93a3",
+    "text": "Du liest jeden Tag einen Text."
+  },
+  {
+    "key": "68ab3b730418e581",
+    "text": "Mia liest jeden Tag einen Text."
+  },
+  {
+    "key": "2c08e0a17481e785",
+    "text": "Jonas liest jeden Tag einen Text."
+  },
+  {
+    "key": "e5a002b2e6672b52",
+    "text": "Wir lesen jeden Tag einen Text."
+  },
+  {
+    "key": "007df446ae206764",
+    "text": "Ihr lest jeden Tag einen Text."
+  },
+  {
+    "key": "e69c589307078a8b",
+    "text": "Ich sehe am Abend einen Film."
+  },
+  {
+    "key": "663f18d10eb18e3b",
+    "text": "Du siehst am Abend einen Film."
+  },
+  {
+    "key": "0ac94bc6c5d21ec6",
+    "text": "Mia sieht am Abend einen Film."
+  },
+  {
+    "key": "4cacb1606460f04a",
+    "text": "Jonas sieht am Abend einen Film."
+  },
+  {
+    "key": "e2a71d3b25dc2517",
+    "text": "Wir sehen am Abend einen Film."
+  },
+  {
+    "key": "a542a6970ee6cf69",
+    "text": "Ihr seht am Abend einen Film."
+  },
+  {
+    "key": "f975b9a8e7c9144a",
+    "text": "Ich fahre mit der S-Bahn ins Zentrum."
+  },
+  {
+    "key": "9f9ed3141afef0b4",
+    "text": "Du fährst mit der S-Bahn ins Zentrum."
+  },
+  {
+    "key": "e18adbcb7d79037f",
+    "text": "Mia fährt mit der S-Bahn ins Zentrum."
+  },
+  {
+    "key": "12c1d51501047883",
+    "text": "Jonas fährt mit der S-Bahn ins Zentrum."
+  },
+  {
+    "key": "c0fd07723a6efd36",
+    "text": "Wir fahren mit der S-Bahn ins Zentrum."
+  },
+  {
+    "key": "39988c16fc3cc548",
+    "text": "Ihr fahrt mit der S-Bahn ins Zentrum."
+  },
+  {
+    "key": "d748c751435f1893",
+    "text": "Ich schlafe am Sonntag bis 10 Uhr."
+  },
+  {
+    "key": "e32654a7ca41219d",
+    "text": "Du schläfst am Sonntag bis 10 Uhr."
+  },
+  {
+    "key": "95374cb60446eb08",
+    "text": "Mia schläft am Sonntag bis 10 Uhr."
+  },
+  {
+    "key": "084b6664092ade8c",
+    "text": "Jonas schläft am Sonntag bis 10 Uhr."
+  },
+  {
+    "key": "03cc1b2f5353cf7f",
+    "text": "Wir schlafen am Sonntag bis 10 Uhr."
+  },
+  {
+    "key": "7f301aefaed7b291",
+    "text": "Ihr schlaft am Sonntag bis 10 Uhr."
+  },
+  {
+    "key": "7c8214b681ae16f8",
+    "text": "Ich gebe Jonas ein Heft."
+  },
+  {
+    "key": "cfce1679b50416e3",
+    "text": "Du gibst Jonas ein Heft."
+  },
+  {
+    "key": "cda2cc86aa0d77ae",
+    "text": "Mia gibt Jonas ein Heft."
+  },
+  {
+    "key": "c8d719585f4e7632",
+    "text": "Jonas gibt Jonas ein Heft."
+  },
+  {
+    "key": "df6ace022869bfc4",
+    "text": "Wir geben Jonas ein Heft."
+  },
+  {
+    "key": "eb2ca11680395916",
+    "text": "Ihr gebt Jonas ein Heft."
+  },
+  {
+    "key": "29bdaff49bf9f37e",
+    "text": "Ich treffe heute Mia im Café."
+  },
+  {
+    "key": "fb4dd593d77ec669",
+    "text": "Du triffst heute Mia im Café."
+  },
+  {
+    "key": "c5e6187092e42db4",
+    "text": "Mia trifft heute Mia im Café."
+  },
+  {
+    "key": "62c70e6a425cdeb8",
+    "text": "Jonas trifft heute Mia im Café."
+  },
+  {
+    "key": "078116860199396a",
+    "text": "Wir treffen heute Mia im Café."
+  },
+  {
+    "key": "d99e03d0e20c909c",
+    "text": "Ihr trefft heute Mia im Café."
+  },
+  {
+    "key": "fcd47f1d3a7200ab",
+    "text": "Ich habe heute viel Hunger."
+  },
+  {
+    "key": "a0996f12799592d0",
+    "text": "Du hast heute viel Hunger."
+  },
+  {
+    "key": "947c2c61baa8f11b",
+    "text": "Mia hat heute viel Hunger."
+  },
+  {
+    "key": "4e1f66fbc423a09f",
+    "text": "Jonas hat heute viel Hunger."
+  },
+  {
+    "key": "699ebf2fb86b0d97",
+    "text": "Wir haben heute viel Hunger."
+  },
+  {
+    "key": "734440a5d55e7609",
+    "text": "Ihr habt heute viel Hunger."
+  },
+  {
+    "key": "e706f48a026d46aa",
+    "text": "Ich bin heute sehr glücklich."
+  },
+  {
+    "key": "423333c82ac7e888",
+    "text": "Du bist heute sehr glücklich."
+  },
+  {
+    "key": "4b6116325d3ff084",
+    "text": "Mia ist heute sehr glücklich."
+  },
+  {
+    "key": "cb7736440cb8a188",
+    "text": "Jonas ist heute sehr glücklich."
+  },
+  {
+    "key": "0b4fb4515b8da71d",
+    "text": "Wir sind heute sehr glücklich."
+  },
+  {
+    "key": "ed6b9b7b641e1a65",
+    "text": "Ihr seid heute sehr glücklich."
+  },
+  {
+    "key": "a1b2fc9fd1b4e8cd",
+    "text": "Ich arbeite heute in der Bibliothek."
+  },
+  {
+    "key": "abfdb9a9936bb5f9",
+    "text": "Du arbeitest heute in der Bibliothek."
+  },
+  {
+    "key": "b02958b4cf806ce4",
+    "text": "Mia arbeitet heute in der Bibliothek."
+  },
+  {
+    "key": "8837aa22530be1e8",
+    "text": "Jonas arbeitet heute in der Bibliothek."
+  },
+  {
+    "key": "8b4d6279b1ec2379",
+    "text": "Wir arbeiten heute in der Bibliothek."
+  },
+  {
+    "key": "414d63c02dc476d0",
+    "text": "Ihr arbeitet heute in der Bibliothek."
+  },
+  {
+    "key": "e6491741e218b2ed",
+    "text": "Ich heiße im Austausch Milo-Team."
+  },
+  {
+    "key": "a7b3d0038da65fa1",
+    "text": "Du heißt im Austausch Milo-Team."
+  },
+  {
+    "key": "f0fd531f033ba0ff",
+    "text": "Mia heißt im Austausch Milo-Team."
+  },
+  {
+    "key": "aa6d3f0131ed3403",
+    "text": "Jonas heißt im Austausch Milo-Team."
+  },
+  {
+    "key": "142727d3761d2059",
+    "text": "Wir heißen im Austausch Milo-Team."
+  },
+  {
+    "key": "e73b96d3f20f94eb",
+    "text": "Ihr heißt im Austausch Milo-Team."
+  },
+  {
+    "key": "e540f24916eeb65f",
+    "text": "Ich bestelle eine heiße Suppe."
+  },
+  {
+    "key": "2c10d1d88d54c0a6",
+    "text": "Du bestellst eine heiße Suppe."
+  },
+  {
+    "key": "8163e3214c83ac11",
+    "text": "Mia bestellt eine heiße Suppe."
+  },
+  {
+    "key": "02c6c7bfeb127d95",
+    "text": "Jonas bestellt eine heiße Suppe."
+  },
+  {
+    "key": "d69639d78795e4cb",
+    "text": "Wir bestellen eine heiße Suppe."
+  },
+  {
+    "key": "b50b1c6dbc5e477d",
+    "text": "Ihr bestellt eine heiße Suppe."
+  },
+  {
+    "key": "d83dd414db719a6c",
+    "text": "Ich kaufe frisches Brot in der Bäckerei."
+  },
+  {
+    "key": "ece81965cc7165b3",
+    "text": "Du kaufst frisches Brot in der Bäckerei."
+  },
+  {
+    "key": "86205a5ef2ddc03e",
+    "text": "Mia kauft frisches Brot in der Bäckerei."
+  },
+  {
+    "key": "692c8d580eb346c2",
+    "text": "Jonas kauft frisches Brot in der Bäckerei."
+  },
+  {
+    "key": "d7fddf16b59adc98",
+    "text": "Wir kaufen frisches Brot in der Bäckerei."
+  },
+  {
+    "key": "d3c68552e01292aa",
+    "text": "Ihr kauft frisches Brot in der Bäckerei."
+  },
+  {
+    "key": "31360527a3aee3b5",
+    "text": "Heute koche ich eine leckere Suppe."
+  },
+  {
+    "key": "c5f7cfed2144913d",
+    "text": "Gestern habe ich eine leckere Suppe gekocht."
+  },
+  {
+    "key": "8e080d866aa92dbc",
+    "text": "Heute kochst du eine leckere Suppe."
+  },
+  {
+    "key": "7763c11e42ff84e2",
+    "text": "Gestern hast du eine leckere Suppe gekocht."
+  },
+  {
+    "key": "0290305552a12207",
+    "text": "Heute kocht Mia eine leckere Suppe."
+  },
+  {
+    "key": "a40b3e9dee20942d",
+    "text": "Gestern hat Mia eine leckere Suppe gekocht."
+  },
+  {
+    "key": "536feed75382d73b",
+    "text": "Heute kocht Mein Vater eine leckere Suppe."
+  },
+  {
+    "key": "fcc102f1f829ca41",
+    "text": "Gestern hat Mein Vater eine leckere Suppe gekocht."
+  },
+  {
+    "key": "2f85c2c75fece2c1",
+    "text": "Heute kochen wir eine leckere Suppe."
+  },
+  {
+    "key": "9b7672cb9f9c10a9",
+    "text": "Gestern haben wir eine leckere Suppe gekocht."
+  },
+  {
+    "key": "2638f34d20fafef3",
+    "text": "Heute kocht ihr eine leckere Suppe."
+  },
+  {
+    "key": "c284dd9b809f0a7b",
+    "text": "Gestern habt ihr eine leckere Suppe gekocht."
+  },
+  {
+    "key": "3b91a9468004cdb6",
+    "text": "Heute lernst du neue Wörter."
+  },
+  {
+    "key": "8fbf9124547a11fc",
+    "text": "Gestern hast du neue Wörter gelernt."
+  },
+  {
+    "key": "725c021779f9d061",
+    "text": "Heute lernt Mia neue Wörter."
+  },
+  {
+    "key": "b4cbefed3b708fa7",
+    "text": "Gestern hat Mia neue Wörter gelernt."
+  },
+  {
+    "key": "8a5b15ddebf39a95",
+    "text": "Heute lernt Mein Vater neue Wörter."
+  },
+  {
+    "key": "4ac840013c4b343b",
+    "text": "Gestern hat Mein Vater neue Wörter gelernt."
+  },
+  {
+    "key": "8553af550e9e27db",
+    "text": "Heute lernen wir neue Wörter."
+  },
+  {
+    "key": "956bb62b867d5fa3",
+    "text": "Gestern haben wir neue Wörter gelernt."
+  },
+  {
+    "key": "3de9b31395219ecd",
+    "text": "Heute lernt ihr neue Wörter."
+  },
+  {
+    "key": "e9a3f29bc1fda1b5",
+    "text": "Gestern habt ihr neue Wörter gelernt."
+  },
+  {
+    "key": "b108235c15bfc63c",
+    "text": "Heute kaufe ich frisches Brot."
+  },
+  {
+    "key": "395bc96018a9fa64",
+    "text": "Gestern habe ich frisches Brot gekauft."
+  },
+  {
+    "key": "905ca1bf94caefe3",
+    "text": "Heute kaufst du frisches Brot."
+  },
+  {
+    "key": "d728766154bfd2e9",
+    "text": "Gestern hast du frisches Brot gekauft."
+  },
+  {
+    "key": "a7707eaee00b494e",
+    "text": "Heute kauft Mia frisches Brot."
+  },
+  {
+    "key": "59f68a50d34c6754",
+    "text": "Gestern hat Mia frisches Brot gekauft."
+  },
+  {
+    "key": "3442e9d0120cdfc2",
+    "text": "Heute kauft Mein Vater frisches Brot."
+  },
+  {
+    "key": "972be77c756280e8",
+    "text": "Gestern hat Mein Vater frisches Brot gekauft."
+  },
+  {
+    "key": "e271c2482ac6a608",
+    "text": "Heute kaufen wir frisches Brot."
+  },
+  {
+    "key": "5ac4646214cd2650",
+    "text": "Gestern haben wir frisches Brot gekauft."
+  },
+  {
+    "key": "05f93e82646062ba",
+    "text": "Heute kauft ihr frisches Brot."
+  },
+  {
+    "key": "282c08f2316634e2",
+    "text": "Gestern habt ihr frisches Brot gekauft."
+  },
+  {
+    "key": "d1de394bb5c76255",
+    "text": "Heute höre ich deutsche Musik."
+  },
+  {
+    "key": "96b5ea099e0db3dd",
+    "text": "Gestern habe ich deutsche Musik gehört."
+  },
+  {
+    "key": "7e82b4b61637c0dc",
+    "text": "Heute hörst du deutsche Musik."
+  },
+  {
+    "key": "434556ecda238c62",
+    "text": "Gestern hast du deutsche Musik gehört."
+  },
+  {
+    "key": "eb3613b9c98347a7",
+    "text": "Heute hört Mia deutsche Musik."
+  },
+  {
+    "key": "0e4ab99958b020cd",
+    "text": "Gestern hat Mia deutsche Musik gehört."
+  },
+  {
+    "key": "cf538ba57191f87b",
+    "text": "Heute hört Mein Vater deutsche Musik."
+  },
+  {
+    "key": "04c7b3e5fac63a61",
+    "text": "Gestern hat Mein Vater deutsche Musik gehört."
+  },
+  {
+    "key": "7ff63695b05becc1",
+    "text": "Heute hören wir deutsche Musik."
+  },
+  {
+    "key": "143c25639a30dfc9",
+    "text": "Gestern haben wir deutsche Musik gehört."
+  },
+  {
+    "key": "001ec3add87b8e93",
+    "text": "Heute hört ihr deutsche Musik."
+  },
+  {
+    "key": "000fc253b6c9ee5b",
+    "text": "Gestern habt ihr deutsche Musik gehört."
+  },
+  {
+    "key": "8f4e248fcb55874d",
+    "text": "Heute arbeite ich in der Bibliothek."
+  },
+  {
+    "key": "6a6514fa28d367fa",
+    "text": "Gestern habe ich in der Bibliothek gearbeitet."
+  },
+  {
+    "key": "bf5b4a61d171f2b9",
+    "text": "Heute arbeitest du in der Bibliothek."
+  },
+  {
+    "key": "24216bd1a519d8df",
+    "text": "Gestern hast du in der Bibliothek gearbeitet."
+  },
+  {
+    "key": "677dee8c0ec709a4",
+    "text": "Heute arbeitet Mia in der Bibliothek."
+  },
+  {
+    "key": "a81562ca9cbbe6ea",
+    "text": "Gestern hat Mia in der Bibliothek gearbeitet."
+  },
+  {
+    "key": "9bc94a4885f45878",
+    "text": "Heute arbeitet Mein Vater in der Bibliothek."
+  },
+  {
+    "key": "26c7d3be4deaf1fe",
+    "text": "Gestern hat Mein Vater in der Bibliothek gearbeitet."
+  },
+  {
+    "key": "7fc745cb3ea33f19",
+    "text": "Heute arbeiten wir in der Bibliothek."
+  },
+  {
+    "key": "b81a12109b087266",
+    "text": "Gestern haben wir in der Bibliothek gearbeitet."
+  },
+  {
+    "key": "b38acf3c81a2f910",
+    "text": "Heute arbeitet ihr in der Bibliothek."
+  },
+  {
+    "key": "92418540c8b128b8",
+    "text": "Gestern habt ihr in der Bibliothek gearbeitet."
+  },
+  {
+    "key": "d64640228d25b590",
+    "text": "Heute telefoniere ich mit der Familie."
+  },
+  {
+    "key": "2e1192cafe28f4cc",
+    "text": "Gestern habe ich mit der Familie telefoniert."
+  },
+  {
+    "key": "f0ec46c9fba1e4f7",
+    "text": "Heute telefonierst du mit der Familie."
+  },
+  {
+    "key": "cc734deb57425d11",
+    "text": "Gestern hast du mit der Familie telefoniert."
+  },
+  {
+    "key": "a03f6c28185e4522",
+    "text": "Heute telefoniert Mia mit der Familie."
+  },
+  {
+    "key": "d0ecc17a668555bc",
+    "text": "Gestern hat Mia mit der Familie telefoniert."
+  },
+  {
+    "key": "199d105a827941d6",
+    "text": "Heute telefoniert Mein Vater mit der Familie."
+  },
+  {
+    "key": "4d029d96b1b54e50",
+    "text": "Gestern hat Mein Vater mit der Familie telefoniert."
+  },
+  {
+    "key": "b5ba8efacf185d1c",
+    "text": "Heute telefonieren wir mit der Familie."
+  },
+  {
+    "key": "9fa3dc80477061b8",
+    "text": "Gestern haben wir mit der Familie telefoniert."
+  },
+  {
+    "key": "9e284108065f698e",
+    "text": "Heute telefoniert ihr mit der Familie."
+  },
+  {
+    "key": "60b0511048d295ca",
+    "text": "Gestern habt ihr mit der Familie telefoniert."
+  },
+  {
+    "key": "590efd22a19516d6",
+    "text": "Heute bestelle ich einen Salat."
+  },
+  {
+    "key": "a8afa770601122b2",
+    "text": "Gestern habe ich einen Salat bestellt."
+  },
+  {
+    "key": "c2e1131900abaabd",
+    "text": "Heute bestellst du einen Salat."
+  },
+  {
+    "key": "5727b78f42db7e97",
+    "text": "Gestern hast du einen Salat bestellt."
+  },
+  {
+    "key": "a6baf554faa0ad68",
+    "text": "Heute bestellt Mia einen Salat."
+  },
+  {
+    "key": "a746d5c008a1b1a2",
+    "text": "Gestern hat Mia einen Salat bestellt."
+  },
+  {
+    "key": "003a9b12b77c165c",
+    "text": "Heute bestellt Mein Vater einen Salat."
+  },
+  {
+    "key": "59bf61bc24d0e8b6",
+    "text": "Gestern hat Mein Vater einen Salat bestellt."
+  },
+  {
+    "key": "15d608c289c30822",
+    "text": "Heute bestellen wir einen Salat."
+  },
+  {
+    "key": "dd6db0deb548811e",
+    "text": "Gestern haben wir einen Salat bestellt."
+  },
+  {
+    "key": "0120363c15c87bd4",
+    "text": "Heute bestellt ihr einen Salat."
+  },
+  {
+    "key": "d275574e60d10570",
+    "text": "Gestern habt ihr einen Salat bestellt."
+  },
+  {
+    "key": "4a59e631d7d90e89",
+    "text": "Heute bezahle ich die Rechnung."
+  },
+  {
+    "key": "e3e8213d27129e05",
+    "text": "Gestern habe ich die Rechnung bezahlt."
+  },
+  {
+    "key": "6340bbf019c21f50",
+    "text": "Heute bezahlst du die Rechnung."
+  },
+  {
+    "key": "e24c8a7609dcf9ea",
+    "text": "Gestern hast du die Rechnung bezahlt."
+  },
+  {
+    "key": "5c8c3dbb5257775b",
+    "text": "Heute bezahlt Mia die Rechnung."
+  },
+  {
+    "key": "ded1f7edcfa32cf5",
+    "text": "Gestern hat Mia die Rechnung bezahlt."
+  },
+  {
+    "key": "e632b707f7482ab5",
+    "text": "Heute bezahlen wir die Rechnung."
+  },
+  {
+    "key": "77be016b7c49fc71",
+    "text": "Gestern haben wir die Rechnung bezahlt."
+  },
+  {
+    "key": "820ccdffd2791347",
+    "text": "Heute bezahlt ihr die Rechnung."
+  },
+  {
+    "key": "774fe3bb27d280c3",
+    "text": "Gestern habt ihr die Rechnung bezahlt."
+  },
+  {
+    "key": "1aa867c66f78f30e",
+    "text": "Heute repariere ich ein altes Fahrrad."
+  },
+  {
+    "key": "0340ef56d1822b4a",
+    "text": "Gestern habe ich ein altes Fahrrad repariert."
+  },
+  {
+    "key": "8856b2c16dbe9835",
+    "text": "Heute reparierst du ein altes Fahrrad."
+  },
+  {
+    "key": "2919d7572a9b938f",
+    "text": "Gestern hast du ein altes Fahrrad repariert."
+  },
+  {
+    "key": "0d5e851cab13af20",
+    "text": "Heute repariert Mia ein altes Fahrrad."
+  },
+  {
+    "key": "2a80bd8639de8c3a",
+    "text": "Gestern hat Mia ein altes Fahrrad repariert."
+  },
+  {
+    "key": "1fbd22a084940434",
+    "text": "Heute repariert Mein Vater ein altes Fahrrad."
+  },
+  {
+    "key": "9fe6abba850e84ce",
+    "text": "Gestern hat Mein Vater ein altes Fahrrad repariert."
+  },
+  {
+    "key": "cd8a76506c19433a",
+    "text": "Heute reparieren wir ein altes Fahrrad."
+  },
+  {
+    "key": "181d5bc41ac99836",
+    "text": "Gestern haben wir ein altes Fahrrad repariert."
+  },
+  {
+    "key": "31e01fe01def9e8c",
+    "text": "Heute repariert ihr ein altes Fahrrad."
+  },
+  {
+    "key": "97605cd41c2bcc48",
+    "text": "Gestern habt ihr ein altes Fahrrad repariert."
+  },
+  {
+    "key": "f5cbac4eeae0b8e2",
+    "text": "Heute esse ich Käsebrot und Äpfel."
+  },
+  {
+    "key": "a560347c8aec63b0",
+    "text": "Gestern habe ich Käsebrot und Äpfel gegessen."
+  },
+  {
+    "key": "4cba12e87679d91a",
+    "text": "Heute isst du Käsebrot und Äpfel."
+  },
+  {
+    "key": "12df207de405cbf5",
+    "text": "Gestern hast du Käsebrot und Äpfel gegessen."
+  },
+  {
+    "key": "12fd5c50a442f4b8",
+    "text": "Heute isst Mia Käsebrot und Äpfel."
+  },
+  {
+    "key": "7c4a706cf348c4a0",
+    "text": "Gestern hat Mia Käsebrot und Äpfel gegessen."
+  },
+  {
+    "key": "c798d81af71bd2ac",
+    "text": "Heute isst Mein Vater Käsebrot und Äpfel."
+  },
+  {
+    "key": "e7be92083e78bd34",
+    "text": "Gestern hat Mein Vater Käsebrot und Äpfel gegessen."
+  },
+  {
+    "key": "f26cbde6e34670ae",
+    "text": "Heute essen wir Käsebrot und Äpfel."
+  },
+  {
+    "key": "12bd36cad433d09c",
+    "text": "Gestern haben wir Käsebrot und Äpfel gegessen."
+  },
+  {
+    "key": "7623e1bc682cd420",
+    "text": "Heute esst ihr Käsebrot und Äpfel."
+  },
+  {
+    "key": "e60ce81ad59604ae",
+    "text": "Gestern habt ihr Käsebrot und Äpfel gegessen."
+  },
+  {
+    "key": "5d1760de7af0bf44",
+    "text": "Heute trinke ich kalten Apfelsaft."
+  },
+  {
+    "key": "41a05c8735191e17",
+    "text": "Gestern habe ich kalten Apfelsaft getrunken."
+  },
+  {
+    "key": "7a202553b8f2db8b",
+    "text": "Heute trinkst du kalten Apfelsaft."
+  },
+  {
+    "key": "de0855e056d411bc",
+    "text": "Gestern hast du kalten Apfelsaft getrunken."
+  },
+  {
+    "key": "e6eb3e1c6d3b4116",
+    "text": "Heute trinkt Mia kalten Apfelsaft."
+  },
+  {
+    "key": "225e4a5701f52107",
+    "text": "Gestern hat Mia kalten Apfelsaft getrunken."
+  },
+  {
+    "key": "93f4aae0a05e03ea",
+    "text": "Heute trinkt Mein Vater kalten Apfelsaft."
+  },
+  {
+    "key": "84b00b830bfe571b",
+    "text": "Gestern hat Mein Vater kalten Apfelsaft getrunken."
+  },
+  {
+    "key": "4ad516a8177f3fb0",
+    "text": "Heute trinken wir kalten Apfelsaft."
+  },
+  {
+    "key": "e6396c59b3709d83",
+    "text": "Gestern haben wir kalten Apfelsaft getrunken."
+  },
+  {
+    "key": "1d02958c1b60f302",
+    "text": "Heute trinkt ihr kalten Apfelsaft."
+  },
+  {
+    "key": "ac03d64994739755",
+    "text": "Gestern habt ihr kalten Apfelsaft getrunken."
+  },
+  {
+    "key": "0e03802375349ddf",
+    "text": "Heute lese ich eine spannende Geschichte."
+  },
+  {
+    "key": "da12723aeba49a26",
+    "text": "Gestern habe ich eine spannende Geschichte gelesen."
+  },
+  {
+    "key": "dd7677e6cbf8d27c",
+    "text": "Heute liest du eine spannende Geschichte."
+  },
+  {
+    "key": "1f3a487b5b9e622b",
+    "text": "Gestern hast du eine spannende Geschichte gelesen."
+  },
+  {
+    "key": "c286bf6265ff5c1a",
+    "text": "Heute liest Mia eine spannende Geschichte."
+  },
+  {
+    "key": "a006ca6a2a61ef16",
+    "text": "Gestern hat Mia eine spannende Geschichte gelesen."
+  },
+  {
+    "key": "31b259d05c5891ce",
+    "text": "Heute liest Mein Vater eine spannende Geschichte."
+  },
+  {
+    "key": "2c2dfa76c85706aa",
+    "text": "Gestern hat Mein Vater eine spannende Geschichte gelesen."
+  },
+  {
+    "key": "c93b9465dad4174b",
+    "text": "Heute lesen wir eine spannende Geschichte."
+  },
+  {
+    "key": "5c43e4d8567d0812",
+    "text": "Gestern haben wir eine spannende Geschichte gelesen."
+  },
+  {
+    "key": "fbad4475ae65e75d",
+    "text": "Heute lest ihr eine spannende Geschichte."
+  },
+  {
+    "key": "67c97028974e81a4",
+    "text": "Gestern habt ihr eine spannende Geschichte gelesen."
+  },
+  {
+    "key": "e2d4638ede0d0f5e",
+    "text": "Heute sehe ich einen Film."
+  },
+  {
+    "key": "00e69a3b62dd2625",
+    "text": "Gestern habe ich einen Film gesehen."
+  },
+  {
+    "key": "13f8a8409c547a8e",
+    "text": "Heute siehst du einen Film."
+  },
+  {
+    "key": "aa30eeac132544ca",
+    "text": "Gestern hast du einen Film gesehen."
+  },
+  {
+    "key": "f31a713b3f0e53d9",
+    "text": "Heute sieht Mia einen Film."
+  },
+  {
+    "key": "7513ad4bfb1d3915",
+    "text": "Gestern hat Mia einen Film gesehen."
+  },
+  {
+    "key": "e8ffecad4995608d",
+    "text": "Heute sieht Mein Vater einen Film."
+  },
+  {
+    "key": "f354c6771a2b9b29",
+    "text": "Gestern hat Mein Vater einen Film gesehen."
+  },
+  {
+    "key": "6c415f148bbd05ca",
+    "text": "Heute sehen wir einen Film."
+  },
+  {
+    "key": "1779a085b791f991",
+    "text": "Gestern haben wir einen Film gesehen."
+  },
+  {
+    "key": "044c3f6cbac8cc9c",
+    "text": "Heute seht ihr einen Film."
+  },
+  {
+    "key": "593f11b5e0294163",
+    "text": "Gestern habt ihr einen Film gesehen."
+  },
+  {
+    "key": "10e8417624bff524",
+    "text": "Heute schreibst du eine E-Mail."
+  },
+  {
+    "key": "c2a0cac51a9ccfc9",
+    "text": "Gestern hast du eine E-Mail geschrieben."
+  },
+  {
+    "key": "5b87ad531eb4f7cf",
+    "text": "Heute schreibt Mia eine E-Mail."
+  },
+  {
+    "key": "14ae44446ea02af4",
+    "text": "Gestern hat Mia eine E-Mail geschrieben."
+  },
+  {
+    "key": "49f7cdb7a2965723",
+    "text": "Heute schreibt Mein Vater eine E-Mail."
+  },
+  {
+    "key": "cb56ac18eea2f988",
+    "text": "Gestern hat Mein Vater eine E-Mail geschrieben."
+  },
+  {
+    "key": "e6648fe712abd529",
+    "text": "Heute schreiben wir eine E-Mail."
+  },
+  {
+    "key": "bf58650e134c98f0",
+    "text": "Gestern haben wir eine E-Mail geschrieben."
+  },
+  {
+    "key": "3241cd6f39dcc63b",
+    "text": "Heute schreibt ihr eine E-Mail."
+  },
+  {
+    "key": "9dd7ba3eba639402",
+    "text": "Gestern habt ihr eine E-Mail geschrieben."
+  },
+  {
+    "key": "13c90b8e1b8ee5e2",
+    "text": "Heute finde ich eine tolle Bäckerei."
+  },
+  {
+    "key": "4a5758bfd22afe35",
+    "text": "Gestern habe ich eine tolle Bäckerei gefunden."
+  },
+  {
+    "key": "9efac3d02600818e",
+    "text": "Heute findest du eine tolle Bäckerei."
+  },
+  {
+    "key": "056eba884e716f1a",
+    "text": "Gestern hast du eine tolle Bäckerei gefunden."
+  },
+  {
+    "key": "49c5fabd0cf6ff39",
+    "text": "Heute findet Mia eine tolle Bäckerei."
+  },
+  {
+    "key": "76fe990f46137d25",
+    "text": "Gestern hat Mia eine tolle Bäckerei gefunden."
+  },
+  {
+    "key": "0cbbab29ca2637cd",
+    "text": "Heute findet Mein Vater eine tolle Bäckerei."
+  },
+  {
+    "key": "8cd115e3f7428839",
+    "text": "Gestern hat Mein Vater eine tolle Bäckerei gefunden."
+  },
+  {
+    "key": "0aac2eb2a4b665ee",
+    "text": "Heute finden wir eine tolle Bäckerei."
+  },
+  {
+    "key": "59628269446008a1",
+    "text": "Gestern haben wir eine tolle Bäckerei gefunden."
+  },
+  {
+    "key": "e10fbad5a68c79a5",
+    "text": "Heute findet ihr eine tolle Bäckerei."
+  },
+  {
+    "key": "670ca1997208bef3",
+    "text": "Gestern habt ihr eine tolle Bäckerei gefunden."
+  },
+  {
+    "key": "8fd8c6805e1ed66e",
+    "text": "Der Film ist hier."
+  },
+  {
+    "key": "e0f92b8c54574e68",
+    "text": "Die Filme sind hier."
+  },
+  {
+    "key": "07995799fe284d8f",
+    "text": "Hier ist ein Film."
+  },
+  {
+    "key": "ec12e4153c8162f5",
+    "text": "Der Film ist super."
+  },
+  {
+    "key": "ba13c25817886ce6",
+    "text": "Das sind Filme."
+  },
+  {
+    "key": "4cb31f265f8ebd32",
+    "text": "Das sind keine Filme."
+  },
+  {
+    "key": "2b6d5522a9aed62a",
+    "text": "Das ist kein Film."
+  },
+  {
+    "key": "ce32db92c6c6776a",
+    "text": "Ich kaufe einen Film."
+  },
+  {
+    "key": "904dfc1c8e80494e",
+    "text": "Der Film ist neu."
+  },
+  {
+    "key": "95f962ada75a3e19",
+    "text": "Ich habe keinen Film."
+  },
+  {
+    "key": "6df0ced24d3738b6",
+    "text": "Ich suche einen Film."
+  },
+  {
+    "key": "c11e92105c9fe6b4",
+    "text": "Hier liegt ein Film."
+  },
+  {
+    "key": "5272ff05ce030721",
+    "text": "Der Tisch ist hier."
+  },
+  {
+    "key": "6d5f1163d74622bb",
+    "text": "Die Tische sind hier."
+  },
+  {
+    "key": "e75bde48e3ddec02",
+    "text": "Hier ist ein Tisch."
+  },
+  {
+    "key": "72478ebaa8ebaa08",
+    "text": "Der Tisch ist super."
+  },
+  {
+    "key": "05ed07c5003587fd",
+    "text": "Das ist kein Tisch."
+  },
+  {
+    "key": "c2143a95c041513d",
+    "text": "Ich kaufe einen Tisch."
+  },
+  {
+    "key": "d0f444b8378a3daa",
+    "text": "Wir sehen den Tisch."
+  },
+  {
+    "key": "ae2fc324b34dedcc",
+    "text": "Ich habe keinen Tisch."
+  },
+  {
+    "key": "c0e322d514ca3c09",
+    "text": "Ich suche einen Tisch."
+  },
+  {
+    "key": "1fa79e7b1148a9c7",
+    "text": "Hier liegt ein Tisch."
+  },
+  {
+    "key": "3199b24c5f6fce36",
+    "text": "Der Stuhl ist hier."
+  },
+  {
+    "key": "b1e2b32991abe3d7",
+    "text": "Die Stühle sind hier."
+  },
+  {
+    "key": "0f5012ebe250ff77",
+    "text": "Hier ist ein Stuhl."
+  },
+  {
+    "key": "2370dba167f153bd",
+    "text": "Der Stuhl ist super."
+  },
+  {
+    "key": "06bee2335def67e1",
+    "text": "Das sind keine Stühle."
+  },
+  {
+    "key": "2ccad5c14f0bdfa7",
+    "text": "Das ist ein Stuhl."
+  },
+  {
+    "key": "7ef0988abeb464b2",
+    "text": "Ich kaufe einen Stuhl."
+  },
+  {
+    "key": "4fed16a01a2d6816",
+    "text": "Der Stuhl ist neu."
+  },
+  {
+    "key": "9f5d303b35fd511f",
+    "text": "Wir sehen den Stuhl."
+  },
+  {
+    "key": "dbcca4e7b1c10141",
+    "text": "Ich habe keinen Stuhl."
+  },
+  {
+    "key": "7b4517ca133d4f7e",
+    "text": "Ich suche einen Stuhl."
+  },
+  {
+    "key": "d3ce11740fbbbd3c",
+    "text": "Hier liegt ein Stuhl."
+  },
+  {
+    "key": "cb2edc02bdfd896e",
+    "text": "Der Apfel ist hier."
+  },
+  {
+    "key": "0f1b33ca45a1db46",
+    "text": "Die Äpfel sind hier."
+  },
+  {
+    "key": "5b238969b8037baf",
+    "text": "Hier ist ein Apfel."
+  },
+  {
+    "key": "b3213e77983675f5",
+    "text": "Der Apfel ist super."
+  },
+  {
+    "key": "270f20b23dedac44",
+    "text": "Das sind Äpfel."
+  },
+  {
+    "key": "161e19c49466e0ea",
+    "text": "Ich kaufe einen Apfel."
+  },
+  {
+    "key": "674da03a43d49c4e",
+    "text": "Der Apfel ist neu."
+  },
+  {
+    "key": "9dd8afb90bafcd57",
+    "text": "Wir sehen den Apfel."
+  },
+  {
+    "key": "c7a5ce6587737d79",
+    "text": "Ich habe keinen Apfel."
+  },
+  {
+    "key": "e8adf104e8efcbb6",
+    "text": "Ich suche einen Apfel."
+  },
+  {
+    "key": "93a198a6e56e3974",
+    "text": "Hier liegt ein Apfel."
+  },
+  {
+    "key": "19582daefe2b3c5e",
+    "text": "Der Sohn ist hier."
+  },
+  {
+    "key": "1283405543bfd11f",
+    "text": "Die Söhne sind hier."
+  },
+  {
+    "key": "acc6c15fff16c57f",
+    "text": "Hier ist ein Sohn."
+  },
+  {
+    "key": "42390a23de1a86e5",
+    "text": "Der Sohn ist super."
+  },
+  {
+    "key": "143d49093fd0cedd",
+    "text": "Das sind Söhne."
+  },
+  {
+    "key": "fa1b775787d71f29",
+    "text": "Das sind keine Söhne."
+  },
+  {
+    "key": "94340559f2de5faf",
+    "text": "Das ist ein Sohn."
+  },
+  {
+    "key": "eb9568e4aa9d4e1a",
+    "text": "Das ist kein Sohn."
+  },
+  {
+    "key": "f86cfd74c7b4ef5a",
+    "text": "Ich kaufe einen Sohn."
+  },
+  {
+    "key": "bea6bb9eaa9fb13e",
+    "text": "Der Sohn ist neu."
+  },
+  {
+    "key": "f272720f302b8227",
+    "text": "Wir sehen den Sohn."
+  },
+  {
+    "key": "02c5e12ba848b609",
+    "text": "Ich habe keinen Sohn."
+  },
+  {
+    "key": "95b087b44e25b0a6",
+    "text": "Ich suche einen Sohn."
+  },
+  {
+    "key": "6e7444fa5d8e5ea4",
+    "text": "Hier liegt ein Sohn."
+  },
+  {
+    "key": "55c8256cd93adbe8",
+    "text": "Der Lehrer ist hier."
+  },
+  {
+    "key": "20168e331292c5bd",
+    "text": "Die Lehrer sind hier."
+  },
+  {
+    "key": "c2cafdd5edb60c09",
+    "text": "Hier ist ein Lehrer."
+  },
+  {
+    "key": "854d8bc11b1e17af",
+    "text": "Der Lehrer ist super."
+  },
+  {
+    "key": "a99e469bccd9387b",
+    "text": "Das sind Lehrer."
+  },
+  {
+    "key": "f16b5d1915a99247",
+    "text": "Das sind keine Lehrer."
+  },
+  {
+    "key": "1a90912bf1ccf239",
+    "text": "Das ist ein Lehrer."
+  },
+  {
+    "key": "988b796295012764",
+    "text": "Das ist kein Lehrer."
+  },
+  {
+    "key": "ef303652568618a4",
+    "text": "Ich kaufe einen Lehrer."
+  },
+  {
+    "key": "56214ac0f7148788",
+    "text": "Der Lehrer ist neu."
+  },
+  {
+    "key": "ed7c92e5b6ec92b1",
+    "text": "Wir sehen den Lehrer."
+  },
+  {
+    "key": "60c264c9ab264713",
+    "text": "Ich habe keinen Lehrer."
+  },
+  {
+    "key": "3d3e6b923c2c5cf0",
+    "text": "Ich suche einen Lehrer."
+  },
+  {
+    "key": "d8e42714c878826e",
+    "text": "Hier liegt ein Lehrer."
+  },
+  {
+    "key": "3bcac2f3c50c0303",
+    "text": "Der Schlüssel ist hier."
+  },
+  {
+    "key": "74fc14549119f8d8",
+    "text": "Die Schlüssel sind hier."
+  },
+  {
+    "key": "9851779a6677c624",
+    "text": "Hier ist ein Schlüssel."
+  },
+  {
+    "key": "191340f08114222a",
+    "text": "Der Schlüssel ist super."
+  },
+  {
+    "key": "085cac642f19f556",
+    "text": "Das sind Schlüssel."
+  },
+  {
+    "key": "58abd14eb7278ba2",
+    "text": "Das sind keine Schlüssel."
+  },
+  {
+    "key": "437193d479073e54",
+    "text": "Das ist ein Schlüssel."
+  },
+  {
+    "key": "2dbaa0c7dce2e79f",
+    "text": "Das ist kein Schlüssel."
+  },
+  {
+    "key": "2d601917e43150df",
+    "text": "Ich kaufe einen Schlüssel."
+  },
+  {
+    "key": "7d52c345157fb743",
+    "text": "Der Schlüssel ist neu."
+  },
+  {
+    "key": "64d9a34a75c4abcc",
+    "text": "Wir sehen den Schlüssel."
+  },
+  {
+    "key": "d8ae5d9e8e479cee",
+    "text": "Ich habe keinen Schlüssel."
+  },
+  {
+    "key": "c062deb7aa781697",
+    "text": "Der Zimmerschlüssel ist hier."
+  },
+  {
+    "key": "43767a448c75842c",
+    "text": "Die Zimmerschlüssel sind hier."
+  },
+  {
+    "key": "12c9834a1c8d19f8",
+    "text": "Hier ist ein Zimmerschlüssel."
+  },
+  {
+    "key": "2f9f31a41402a83e",
+    "text": "Der Zimmerschlüssel ist super."
+  },
+  {
+    "key": "447ffcb450b666aa",
+    "text": "Das sind Zimmerschlüssel."
+  },
+  {
+    "key": "ae3ca746686685f6",
+    "text": "Das sind keine Zimmerschlüssel."
+  },
+  {
+    "key": "2a9a616459c1f628",
+    "text": "Das ist ein Zimmerschlüssel."
+  },
+  {
+    "key": "aafab6cbb5482bb3",
+    "text": "Das ist kein Zimmerschlüssel."
+  },
+  {
+    "key": "27a4fb9b609084f3",
+    "text": "Ich kaufe einen Zimmerschlüssel."
+  },
+  {
+    "key": "4b2415f1052da857",
+    "text": "Der Zimmerschlüssel ist neu."
+  },
+  {
+    "key": "0f68193ad1699da0",
+    "text": "Wir sehen den Zimmerschlüssel."
+  },
+  {
+    "key": "800ec1568fd96042",
+    "text": "Ich habe keinen Zimmerschlüssel."
+  },
+  {
+    "key": "2d1f42db02a65ebf",
+    "text": "Ich suche einen Zimmerschlüssel."
+  },
+  {
+    "key": "ce6b03e1a89f91fd",
+    "text": "Hier liegt ein Zimmerschlüssel."
+  },
+  {
+    "key": "018c7c68c872171e",
+    "text": "Der Orangensaft ist hier."
+  },
+  {
+    "key": "ad7fb7dd810f5cfb",
+    "text": "Die Orangensäfte sind hier."
+  },
+  {
+    "key": "4a0af787fa203a1f",
+    "text": "Hier ist ein Orangensaft."
+  },
+  {
+    "key": "8171b14df13cb9a5",
+    "text": "Der Orangensaft ist super."
+  },
+  {
+    "key": "05ca012dfead4939",
+    "text": "Das sind Orangensäfte."
+  },
+  {
+    "key": "ce736957fa04cc05",
+    "text": "Das sind keine Orangensäfte."
+  },
+  {
+    "key": "d9cb9cbeb7d9a65a",
+    "text": "Das ist kein Orangensaft."
+  },
+  {
+    "key": "d2b90daecc675f9a",
+    "text": "Ich kaufe einen Orangensaft."
+  },
+  {
+    "key": "c39bd7a4061633fe",
+    "text": "Der Orangensaft ist neu."
+  },
+  {
+    "key": "a169ea97103d29c7",
+    "text": "Wir sehen den Orangensaft."
+  },
+  {
+    "key": "b9fe24a35540eb69",
+    "text": "Ich habe keinen Orangensaft."
+  },
+  {
+    "key": "7abfb0ee79e03366",
+    "text": "Ich suche einen Orangensaft."
+  },
+  {
+    "key": "57453dd80a7577a4",
+    "text": "Hier liegt ein Orangensaft."
+  },
+  {
+    "key": "6a61eda94376f4c7",
+    "text": "Die Tomate ist hier."
+  },
+  {
+    "key": "e1d4018dfc74d213",
+    "text": "Die Tomaten sind hier."
+  },
+  {
+    "key": "e77cac027917df16",
+    "text": "Hier ist eine Tomate."
+  },
+  {
+    "key": "2532755eccdd4c6e",
+    "text": "Die Tomate ist super."
+  },
+  {
+    "key": "0e66460b09c665d1",
+    "text": "Das ist keine Tomate."
+  },
+  {
+    "key": "78406de6fae363fe",
+    "text": "Ich kaufe eine Tomate."
+  },
+  {
+    "key": "2ae34b8f8db18087",
+    "text": "Die Tomate ist neu."
+  },
+  {
+    "key": "f9c3b7c22e2dc0b4",
+    "text": "Wir sehen die Tomate."
+  },
+  {
+    "key": "ca64cea7edf0008d",
+    "text": "Ich habe keine Tomate."
+  },
+  {
+    "key": "83f75b264f6c4eca",
+    "text": "Ich suche eine Tomate."
+  },
+  {
+    "key": "1bc34295ac29221b",
+    "text": "Hier liegt eine Tomate."
+  },
+  {
+    "key": "e14bb1fbd14537ed",
+    "text": "Die Birne ist hier."
+  },
+  {
+    "key": "7f3999f736e076b9",
+    "text": "Die Birnen sind hier."
+  },
+  {
+    "key": "a17e90b2ba3d269c",
+    "text": "Hier ist eine Birne."
+  },
+  {
+    "key": "29ee76281473f454",
+    "text": "Die Birne ist super."
+  },
+  {
+    "key": "283c72051dea9843",
+    "text": "Das sind keine Birnen."
+  },
+  {
+    "key": "1eb53826ecb7ae84",
+    "text": "Ich kaufe eine Birne."
+  },
+  {
+    "key": "a358392ddf90f6ed",
+    "text": "Die Birne ist neu."
+  },
+  {
+    "key": "a1e8a772912e4c7a",
+    "text": "Wir sehen die Birne."
+  },
+  {
+    "key": "9d84697dcd4b7533",
+    "text": "Ich habe keine Birne."
+  },
+  {
+    "key": "66086d6673286fd0",
+    "text": "Ich suche eine Birne."
+  },
+  {
+    "key": "2e5ea02f94ff9d01",
+    "text": "Hier liegt eine Birne."
+  },
+  {
+    "key": "e2e994e0c8636c54",
+    "text": "Die Küche ist hier."
+  },
+  {
+    "key": "56011e7c6e5d60e0",
+    "text": "Die Küchen sind hier."
+  },
+  {
+    "key": "69c627f3d9975323",
+    "text": "Hier ist eine Küche."
+  },
+  {
+    "key": "cf876075ef58b59b",
+    "text": "Die Küche ist super."
+  },
+  {
+    "key": "b3875344dfb9fbde",
+    "text": "Das sind Küchen."
+  },
+  {
+    "key": "b646de46288a55aa",
+    "text": "Das sind keine Küchen."
+  },
+  {
+    "key": "5d33d629ddae3953",
+    "text": "Das ist eine Küche."
+  },
+  {
+    "key": "68db187480e26e7e",
+    "text": "Das ist keine Küche."
+  },
+  {
+    "key": "894782870c11db0b",
+    "text": "Ich kaufe eine Küche."
+  },
+  {
+    "key": "72513d7c89f6ba74",
+    "text": "Die Küche ist neu."
+  },
+  {
+    "key": "b27088b3b0887901",
+    "text": "Wir sehen die Küche."
+  },
+  {
+    "key": "e5352b80eca5a1ba",
+    "text": "Ich habe keine Küche."
+  },
+  {
+    "key": "b74e02c792829c57",
+    "text": "Ich suche eine Küche."
+  },
+  {
+    "key": "2620dadeb459c988",
+    "text": "Hier liegt eine Küche."
+  },
+  {
+    "key": "fceeab722d193fac",
+    "text": "Die Lampe ist hier."
+  },
+  {
+    "key": "cb130e56d7d56a38",
+    "text": "Die Lampen sind hier."
+  },
+  {
+    "key": "76215ccdd0fd437b",
+    "text": "Hier ist eine Lampe."
+  },
+  {
+    "key": "98005327eac8f3f3",
+    "text": "Die Lampe ist super."
+  },
+  {
+    "key": "2c82dd4ac3ddf736",
+    "text": "Das sind Lampen."
+  },
+  {
+    "key": "1b6592ec0cae5102",
+    "text": "Das sind keine Lampen."
+  },
+  {
+    "key": "29062d03d51429ab",
+    "text": "Das ist eine Lampe."
+  },
+  {
+    "key": "8cda430278485ed6",
+    "text": "Das ist keine Lampe."
+  },
+  {
+    "key": "c269c5490377cb63",
+    "text": "Ich kaufe eine Lampe."
+  },
+  {
+    "key": "2d02b68acb1382cc",
+    "text": "Die Lampe ist neu."
+  },
+  {
+    "key": "4cc6cb8da7ee6959",
+    "text": "Wir sehen die Lampe."
+  },
+  {
+    "key": "d487cc26e40b9212",
+    "text": "Ich habe keine Lampe."
+  },
+  {
+    "key": "c431348989e88caf",
+    "text": "Ich suche eine Lampe."
+  },
+  {
+    "key": "909da484abbfb9e0",
+    "text": "Hier liegt eine Lampe."
+  },
+  {
+    "key": "63b0abbf809e5123",
+    "text": "Die Zeitung ist hier."
+  },
+  {
+    "key": "0d900eca073e24f4",
+    "text": "Die Zeitungen sind hier."
+  },
+  {
+    "key": "25f50e761bdc48d2",
+    "text": "Hier ist eine Zeitung."
+  },
+  {
+    "key": "a501189caef0344a",
+    "text": "Die Zeitung ist super."
+  },
+  {
+    "key": "5feffe564d270e72",
+    "text": "Das sind Zeitungen."
+  },
+  {
+    "key": "162b6028d534a4be",
+    "text": "Das sind keine Zeitungen."
+  },
+  {
+    "key": "df98884081457b02",
+    "text": "Das ist eine Zeitung."
+  },
+  {
+    "key": "2055bfb5c25ba6ed",
+    "text": "Das ist keine Zeitung."
+  },
+  {
+    "key": "54075482d7186aba",
+    "text": "Ich kaufe eine Zeitung."
+  },
+  {
+    "key": "95413d9922f0c163",
+    "text": "Die Zeitung ist neu."
+  },
+  {
+    "key": "c656773673ae5e30",
+    "text": "Wir sehen die Zeitung."
+  },
+  {
+    "key": "525051f92bb89929",
+    "text": "Ich habe keine Zeitung."
+  },
+  {
+    "key": "46428ac2bcbeaf06",
+    "text": "Ich suche eine Zeitung."
+  },
+  {
+    "key": "8dcb8eb3b115ec77",
+    "text": "Hier liegt eine Zeitung."
+  },
+  {
+    "key": "52b116d43ea2edf6",
+    "text": "Die Bäckerei ist hier."
+  },
+  {
+    "key": "102a7dab8cc0f4e7",
+    "text": "Die Bäckereien sind hier."
+  },
+  {
+    "key": "264228a9fc683525",
+    "text": "Hier ist eine Bäckerei."
+  },
+  {
+    "key": "32c131192d886b7d",
+    "text": "Die Bäckerei ist super."
+  },
+  {
+    "key": "3e9f1b0fa2e97525",
+    "text": "Das sind Bäckereien."
+  },
+  {
+    "key": "642b7b112ca9d4f1",
+    "text": "Das sind keine Bäckereien."
+  },
+  {
+    "key": "6ba0cbcb0ef7ad55",
+    "text": "Das ist eine Bäckerei."
+  },
+  {
+    "key": "35d49f7072d356a0",
+    "text": "Das ist keine Bäckerei."
+  },
+  {
+    "key": "b16f404d1f28940d",
+    "text": "Ich kaufe eine Bäckerei."
+  },
+  {
+    "key": "7a5460c8cb9b8fd6",
+    "text": "Die Bäckerei ist neu."
+  },
+  {
+    "key": "51060e694e7cf643",
+    "text": "Wir sehen die Bäckerei."
+  },
+  {
+    "key": "8ef5c54c07ce905c",
+    "text": "Ich habe keine Bäckerei."
+  },
+  {
+    "key": "c129af8db99761d9",
+    "text": "Ich suche eine Bäckerei."
+  },
+  {
+    "key": "15e6039e38d64d6a",
+    "text": "Hier liegt eine Bäckerei."
+  },
+  {
+    "key": "6f16a8ce27d5e8b8",
+    "text": "Die Freundin ist hier."
+  },
+  {
+    "key": "c640a2ebefbae5d7",
+    "text": "Die Freundinnen sind hier."
+  },
+  {
+    "key": "75df16a34aec7da7",
+    "text": "Hier ist eine Freundin."
+  },
+  {
+    "key": "1bd744433d1abe7f",
+    "text": "Die Freundin ist super."
+  },
+  {
+    "key": "e3888e4f17e37c95",
+    "text": "Das sind Freundinnen."
+  },
+  {
+    "key": "953a14f9d9afd5e1",
+    "text": "Das sind keine Freundinnen."
+  },
+  {
+    "key": "115b912d5d7bf5d7",
+    "text": "Das ist eine Freundin."
+  },
+  {
+    "key": "794a8f66c1579f22",
+    "text": "Das ist keine Freundin."
+  },
+  {
+    "key": "3347346f6dacdc8f",
+    "text": "Ich kaufe eine Freundin."
+  },
+  {
+    "key": "027c7cbe85193a58",
+    "text": "Die Freundin ist neu."
+  },
+  {
+    "key": "d62ba8639d013ec5",
+    "text": "Wir sehen die Freundin."
+  },
+  {
+    "key": "d632cfea5652d8de",
+    "text": "Ich habe keine Freundin."
+  },
+  {
+    "key": "b2e908af081baa5b",
+    "text": "Ich suche eine Freundin."
+  },
+  {
+    "key": "931ffc4c875a95ec",
+    "text": "Hier liegt eine Freundin."
+  },
+  {
+    "key": "f343a577e59b6e6b",
+    "text": "Die Frau ist hier."
+  },
+  {
+    "key": "bf7fef32b7299d3c",
+    "text": "Die Frauen sind hier."
+  },
+  {
+    "key": "4d9e1ca0df281a7a",
+    "text": "Hier ist eine Frau."
+  },
+  {
+    "key": "ad82a064b390fa92",
+    "text": "Die Frau ist super."
+  },
+  {
+    "key": "b839d75e1cd1d53a",
+    "text": "Das sind Frauen."
+  },
+  {
+    "key": "1786b8f065a22f06",
+    "text": "Das sind keine Frauen."
+  },
+  {
+    "key": "b31007fa4be2faaa",
+    "text": "Das ist eine Frau."
+  },
+  {
+    "key": "3f0f542dfb7fb675",
+    "text": "Das ist keine Frau."
+  },
+  {
+    "key": "7a183ccc16fd4562",
+    "text": "Ich kaufe eine Frau."
+  },
+  {
+    "key": "2b0835b1929b55ab",
+    "text": "Die Frau ist neu."
+  },
+  {
+    "key": "c5f350602b7cfc98",
+    "text": "Wir sehen die Frau."
+  },
+  {
+    "key": "d1e138311dcb7231",
+    "text": "Ich habe keine Frau."
+  },
+  {
+    "key": "e3ab550cae750d2e",
+    "text": "Ich suche eine Frau."
+  },
+  {
+    "key": "946749db0c92d83f",
+    "text": "Hier liegt eine Frau."
+  },
+  {
+    "key": "489f598918c6a1d5",
+    "text": "Die Schwester ist hier."
+  },
+  {
+    "key": "9edbdfed6463faa1",
+    "text": "Die Schwestern sind hier."
+  },
+  {
+    "key": "2c3129b8548bd704",
+    "text": "Hier ist eine Schwester."
+  },
+  {
+    "key": "60775a3e4c229b3c",
+    "text": "Die Schwester ist super."
+  },
+  {
+    "key": "15851769d1a52a5f",
+    "text": "Das sind Schwestern."
+  },
+  {
+    "key": "c1681a775b658a2b",
+    "text": "Das sind keine Schwestern."
+  },
+  {
+    "key": "2290b08ab90a5534",
+    "text": "Das ist eine Schwester."
+  },
+  {
+    "key": "6ea5c68b985b27df",
+    "text": "Das ist keine Schwester."
+  },
+  {
+    "key": "52430c2ccf5812ec",
+    "text": "Ich kaufe eine Schwester."
+  },
+  {
+    "key": "0dee66ef5618c3d5",
+    "text": "Die Schwester ist neu."
+  },
+  {
+    "key": "4d65f978e938bbe2",
+    "text": "Wir sehen die Schwester."
+  },
+  {
+    "key": "70969d07ccbd991b",
+    "text": "Ich habe keine Schwester."
+  },
+  {
+    "key": "65f4ac6cb7a09a38",
+    "text": "Ich suche eine Schwester."
+  },
+  {
+    "key": "bed23ef91ebcf7e9",
+    "text": "Hier liegt eine Schwester."
+  },
+  {
+    "key": "f22df63197022d25",
+    "text": "Das Buch ist hier."
+  },
+  {
+    "key": "0be96a55fde65929",
+    "text": "Hier ist ein Buch."
+  },
+  {
+    "key": "040d5ab691cf908c",
+    "text": "Das Buch ist super."
+  },
+  {
+    "key": "d32f63e3f1adf359",
+    "text": "Das ist ein Buch."
+  },
+  {
+    "key": "96760f2aa96ce1c4",
+    "text": "Das ist kein Buch."
+  },
+  {
+    "key": "036699c9d8cdc711",
+    "text": "Ich kaufe ein Buch."
+  },
+  {
+    "key": "16ecc7b74a682525",
+    "text": "Das Buch ist neu."
+  },
+  {
+    "key": "9acf242efed6f212",
+    "text": "Wir sehen das Buch."
+  },
+  {
+    "key": "4c919ae617121600",
+    "text": "Ich habe kein Buch."
+  },
+  {
+    "key": "62ba96096145c55d",
+    "text": "Ich suche ein Buch."
+  },
+  {
+    "key": "4e9e38a1f8d1efe9",
+    "text": "Das Kind ist hier."
+  },
+  {
+    "key": "e52d0cba46b6e6f8",
+    "text": "Die Kinder sind hier."
+  },
+  {
+    "key": "f2c05f0dfe82cf6d",
+    "text": "Hier ist ein Kind."
+  },
+  {
+    "key": "0d7609e62d97abd0",
+    "text": "Das Kind ist super."
+  },
+  {
+    "key": "17e3a7a6899883f6",
+    "text": "Das sind Kinder."
+  },
+  {
+    "key": "5045d8a0d268ddc2",
+    "text": "Das sind keine Kinder."
+  },
+  {
+    "key": "cc2d62abf24a699d",
+    "text": "Das ist ein Kind."
+  },
+  {
+    "key": "5d341ef2aa095808",
+    "text": "Das ist kein Kind."
+  },
+  {
+    "key": "56af43d9d96a3d55",
+    "text": "Ich kaufe ein Kind."
+  },
+  {
+    "key": "ad1912c774289f69",
+    "text": "Das Kind ist neu."
+  },
+  {
+    "key": "1562c23eff736856",
+    "text": "Wir sehen das Kind."
+  },
+  {
+    "key": "8deb6b9617ae8c44",
+    "text": "Ich habe kein Kind."
+  },
+  {
+    "key": "89c42f1961e23ba1",
+    "text": "Ich suche ein Kind."
+  },
+  {
+    "key": "e0333f545cfa6892",
+    "text": "Hier liegt ein Kind."
+  },
+  {
+    "key": "c451b0c4f32f2374",
+    "text": "Das Haus ist hier."
+  },
+  {
+    "key": "e36abb205b69d4c6",
+    "text": "Die Häuser sind hier."
+  },
+  {
+    "key": "c059fac6fe484298",
+    "text": "Hier ist ein Haus."
+  },
+  {
+    "key": "0fd39f49739b50bb",
+    "text": "Das Haus ist super."
+  },
+  {
+    "key": "7ccc6004c21b3844",
+    "text": "Das sind Häuser."
+  },
+  {
+    "key": "a11892920aeb9210",
+    "text": "Das sind keine Häuser."
+  },
+  {
+    "key": "0f5babead92fb080",
+    "text": "Ich kaufe ein Haus."
+  },
+  {
+    "key": "131a0398e0980d94",
+    "text": "Das Haus ist neu."
+  },
+  {
+    "key": "b31dd5cdff38db81",
+    "text": "Wir sehen das Haus."
+  },
+  {
+    "key": "3dfe89a51773ff6f",
+    "text": "Ich habe kein Haus."
+  },
+  {
+    "key": "2923e22a61a7aecc",
+    "text": "Ich suche ein Haus."
+  },
+  {
+    "key": "8a18c83f5cbfdbbd",
+    "text": "Hier liegt ein Haus."
+  },
+  {
+    "key": "4fd51ea98af12251",
+    "text": "Das Ei ist hier."
+  },
+  {
+    "key": "8f2685126798b9e0",
+    "text": "Die Eier sind hier."
+  },
+  {
+    "key": "d47a8ce5b2a855d5",
+    "text": "Hier ist ein Ei."
+  },
+  {
+    "key": "5988985e039d2b38",
+    "text": "Das Ei ist super."
+  },
+  {
+    "key": "535d1a1a662dfbb0",
+    "text": "Das ist kein Ei."
+  },
+  {
+    "key": "b993f929498b29bd",
+    "text": "Ich kaufe ein Ei."
+  },
+  {
+    "key": "8ca5f68ffc7724d1",
+    "text": "Das Ei ist neu."
+  },
+  {
+    "key": "78d054ae299ba07e",
+    "text": "Wir sehen das Ei."
+  },
+  {
+    "key": "3714afc64340f0ec",
+    "text": "Ich habe kein Ei."
+  },
+  {
+    "key": "939ed4693f172509",
+    "text": "Ich suche ein Ei."
+  },
+  {
+    "key": "e75d3074bbad61ba",
+    "text": "Hier liegt ein Ei."
+  },
+  {
+    "key": "6313fd2545f952bf",
+    "text": "Das Brötchen ist hier."
+  },
+  {
+    "key": "9de189ab08473137",
+    "text": "Die Brötchen sind hier."
+  },
+  {
+    "key": "435a3ccd5d33e783",
+    "text": "Hier ist ein Brötchen."
+  },
+  {
+    "key": "00f5345a1fab6966",
+    "text": "Das Brötchen ist super."
+  },
+  {
+    "key": "dea870a791d3f875",
+    "text": "Das sind Brötchen."
+  },
+  {
+    "key": "656bc6295021f541",
+    "text": "Das sind keine Brötchen."
+  },
+  {
+    "key": "4199cc5e03b3459e",
+    "text": "Das ist kein Brötchen."
+  },
+  {
+    "key": "950a60f91870096b",
+    "text": "Ich kaufe ein Brötchen."
+  },
+  {
+    "key": "1054938309e3ff7f",
+    "text": "Das Brötchen ist neu."
+  },
+  {
+    "key": "b5cdb77a2528ccec",
+    "text": "Wir sehen das Brötchen."
+  },
+  {
+    "key": "35d4e4c26d1037da",
+    "text": "Ich habe kein Brötchen."
+  },
+  {
+    "key": "10bc9f39fe164db7",
+    "text": "Ich suche ein Brötchen."
+  },
+  {
+    "key": "0733ee24f26d8b28",
+    "text": "Hier liegt ein Brötchen."
+  },
+  {
+    "key": "11e04da22a21fe96",
+    "text": "Das Mädchen ist hier."
+  },
+  {
+    "key": "25bf72aea91c00ae",
+    "text": "Die Mädchen sind hier."
+  },
+  {
+    "key": "aa0ab018b67ae9fa",
+    "text": "Hier ist ein Mädchen."
+  },
+  {
+    "key": "83bf451788e9901d",
+    "text": "Das Mädchen ist super."
+  },
+  {
+    "key": "e671c6027a03a4ac",
+    "text": "Das sind Mädchen."
+  },
+  {
+    "key": "6c55a9e4dcdf37f8",
+    "text": "Das sind keine Mädchen."
+  },
+  {
+    "key": "4dba63723d6e962a",
+    "text": "Das ist ein Mädchen."
+  },
+  {
+    "key": "55afe8b5472970b5",
+    "text": "Das ist kein Mädchen."
+  },
+  {
+    "key": "282fb73438466ee2",
+    "text": "Ich kaufe ein Mädchen."
+  },
+  {
+    "key": "36e58bda852b0c76",
+    "text": "Das Mädchen ist neu."
+  },
+  {
+    "key": "6ea515b1a5444643",
+    "text": "Wir sehen das Mädchen."
+  },
+  {
+    "key": "e584f5992b530b71",
+    "text": "Ich habe kein Mädchen."
+  },
+  {
+    "key": "2a11f6748ccf59ae",
+    "text": "Ich suche ein Mädchen."
+  },
+  {
+    "key": "845754a3e98c2cff",
+    "text": "Hier liegt ein Mädchen."
+  },
+  {
+    "key": "8ee6f7b041741bbc",
+    "text": "Das Auto ist hier."
+  },
+  {
+    "key": "2798b903e4b5b167",
+    "text": "Die Autos sind hier."
+  },
+  {
+    "key": "a12d938afdd489e0",
+    "text": "Hier ist ein Auto."
+  },
+  {
+    "key": "626cc7c58a7f5203",
+    "text": "Das Auto ist super."
+  },
+  {
+    "key": "16d03f570cbc3525",
+    "text": "Das sind Autos."
+  },
+  {
+    "key": "54e714b154c28571",
+    "text": "Das sind keine Autos."
+  },
+  {
+    "key": "17772874f19c2410",
+    "text": "Das ist ein Auto."
+  },
+  {
+    "key": "39c8a295a95b127b",
+    "text": "Das ist kein Auto."
+  },
+  {
+    "key": "768d221ed8bbf7c8",
+    "text": "Ich kaufe ein Auto."
+  },
+  {
+    "key": "f0bfaf2cf27b1cdc",
+    "text": "Das Auto ist neu."
+  },
+  {
+    "key": "b6d33fa9fec522c9",
+    "text": "Wir sehen das Auto."
+  },
+  {
+    "key": "c1d136e1170046b7",
+    "text": "Ich habe kein Auto."
+  },
+  {
+    "key": "a727a45e6133f614",
+    "text": "Ich suche ein Auto."
+  },
+  {
+    "key": "adce647b5c4c2305",
+    "text": "Hier liegt ein Auto."
+  },
+  {
+    "key": "dab2194d8d7b02db",
+    "text": "Das Foto ist hier."
+  },
+  {
+    "key": "8f9b1b5e4e12dc46",
+    "text": "Die Fotos sind hier."
+  },
+  {
+    "key": "634b8a2dfe2bba1f",
+    "text": "Hier ist ein Foto."
+  },
+  {
+    "key": "3b9be9b257631d02",
+    "text": "Das Foto ist super."
+  },
+  {
+    "key": "23e7ffb217f96d44",
+    "text": "Das sind Fotos."
+  },
+  {
+    "key": "c85ea13c5fffbd90",
+    "text": "Das sind keine Fotos."
+  },
+  {
+    "key": "52b5332ff1f3544f",
+    "text": "Das ist ein Foto."
+  },
+  {
+    "key": "539f98e6a9b242ba",
+    "text": "Das ist kein Foto."
+  },
+  {
+    "key": "095d9ec9d9132807",
+    "text": "Ich kaufe ein Foto."
+  },
+  {
+    "key": "8b06d7cb59a21c1b",
+    "text": "Das Foto ist neu."
+  },
+  {
+    "key": "ba39d2e2ff1c5308",
+    "text": "Wir sehen das Foto."
+  },
+  {
+    "key": "d4037b6a175776f6",
+    "text": "Ich habe kein Foto."
+  },
+  {
+    "key": "2325d509618b2653",
+    "text": "Ich suche ein Foto."
+  },
+  {
+    "key": "3e461c645ca35344",
+    "text": "Hier liegt ein Foto."
+  },
+  {
+    "key": "24ba6d89a669a5b7",
+    "text": "Das Handy ist hier."
+  },
+  {
+    "key": "6463517e90e02d62",
+    "text": "Die Handys sind hier."
+  },
+  {
+    "key": "1f4f762dc74c88fb",
+    "text": "Hier ist ein Handy."
+  },
+  {
+    "key": "df17d63e8e261b5e",
+    "text": "Das Handy ist super."
+  },
+  {
+    "key": "e4f238569000dde0",
+    "text": "Das sind Handys."
+  },
+  {
+    "key": "33579674d8d137ac",
+    "text": "Das sind keine Handys."
+  },
+  {
+    "key": "ee41d028e3a424f6",
+    "text": "Das ist kein Handy."
+  },
+  {
+    "key": "3d15de51ff21b3e3",
+    "text": "Ich kaufe ein Handy."
+  },
+  {
+    "key": "4e42c5ece6503f04",
+    "text": "Wir sehen das Handy."
+  },
+  {
+    "key": "819fb21405efe0b2",
+    "text": "Ich habe kein Handy."
+  },
+  {
+    "key": "1206109196997baf",
+    "text": "Ich suche ein Handy."
+  },
+  {
+    "key": "f4a19d32f4b746c0",
+    "text": "Hier liegt ein Handy."
+  },
+  {
+    "key": "d446e8aa65671696",
+    "text": "Das Café ist hier."
+  },
+  {
+    "key": "f0b43551d152cac1",
+    "text": "Die Cafés sind hier."
+  },
+  {
+    "key": "9dc09a7cfded977a",
+    "text": "Hier ist ein Café."
+  },
+  {
+    "key": "4e10292f2cd1a81d",
+    "text": "Das Café ist super."
+  },
+  {
+    "key": "221a99fd0ff6f5ff",
+    "text": "Das sind Cafés."
+  },
+  {
+    "key": "9f6d1acb57fd464b",
+    "text": "Das sind keine Cafés."
+  },
+  {
+    "key": "d3e01ec2f1b531aa",
+    "text": "Das ist ein Café."
+  },
+  {
+    "key": "672e768ba9742015",
+    "text": "Das ist kein Café."
+  },
+  {
+    "key": "48107c90d8d50562",
+    "text": "Ich kaufe ein Café."
+  },
+  {
+    "key": "a8b55382602d2476",
+    "text": "Das Café ist neu."
+  },
+  {
+    "key": "96ad053ffede3063",
+    "text": "Wir sehen das Café."
+  },
+  {
+    "key": "ba9d863717195451",
+    "text": "Ich habe kein Café."
+  },
+  {
+    "key": "8e17c3d0614d03ae",
+    "text": "Ich suche ein Café."
+  },
+  {
+    "key": "ca909e255c65309f",
+    "text": "Hier liegt ein Café."
+  },
+  {
+    "key": "aba905ff2e5bb77d",
+    "text": "Der Rucksack ist hier."
+  },
+  {
+    "key": "1db2842456aaac7a",
+    "text": "Die Rucksäcke sind hier."
+  },
+  {
+    "key": "8aa5d1c0222ece3e",
+    "text": "Hier ist ein Rucksack."
+  },
+  {
+    "key": "1cc79adc145a65e4",
+    "text": "Der Rucksack ist super."
+  },
+  {
+    "key": "77b2feac39ed5678",
+    "text": "Das sind Rucksäcke."
+  },
+  {
+    "key": "95a3add6c1faecc4",
+    "text": "Das sind keine Rucksäcke."
+  },
+  {
+    "key": "f2975cb68798006e",
+    "text": "Das ist ein Rucksack."
+  },
+  {
+    "key": "f66a64d98d0dc47d",
+    "text": "Der Rucksack ist neu."
+  },
+  {
+    "key": "df1f13b013219ee6",
+    "text": "Wir sehen den Rucksack."
+  },
+  {
+    "key": "5d75dc24fc99f3c8",
+    "text": "Ich habe keinen Rucksack."
+  },
+  {
+    "key": "4e91ba87e77cf4e5",
+    "text": "Ich suche einen Rucksack."
+  },
+  {
+    "key": "a27404a9b76871e3",
+    "text": "Hier liegt ein Rucksack."
+  },
+  {
+    "key": "8fb4149c3b83cebc",
+    "text": "Der Zug ist hier."
+  },
+  {
+    "key": "888dcd6bf4b8273d",
+    "text": "Die Züge sind hier."
+  },
+  {
+    "key": "7549477307becefd",
+    "text": "Hier ist ein Zug."
+  },
+  {
+    "key": "cfe2ff31c6856503",
+    "text": "Der Zug ist super."
+  },
+  {
+    "key": "f0aff60b6f0c24fb",
+    "text": "Das sind Züge."
+  },
+  {
+    "key": "fe18e31114239bc7",
+    "text": "Das sind keine Züge."
+  },
+  {
+    "key": "643c8af516e3e32d",
+    "text": "Das ist ein Zug."
+  },
+  {
+    "key": "c0291446c801a978",
+    "text": "Ich kaufe einen Zug."
+  },
+  {
+    "key": "aca359503fe06fdc",
+    "text": "Der Zug ist neu."
+  },
+  {
+    "key": "77e0a0e3855a96a5",
+    "text": "Wir sehen den Zug."
+  },
+  {
+    "key": "fb2a3e97cecfd647",
+    "text": "Ich habe keinen Zug."
+  },
+  {
+    "key": "038eb0865f797144",
+    "text": "Ich suche einen Zug."
+  },
+  {
+    "key": "f7af358431655782",
+    "text": "Hier liegt ein Zug."
+  },
+  {
+    "key": "afa202c00af369b0",
+    "text": "Der Bus ist hier."
+  },
+  {
+    "key": "bc3327d545d7a85d",
+    "text": "Die Busse sind hier."
+  },
+  {
+    "key": "7d84d58f07b1a771",
+    "text": "Hier ist ein Bus."
+  },
+  {
+    "key": "c514ff5583e85e77",
+    "text": "Der Bus ist super."
+  },
+  {
+    "key": "229718d90f10e09b",
+    "text": "Das sind Busse."
+  },
+  {
+    "key": "4bbfaccf571730e7",
+    "text": "Das sind keine Busse."
+  },
+  {
+    "key": "2f66816916d6bba1",
+    "text": "Das ist ein Bus."
+  },
+  {
+    "key": "caf254622bec08ac",
+    "text": "Das ist kein Bus."
+  },
+  {
+    "key": "7570a272c7f481ec",
+    "text": "Ich kaufe einen Bus."
+  },
+  {
+    "key": "9e60225cd98e7c50",
+    "text": "Der Bus ist neu."
+  },
+  {
+    "key": "409891bf854d6f19",
+    "text": "Wir sehen den Bus."
+  },
+  {
+    "key": "d062ea9bcec2aebb",
+    "text": "Ich habe keinen Bus."
+  },
+  {
+    "key": "b8d63eb25f6c49b8",
+    "text": "Ich suche einen Bus."
+  },
+  {
+    "key": "af32a55031582ff6",
+    "text": "Hier liegt ein Bus."
+  },
+  {
+    "key": "7012e362847559ea",
+    "text": "Der Freund ist hier."
+  },
+  {
+    "key": "5a2fedcaa44952a4",
+    "text": "Die Freunde sind hier."
+  },
+  {
+    "key": "491a111f3df72fcb",
+    "text": "Hier ist ein Freund."
+  },
+  {
+    "key": "e75673d72da855f1",
+    "text": "Der Freund ist super."
+  },
+  {
+    "key": "6adb79d023417e6e",
+    "text": "Das sind keine Freunde."
+  },
+  {
+    "key": "366a3919420e15fb",
+    "text": "Das ist ein Freund."
+  },
+  {
+    "key": "71bc69f0e5424b26",
+    "text": "Das ist kein Freund."
+  },
+  {
+    "key": "781c48e0a6c73c66",
+    "text": "Ich kaufe einen Freund."
+  },
+  {
+    "key": "2dd3979a42164d4a",
+    "text": "Der Freund ist neu."
+  },
+  {
+    "key": "bde3992f072db673",
+    "text": "Wir sehen den Freund."
+  },
+  {
+    "key": "710c72a3fb676ad5",
+    "text": "Ich habe keinen Freund."
+  },
+  {
+    "key": "5b8dff208c6d80b2",
+    "text": "Ich suche einen Freund."
+  },
+  {
+    "key": "0c72450618b9a630",
+    "text": "Hier liegt ein Freund."
+  },
+  {
+    "key": "1853ce3bd66ae275",
+    "text": "Der Computer ist hier."
+  },
+  {
+    "key": "0be51b522d4687aa",
+    "text": "Die Computer sind hier."
+  },
+  {
+    "key": "6f9a8154d2f80236",
+    "text": "Hier ist ein Computer."
+  },
+  {
+    "key": "23c26f68be4eefdc",
+    "text": "Der Computer ist super."
+  },
+  {
+    "key": "852383de07981328",
+    "text": "Das sind Computer."
+  },
+  {
+    "key": "82dd8908c5e60ff4",
+    "text": "Das sind keine Computer."
+  },
+  {
+    "key": "6219e82e38613466",
+    "text": "Das ist ein Computer."
+  },
+  {
+    "key": "72d3309f79776051",
+    "text": "Das ist kein Computer."
+  },
+  {
+    "key": "1d86a50faffda191",
+    "text": "Ich kaufe einen Computer."
+  },
+  {
+    "key": "1147216d99e77075",
+    "text": "Der Computer ist neu."
+  },
+  {
+    "key": "51d35f24c3ead2de",
+    "text": "Wir sehen den Computer."
+  },
+  {
+    "key": "76860cf8ad6327c0",
+    "text": "Ich habe keinen Computer."
+  },
+  {
+    "key": "06664e4f984628dd",
+    "text": "Ich suche einen Computer."
+  },
+  {
+    "key": "f879f06d6831a5db",
+    "text": "Hier liegt ein Computer."
+  },
+  {
+    "key": "25b1e6f5efbaddf5",
+    "text": "Der Kugelschreiber ist hier."
+  },
+  {
+    "key": "40bf7a0cd0d7506a",
+    "text": "Die Kugelschreiber sind hier."
+  },
+  {
+    "key": "b41e46a273246c76",
+    "text": "Hier ist ein Kugelschreiber."
+  },
+  {
+    "key": "b1433caa019e5b5c",
+    "text": "Der Kugelschreiber ist super."
+  },
+  {
+    "key": "30b32504081deae8",
+    "text": "Das sind Kugelschreiber."
+  },
+  {
+    "key": "e0dcafae376150b4",
+    "text": "Das sind keine Kugelschreiber."
+  },
+  {
+    "key": "d6a60c54d21682a6",
+    "text": "Das ist ein Kugelschreiber."
+  },
+  {
+    "key": "dcde9cadbd96b2d1",
+    "text": "Das ist kein Kugelschreiber."
+  },
+  {
+    "key": "c5069d1d0898e411",
+    "text": "Ich kaufe einen Kugelschreiber."
+  },
+  {
+    "key": "8831dcf38365fbf5",
+    "text": "Der Kugelschreiber ist neu."
+  },
+  {
+    "key": "5e86c2b2a72b1b1e",
+    "text": "Wir sehen den Kugelschreiber."
+  },
+  {
+    "key": "b4e8cfdedb7c1180",
+    "text": "Ich habe keinen Kugelschreiber."
+  },
+  {
+    "key": "557d7e5dd734b45d",
+    "text": "Ich suche einen Kugelschreiber."
+  },
+  {
+    "key": "1bea40ab411577db",
+    "text": "Hier liegt ein Kugelschreiber."
+  },
+  {
+    "key": "ca4ff6bcc403e236",
+    "text": "Die Lehrerin ist hier."
+  },
+  {
+    "key": "1c541b5d7d256e55",
+    "text": "Die Lehrerinnen sind hier."
+  },
+  {
+    "key": "c0399e45e5d36165",
+    "text": "Hier ist eine Lehrerin."
+  },
+  {
+    "key": "f5c1fbd15f07e7bd",
+    "text": "Die Lehrerin ist super."
+  },
+  {
+    "key": "27f43fd10debaf93",
+    "text": "Das sind Lehrerinnen."
+  },
+  {
+    "key": "b7f794ffcfb808df",
+    "text": "Das sind keine Lehrerinnen."
+  },
+  {
+    "key": "87cd536bf862d995",
+    "text": "Das ist eine Lehrerin."
+  },
+  {
+    "key": "850bcf605c3e82e0",
+    "text": "Das ist keine Lehrerin."
+  },
+  {
+    "key": "d17b8e310893c04d",
+    "text": "Ich kaufe eine Lehrerin."
+  },
+  {
+    "key": "fc95c2f0728efc16",
+    "text": "Die Lehrerin ist neu."
+  },
+  {
+    "key": "ad7da40537e82283",
+    "text": "Wir sehen die Lehrerin."
+  },
+  {
+    "key": "6f5a9674f139bc9c",
+    "text": "Ich habe keine Lehrerin."
+  },
+  {
+    "key": "45b23e71a3028e19",
+    "text": "Ich suche eine Lehrerin."
+  },
+  {
+    "key": "ac8bf43a224179aa",
+    "text": "Hier liegt eine Lehrerin."
+  },
+  {
+    "key": "ed360c0f13795cc1",
+    "text": "Die Schule ist hier."
+  },
+  {
+    "key": "d60725abd6b1208d",
+    "text": "Die Schulen sind hier."
+  },
+  {
+    "key": "d17511f00fd015d0",
+    "text": "Hier ist eine Schule."
+  },
+  {
+    "key": "d9dbffac9d2cb3a8",
+    "text": "Die Schule ist super."
+  },
+  {
+    "key": "fccbd4e3441291cb",
+    "text": "Das sind Schulen."
+  },
+  {
+    "key": "bd010a61a6ee2517",
+    "text": "Das sind keine Schulen."
+  },
+  {
+    "key": "efb6584296c3c200",
+    "text": "Das ist eine Schule."
+  },
+  {
+    "key": "426c08fda07e9c8b",
+    "text": "Das ist keine Schule."
+  },
+  {
+    "key": "f050e4b4919b9ab8",
+    "text": "Ich kaufe eine Schule."
+  },
+  {
+    "key": "f6e8d3493ea9d141",
+    "text": "Die Schule ist neu."
+  },
+  {
+    "key": "e141b4b0c4e5f76e",
+    "text": "Wir sehen die Schule."
+  },
+  {
+    "key": "46f42a0984a83747",
+    "text": "Ich habe keine Schule."
+  },
+  {
+    "key": "a88a41f4e6248584",
+    "text": "Ich suche eine Schule."
+  },
+  {
+    "key": "449184eb42e158d5",
+    "text": "Hier liegt eine Schule."
+  },
+  {
+    "key": "816d1c530c660075",
+    "text": "Die Tasche ist hier."
+  },
+  {
+    "key": "4741d3efbd558141",
+    "text": "Die Taschen sind hier."
+  },
+  {
+    "key": "7e6bafcc58dd1f04",
+    "text": "Hier ist eine Tasche."
+  },
+  {
+    "key": "72304150b3adcddc",
+    "text": "Die Tasche ist super."
+  },
+  {
+    "key": "35aec44faec0c17f",
+    "text": "Das sind Taschen."
+  },
+  {
+    "key": "432aad45119c54cb",
+    "text": "Das sind keine Taschen."
+  },
+  {
+    "key": "56f10a41e98ba5bf",
+    "text": "Das ist keine Tasche."
+  },
+  {
+    "key": "8acb8848daa8a3ec",
+    "text": "Ich kaufe eine Tasche."
+  },
+  {
+    "key": "038faba54df6ce75",
+    "text": "Die Tasche ist neu."
+  },
+  {
+    "key": "a164c98c0df300a2",
+    "text": "Wir sehen die Tasche."
+  },
+  {
+    "key": "f427a295cdb5407b",
+    "text": "Ich habe keine Tasche."
+  },
+  {
+    "key": "6cbdcd882f318eb8",
+    "text": "Ich suche eine Tasche."
+  },
+  {
+    "key": "eb18d9af8bee6209",
+    "text": "Hier liegt eine Tasche."
+  },
+  {
+    "key": "a3c0d3ef4274c4b3",
+    "text": "Die Flasche ist hier."
+  },
+  {
+    "key": "694f258bb2264cff",
+    "text": "Die Flaschen sind hier."
+  },
+  {
+    "key": "cebea046aec9fa62",
+    "text": "Hier ist eine Flasche."
+  },
+  {
+    "key": "d654408cab9519da",
+    "text": "Die Flasche ist super."
+  },
+  {
+    "key": "2639794b0a403a3d",
+    "text": "Das sind Flaschen."
+  },
+  {
+    "key": "734d54b9c88e3709",
+    "text": "Das sind keine Flaschen."
+  },
+  {
+    "key": "875241d814332c92",
+    "text": "Das ist eine Flasche."
+  },
+  {
+    "key": "39c638055549587d",
+    "text": "Das ist keine Flasche."
+  },
+  {
+    "key": "379c25d26a061c4a",
+    "text": "Ich kaufe eine Flasche."
+  },
+  {
+    "key": "0900f729e2ff02f3",
+    "text": "Die Flasche ist neu."
+  },
+  {
+    "key": "55d35406069c0fc0",
+    "text": "Wir sehen die Flasche."
+  },
+  {
+    "key": "f2d8b629bea64ab9",
+    "text": "Ich habe keine Flasche."
+  },
+  {
+    "key": "40a9a8124fac6096",
+    "text": "Ich suche eine Flasche."
+  },
+  {
+    "key": "5483f6ab44039e07",
+    "text": "Hier liegt eine Flasche."
+  },
+  {
+    "key": "3647f03f3b5b5e63",
+    "text": "Die Wohnung ist hier."
+  },
+  {
+    "key": "0fc6a04a2c1f2a34",
+    "text": "Die Wohnungen sind hier."
+  },
+  {
+    "key": "d4688b7e561b6e12",
+    "text": "Hier ist eine Wohnung."
+  },
+  {
+    "key": "a921ee1cc14ee98a",
+    "text": "Die Wohnung ist super."
+  },
+  {
+    "key": "f59d2afe13c483b2",
+    "text": "Das sind Wohnungen."
+  },
+  {
+    "key": "7b13a6909bd219fe",
+    "text": "Das sind keine Wohnungen."
+  },
+  {
+    "key": "84d24a00bb84a042",
+    "text": "Das ist eine Wohnung."
+  },
+  {
+    "key": "9d64e5fdfc9acc2d",
+    "text": "Das ist keine Wohnung."
+  },
+  {
+    "key": "b5ce4a5211578ffa",
+    "text": "Ich kaufe eine Wohnung."
+  },
+  {
+    "key": "8309b71947a126a3",
+    "text": "Die Wohnung ist neu."
+  },
+  {
+    "key": "f926443eaded8370",
+    "text": "Wir sehen die Wohnung."
+  },
+  {
+    "key": "63cb28d965f7be69",
+    "text": "Ich habe keine Wohnung."
+  },
+  {
+    "key": "cead0192f6fdd446",
+    "text": "Ich suche eine Wohnung."
+  },
+  {
+    "key": "5f29dd33eb5511b7",
+    "text": "Hier liegt eine Wohnung."
+  },
+  {
+    "key": "766cb4b08f5e53c2",
+    "text": "Die Banane ist hier."
+  },
+  {
+    "key": "c0956bacdfafdbce",
+    "text": "Die Bananen sind hier."
+  },
+  {
+    "key": "fbef5cadeee95fb1",
+    "text": "Hier ist eine Banane."
+  },
+  {
+    "key": "d9f54ec595b08ac9",
+    "text": "Die Banane ist super."
+  },
+  {
+    "key": "c362f8f4065517cc",
+    "text": "Das sind Bananen."
+  },
+  {
+    "key": "b91962166930ab18",
+    "text": "Das sind keine Bananen."
+  },
+  {
+    "key": "326dfe1375dd0be1",
+    "text": "Das ist eine Banane."
+  },
+  {
+    "key": "f495ad647f97e66c",
+    "text": "Das ist keine Banane."
+  },
+  {
+    "key": "b753309170b4e499",
+    "text": "Ich kaufe eine Banane."
+  },
+  {
+    "key": "d0ed1e2c045b6c22",
+    "text": "Die Banane ist neu."
+  },
+  {
+    "key": "3574e76da3ff414f",
+    "text": "Wir sehen die Banane."
+  },
+  {
+    "key": "f0bee39063c18128",
+    "text": "Ich habe keine Banane."
+  },
+  {
+    "key": "8618fed1c53dcf65",
+    "text": "Ich suche eine Banane."
+  },
+  {
+    "key": "2d29448e21faa2b6",
+    "text": "Hier liegt eine Banane."
+  },
+  {
+    "key": "22b91d57d7531ef7",
+    "text": "Das Zimmer ist hier."
+  },
+  {
+    "key": "1e58f8715375bdef",
+    "text": "Die Zimmer sind hier."
+  },
+  {
+    "key": "1ec2c67f2d11bdbb",
+    "text": "Hier ist ein Zimmer."
+  },
+  {
+    "key": "dc26f7c4dc3ebc9e",
+    "text": "Das Zimmer ist super."
+  },
+  {
+    "key": "438c9a550c34ea2d",
+    "text": "Das sind Zimmer."
+  },
+  {
+    "key": "c32dd283550543f9",
+    "text": "Das sind keine Zimmer."
+  },
+  {
+    "key": "afae4b653128a3eb",
+    "text": "Das ist ein Zimmer."
+  },
+  {
+    "key": "25c622a4d45cd916",
+    "text": "Das ist kein Zimmer."
+  },
+  {
+    "key": "2eefbaf35f8c45a3",
+    "text": "Ich kaufe ein Zimmer."
+  },
+  {
+    "key": "077e8091449924b7",
+    "text": "Das Zimmer ist neu."
+  },
+  {
+    "key": "b030da682c8c34e4",
+    "text": "Wir sehen das Zimmer."
+  },
+  {
+    "key": "dd39d73040200c52",
+    "text": "Ich habe kein Zimmer."
+  },
+  {
+    "key": "d004f233e5fd06ef",
+    "text": "Ich suche ein Zimmer."
+  },
+  {
+    "key": "e813630e07d43420",
+    "text": "Hier liegt ein Zimmer."
+  },
+  {
+    "key": "7306ec1ad7c5860a",
+    "text": "Das Heft ist hier."
+  },
+  {
+    "key": "825f0043a7bbcbe7",
+    "text": "Die Hefte sind hier."
+  },
+  {
+    "key": "d8fc6708fe4a346e",
+    "text": "Hier ist ein Heft."
+  },
+  {
+    "key": "653cd21feafe0611",
+    "text": "Das Heft ist super."
+  },
+  {
+    "key": "806261db1be72fa5",
+    "text": "Das sind Hefte."
+  },
+  {
+    "key": "245220e963ed7ff1",
+    "text": "Das sind keine Hefte."
+  },
+  {
+    "key": "ca034f62f211ce9e",
+    "text": "Das ist ein Heft."
+  },
+  {
+    "key": "37ab22f3a9d0bd09",
+    "text": "Das ist kein Heft."
+  },
+  {
+    "key": "de292dbcd931a256",
+    "text": "Ich kaufe ein Heft."
+  },
+  {
+    "key": "2abc14d2d801756a",
+    "text": "Das Heft ist neu."
+  },
+  {
+    "key": "53f5bcc7ff3acd57",
+    "text": "Wir sehen das Heft."
+  },
+  {
+    "key": "5f2558ff1775f145",
+    "text": "Ich habe kein Heft."
+  },
+  {
+    "key": "0ec3affc61a9a0a2",
+    "text": "Ich suche ein Heft."
+  },
+  {
+    "key": "fde296415cc1cd93",
+    "text": "Hier liegt ein Heft."
+  },
+  {
+    "key": "b761b75b0d255adb",
+    "text": "Das Fahrrad ist hier."
+  },
+  {
+    "key": "33ae66576d54f42d",
+    "text": "Die Fahrräder sind hier."
+  },
+  {
+    "key": "805bbb5be70a7c9f",
+    "text": "Hier ist ein Fahrrad."
+  },
+  {
+    "key": "69227108cc587502",
+    "text": "Das Fahrrad ist super."
+  },
+  {
+    "key": "769863d3a581d26b",
+    "text": "Das sind Fahrräder."
+  },
+  {
+    "key": "4bfcaf352d8f68b7",
+    "text": "Das sind keine Fahrräder."
+  },
+  {
+    "key": "37a934716dfe28cf",
+    "text": "Das ist ein Fahrrad."
+  },
+  {
+    "key": "4fa7da8677b9035a",
+    "text": "Das ist kein Fahrrad."
+  },
+  {
+    "key": "5a29f8ff68d60187",
+    "text": "Ich kaufe ein Fahrrad."
+  },
+  {
+    "key": "c29a310de161741b",
+    "text": "Das Fahrrad ist neu."
+  },
+  {
+    "key": "36c70a1ad5d3d8e8",
+    "text": "Wir sehen das Fahrrad."
+  },
+  {
+    "key": "c766c9425be29e16",
+    "text": "Ich habe kein Fahrrad."
+  },
+  {
+    "key": "6ed1533fbd5eec53",
+    "text": "Ich suche ein Fahrrad."
+  },
+  {
+    "key": "63e43b781a1bbfa4",
+    "text": "Hier liegt ein Fahrrad."
+  },
+  {
+    "key": "bd8e984fa98d52e7",
+    "text": "Das Ticket ist hier."
+  },
+  {
+    "key": "dacf11a4949f55d2",
+    "text": "Die Tickets sind hier."
+  },
+  {
+    "key": "294f8e275e7e43ab",
+    "text": "Hier ist ein Ticket."
+  },
+  {
+    "key": "167dfcecf5bf6e8e",
+    "text": "Das Ticket ist super."
+  },
+  {
+    "key": "8eb24ab8f1cf7cd0",
+    "text": "Das sind Tickets."
+  },
+  {
+    "key": "f683d30654ab101c",
+    "text": "Das sind keine Tickets."
+  },
+  {
+    "key": "cf818f7d629529db",
+    "text": "Das ist ein Ticket."
+  },
+  {
+    "key": "5b446d4405c95f06",
+    "text": "Das ist kein Ticket."
+  },
+  {
+    "key": "05a7878b90f8cb93",
+    "text": "Ich kaufe ein Ticket."
+  },
+  {
+    "key": "db405d89fd649aa7",
+    "text": "Das Ticket ist neu."
+  },
+  {
+    "key": "e43769f85df8bad4",
+    "text": "Wir sehen das Ticket."
+  },
+  {
+    "key": "55831e20718c9242",
+    "text": "Ich habe kein Ticket."
+  },
+  {
+    "key": "bc6f5ecb17698cdf",
+    "text": "Ich suche ein Ticket."
+  },
+  {
+    "key": "49d9d3de3940ba10",
+    "text": "Hier liegt ein Ticket."
+  },
+  {
+    "key": "fe014157f3ef388f",
+    "text": "der Montag, der Dienstag, der Mittwoch, der Donnerstag, der Freitag, der Samstag, der Sonntag"
+  },
+  {
+    "key": "eb54e8dada58a68a",
+    "text": "der Tisch, ein Tisch, kein Tisch, die Tische"
+  },
+  {
+    "key": "20384969504d9aad",
+    "text": "das Sofa, ein Sofa, kein Sofa, die Sofas"
+  },
+  {
+    "key": "d8edd4d26c193864",
+    "text": "die Lampe, eine Lampe, keine Lampe, die Lampen"
+  },
+  {
+    "key": "992270bf7a625f05",
+    "text": "das Bett, ein Bett, kein Bett, die Betten"
+  },
+  {
+    "key": "28cffadf2b80b881",
+    "text": "der Kaffee, ein Kaffee, kein Kaffee"
+  },
+  {
+    "key": "dd6b6fb70cb00589",
+    "text": "die Milch, keine Milch"
+  },
+  {
+    "key": "186638e73bc1ec57",
+    "text": "das Brot, ein Brot, kein Brot, die Brote"
+  },
+  {
+    "key": "f059f59308056ec1",
+    "text": "der Käse, kein Käse"
+  },
+  {
+    "key": "bd1ebf7140d0d3fb",
+    "text": "die Butter, keine Butter"
+  },
+  {
+    "key": "434b60200f93aa3c",
+    "text": "der Apfel, ein Apfel, kein Apfel, die Äpfel"
+  },
+  {
+    "key": "566500aef1a57726",
+    "text": "Das ist ein Bett."
+  },
+  {
+    "key": "9789e5c4f154b2a6",
+    "text": "Hier ist keine Lampe."
+  },
+  {
+    "key": "665af83b3de263bb",
+    "text": "Hier ist kein Sofa."
+  },
+  {
+    "key": "b33d1e32192f18f0",
+    "text": "Der Montag ist mein erster Schultag!"
+  },
+  {
+    "key": "0ef6a7bae9fb380a",
+    "text": "Der Mittwoch hat meine Gastfamilie Zeit."
+  },
+  {
+    "key": "bde8336122a178f1",
+    "text": "Der Freitag ist super, bald ist Wochenende!"
+  },
+  {
+    "key": "80b80f53bd9e91cf",
+    "text": "Sonntag ist ein Ruhetag in Deutschland."
+  },
+  {
+    "key": "d73f2a06f5d225c0",
+    "text": "Heute ist Dienstag — das ist kein Samstag."
+  },
+  {
+    "key": "4ae681284526b062",
+    "text": "Wie viel kostet das Brot?"
+  },
+  {
+    "key": "b8227767e384bfbb",
+    "text": "Wie viel kosten die Brötchen?"
+  },
+  {
+    "key": "14357b7451bcb990",
+    "text": "Wie viel kostet der Kaffee?"
+  },
+  {
+    "key": "673b0af8bb4a9ad2",
+    "text": "Wie viel kostet die Milch?"
+  },
+  {
+    "key": "b3ad432334324325",
+    "text": "Wie viel kosten die Äpfel heute?"
+  },
+  {
+    "key": "0c1648e80f554ef8",
+    "text": "der Salat, den Salat, einen Salat, keinen Salat"
+  },
+  {
+    "key": "c5ce7830b03c3dac",
+    "text": "der Kaffee, den Kaffee, einen Kaffee, keinen Kaffee"
+  },
+  {
+    "key": "195c098a3b3992c0",
+    "text": "der Computer, den Computer, einen Computer, keinen Computer"
+  },
+  {
+    "key": "b4c7b33a32f70f44",
+    "text": "der Drucker, den Drucker, einen Drucker, keinen Drucker"
+  },
+  {
+    "key": "581c416435e41850",
+    "text": "der Tisch, den Tisch, einen Tisch, keinen Tisch"
+  },
+  {
+    "key": "11fbb71a48ed7d6c",
+    "text": "der Schrank, den Schrank, einen Schrank, keinen Schrank"
+  },
+  {
+    "key": "f230763af7ed6228",
+    "text": "der Pullover, den Pullover, einen Pullover, keinen Pullover"
+  },
+  {
+    "key": "34a9837a8335d288",
+    "text": "der Mantel, den Mantel, einen Mantel, keinen Mantel"
+  },
+  {
+    "key": "5a872e501fec4766",
+    "text": "Ich bestelle eine Pizza."
+  },
+  {
+    "key": "343f4f602652ef7a",
+    "text": "Ich nehme den Computer."
+  },
+  {
+    "key": "ff9ea9c81f33463e",
+    "text": "Ich nehme die Tasche."
+  },
+  {
+    "key": "41f3b780aa0bf604",
+    "text": "Wir brauchen eine Maus."
+  },
+  {
+    "key": "962e1dd6a031612c",
+    "text": "Frau Müller braucht einen Tisch."
+  },
+  {
+    "key": "68712a279a995de3",
+    "text": "Ich kaufe einen Mantel."
+  },
+  {
+    "key": "5e98c600613d492a",
+    "text": "Ich suche ein Bett."
+  },
+  {
+    "key": "1b0e574a0067c156",
+    "text": "Ich hole den Drucker."
+  },
+  {
+    "key": "254771a9ebc5479b",
+    "text": "Ich habe keinen Schrank."
+  },
+  {
+    "key": "6eba79fd7c510957",
+    "text": "Guten Tag! Sie wünschen?"
+  },
+  {
+    "key": "2b9dc6e14e91db1d",
+    "text": "Ich hätte gern ein Pfund Tomaten."
+  },
+  {
+    "key": "23b89192862bd918",
+    "text": "Das macht 12 Euro. Sonst noch etwas?"
+  },
+  {
+    "key": "3ef7e1107b7c4b3a",
+    "text": "Oh, das ist mir zu teuer."
+  },
+  {
+    "key": "69cc1f53e3cbadc1",
+    "text": "Okay, dann ein Brot für 3 Euro. Ist das alles?"
+  },
+  {
+    "key": "614874d310b56b93",
+    "text": "Nein, danke. Das ist alles."
+  },
+  {
+    "key": "a868888d1d53a181",
+    "text": "Guten Abend! Was möchten Sie essen?"
+  },
+  {
+    "key": "ccb75b8b3d49b6a7",
+    "text": "Und was möchten Sie trinken?"
+  },
+  {
+    "key": "d7b17c01a25acafd",
+    "text": "Ich nehme einen Kaffee und ein Wasser."
+  },
+  {
+    "key": "7c060562ee8b19f0",
+    "text": "Möchten Sie auch noch einen Kuchen?"
+  },
+  {
+    "key": "667ba12769ad5c8d",
+    "text": "Nein, danke. Ich möchte keinen Kuchen."
+  },
+  {
+    "key": "1094f19d750ba22f",
+    "text": "Hat er einen Fisch gefangen?"
+  },
+  {
+    "key": "3c12c6736ccd7c3f",
+    "text": "Nein, er hat keinen Fisch gefangen."
+  },
+  {
+    "key": "d882f68717f21899",
+    "text": "Hat sie einen Mantel gekauft?"
+  },
+  {
+    "key": "fc454a2fe1453009",
+    "text": "Nein, sie hat keinen Mantel gekauft."
+  },
+  {
+    "key": "81fab72822158002",
+    "text": "Habt ihr eine Lampe gefunden?"
+  },
+  {
+    "key": "c56196b651176280",
+    "text": "Nein, wir haben keine Lampe gefunden."
+  },
+  {
+    "key": "fb7d066e6396223e",
+    "text": "der Film, ein Film, kein Film, die Filme"
+  },
+  {
+    "key": "83659a331c6d0205",
+    "text": "der Stuhl, ein Stuhl, kein Stuhl, die Stühle"
+  },
+  {
+    "key": "107840d7eb3f8d25",
+    "text": "der Sohn, ein Sohn, kein Sohn, die Söhne"
+  },
+  {
+    "key": "292f0ecb6cc74221",
+    "text": "der Lehrer, ein Lehrer, kein Lehrer, die Lehrer"
+  },
+  {
+    "key": "84971987b0e7b90d",
+    "text": "der Schlüssel, ein Schlüssel, kein Schlüssel, die Schlüssel"
+  },
+  {
+    "key": "31f3d76f8274a2dd",
+    "text": "der Zimmerschlüssel, ein Zimmerschlüssel, kein Zimmerschlüssel, die Zimmerschlüssel"
+  },
+  {
+    "key": "da5c746b0063cd21",
+    "text": "der Orangensaft, ein Orangensaft, kein Orangensaft, die Orangensäfte"
+  },
+  {
+    "key": "e32e5ce6bb92b510",
+    "text": "die Tomate, eine Tomate, keine Tomate, die Tomaten"
+  },
+  {
+    "key": "04b5c9781dac8dc8",
+    "text": "die Birne, eine Birne, keine Birne, die Birnen"
+  },
+  {
+    "key": "2610365671f70a04",
+    "text": "die Küche, eine Küche, keine Küche, die Küchen"
+  },
+  {
+    "key": "b27ae34571810c65",
+    "text": "die Zeitung, eine Zeitung, keine Zeitung, die Zeitungen"
+  },
+  {
+    "key": "a157d069b9806a31",
+    "text": "die Bäckerei, eine Bäckerei, keine Bäckerei, die Bäckereien"
+  },
+  {
+    "key": "c336853b740e3027",
+    "text": "die Freundin, eine Freundin, keine Freundin, die Freundinnen"
+  },
+  {
+    "key": "52f68eff51b72125",
+    "text": "die Frau, eine Frau, keine Frau, die Frauen"
+  },
+  {
+    "key": "8a83e08cc91f46e8",
+    "text": "die Schwester, eine Schwester, keine Schwester, die Schwestern"
+  },
+  {
+    "key": "8d458b1c7474889c",
+    "text": "das Buch, ein Buch, kein Buch, die Bücher"
+  },
+  {
+    "key": "73dde96beeac06a5",
+    "text": "das Kind, ein Kind, kein Kind, die Kinder"
+  },
+  {
+    "key": "ffe7b628dce16814",
+    "text": "das Haus, ein Haus, kein Haus, die Häuser"
+  },
+  {
+    "key": "3e71832b4209e245",
+    "text": "das Ei, ein Ei, kein Ei, die Eier"
+  },
+  {
+    "key": "c167baf88701bf86",
+    "text": "das Brötchen, ein Brötchen, kein Brötchen, die Brötchen"
+  },
+  {
+    "key": "e0f60998ba2c2d62",
+    "text": "das Mädchen, ein Mädchen, kein Mädchen, die Mädchen"
+  },
+  {
+    "key": "347cc8895121b0ed",
+    "text": "das Auto, ein Auto, kein Auto, die Autos"
+  },
+  {
+    "key": "101b89a9a6bc9a29",
+    "text": "das Foto, ein Foto, kein Foto, die Fotos"
+  },
+  {
+    "key": "788bd2a9274f4319",
+    "text": "das Handy, ein Handy, kein Handy, die Handys"
+  },
+  {
+    "key": "a5fcec2148d8d0d5",
+    "text": "das Café, ein Café, kein Café, die Cafés"
+  },
+  {
+    "key": "d4f8202f389197dd",
+    "text": "der Rucksack, ein Rucksack, kein Rucksack, die Rucksäcke"
+  },
+  {
+    "key": "c3b45541e65deb3d",
+    "text": "der Zug, ein Zug, kein Zug, die Züge"
+  },
+  {
+    "key": "60c5b6cb63b1e5b9",
+    "text": "der Bus, ein Bus, kein Bus, die Busse"
+  },
+  {
+    "key": "33d9a6aa6689182e",
+    "text": "der Freund, ein Freund, kein Freund, die Freunde"
+  },
+  {
+    "key": "04a2ff9b4eaf1915",
+    "text": "der Computer, ein Computer, kein Computer, die Computer"
+  },
+  {
+    "key": "36d9aa5f974a1795",
+    "text": "der Kugelschreiber, ein Kugelschreiber, kein Kugelschreiber, die Kugelschreiber"
+  },
+  {
+    "key": "b0f58d2bab950edf",
+    "text": "die Lehrerin, eine Lehrerin, keine Lehrerin, die Lehrerinnen"
+  },
+  {
+    "key": "64b9d56688f72e38",
+    "text": "die Schule, eine Schule, keine Schule, die Schulen"
+  },
+  {
+    "key": "49635cee4381a788",
+    "text": "die Tasche, eine Tasche, keine Tasche, die Taschen"
+  },
+  {
+    "key": "14482c9840442560",
+    "text": "die Flasche, eine Flasche, keine Flasche, die Flaschen"
+  },
+  {
+    "key": "117fc0d5ee6ab965",
+    "text": "die Wohnung, eine Wohnung, keine Wohnung, die Wohnungen"
+  },
+  {
+    "key": "9d3a26fc8e6a9b5c",
+    "text": "die Banane, eine Banane, keine Banane, die Bananen"
+  },
+  {
+    "key": "e7719b60cfb74566",
+    "text": "das Zimmer, ein Zimmer, kein Zimmer, die Zimmer"
+  },
+  {
+    "key": "2afa062357eea797",
+    "text": "das Heft, ein Heft, kein Heft, die Hefte"
+  },
+  {
+    "key": "6fa0f72a38003410",
+    "text": "das Fahrrad, ein Fahrrad, kein Fahrrad, die Fahrräder"
+  },
+  {
+    "key": "30a60ee90656f659",
+    "text": "das Ticket, ein Ticket, kein Ticket, die Tickets"
+  },
+  {
+    "key": "e6650cf38f353911",
+    "text": "der Kuchen, ein Kuchen, kein Kuchen, die Kuchen"
+  },
+  {
+    "key": "bec5e99ef417d452",
+    "text": "der Fisch, ein Fisch, kein Fisch, die Fische"
+  },
+  {
+    "key": "28ece8735667edb9",
+    "text": "der Teller, ein Teller, kein Teller, die Teller"
+  },
+  {
+    "key": "8a137767043212af",
+    "text": "der Tee, kein Tee"
+  },
+  {
+    "key": "36bc0f276e95f9f9",
+    "text": "der Saft, ein Saft, kein Saft, die Säfte"
+  },
+  {
+    "key": "29e9e1fb138ade3d",
+    "text": "der Spiegel, ein Spiegel, kein Spiegel, die Spiegel"
+  },
+  {
+    "key": "ff91730e57c5a752",
+    "text": "der Teppich, ein Teppich, kein Teppich, die Teppiche"
+  },
+  {
+    "key": "95c88d1b969d7655",
+    "text": "der Kühlschrank, ein Kühlschrank, kein Kühlschrank, die Kühlschränke"
+  },
+  {
+    "key": "f2d5a32bb8d2b821",
+    "text": "der Fernseher, ein Fernseher, kein Fernseher, die Fernseher"
+  },
+  {
+    "key": "e58a36ea9694298a",
+    "text": "der Schuh, ein Schuh, kein Schuh, die Schuhe"
+  },
+  {
+    "key": "9c71ed6b43f356c1",
+    "text": "der Rock, ein Rock, kein Rock, die Röcke"
+  },
+  {
+    "key": "24a802d5f531acd9",
+    "text": "der Supermarkt, ein Supermarkt, kein Supermarkt, die Supermärkte"
+  },
+  {
+    "key": "71b08212498fda50",
+    "text": "der Bruder, ein Bruder, kein Bruder, die Brüder"
+  },
+  {
+    "key": "e3c8897a63279cc4",
+    "text": "der Vater, ein Vater, kein Vater, die Väter"
+  },
+  {
+    "key": "4b856ee433efe140",
+    "text": "der Kuli, ein Kuli, kein Kuli, die Kulis"
+  },
+  {
+    "key": "6286acba1fe7a9b6",
+    "text": "der Bleistift, ein Bleistift, kein Bleistift, die Bleistifte"
+  },
+  {
+    "key": "4ef62a5e56cbb272",
+    "text": "der Salat, ein Salat, kein Salat, die Salate"
+  },
+  {
+    "key": "1af7106bcbd8e159",
+    "text": "der Drucker, ein Drucker, kein Drucker, die Drucker"
+  },
+  {
+    "key": "8340798f324259e9",
+    "text": "der Schrank, ein Schrank, kein Schrank, die Schränke"
+  },
+  {
+    "key": "d7f42f2b4f9da2bd",
+    "text": "der Pullover, ein Pullover, kein Pullover, die Pullover"
+  },
+  {
+    "key": "435c632cab37c060",
+    "text": "der Mantel, ein Mantel, kein Mantel, die Mäntel"
+  },
+  {
+    "key": "96311d5aaeda791c",
+    "text": "die Suppe, eine Suppe, keine Suppe, die Suppen"
+  },
+  {
+    "key": "fe08cdc69d03b614",
+    "text": "die Gabel, eine Gabel, keine Gabel, die Gabeln"
+  },
+  {
+    "key": "5ab13b774c543ad5",
+    "text": "die Rechnung, eine Rechnung, keine Rechnung, die Rechnungen"
+  },
+  {
+    "key": "6917591c2f46b5cc",
+    "text": "die Apotheke, eine Apotheke, keine Apotheke, die Apotheken"
+  },
+  {
+    "key": "8d685da445e85c40",
+    "text": "die Jacke, eine Jacke, keine Jacke, die Jacken"
+  },
+  {
+    "key": "0a8550f8531c2384",
+    "text": "die Hose, eine Hose, keine Hose, die Hosen"
+  },
+  {
+    "key": "f6f4ec8a0650701a",
+    "text": "die Maus, eine Maus, keine Maus, die Mäuse"
+  },
+  {
+    "key": "cba60ab3d9e1c185",
+    "text": "die Pizza, eine Pizza, keine Pizza, die Pizzas"
+  },
+  {
+    "key": "32a55695c2efe6a5",
+    "text": "die Mutter, eine Mutter, keine Mutter, die Mütter"
+  },
+  {
+    "key": "2808b03d007d03c5",
+    "text": "die Tochter, eine Tochter, keine Tochter, die Töchter"
+  },
+  {
+    "key": "3bce116094af4c9a",
+    "text": "das Wasser, kein Wasser"
+  },
+  {
+    "key": "4e925c20def27a32",
+    "text": "das Eis, kein Eis"
+  },
+  {
+    "key": "12d8361fe2f1af67",
+    "text": "das Regal, ein Regal, kein Regal, die Regale"
+  },
+  {
+    "key": "27822caf2a378031",
+    "text": "das Kleid, ein Kleid, kein Kleid, die Kleider"
+  },
+  {
+    "key": "a29a6755f69b3c75",
+    "text": "das T-Shirt, ein T-Shirt, kein T-Shirt, die T-Shirts"
+  },
+  {
+    "key": "b517328c07905972",
+    "text": "das Fenster, ein Fenster, kein Fenster, die Fenster"
+  },
+  {
+    "key": "ba334df08451260a",
+    "text": "das Kissen, ein Kissen, kein Kissen, die Kissen"
+  },
+  {
+    "key": "cd55eb018cd38641",
+    "text": "das Baby, ein Baby, kein Baby, die Babys"
+  },
+  {
+    "key": "bf25452865f84592",
+    "text": "das Messer, ein Messer, kein Messer, die Messer"
+  },
+  {
+    "key": "6131a789d1c96547",
+    "text": "die Brötchen, keine Brötchen"
+  },
+  {
+    "key": "01228eb1e1bde7ff",
+    "text": "die Tomaten, keine Tomaten"
+  },
+  {
+    "key": "383e2cf9dbcf4a8f",
+    "text": "die Bücher, keine Bücher"
+  },
+  {
+    "key": "7ed48e79ca3a48cf",
+    "text": "die Schuhe, keine Schuhe"
+  },
+  {
+    "key": "54edcac9eac61d63",
+    "text": "die Eltern, keine Eltern"
+  },
+  {
+    "key": "293a0581a87aee7b",
+    "text": "die Möbel, keine Möbel"
+  },
+  {
+    "key": "b99f338c2bf7ea44",
+    "text": "der Film, den Film, einen Film, keinen Film"
+  },
+  {
+    "key": "2f02d4b632d86704",
+    "text": "der Stuhl, den Stuhl, einen Stuhl, keinen Stuhl"
+  },
+  {
+    "key": "9efeeedec39b24e4",
+    "text": "der Apfel, den Apfel, einen Apfel, keinen Apfel"
+  },
+  {
+    "key": "f9a5504c4f824004",
+    "text": "der Sohn, den Sohn, einen Sohn, keinen Sohn"
+  },
+  {
+    "key": "ff0998109e8ca7ac",
+    "text": "der Lehrer, den Lehrer, einen Lehrer, keinen Lehrer"
+  },
+  {
+    "key": "01d81320dd54df18",
+    "text": "der Schlüssel, den Schlüssel, einen Schlüssel, keinen Schlüssel"
+  },
+  {
+    "key": "e4421ef4a493d728",
+    "text": "der Zimmerschlüssel, den Zimmerschlüssel, einen Zimmerschlüssel, keinen Zimmerschlüssel"
+  },
+  {
+    "key": "39ae4b2eb44d4964",
+    "text": "der Orangensaft, den Orangensaft, einen Orangensaft, keinen Orangensaft"
+  },
+  {
+    "key": "753261fa23ee333a",
+    "text": "die Tomate, eine Tomate, keine Tomate"
+  },
+  {
+    "key": "4a1bb9dc9631d8ac",
+    "text": "die Birne, eine Birne, keine Birne"
+  },
+  {
+    "key": "189190e53f7a22e9",
+    "text": "die Lampe, eine Lampe, keine Lampe"
+  },
+  {
+    "key": "200d41a8e00bb34e",
+    "text": "die Zeitung, eine Zeitung, keine Zeitung"
+  },
+  {
+    "key": "bb95444191f7cea7",
+    "text": "die Bäckerei, eine Bäckerei, keine Bäckerei"
+  },
+  {
+    "key": "33bfb80780805b2d",
+    "text": "die Freundin, eine Freundin, keine Freundin"
+  },
+  {
+    "key": "fb689014bd355aa6",
+    "text": "die Frau, eine Frau, keine Frau"
+  },
+  {
+    "key": "8a7468dad905db64",
+    "text": "die Schwester, eine Schwester, keine Schwester"
+  },
+  {
+    "key": "f2bb661c2639f2ea",
+    "text": "das Kind, ein Kind, kein Kind"
+  },
+  {
+    "key": "9edbde8d2236d84b",
+    "text": "das Haus, ein Haus, kein Haus"
+  },
+  {
+    "key": "2e6e718cddc274e2",
+    "text": "das Ei, ein Ei, kein Ei"
+  },
+  {
+    "key": "fd139edc46e2646c",
+    "text": "das Brötchen, ein Brötchen, kein Brötchen"
+  },
+  {
+    "key": "925867c74cc3d0b1",
+    "text": "das Mädchen, ein Mädchen, kein Mädchen"
+  },
+  {
+    "key": "f2d511891bc39323",
+    "text": "das Auto, ein Auto, kein Auto"
+  },
+  {
+    "key": "c0543c5c6baad840",
+    "text": "das Foto, ein Foto, kein Foto"
+  },
+  {
+    "key": "22fa846aeabbebb4",
+    "text": "das Handy, ein Handy, kein Handy"
+  },
+  {
+    "key": "a0acf4679f36ea31",
+    "text": "das Café, ein Café, kein Café"
+  },
+  {
+    "key": "fc93b34a60131fe0",
+    "text": "der Rucksack, den Rucksack, einen Rucksack, keinen Rucksack"
+  },
+  {
+    "key": "7ad6701a8a89501c",
+    "text": "der Zug, den Zug, einen Zug, keinen Zug"
+  },
+  {
+    "key": "e16d176a3546436c",
+    "text": "der Bus, den Bus, einen Bus, keinen Bus"
+  },
+  {
+    "key": "a152df6872cf52f4",
+    "text": "der Freund, den Freund, einen Freund, keinen Freund"
+  },
+  {
+    "key": "7d1d11ce0bf48c00",
+    "text": "der Kugelschreiber, den Kugelschreiber, einen Kugelschreiber, keinen Kugelschreiber"
+  },
+  {
+    "key": "4f0d3f0df9f9b367",
+    "text": "die Lehrerin, eine Lehrerin, keine Lehrerin"
+  },
+  {
+    "key": "fbdb3a24f8e1eae8",
+    "text": "die Schule, eine Schule, keine Schule"
+  },
+  {
+    "key": "78ad0ed80a0efd84",
+    "text": "die Tasche, eine Tasche, keine Tasche"
+  },
+  {
+    "key": "adb023802af449fe",
+    "text": "die Flasche, eine Flasche, keine Flasche"
+  },
+  {
+    "key": "6dfab6c8b0560b0e",
+    "text": "die Wohnung, eine Wohnung, keine Wohnung"
+  },
+  {
+    "key": "3de37cad9e1b854b",
+    "text": "die Banane, eine Banane, keine Banane"
+  },
+  {
+    "key": "cfb0b0ce46d04754",
+    "text": "das Zimmer, ein Zimmer, kein Zimmer"
+  },
+  {
+    "key": "8ba627038cc7758d",
+    "text": "das Heft, ein Heft, kein Heft"
+  },
+  {
+    "key": "5bd45b60fc792860",
+    "text": "das Fahrrad, ein Fahrrad, kein Fahrrad"
+  },
+  {
+    "key": "af4f0b9ee49a1324",
+    "text": "das Ticket, ein Ticket, kein Ticket"
+  },
+  {
+    "key": "981e87b81061891c",
+    "text": "der Kuchen, den Kuchen, einen Kuchen, keinen Kuchen"
+  },
+  {
+    "key": "d07b89b4606199d8",
+    "text": "der Fisch, den Fisch, einen Fisch, keinen Fisch"
+  },
+  {
+    "key": "7bcf36b09ee24384",
+    "text": "der Teller, den Teller, einen Teller, keinen Teller"
+  },
+  {
+    "key": "afbda22acf2a28bc",
+    "text": "der Tee, den Tee, einen Tee, keinen Tee"
+  },
+  {
+    "key": "619daeb8834db59c",
+    "text": "der Saft, den Saft, einen Saft, keinen Saft"
+  },
+  {
+    "key": "d361ded0b2ab7288",
+    "text": "der Spiegel, den Spiegel, einen Spiegel, keinen Spiegel"
+  },
+  {
+    "key": "9061ae643e481f18",
+    "text": "der Teppich, den Teppich, einen Teppich, keinen Teppich"
+  },
+  {
+    "key": "f24c0a0c7e7729f8",
+    "text": "der Kühlschrank, den Kühlschrank, einen Kühlschrank, keinen Kühlschrank"
+  },
+  {
+    "key": "fdfd1842cadc290c",
+    "text": "der Fernseher, den Fernseher, einen Fernseher, keinen Fernseher"
+  },
+  {
+    "key": "dffc470c56b24350",
+    "text": "der Schuh, den Schuh, einen Schuh, keinen Schuh"
+  },
+  {
+    "key": "b4cd71a2d5fac5c0",
+    "text": "der Rock, den Rock, einen Rock, keinen Rock"
+  },
+  {
+    "key": "df21679cec6a62dc",
+    "text": "der Supermarkt, den Supermarkt, einen Supermarkt, keinen Supermarkt"
+  },
+  {
+    "key": "112353bcfcedcf74",
+    "text": "der Bruder, den Bruder, einen Bruder, keinen Bruder"
+  },
+  {
+    "key": "b9ec220251c7138c",
+    "text": "der Vater, den Vater, einen Vater, keinen Vater"
+  },
+  {
+    "key": "c612e30a81e4c498",
+    "text": "der Kuli, den Kuli, einen Kuli, keinen Kuli"
+  },
+  {
+    "key": "11c7d0329ce1319c",
+    "text": "der Bleistift, den Bleistift, einen Bleistift, keinen Bleistift"
+  },
+  {
+    "key": "4348c2e3d577c103",
+    "text": "die Suppe, eine Suppe, keine Suppe"
+  },
+  {
+    "key": "9026019384242bcd",
+    "text": "die Gabel, eine Gabel, keine Gabel"
+  },
+  {
+    "key": "dbef35061d0d8eea",
+    "text": "die Rechnung, eine Rechnung, keine Rechnung"
+  },
+  {
+    "key": "bba799d1a8e9f6af",
+    "text": "die Apotheke, eine Apotheke, keine Apotheke"
+  },
+  {
+    "key": "6c422f820a08bd96",
+    "text": "die Jacke, eine Jacke, keine Jacke"
+  },
+  {
+    "key": "a0366735e5065dc9",
+    "text": "die Hose, eine Hose, keine Hose"
+  },
+  {
+    "key": "4cc390f4784a645e",
+    "text": "die Maus, eine Maus, keine Maus"
+  },
+  {
+    "key": "41c8f44660cbe706",
+    "text": "die Pizza, eine Pizza, keine Pizza"
+  },
+  {
+    "key": "4f0df4d19e1ff9bf",
+    "text": "die Mutter, eine Mutter, keine Mutter"
+  },
+  {
+    "key": "4c732e892ec36647",
+    "text": "die Tochter, eine Tochter, keine Tochter"
+  },
+  {
+    "key": "010057bb4027a559",
+    "text": "das Regal, ein Regal, kein Regal"
+  },
+  {
+    "key": "5fe047b32ae36b73",
+    "text": "das Kleid, ein Kleid, kein Kleid"
+  },
+  {
+    "key": "7f537875c1213079",
+    "text": "das T-Shirt, ein T-Shirt, kein T-Shirt"
+  },
+  {
+    "key": "aba6d881b0837c3d",
+    "text": "das Fenster, ein Fenster, kein Fenster"
+  },
+  {
+    "key": "79072d03eca01d1f",
+    "text": "das Kissen, ein Kissen, kein Kissen"
+  },
+  {
+    "key": "719be02e5baa7a32",
+    "text": "das Baby, ein Baby, kein Baby"
+  },
+  {
+    "key": "57003c21770e3465",
+    "text": "das Messer, ein Messer, kein Messer"
+  },
+  {
+    "key": "6ba5ac8136b25d73",
+    "text": "das Sofa, ein Sofa, kein Sofa"
+  },
+  {
+    "key": "6dd62b2ffaa6dc25",
+    "text": "das Bett, ein Bett, kein Bett"
+  },
+  {
+    "key": "dbc745f908ddc01d",
+    "text": "das Brot, ein Brot, kein Brot"
+  },
+  {
+    "key": "0e989394003f890e",
+    "text": "Ich esse einen Apfel."
+  },
+  {
+    "key": "852543ac8c7e8924",
+    "text": "Ich nehme die Jacke."
+  },
+  {
+    "key": "51f20f8f9707aca3",
+    "text": "Ich habe das Handy."
+  },
+  {
+    "key": "23ff4d4d155166ab",
+    "text": "Ich nehme eine Flasche."
+  },
+  {
+    "key": "03e1124b44d60d65",
+    "text": "Ich trinke einen Kaffee."
+  },
+  {
+    "key": "28ce3b949a03972e",
+    "text": "Wir machen die Aufgabe."
+  },
+  {
+    "key": "7c469aae5de4de0c",
+    "text": "Hast du das Heft?"
+  },
+  {
+    "key": "ddfd0f0d9f28316d",
+    "text": "Ich finde die Tasche nicht."
+  },
+  {
+    "key": "f751db2520cdcbaf",
+    "text": "Ich brauche den Rucksack."
+  },
+  {
+    "key": "683c1d7d373f930d",
+    "text": "Oh nein, ich habe kein Buch."
+  },
+  {
+    "key": "34fc26baa4bad7c8",
+    "text": "Ich finde den Lehrer super!"
+  },
+  {
+    "key": "08f899d05f5f81b6",
+    "text": "Ich treffe einen Freund."
+  },
+  {
+    "key": "758a584a10e654b8",
+    "text": "Ich kaufe heute keine Jacke."
+  },
+  {
+    "key": "45fe58c377d1bedb",
+    "text": "Ich bezahle den Kaffee."
+  },
+  {
+    "key": "506c86549456f5e6",
+    "text": "Wir essen heute kein Eis."
+  },
+  {
+    "key": "ac8f3d24cd1809c0",
+    "text": "Ich bestelle einen Kaffee und ein Wasser."
+  },
+  {
+    "key": "428335daf5e99a56",
+    "text": "Wir bestellen eine Pizza und einen Saft."
+  },
+  {
+    "key": "4b2ac59eb8a4ee04",
+    "text": "Ich kaufe ein Eis und einen Kuchen."
+  },
+  {
+    "key": "6f8243d18013b2bf",
+    "text": "Mama isst einen Kuchen."
+  },
+  {
+    "key": "88d42d8570b43593",
+    "text": "Ich esse den Apfel sofort."
+  },
+  {
+    "key": "5c620db5026695c1",
+    "text": "Ich trinke einen Tee."
+  },
+  {
+    "key": "83116f92c62f9bb6",
+    "text": "Tim trinkt einen Saft."
+  },
+  {
+    "key": "5cf1c91acf20c52a",
+    "text": "Papa trinkt den Kaffee."
+  },
+  {
+    "key": "cf8f53d73231d4b9",
+    "text": "Hast du einen Schlüssel?"
+  },
+  {
+    "key": "c1e80b1353cf3647",
+    "text": "Ich suche den Zimmerschlüssel."
+  },
+  {
+    "key": "a617e54f68791deb",
+    "text": "Ich trinke morgens keinen Kaffee."
+  },
+  {
+    "key": "aa4c94980c401d8c",
+    "text": "Ich nehme den Mantel."
+  },
+  {
+    "key": "67c0baebca6bd9b3",
+    "text": "Ich finde keinen Pullover!"
+  },
+  {
+    "key": "e2a8b249b3474459",
+    "text": "Ich brauche den Wecker."
+  },
+  {
+    "key": "b5cb2ec1dc8d8cbd",
+    "text": "Ich esse eine Banane."
+  },
+  {
+    "key": "d3f8fb0d8626e4a3",
+    "text": "Nein, ich trinke keine Milch."
+  },
+  {
+    "key": "8caf1d498115ae09",
+    "text": "Ich brauche die Butter."
+  },
+  {
+    "key": "b37415199222f355",
+    "text": "Ich nehme die Uhr."
+  },
+  {
+    "key": "96e9496f60694e85",
+    "text": "Wo ist sie? Ich suche die Jacke."
+  },
+  {
+    "key": "5ecb0b0c361271cc",
+    "text": "Ich finde die Flasche endlich."
+  },
+  {
+    "key": "0544cd753e707271",
+    "text": "Lena nimmt eine Tasche."
+  },
+  {
+    "key": "c81ead4e29693dee",
+    "text": "Tim isst die Orange."
+  },
+  {
+    "key": "133bf3ac145a7806",
+    "text": "Ich brauche heute keine Jacke."
+  },
+  {
+    "key": "c0bfb7e9ff5db60f",
+    "text": "Ich esse ein Brötchen."
+  },
+  {
+    "key": "f2377418ddbb934a",
+    "text": "Tim isst ein Ei."
+  },
+  {
+    "key": "643e3ef8b7861052",
+    "text": "Wir essen das Brot."
+  },
+  {
+    "key": "81574ae18bf48aeb",
+    "text": "Ich suche das Handy."
+  },
+  {
+    "key": "376c713542d91091",
+    "text": "Ich brauche das Fahrrad."
+  },
+  {
+    "key": "bacdd87e530d8682",
+    "text": "Oh nein, ich habe kein Ticket!"
+  },
+  {
+    "key": "fa260a4296e44dcc",
+    "text": "Ich mache das Bett."
+  },
+  {
+    "key": "8f3db4088e1fdefe",
+    "text": "Die Familie hat ein Sofa."
+  },
+  {
+    "key": "42037dd77f402d8b",
+    "text": "Hast du einen Kugelschreiber?"
+  },
+  {
+    "key": "600d4fa3fa040837",
+    "text": "Aha, ich finde den Stift!"
+  },
+  {
+    "key": "b0b928dfa4d184b5",
+    "text": "Wir suchen einen Tisch."
+  },
+  {
+    "key": "169e3c60d8918e16",
+    "text": "Jonas braucht einen Stuhl."
+  },
+  {
+    "key": "2924e479d196ffa7",
+    "text": "Ich brauche den Computer."
+  },
+  {
+    "key": "ef19e532685a3e72",
+    "text": "Wir suchen den Drucker."
+  },
+  {
+    "key": "b82f7f28d3364518",
+    "text": "Oh je, ich habe keinen Kuli."
+  },
+  {
+    "key": "da79fdab79ff48c7",
+    "text": "Maite sucht den Bleistift."
+  },
+  {
+    "key": "6adc297cba015bb2",
+    "text": "Du nimmst den Rucksack."
+  },
+  {
+    "key": "1c9b32420f1e5df4",
+    "text": "Ich treffe einen Lehrer."
+  },
+  {
+    "key": "5d8e761fb325bdb1",
+    "text": "Ich mache eine Aufgabe."
+  },
+  {
+    "key": "9cb7302f1dee1645",
+    "text": "Ich finde die Schule super!"
+  },
+  {
+    "key": "a91b5b56d4ab390a",
+    "text": "Ich suche die Lehrerin."
+  },
+  {
+    "key": "7a511a7610902b34",
+    "text": "Wir brauchen eine Zeitung."
+  },
+  {
+    "key": "5298da2cea8dd750",
+    "text": "Ich habe eine Frage!"
+  },
+  {
+    "key": "e48e9a10c0620d50",
+    "text": "Wir machen eine Pause."
+  },
+  {
+    "key": "df2681c488fd60c6",
+    "text": "Mia hat heute keine Tasche."
+  },
+  {
+    "key": "6ebb6042a6d1630c",
+    "text": "Du nimmst die Flasche."
+  },
+  {
+    "key": "2388df30b33a2efc",
+    "text": "Ich brauche eine Schere."
+  },
+  {
+    "key": "0a432b65cf782ecd",
+    "text": "Wir haben keine Aufgabe!"
+  },
+  {
+    "key": "474019d6bb4de5e4",
+    "text": "Ich brauche ein Heft."
+  },
+  {
+    "key": "ed431e27c249c631",
+    "text": "Ich finde das Buch endlich!"
+  },
+  {
+    "key": "de0c962223683dc8",
+    "text": "Wir suchen das Klassenzimmer."
+  },
+  {
+    "key": "6995d670edf81dd2",
+    "text": "Ich finde das Projekt toll!"
+  },
+  {
+    "key": "bff36f40cf9175a8",
+    "text": "Ich habe ein Foto aus Argentinien."
+  },
+  {
+    "key": "19138fe8cf904120",
+    "text": "Ich nehme das Handy."
+  },
+  {
+    "key": "9644c9c2f13dd74a",
+    "text": "Ich mache ein Referat."
+  },
+  {
+    "key": "855e53dd7c36b2a9",
+    "text": "Wir nehmen einen Bus nach Hause."
+  },
+  {
+    "key": "09538b55082ec77f",
+    "text": "Ihr nehmt den Zug."
+  },
+  {
+    "key": "0f22b625075f8f71",
+    "text": "Jonas bestellt einen Salat."
+  },
+  {
+    "key": "11cf650c901163e4",
+    "text": "Jonas bezahlt den Salat."
+  },
+  {
+    "key": "a08f3433cd20025b",
+    "text": "Ich kaufe einen Pullover."
+  },
+  {
+    "key": "c5e846a83575c01e",
+    "text": "Lena kauft einen Mantel."
+  },
+  {
+    "key": "5311cb2d3af4caf7",
+    "text": "Ich bezahle den Tee."
+  },
+  {
+    "key": "ee6ba82cb00cd756",
+    "text": "Mia bestellt einen Kuchen."
+  },
+  {
+    "key": "ee6e137859d23e4e",
+    "text": "Ich bestelle heute keinen Kaffee."
+  },
+  {
+    "key": "0bbe720c87e21be2",
+    "text": "Wir suchen einen Film."
+  },
+  {
+    "key": "5f46116fcd1c14c5",
+    "text": "Wir bestellen eine Pizza!"
+  },
+  {
+    "key": "a994add727bf4185",
+    "text": "Ich bestelle eine Suppe."
+  },
+  {
+    "key": "08ed56ccc59ebdae",
+    "text": "Ich bezahle die Rechnung."
+  },
+  {
+    "key": "704df4ff394dcbdf",
+    "text": "Ich treffe eine Freundin."
+  },
+  {
+    "key": "8715254801cd3a4c",
+    "text": "Mia kauft eine Zeitung."
+  },
+  {
+    "key": "5d7af63368938585",
+    "text": "Wir suchen eine Bäckerei."
+  },
+  {
+    "key": "a1cee6951ebec387",
+    "text": "Jonas sucht eine Apotheke."
+  },
+  {
+    "key": "49ebf1ffee3aae3f",
+    "text": "Wir machen die Hausaufgabe."
+  },
+  {
+    "key": "524bb83ef7f4e5e6",
+    "text": "Ich habe heute keine Lust."
+  },
+  {
+    "key": "2846662c7af06a70",
+    "text": "Ich kaufe ein Eis."
+  },
+  {
+    "key": "be17516c78ebf228",
+    "text": "Ich bestelle ein Wasser."
+  },
+  {
+    "key": "45907c7675578d7e",
+    "text": "Ich bezahle das Ticket."
+  },
+  {
+    "key": "52a82676b846074a",
+    "text": "Mia kauft ein Kleid."
+  },
+  {
+    "key": "d07f37f22c622650",
+    "text": "Jonas kauft ein T-Shirt."
+  },
+  {
+    "key": "b6774c121201a728",
+    "text": "Wir machen ein Foto zusammen!"
+  },
+  {
+    "key": "dfce057dbad596d5",
+    "text": "Ich finde das Café sofort."
+  },
+  {
+    "key": "0446af0f2a4abd3f",
+    "text": "Du bezahlst das Essen."
+  },
+  {
+    "key": "77622883168511e3",
+    "text": "Wir kaufen natürlich kein Auto!"
+  },
+  {
+    "key": "f89ba433e0d35a85",
+    "text": "das Geschenk"
+  },
+  {
+    "key": "ab04b1bfc87abf29",
+    "text": "das Wörterbuch"
+  },
+  {
+    "key": "88b85626dde2fd74",
+    "text": "das Blatt"
+  },
+  {
+    "key": "50259e44fefa8a24",
+    "text": "das Heft"
+  },
+  {
+    "key": "2662edb5d20ea6d1",
+    "text": "das Zimmer"
+  },
+  {
+    "key": "1e31cafc0af17146",
+    "text": "die Lampe"
+  },
+  {
+    "key": "91419d5e093a864a",
+    "text": "der Bus"
+  },
+  {
+    "key": "255abba04328380a",
+    "text": "der Stift"
+  },
+  {
+    "key": "f8f79ee31a001c0f",
+    "text": "Das Essen ist heute nicht teuer."
+  },
+  {
+    "key": "25a111dc6fdba4a2",
+    "text": "Ich komme heute nicht zur Party."
+  },
+  {
+    "key": "deba8dece2fc9536",
+    "text": "Tim wohnt nicht in Berlin."
+  },
+  {
+    "key": "9a9ca4da7f9b3d74",
+    "text": "Ich kann morgen nicht kommen."
+  },
+  {
+    "key": "9d77cc063522cece",
+    "text": "Mein Bruder schläft nicht gut."
+  },
+  {
+    "key": "023d3f0b982a05e3",
+    "text": "Ich kaufe den Pullover."
+  },
+  {
+    "key": "214c3bde01664f52",
+    "text": "Ich kaufe ihn."
+  },
+  {
+    "key": "94847ae1fafd1f75",
+    "text": "Ich nehme sie."
+  },
+  {
+    "key": "86b5a952861de7ca",
+    "text": "Ich lese das Buch."
+  },
+  {
+    "key": "30fbbd88511f3a08",
+    "text": "Ich lese es."
+  },
+  {
+    "key": "9648e42bbba7caad",
+    "text": "Ich trinke den Kaffee."
+  },
+  {
+    "key": "bbb79ec579087573",
+    "text": "Ich trinke ihn."
+  },
+  {
+    "key": "e819f82c00009640",
+    "text": "Das ist der Bus."
+  },
+  {
+    "key": "b491ec43cc22ad57",
+    "text": "Ich fahre mit dem Bus."
+  },
+  {
+    "key": "aa6f08dd6a3f5d31",
+    "text": "Das ist die Schule."
+  },
+  {
+    "key": "9d06308ce5e5a5e8",
+    "text": "Ich komme aus der Schule."
+  },
+  {
+    "key": "f0ffb03329627867",
+    "text": "Das ist das Handy."
+  },
+  {
+    "key": "087cd6effad2a34d",
+    "text": "Ich telefoniere mit dem Handy."
+  },
+  {
+    "key": "68a84d58000dbdcc",
+    "text": "Das ist der Zug."
+  },
+  {
+    "key": "8cca0d61120b834f",
+    "text": "Wir fahren mit dem Zug."
+  },
+  {
+    "key": "abbc84c6fe4b2148",
+    "text": "Das ist die Freundin."
+  },
+  {
+    "key": "c68b38b004cd690e",
+    "text": "Ich wohne bei der Freundin."
+  },
+  {
+    "key": "02fda1292659f70b",
+    "text": "Das ist das Fahrrad."
+  },
+  {
+    "key": "a020203b6d472c4d",
+    "text": "Tim fährt mit dem Fahrrad."
+  },
+  {
+    "key": "a941d91823af77c4",
+    "text": "Das ist die Familie."
+  },
+  {
+    "key": "1680d9e5325def39",
+    "text": "Ich esse bei der Familie."
+  },
+  {
+    "key": "feb87a1023338c54",
+    "text": "Das sind die Freunde."
+  },
+  {
+    "key": "7c0dda4c028c8a38",
+    "text": "Ich gehe mit den Freunden."
+  },
+  {
+    "key": "c2101806713797c4",
+    "text": "Der Tisch ist neu. Er ist toll!"
+  },
+  {
+    "key": "b27d4e9c1deaab18",
+    "text": "Das Buch ist spannend. Es ist toll!"
+  },
+  {
+    "key": "be166c5b6ed25f53",
+    "text": "Die Lampe ist schön. Sie ist toll!"
+  },
+  {
+    "key": "715e2988146f8398",
+    "text": "Der Kaffee ist heiß. Er ist toll!"
+  },
+  {
+    "key": "f84a04ecf8ba5d78",
+    "text": "Das Handy ist modern. Es ist toll!"
+  },
+  {
+    "key": "2421cff115e17b97",
+    "text": "Die Jacke ist warm. Sie ist toll!"
+  },
+  {
+    "key": "e55367ea1be84004",
+    "text": "Der Bus ist pünktlich. Er ist toll!"
+  },
+  {
+    "key": "59933cf879e3f6fc",
+    "text": "Das Zimmer ist gemütlich. Es ist toll!"
+  },
+  {
+    "key": "dca67275f41bb0ed",
+    "text": "Die Schule ist groß. Sie ist toll!"
+  },
+  {
+    "key": "1dbf4a7f01e6069f",
+    "text": "Der Apfel ist lecker. Er ist toll!"
+  },
+  {
+    "key": "a39e92d7524dda8d",
+    "text": "Das Mädchen ist nett. Es ist toll!"
+  },
+  {
+    "key": "8881b1819a22c543",
+    "text": "Die Tasche ist praktisch. Sie ist toll!"
+  },
+  {
+    "key": "7f7ff91672058f28",
+    "text": "Ich esse bei der Gastfamilie."
+  },
+  {
+    "key": "a60b88e3d0827493",
+    "text": "Ich spreche mit dem Lehrer."
+  },
+  {
+    "key": "bdb5ed4615a3b1a0",
+    "text": "Mia wohnt bei der Freundin."
+  },
+  {
+    "key": "ba470ada3f001d3a",
+    "text": "Wir gehen nach dem Essen."
+  },
+  {
+    "key": "c71e6821ee53deff",
+    "text": "Danke, es geht mir sehr gut!"
+  },
+  {
+    "key": "98b245104a1d6cce",
+    "text": "Wie geht es dir in Deutschland?"
+  },
+  {
+    "key": "c1bde6edaaa8b635",
+    "text": "Ich helfe ihm gern."
+  },
+  {
+    "key": "7e404b2f40829bbb",
+    "text": "Ich danke ihr für die Hilfe."
+  },
+  {
+    "key": "e72a3bc50fddd15f",
+    "text": "Das Buch gefällt ihm sehr."
+  },
+  {
+    "key": "a72919912e9c4053",
+    "text": "Das Essen schmeckt uns super!"
+  },
+  {
+    "key": "eeac62908b96bd82",
+    "text": "Wie gefällt euch die Stadt?"
+  },
+  {
+    "key": "f5a5e575a4605011",
+    "text": "Wir helfen ihnen morgen."
+  },
+  {
+    "key": "f3820c4c981e049c",
+    "text": "Ich danke Ihnen, Frau Klein!"
+  },
+  {
+    "key": "0a2f9973e983031f",
+    "text": "Guten Morgen, Maite! Wie hast du geschlafen? Was möchtest du zum Frühstück trinken?"
+  },
+  {
+    "key": "d3bd1aea39b6c1ea",
+    "text": "Ich möchte bitte einen Tee mit Milch."
+  },
+  {
+    "key": "286740ac10eedcb0",
+    "text": "Also, wir fangen jetzt mit dem Text an..."
+  },
+  {
+    "key": "4bacb12e2022324c",
+    "text": "Cool, dass du aus dem Ausland da bist! Welche Sprachen kannst du sprechen?"
+  },
+  {
+    "key": "024a9955ac47c7bb",
+    "text": "Ich kann Spanisch, Englisch und ein bisschen Deutsch sprechen."
+  },
+  {
+    "key": "98cb698299ca6f92",
+    "text": "Hallo, die junge Dame! Was darf es sein?"
+  },
+  {
+    "key": "40c8788bd1109745",
+    "text": "Ich möchte ein Stück Apfelkuchen, bitte."
+  },
+  {
+    "key": "4add214d7a94e77d",
+    "text": "Hey Maite! Gehen wir am Samstag zusammen ins Kino?"
+  },
+  {
+    "key": "0ba0ec39e34e0e89",
+    "text": "Ja, klar! Wir wollen am Samstag sehr gern ins Kino gehen!"
+  },
+  {
+    "key": "a5eeaf56baed1efc",
+    "text": "Klar kannst du zur Party gehen! Aber du sollst um Mitternacht zu Hause sein, okay?"
+  },
+  {
+    "key": "d94fb94e6783dccc",
+    "text": "Ich soll um 24 Uhr zu Hause sein."
+  },
+  {
+    "key": "90fd6904766836b2",
+    "text": "Der Vater kocht heute eine Suppe."
+  },
+  {
+    "key": "d716e11f17db4ead",
+    "text": "Die Mutter liest am Abend ein Buch."
+  },
+  {
+    "key": "29b974b298601c38",
+    "text": "Der Sohn spielt gern Fußball."
+  },
+  {
+    "key": "a678b7d6ef155a16",
+    "text": "Die Tochter spricht schon gut Deutsch."
+  },
+  {
+    "key": "c062c41dcfd013e3",
+    "text": "Der Bruder hat ein neues Fahrrad."
+  },
+  {
+    "key": "cd7277497729705b",
+    "text": "Die Schwester lernt Spanisch."
+  },
+  {
+    "key": "514cb0e484abbd02",
+    "text": "Das Baby schläft sehr ruhig."
+  },
+  {
+    "key": "287141b3ffccec37",
+    "text": "Das Mädchen heißt Maite."
+  },
+  {
+    "key": "af574f99d918835d",
+    "text": "Der Kaffee ist noch heiß."
+  },
+  {
+    "key": "3ff02390cb452736",
+    "text": "Ich trinke einen Tee mit Zitrone."
+  },
+  {
+    "key": "b0b9ec82978fda1e",
+    "text": "Der Saft ist frisch und kalt."
+  },
+  {
+    "key": "a1c99657c8ddcf0f",
+    "text": "Der Käse schmeckt sehr lecker."
+  },
+  {
+    "key": "be4ab2d6ba958670",
+    "text": "Der Apfel ist rot und süß."
+  },
+  {
+    "key": "7aa65769dc0f7b19",
+    "text": "Der Salat ist gesund."
+  },
+  {
+    "key": "1ff83f99c046dde1",
+    "text": "Der Wein kommt aus Deutschland."
+  },
+  {
+    "key": "7d5968efd671a77d",
+    "text": "Die Milch ist im Kühlschrank."
+  },
+  {
+    "key": "b034e7da44e3fa30",
+    "text": "Die Butter ist nicht hart."
+  },
+  {
+    "key": "2e73852e8f4a2574",
+    "text": "Die Banane ist gelb."
+  },
+  {
+    "key": "e1317cd56e98bd97",
+    "text": "Die Suppe ist ein bisschen salzig."
+  },
+  {
+    "key": "5d922a9ed865d69c",
+    "text": "Das Wasser ist kalt."
+  },
+  {
+    "key": "1df9b89dbab691dd",
+    "text": "Das Brot ist leider trocken."
+  },
+  {
+    "key": "aa4ba577a4936dbd",
+    "text": "Das Ei ist hart gekocht."
+  },
+  {
+    "key": "3e71bddd76458ee9",
+    "text": "Das Bier ist kalt."
+  },
+  {
+    "key": "476feca0a471e656",
+    "text": "Das Eis schmeckt super lecker!"
+  },
+  {
+    "key": "b8974e921e6b9e08",
+    "text": "Der Teller ist sauber."
+  },
+  {
+    "key": "20b32c20f20c70b6",
+    "text": "Die Gabel liegt links."
+  },
+  {
+    "key": "56c52f06be84e524",
+    "text": "Die Flasche Wasser kostet zwei Euro."
+  },
+  {
+    "key": "ccb5e4d8f95eba16",
+    "text": "Die Rechnung, bitte!"
+  },
+  {
+    "key": "f929b6e47b7538b8",
+    "text": "In der Bäckerei gibt es Brötchen."
+  },
+  {
+    "key": "15fd9abdc0a6caa7",
+    "text": "Die Metzgerei macht um 18 Uhr zu."
+  },
+  {
+    "key": "eacf0d69fbd38489",
+    "text": "Die Apotheke ist gleich nebenan."
+  },
+  {
+    "key": "3579eae38c8831a5",
+    "text": "Der Supermarkt ist sehr groß."
+  },
+  {
+    "key": "21f8553867e11308",
+    "text": "Im Obstladen gibt es Äpfel und Bananen."
+  },
+  {
+    "key": "c16d2023ae5446ad",
+    "text": "Wir haben gestern Suppe gekocht."
+  },
+  {
+    "key": "f244b024bf8ef0d8",
+    "text": "Ich habe Deutsch gelernt."
+  },
+  {
+    "key": "561cca2c6fdd9f3c",
+    "text": "Wir haben Musik gehört."
+  },
+  {
+    "key": "c2ee8d1dc39c4d99",
+    "text": "Jonas hat Tennis gespielt."
+  },
+  {
+    "key": "c8885885e9c651e9",
+    "text": "Ich habe Äpfel gekauft."
+  },
+  {
+    "key": "6580ed615239faef",
+    "text": "Du hast das super gemacht!"
+  },
+  {
+    "key": "edc4256932d3d8e5",
+    "text": "Ich habe in Köln gewohnt."
+  },
+  {
+    "key": "60d76596ad0aabd0",
+    "text": "Er hat am Projekt gearbeitet."
+  },
+  {
+    "key": "b5bb7ebd42666ea3",
+    "text": "Ich habe mit meiner Mutter telefoniert."
+  },
+  {
+    "key": "970ceaf14727cf5b",
+    "text": "Mein Bruder hat das Fahrrad repariert."
+  },
+  {
+    "key": "b439848dd1f25d2f",
+    "text": "Wir haben Suppe bestellt."
+  },
+  {
+    "key": "2af34bfa9a2306c6",
+    "text": "Lukas hat die Rechnung bezahlt."
+  },
+  {
+    "key": "c3101ee5fec5f9b3",
+    "text": "Man hat hier Brot verkauft."
+  },
+  {
+    "key": "8652ce5ebf9ee018",
+    "text": "Ich habe ein Buch gelesen."
+  },
+  {
+    "key": "81cefd5c908b28c6",
+    "text": "Das Baby hat gut geschlafen."
+  },
+  {
+    "key": "c432743bd61e94a1",
+    "text": "Wir haben den Film gesehen."
+  },
+  {
+    "key": "c2af95db73cd1c5d",
+    "text": "Sie hat mir einen Apfel gegeben."
+  },
+  {
+    "key": "356f8c17f2fc8fa5",
+    "text": "Der Bus hat hier gehalten."
+  },
+  {
+    "key": "32c6c076979599e2",
+    "text": "Wir haben Pizza gegessen."
+  },
+  {
+    "key": "8da909c9eaa8adff",
+    "text": "Ich habe Wasser getrunken."
+  },
+  {
+    "key": "d68afab2dfcecc6a",
+    "text": "Sie hat die Gabel gefunden."
+  },
+  {
+    "key": "8ad81c5e57ee6f8c",
+    "text": "Ich habe eine E-Mail geschrieben."
+  },
+  {
+    "key": "6f19d515bcf9c9d7",
+    "text": "die Tomate, die Tomaten"
+  },
+  {
+    "key": "282c1cfc2668f4d2",
+    "text": "Die Tomaten sind sehr rot."
+  },
+  {
+    "key": "3061be8d34c6e9e3",
+    "text": "die Birne, die Birnen"
+  },
+  {
+    "key": "7bee48a917c19c81",
+    "text": "Wir kaufen frische Birnen."
+  },
+  {
+    "key": "1ae710a65a276f34",
+    "text": "die Zeitung, die Zeitungen"
+  },
+  {
+    "key": "0ea48fbbb74312e7",
+    "text": "Hier liegen zwei Zeitungen."
+  },
+  {
+    "key": "6edb5576c4bb289a",
+    "text": "die Bäckerei, die Bäckereien"
+  },
+  {
+    "key": "4ea457f7ce1f5d65",
+    "text": "In Berlin gibt es viele Bäckereien."
+  },
+  {
+    "key": "3e1369b20d91deec",
+    "text": "die Freundin, die Freundinnen"
+  },
+  {
+    "key": "57490c6acc4fa4be",
+    "text": "Meine Freundinnen wohnen in Köln."
+  },
+  {
+    "key": "6a128efd587ac5d3",
+    "text": "der Film, die Filme"
+  },
+  {
+    "key": "835023d9b775087f",
+    "text": "Die Filme am Freitag sind super."
+  },
+  {
+    "key": "f19a654f82328f59",
+    "text": "der Tisch, die Tische"
+  },
+  {
+    "key": "32d94b16ffb88708",
+    "text": "Im Zimmer stehen drei Tische."
+  },
+  {
+    "key": "e125691020aa8a4a",
+    "text": "der Stuhl, die Stühle"
+  },
+  {
+    "key": "db526e00fb4c68da",
+    "text": "der Sohn, die Söhne"
+  },
+  {
+    "key": "b60b839a0f6f7e4e",
+    "text": "Die Söhne spielen Fußball."
+  },
+  {
+    "key": "644a9c6fc9c4a8d9",
+    "text": "der Schuh, die Schuhe"
+  },
+  {
+    "key": "3f81c41fd22a0ef7",
+    "text": "Meine Schuhe stehen im Flur."
+  },
+  {
+    "key": "21b8673767f1cbfd",
+    "text": "das Buch, die Bücher"
+  },
+  {
+    "key": "a4da38441e1d1146",
+    "text": "Die Bücher liegen auf dem Tisch."
+  },
+  {
+    "key": "31882d90875da27e",
+    "text": "das Kind, die Kinder"
+  },
+  {
+    "key": "e2bcb8ac1c5a25b6",
+    "text": "Die Kinder lernen Deutsch."
+  },
+  {
+    "key": "e18ea7ef8f8c4757",
+    "text": "das Haus, die Häuser"
+  },
+  {
+    "key": "7739c94ba65ad9b9",
+    "text": "Die Häuser hier sind sehr alt."
+  },
+  {
+    "key": "5445f6b0f9328e4e",
+    "text": "das Ei, die Eier"
+  },
+  {
+    "key": "a6b719c488978de8",
+    "text": "Wir brauchen vier Eier."
+  },
+  {
+    "key": "d9ec2d288dff53e8",
+    "text": "das Bild, die Bilder"
+  },
+  {
+    "key": "9897077dca9dffbb",
+    "text": "Die Bilder an der Wand sind schön."
+  },
+  {
+    "key": "27a3c103ff52a673",
+    "text": "das Brötchen, die Brötchen"
+  },
+  {
+    "key": "ee0f2e70f84ee778",
+    "text": "der Schlüssel, die Schlüssel"
+  },
+  {
+    "key": "08e1d3bfd434a6c3",
+    "text": "Wo sind meine Schlüssel?"
+  },
+  {
+    "key": "e90ddb80a624f140",
+    "text": "das Auto, die Autos"
+  },
+  {
+    "key": "0013f93ae2e336c0",
+    "text": "Die Autos fahren sehr schnell."
+  },
+  {
+    "key": "f8411800f229c876",
+    "text": "das Handy, die Handys"
+  },
+  {
+    "key": "321ac6bd8e5ef40d",
+    "text": "Im Unterricht sind alle Handys aus."
+  },
+  {
+    "key": "b6220571bd1ba471",
+    "text": "der Apfel, die Äpfel"
+  },
+  {
+    "key": "b4777df8cd76f21e",
+    "text": "Die Äpfel kosten zwei Euro."
+  },
+  {
+    "key": "8231470037ec1e1e",
+    "text": "Ich gebe das Pfand ab."
+  },
+  {
+    "key": "33c4f5492e3c4587",
+    "text": "Am Sonntag haben die Geschäfte zu."
+  },
+  {
+    "key": "9d265a94e0f526a8",
+    "text": "Wir müssen kurz lüften."
+  },
+  {
+    "key": "55d6833401d53278",
+    "text": "Ich möchte bitte vier Brötchen."
+  },
+  {
+    "key": "b63e188362e09b8d",
+    "text": "Wo kommt der Müll hin?"
+  },
+  {
+    "key": "3966d8ea49c93310",
+    "text": "Soll ich die Schuhe ausziehen?"
+  },
+  {
+    "key": "959a2a0a7a656f82",
+    "text": "Können wir uns duzen?"
+  },
+  {
+    "key": "aa29d356d24687e8",
+    "text": "Ich komme fünf Minuten später."
+  },
+  {
+    "key": "36a394306bd6a2e8",
+    "text": "Ein stilles Wasser, bitte."
+  },
+  {
+    "key": "f5ac000b26fe89f3",
+    "text": "Kann man hier mit Karte zahlen?"
+  },
+  {
+    "key": "8874eb82977b74aa",
+    "text": "Achtung, hier ist der Fahrradweg!"
+  },
+  {
+    "key": "32a257f75d1a1701",
+    "text": "Die Ampel ist noch rot."
+  },
+  {
+    "key": "60fb467ff136380d",
+    "text": "Einen Döner mit allem, bitte!"
+  },
+  {
+    "key": "a51f8624d22ed114",
+    "text": "Ich nehme einmal Spaghettieis."
+  },
+  {
+    "key": "e2c03bd18ab99323",
+    "text": "Eine Apfelschorle, bitte!"
+  },
+  {
+    "key": "0e501904ffa547a8",
+    "text": "Schönen Feierabend noch!"
+  },
+  {
+    "key": "fd1e722a522c1eb8",
+    "text": "Das Referat war richtig gut."
+  },
+  {
+    "key": "4be416ceb2a357e8",
+    "text": "Ich habe eine Eins bekommen!"
+  },
+  {
+    "key": "f091843d7370c23d",
+    "text": "Was hast du in der Pause dabei?"
+  },
+  {
+    "key": "a9f6f2a40270e6c0",
+    "text": "Alles Gute zum Geburtstag!"
+  },
+  {
+    "key": "ae77fd6ed48ce698",
+    "text": "Prost! Auf eine tolle Zeit!"
+  },
+  {
+    "key": "5cc39a90eb464c80",
+    "text": "Brauchen Sie einen Kassenbon?"
+  },
+  {
+    "key": "0fbedd9845aa841a",
+    "text": "Ab zehn Uhr ist Ruhezeit."
+  },
+  {
+    "key": "6b3d2126a80da3be",
+    "text": "Möchtest du noch ein Stück Kuchen?"
+  },
+  {
+    "key": "7bfc872db065bde3",
+    "text": "Das ist voll krass, oder?"
+  },
+  {
+    "key": "fe211043a0146b13",
+    "text": "Eine Butterbrezel zum Mitnehmen, bitte."
+  },
+  {
+    "key": "485eb6cc1278a128",
+    "text": "Der Zug hat zehn Minuten Verspätung."
+  },
+  {
+    "key": "ec68d0a8f3b12df6",
+    "text": "Hier ist es richtig gemütlich."
+  },
+  {
+    "key": "03c4efe73d9f6b45",
+    "text": "Machen Sie fünfzehn Euro, stimmt so!"
+  },
+  {
+    "key": "0da78e215a1ce1bd",
+    "text": "Wollen wir einen Spaziergang machen?"
+  },
+  {
+    "key": "c8c9d8ec36f83d68",
+    "text": "Einen Kinderpunsch ohne Alkohol, bitte."
+  },
+  {
+    "key": "a9c5d500f22b6c40",
+    "text": "Ich freue mich riesig auf Deutschland!"
+  },
+  {
+    "key": "070123e30d2ac193",
+    "text": "Hallo Maite! Ich bin deine echte deutsche Stimme."
+  }
+]

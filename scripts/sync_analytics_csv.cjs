@@ -378,7 +378,7 @@ function mergeAndBuildAnalytics(remoteData, existing = {}) {
     return a.skill_id.localeCompare(b.skill_id);
   });
 
-  // 4. Activity cutoff metrics (matches computeActivityMetrics in modalverben-spiel.html)
+  // 4. Activity cutoff metrics (matches computeActivityMetrics in index.html)
   let cutoffMs = -1;
   for (const act of activity) {
     if (act.event_type === 'reset_activity' && act.timestamp) {
