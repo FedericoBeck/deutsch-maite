@@ -375,6 +375,12 @@
             title="Ver tu vitrina de medallas, insignias y rango de intercambio">
             🏅 <span id="badge-header-count">0/20</span>
           </button>
+          <button id="btn-repaso-open" type="button"
+            class="studio-control px-3 py-2 rounded-xl text-xs font-bold border-2 bg-[var(--secondary)] text-[var(--foreground)] hover:opacity-90 transition cursor-pointer inline-flex items-center gap-1.5"
+            style="border-color: var(--primary);"
+            title="Abrir tu espacio aparte de Mejora Continua con trucos y ejercicios a medida">
+            🚀 Mejora Continua <span id="repaso-header-count" class="tabular-nums">0/48</span>
+          </button>
           <button id="btn-lehrer-open" type="button"
             class="hidden studio-control px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--foreground)] hover:opacity-90 transition cursor-pointer"
             title="Abrir el panel docente de métricas y rendimiento de Maite">
@@ -4886,12 +4892,13 @@
       },
       {
         id: 'repaso',
-        title: '10. Repaso · Mejora Continua',
-        shortTitle: 'Repaso',
+        title: 'Mejora Continua',
+        shortTitle: 'Mejora Continua',
         icon: '🚀',
         isCore: false,
-        badge: 'Plan Personalizado de Maite · Sin reloj',
-        subtitle: 'Entrenamiento a medida según tus métricas reales: trucos de memoria rápida, juegos sin presión y repaso inteligente con Milo.',
+        isStandalone: true,
+        badge: 'Espacio de Mejora Continua · Sin reloj',
+        subtitle: 'Entrenamiento aparte y a medida según tus métricas reales: trucos de memoria rápida, juegos sin presión y revancha inteligente con Milo.',
         skills: [
           { id: 'repaso-akk-genero', label: '🦎 Freno al -en (Género)', colorVar: '--chart-1' },
           { id: 'repaso-negacion', label: '🧲 Imán nicht / kein', colorVar: '--chart-2' },
@@ -6023,6 +6030,7 @@
 
     const state = {
       activeTopicId: 'modalverben',
+      lastCurriculumTopicId: 'modalverben',
       activeTab: 'spickzettel',
       xp: 0,
       streak: 0,
@@ -6388,6 +6396,7 @@
       }
       if (id === 'btn-culture-fact') return 'Dato cultural 🥨';
       if (id === 'btn-badges-open') return 'Vitrina de medallas';
+      if (id === 'btn-repaso-open') return 'Mejora Continua 🚀';
       if (id === 'btn-mode-toggle') return 'Modo Turbo / Clase';
       if (id === 'btn-speed-toggle') return 'Velocidad de voz DE';
       if (id === 'btn-sfx-toggle') return 'Sonido SFX';
@@ -6488,6 +6497,9 @@
           state.activeTopicId = data.activeTopicId;
         } else if (data.activeTopicId === 'nomen_nominativ') {
           state.activeTopicId = 'genus_plural';
+        }
+        if (state.activeTopicId && state.activeTopicId !== 'repaso') {
+          state.lastCurriculumTopicId = state.activeTopicId;
         }
         if (typeof data.xp === 'number') state.xp = data.xp;
         if (typeof data.streak === 'number') state.streak = data.streak;
@@ -7447,6 +7459,21 @@
         badgesBtn.style.color = state.showBadgesPanel ? 'var(--primary-foreground)' : 'var(--foreground)';
       }
 
+      const repasoBtn = document.getElementById('btn-repaso-open');
+      const repasoTopicObj = TOPICS.find(t => t.id === 'repaso');
+      const repasoDone = (state.seenByTopic.repaso || []).length;
+      const repasoTotal = repasoTopicObj ? repasoTopicObj.alltag.length : 48;
+      const repasoCountEl = document.getElementById('repaso-header-count');
+      if (repasoCountEl) {
+        repasoCountEl.textContent = `${repasoDone}/${repasoTotal}`;
+      }
+      if (repasoBtn) {
+        const isRepasoActive = state.activeTopicId === 'repaso' && !state.showBadgesPanel && !state.showLehrerPanel;
+        repasoBtn.style.borderColor = 'var(--primary)';
+        repasoBtn.style.background = isRepasoActive ? 'var(--primary)' : 'var(--secondary)';
+        repasoBtn.style.color = isRepasoActive ? 'var(--primary-foreground)' : 'var(--foreground)';
+      }
+
       const lehrerBtn = document.getElementById('btn-lehrer-open');
       if (lehrerBtn) {
         lehrerBtn.classList.toggle('hidden', !hasLehrerSession());
@@ -7502,7 +7529,7 @@
       }
 
       const switcher = document.getElementById('topic-switcher');
-      switcher.innerHTML = TOPICS.map(t => {
+      switcher.innerHTML = TOPICS.filter(t => !t.isStandalone).map(t => {
         const active = t.id === state.activeTopicId;
         const done = (state.seenByTopic[t.id] || []).length;
         const total = t.alltag.length;
@@ -7568,6 +7595,9 @@
       clearQuestionTimer();
       state.activeTopicId = topicId;
       const topic = currentTopic();
+      if (!topic.isStandalone) {
+        state.lastCurriculumTopicId = topicId;
+      }
       if (!topic.tabs.some(t => t.id === state.activeTab)) {
         state.activeTab = topic.tabs[0].id;
       }
@@ -11748,9 +11778,15 @@
                   </p>
                 </div>
               </div>
-              <span class="px-3 py-1.5 rounded-xl bg-[var(--secondary)] border border-[var(--border)] text-xs font-bold tabular-nums">
-                Progreso total: ${totalDone}/${totalAll}
-              </span>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1.5 rounded-xl bg-[var(--secondary)] border border-[var(--border)] text-xs font-bold tabular-nums">
+                  Progreso total: ${totalDone}/${totalAll}
+                </span>
+                <button type="button" id="btn-repaso-exit"
+                  class="px-3 py-1.5 rounded-xl bg-[var(--secondary)] border border-[var(--border)] text-xs font-semibold cursor-pointer">
+                  ← Volver a temas
+                </button>
+              </div>
             </div>
           </section>
 
@@ -11831,6 +11867,10 @@
       container.querySelectorAll('[data-repaso-speak]').forEach(btn => {
         btn.addEventListener('click', () => speakDe(btn.dataset.repasoSpeak));
       });
+      const exitBtn = document.getElementById('btn-repaso-exit');
+      if (exitBtn) {
+        exitBtn.addEventListener('click', () => switchTopic(state.lastCurriculumTopicId || 'modalverben'));
+      }
     }
 
     function renderRepasoTrainer(container, tabId) {
@@ -13783,6 +13823,20 @@
       renderHeaderStats();
       renderView();
     });
+
+    const repasoOpenBtn = document.getElementById('btn-repaso-open');
+    if (repasoOpenBtn) {
+      repasoOpenBtn.addEventListener('click', () => {
+        if (state.activeTopicId === 'repaso' && !state.showBadgesPanel && !state.showLehrerPanel) {
+          switchTopic(state.lastCurriculumTopicId || 'modalverben');
+        } else {
+          if (!['repaso_mapa', 'repaso_akk', 'repaso_neg', 'repaso_modales', 'repaso_perfekt'].includes(state.activeTab)) {
+            state.activeTab = 'repaso_mapa';
+          }
+          switchTopic('repaso');
+        }
+      });
+    }
 
     const lehrerOpenBtn = document.getElementById('btn-lehrer-open');
     if (lehrerOpenBtn) {
