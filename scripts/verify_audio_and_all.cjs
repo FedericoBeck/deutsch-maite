@@ -92,7 +92,7 @@ function verifyAudioSuite(label, html, expectedBase) {
     Date, Math, Set, Map, Array, Object, Number, String, Boolean, JSON
   });
   vm.runInContext(script, ctx, { filename: label });
-  const bindings = vm.runInContext('({ AUDIO_BASE, AUDIO_KEYS, REPASO_SEMAFORO_WORDS, REPASO_MISSIONS, REPASO_DRILLS, state })', ctx);
+  const bindings = vm.runInContext('({ AUDIO_BASE, AUDIO_KEYS, REPASO_SEMAFORO_WORDS, REPASO_MISSIONS, REPASO_DRILLS, SPRECHEN_TOPICS, SPRECHEN_UNIVERSAL_REDEMITTEL, state })', ctx);
 
   // 1. Check AUDIO_BASE & AUDIO_KEYS
   assert.strictEqual(bindings.AUDIO_BASE, expectedBase, `${label}: unexpected AUDIO_BASE`);
@@ -222,7 +222,25 @@ function verifyAudioSuite(label, html, expectedBase) {
   }
   assert.strictEqual(spokenFallback.length, beforeRepasoFallback, `${label}: Repaso must NEVER fall back to robotic browser TTS`);
 
-  console.log(`PASS AUDIO SUITE: ${label} (${bindings.AUDIO_KEYS.size} MP3s verified, ${espejoChecked} Espejo checks, ${newAlltagChecked} Cap.24-26 Alltag checks, ${cardPools.length} card checks, ${einTagScenes.length} Ein Tag checks, ${repasoPhrases.length} Repaso checks)`);
+  // 10. Verify 100% of Charla A1 (Dados de conversación + Redemittel) hit neural AUDIO_KEYS (zero fallback)
+  const beforeSprechenFallback = spokenFallback.length;
+  const sprechenPhrases = [
+    ...bindings.SPRECHEN_UNIVERSAL_REDEMITTEL.map(u => u.speakDe),
+    ...bindings.SPRECHEN_TOPICS.flatMap(t => [
+      t.titleDe,
+      ...t.questions.map(q => q.de),
+      ...t.redemittel.map(r => r.speakDe),
+      ...t.vocab.map(w => w.de)
+    ])
+  ];
+  for (const line of sprechenPhrases) {
+    const k = ctx.hashPhrase(line);
+    assert(bindings.AUDIO_KEYS.has(k), `${label}: Missing Charla A1 AUDIO_KEY for "${line}"`);
+    ctx.speakDe(line);
+  }
+  assert.strictEqual(spokenFallback.length, beforeSprechenFallback, `${label}: Charla A1 must NEVER fall back to robotic browser TTS`);
+
+  console.log(`PASS AUDIO SUITE: ${label} (${bindings.AUDIO_KEYS.size} MP3s verified, ${espejoChecked} Espejo checks, ${newAlltagChecked} Cap.24-26 Alltag checks, ${cardPools.length} card checks, ${einTagScenes.length} Ein Tag checks, ${repasoPhrases.length} Repaso checks, ${sprechenPhrases.length} Charla A1 checks)`);
 }
 
 verifyAudioSuite('index.html', fs.readFileSync(PORTABLE, 'utf8'), 'audio/');

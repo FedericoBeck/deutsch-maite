@@ -142,7 +142,7 @@ function makeCtx(scriptCode, dom, label) {
     Date, Math, Set, Map, Array, Object, Number, String, Boolean, JSON
   });
   vm.runInContext(scriptCode, ctx, { filename: label });
-  const bindings = vm.runInContext('({ TOPICS, RANKS, BADGES, state, VOCAB_ARTIKEL, PARTIZIP_BUCKETS, PLURAL_BUCKETS, WHATSAPP_QUESTIONS, FLIPPED_MODULES, EIN_TAG_VERBOS_TABS, EIN_TAG_SECTIONS, EIN_TAG_SCENES, REPASO_SEMAFORO_WORDS, REPASO_MISSIONS, REPASO_DRILLS, buildEinTagInfinitePool, buildInfiniteCardPool })', ctx);
+  const bindings = vm.runInContext('({ TOPICS, RANKS, BADGES, state, VOCAB_ARTIKEL, PARTIZIP_BUCKETS, PLURAL_BUCKETS, WHATSAPP_QUESTIONS, FLIPPED_MODULES, EIN_TAG_VERBOS_TABS, EIN_TAG_SECTIONS, EIN_TAG_SCENES, REPASO_SEMAFORO_WORDS, REPASO_MISSIONS, REPASO_DRILLS, SPRECHEN_TOPICS, SPRECHEN_UNIVERSAL_REDEMITTEL, buildEinTagInfinitePool, buildInfiniteCardPool })', ctx);
   Object.assign(ctx, bindings);
   return ctx;
 }
@@ -754,6 +754,50 @@ function runSuite(label, html) {
   ctx.switchTab('repaso_orden_bloques');
   assert(viewEl.innerHTML.includes('data-repaso-opt="0"'), `${label}: repaso_orden_bloques options missing`);
 
+  // 6f. Standalone Panel — Charla A1 (Dados de Conversación + Redemittel, 11 topics #2..#12)
+  assert.strictEqual(ctx.SPRECHEN_TOPICS.length, 11, `${label}: expected 11 SPRECHEN_TOPICS (#2..#12)`);
+  assert.strictEqual(ctx.SPRECHEN_UNIVERSAL_REDEMITTEL.length, 8, `${label}: expected 8 SPRECHEN_UNIVERSAL_REDEMITTEL`);
+  const seenSprNums = new Set();
+  for (const st of ctx.SPRECHEN_TOPICS) {
+    assert(st.num >= 2 && st.num <= 12 && !seenSprNums.has(st.num), `${label}: invalid/duplicate SPRECHEN num ${st.num}`);
+    seenSprNums.add(st.num);
+    assert(st.questions.length >= 3, `${label}/${st.id}: expected >= 3 questions`);
+    assert(st.redemittel.length >= 5, `${label}/${st.id}: expected >= 5 redemittel`);
+    assert(st.vocab.length >= 8, `${label}/${st.id}: expected >= 8 vocab`);
+    const textCheck = [
+      st.titleEs, st.miloIntro, st.miloChallenge,
+      ...st.questions.map(q => q.es),
+      ...st.redemittel.map(r => r.es),
+      ...st.vocab.map(w => w.es)
+    ].join(' || ');
+    assert(!literalRegex.test(textCheck), `${label}/${st.id}: literal Spanish found in SPRECHEN topic`);
+    for (const r of st.redemittel) {
+      assert(r.speakDe && !r.speakDe.includes('...') && !r.speakDe.includes('___'), `${label}/${st.id}: speakDe must be clean full German sentence`);
+    }
+  }
+  const sprechenHeaderBtn = dom.document.getElementById('btn-sprechen-open');
+  sprechenHeaderBtn.click();
+  assert.strictEqual(ctx.state.showSprechenPanel, true, `${label}: clicking #btn-sprechen-open must open Charla A1`);
+  assert(viewEl.innerHTML.includes('dice-cube') && viewEl.innerHTML.includes('btn-sprechen-roll'), `${label}: Charla A1 dice UI missing`);
+  let prevSprNum = null;
+  for (let i = 0; i < 30; i++) {
+    const rolled = ctx.rollSprechenTopic({ instant: true });
+    assert(rolled && rolled.num >= 2 && rolled.num <= 12, `${label}: rolled invalid topic`);
+    assert(ctx.state.sprechenDie1 >= 1 && ctx.state.sprechenDie1 <= 6, `${label}: invalid die1`);
+    assert(ctx.state.sprechenDie2 >= 1 && ctx.state.sprechenDie2 <= 6, `${label}: invalid die2`);
+    assert.strictEqual(ctx.state.sprechenDie1 + ctx.state.sprechenDie2, rolled.num, `${label}: dice sum mismatch`);
+    if (prevSprNum !== null) {
+      assert.notStrictEqual(rolled.num, prevSprNum, `${label}: back-to-back duplicate Charla A1 roll (${rolled.num})`);
+    }
+    prevSprNum = rolled.num;
+  }
+  const firstSprId = ctx.SPRECHEN_TOPICS[0].id;
+  ctx.toggleSprechenTalked(firstSprId);
+  assert(ctx.state.talkedSprechenTopics.includes(firstSprId), `${label}: talkedSprechenTopics did not record topic`);
+  assert.strictEqual(dom.document.getElementById('sprechen-header-count').textContent, '1/11', `${label}: sprechen-header-count should update to 1/11`);
+  sprechenHeaderBtn.click();
+  assert.strictEqual(ctx.state.showSprechenPanel, false, `${label}: clicking #btn-sprechen-open again must close Charla A1`);
+
   // 7. Test badges unlocking & polyglot-month
   for (let i = 0; i < 12; i++) ctx.recordAttempt({ skillId: 'genus', isCorrect: true, topicId: 'genus_plural', modeType: 'alltag' });
   assert(ctx.state.stats.unlockedBadges['genus-plural-pro'], `${label}: genus-plural-pro should unlock`);
@@ -836,9 +880,10 @@ function runSuite(label, html) {
   assert(oldCtx.state.masteryByTopic.pronomen_akk && oldCtx.state.masteryByTopic.pronomen_akk['pakk-ich-du'], `${label}: missing default bucket for topic 11`);
   assert(oldCtx.state.masteryByTopic.pronomen_dat && oldCtx.state.masteryByTopic.pronomen_dat['pdat-mir-dir'], `${label}: missing default bucket for topic 12`);
   assert(oldCtx.state.masteryByTopic.indefinitpronomen && oldCtx.state.masteryByTopic.indefinitpronomen['indef-man'], `${label}: missing default bucket for topic 13`);
+  assert.strictEqual(oldCtx.state.talkedSprechenTopics.length, 0, `${label}: legacy save should default talkedSprechenTopics to []`);
   assert.strictEqual(oldCtx.state.masteryByTopic.modalverben.können.right, 4);
 
-  console.log(`PASS: ${label} (14 topics, 26 badges, 11 core infinite generators x80 + Mejora Continua 84 drills verified)`);
+  console.log(`PASS: ${label} (14 topics, 26 badges, 11 core infinite generators x80 + Mejora Continua 84 drills + Charla A1 11 dice topics verified)`);
 }
 
 const portableHtml = fs.readFileSync(PORTABLE, 'utf8');
