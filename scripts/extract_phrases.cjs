@@ -94,7 +94,7 @@ const ctx = vm.createContext({
   Date, Math, Set, Map, Array, Object, Number, String, Boolean, JSON
 });
 vm.runInContext(script, ctx);
-const bindings = vm.runInContext('({ TOPICS, VERBS, AVENTURA_SCENES, VOCAB_ARTIKEL, PARTIZIP_BUCKETS, PLURAL_BUCKETS, GERMAN_CULTURE_FACTS, PRAESENS_INF_BANK, PRAESENS_SUBJECTS, PERFEKT_INF_VERBS, PERFEKT_INF_SUBJECTS, NOMEN_BANK, FLIPPED_MODULES, EIN_TAG_SCENES, DATIV_MIRROR_BANK, DATIV_ALLTAG_REPL_ITEMS, DATIV_ALLTAG_PREP_ITEMS, DATIV_ALLTAG_PRON_ITEMS, REPASO_SEMAFORO_WORDS, REPASO_MISSIONS, REPASO_DRILLS, buildEinTagInfinitePool, buildInfiniteCardPool, state, renderSpickzettel })', ctx);
+const bindings = vm.runInContext('({ TOPICS, VERBS, AVENTURA_SCENES, VOCAB_ARTIKEL, PARTIZIP_BUCKETS, PLURAL_BUCKETS, GERMAN_CULTURE_FACTS, PRAESENS_INF_BANK, PRAESENS_SUBJECTS, PERFEKT_INF_VERBS, PERFEKT_INF_SUBJECTS, NOMEN_BANK, FLIPPED_MODULES, EIN_TAG_SCENES, DATIV_MIRROR_BANK, DATIV_ALLTAG_REPL_ITEMS, DATIV_ALLTAG_PREP_ITEMS, DATIV_ALLTAG_PRON_ITEMS, PRONOMEN_AKK_MIRROR_BANK, PRONOMEN_AKK_ALLTAG_OBJ_ITEMS, PRONOMEN_AKK_ALLTAG_PERSON_ITEMS, PRONOMEN_DAT_MIRROR_BANK, PRONOMEN_DAT_ALLTAG_VERB_ITEMS, PRONOMEN_DAT_ALLTAG_PREP_ITEMS, PRONOMEN_DAT_ALLTAG_DUEL_ITEMS, INDEFINIT_MIRROR_BANK, INDEFINIT_ALLTAG_MAN_ITEMS, INDEFINIT_ALLTAG_JEMAND_ITEMS, INDEFINIT_ALLTAG_EINER_ITEMS, REPASO_SEMAFORO_WORDS, REPASO_MISSIONS, REPASO_DRILLS, buildEinTagInfinitePool, buildInfiniteCardPool, state, renderSpickzettel })', ctx);
 
 const phrases = new Set();
 const addPhrase = raw => {
@@ -238,6 +238,34 @@ for (const p of (bindings.DATIV_ALLTAG_PREP_ITEMS || [])) {
 }
 for (const pr of (bindings.DATIV_ALLTAG_PRON_ITEMS || [])) {
   addPhrase(fillBlanks(pr.promptDe, pr.ans));
+}
+
+// 3F. Topics 11–13 — Personalpronomen Akk (Cap. 24), Dat (Cap. 25), Indefinitpronomen (Cap. 26)
+for (const mr of [
+  ...(bindings.PRONOMEN_AKK_MIRROR_BANK || []),
+  ...(bindings.PRONOMEN_DAT_MIRROR_BANK || []),
+  ...(bindings.INDEFINIT_MIRROR_BANK || [])
+]) {
+  addPhrase(mr.sourceDe);
+  addPhrase(`${mr.targetPrefix}${mr.expected[0]}${mr.targetSuffix}`);
+}
+for (const o of (bindings.PRONOMEN_AKK_ALLTAG_OBJ_ITEMS || [])) {
+  addPhrase(`Ich ${o.verb} ${o.pron} gern.`);
+}
+for (const p of (bindings.PRONOMEN_AKK_ALLTAG_PERSON_ITEMS || [])) {
+  addPhrase(fillBlanks(p.promptDe, p.ans));
+}
+for (const item of [
+  ...(bindings.PRONOMEN_DAT_ALLTAG_VERB_ITEMS || []),
+  ...(bindings.PRONOMEN_DAT_ALLTAG_PREP_ITEMS || []),
+  ...(bindings.PRONOMEN_DAT_ALLTAG_DUEL_ITEMS || []),
+  ...(bindings.INDEFINIT_ALLTAG_JEMAND_ITEMS || []),
+  ...(bindings.INDEFINIT_ALLTAG_EINER_ITEMS || [])
+]) {
+  addPhrase(fillBlanks(item.promptDe, item.ans));
+}
+for (const m of (bindings.INDEFINIT_ALLTAG_MAN_ITEMS || [])) {
+  addPhrase(fillBlanks(m.promptDe, m.verb));
 }
 
 // 4. Aventura + Vocab + Partizip

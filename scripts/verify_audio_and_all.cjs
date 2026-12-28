@@ -145,11 +145,11 @@ function verifyAudioSuite(label, html, expectedBase) {
   ];
   assert.strictEqual(ctx.pickBestGermanVoice().name, 'Anna');
 
-  // 7. Verify 100% of Infinite Espejo sentences across all 4 Espejo topics hit neural AUDIO_KEYS (zero browser fallback)
+  // 7. Verify 100% of Infinite Espejo sentences across all 9 Espejo topics hit neural AUDIO_KEYS (zero browser fallback)
   const beforeEspejoFallback = spokenFallback.length;
   const beforeEspejoAudio = playedAudio.length;
   let espejoChecked = 0;
-  for (const tid of ['praesens', 'perfekt', 'genus_plural', 'nominativ', 'akkusativ', 'dativ_pronomen']) {
+  for (const tid of ['praesens', 'perfekt', 'genus_plural', 'nominativ', 'akkusativ', 'dativ_pronomen', 'pronomen_akk', 'pronomen_dat', 'indefinitpronomen']) {
     const topic = vm.runInContext('TOPICS', ctx).find(t => t.id === tid);
     const seen = new Set();
     for (let i = 0; i < 60; i++) {
@@ -169,7 +169,24 @@ function verifyAudioSuite(label, html, expectedBase) {
     }
   }
   assert.strictEqual(spokenFallback.length, beforeEspejoFallback, `${label}: Infinite Espejo must NEVER fall back to robotic browser TTS`);
-  assert.strictEqual(playedAudio.length, beforeEspejoAudio + 36, `${label}: Expected neural MP3 playback for sampled Espejo phrases`);
+  assert.strictEqual(playedAudio.length, beforeEspejoAudio + 54, `${label}: Expected neural MP3 playback for sampled Espejo phrases`);
+
+  // 7b. Verify sampled Infinite Alltag sentences for Cap. 24-26 topics hit neural AUDIO_KEYS (zero fallback)
+  const beforeNewAlltagFallback = spokenFallback.length;
+  let newAlltagChecked = 0;
+  for (const tid of ['pronomen_akk', 'pronomen_dat', 'indefinitpronomen']) {
+    const topic = vm.runInContext('TOPICS', ctx).find(t => t.id === tid);
+    const seen = new Set();
+    for (let i = 0; i < 30; i++) {
+      const q = topic.generator.nextAlltag('mix', seen);
+      const line = ctx.fillBlanks(q.promptDe, q.options[q.correct]);
+      const k = ctx.hashPhrase(line);
+      assert(bindings.AUDIO_KEYS.has(k), `${label}/${tid}: Missing Infinite Alltag AUDIO_KEY for "${line}"`);
+      ctx.speakDe(line);
+      newAlltagChecked += 1;
+    }
+  }
+  assert.strictEqual(spokenFallback.length, beforeNewAlltagFallback, `${label}: New Cap. 24-26 Infinite Alltag must NEVER fall back to robotic browser TTS`);
 
   // 8. Verify 100% of Infinite Wortkarten cards & Ein Tag scenes hit neural AUDIO_KEYS
   const beforeCardsFallback = spokenFallback.length;
@@ -205,7 +222,7 @@ function verifyAudioSuite(label, html, expectedBase) {
   }
   assert.strictEqual(spokenFallback.length, beforeRepasoFallback, `${label}: Repaso must NEVER fall back to robotic browser TTS`);
 
-  console.log(`PASS AUDIO SUITE: ${label} (${bindings.AUDIO_KEYS.size} MP3s verified, ${espejoChecked} Espejo checks, ${cardPools.length} card checks, ${einTagScenes.length} Ein Tag checks, ${repasoPhrases.length} Repaso checks)`);
+  console.log(`PASS AUDIO SUITE: ${label} (${bindings.AUDIO_KEYS.size} MP3s verified, ${espejoChecked} Espejo checks, ${newAlltagChecked} Cap.24-26 Alltag checks, ${cardPools.length} card checks, ${einTagScenes.length} Ein Tag checks, ${repasoPhrases.length} Repaso checks)`);
 }
 
 verifyAudioSuite('index.html', fs.readFileSync(PORTABLE, 'utf8'), 'audio/');

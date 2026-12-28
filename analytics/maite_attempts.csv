@@ -93,3 +93,106 @@ timestamp,topic_id,skill_id,mode,prompt,chosen,correct,is_correct,is_milo_rescue
 2026-12-23T19:48:24.676Z,akkusativ,nom-vs-akk,Alltag ∞,"Das ist ___ Zimmer, und ich brauche ___ Zimmer.",ein / ein,ein / ein,true,false
 2026-12-23T19:48:34.254Z,akkusativ,nom-vs-akk,Alltag ∞,___ Schlüssel ist neu. Wir sehen ___ Schlüssel sofort!,Der / den,Der / den,true,false
 2026-12-23T19:48:51.513Z,akkusativ,akk-verben,Alltag ∞,Hier gibt es leider ___ Lehrerin.,keine,keine,true,false
+2026-12-24T14:21:43.206Z,repaso,repaso-perfekt-base,Repaso · Perfekt & Bases,___ bitte etwas langsamer!,Sprechen Sie,Sprechen Sie,true,false
+2026-12-24T14:21:52.489Z,repaso,repaso-perfekt-base,Repaso · Perfekt & Bases,Ich ___ morgens um sieben Uhr ___.,stehe / auf,stehe / auf,true,false
+2026-12-24T14:21:55.638Z,repaso,repaso-perfekt-base,Repaso · Perfekt & Bases,___ bitte etwas langsamer!,Sprechen Sie,Sprechen Sie,true,false
+2026-12-26T20:07:59.863Z,dativ_pronomen,dativ-pronomen,Alltag ∞,Ich helfe ___ gern.,ihm,ihm,true,false
+2026-12-26T20:08:11.511Z,dativ_pronomen,er-es-sie,Alltag ∞,Das Buch ist spannend. ___ ist toll!,Es,Es,true,false
+2026-12-26T20:08:22.245Z,dativ_pronomen,er-es-sie,Alltag ∞,Der Bus ist pünktlich. ___ ist toll!,Es,Er,false,false
+2026-12-26T20:08:27.416Z,dativ_pronomen,er-es-sie,Alltag ∞,Der Bus ist pünktlich. ___ ist toll!,Er,Er,true,true
+2026-12-26T21:37:34.611Z,dativ_pronomen,dativ-pronomen,Alltag ∞,Das Essen schmeckt ___ super!,uns,uns,true,false
+2026-12-26T21:37:45.643Z,dativ_pronomen,er-es-sie,Alltag ∞,Das Mädchen ist nett. ___ ist toll!,Ihm,Es,false,false
+2026-12-26T21:38:07.702Z,dativ_pronomen,dativ-pronomen,Alltag ∞,Wir helfen ___ morgen.,ihnen,ihnen,true,false
+2026-12-26T21:38:25.931Z,dativ_pronomen,dativ-artikel,Alltag ∞,Tim fährt mit ___ Fahrrad.,dem,dem,true,false
+2026-12-26T21:38:38.407Z,dativ_pronomen,dativ-pronomen,Alltag ∞,Ich helfe ___ gern.,ihm,ihm,true,false
+2026-12-26T21:39:03.473Z,dativ_pronomen,dativ-pronomen,Alltag ∞,Wie geht es ___ in Deutschland?,dir,dir,true,false
+2026-12-26T21:39:17.629Z,dativ_pronomen,er-es-sie,Alltag ∞,Der Apfel ist lecker. ___ ist toll!,Er,Er,true,false
+2026-12-26T21:39:31.150Z,dativ_pronomen,er-es-sie,Alltag ∞,Die Lampe ist schön. ___ ist toll!,Sie,Sie,true,false
+2026-12-26T21:39:57.081Z,dativ_pronomen,dativ-artikel,Alltag ∞,Wir gehen nach ___ Essen.,den,dem,false,false
+2026-12-26T21:40:05.666Z,dativ_pronomen,dativ-artikel,Alltag ∞,Wir gehen nach ___ Essen.,dem,dem,true,true
+2026-12-26T21:40:16.032Z,dativ_pronomen,er-es-sie,Alltag ∞,Die Schule ist groß. ___ ist toll!,Sie,Sie,true,false
+2026-12-26T21:40:30.207Z,dativ_pronomen,er-es-sie,Alltag ∞,Das Buch ist spannend. ___ ist toll!,Es,Es,true,false
+2026-12-26T21:40:46.472Z,dativ_pronomen,dativ-artikel,Alltag ∞,Ich fahre mit ___ Bus.,dem,dem,true,false
+2026-12-26T21:41:09.285Z,dativ_pronomen,er-es-sie,Alltag ∞,Das Zimmer ist gemütlich. ___ ist toll!,Es,Es,true,false
+2026-12-26T21:41:20.508Z,dativ_pronomen,er-es-sie,Alltag ∞,Der Tisch ist neu. ___ ist toll!,Er,Er,true,false
+2026-12-26T21:41:29.440Z,dativ_pronomen,dativ-artikel,Alltag ∞,Ich komme aus ___ Schule.,der,der,true,false
+2026-12-26T21:41:40.767Z,dativ_pronomen,dativ-artikel,Alltag ∞,Ich spreche mit ___ Lehrer.,dem,dem,true,false
+2026-12-26T21:42:29.235Z,dativ_pronomen,dativ-artikel,Alltag ∞,Ich esse bei ___ Gastfamilie.,der,der,true,false
+2026-12-26T21:42:52.944Z,dativ_pronomen,dativ-artikel,Alltag ∞,Wir fahren mit ___ Zug.,dem,dem,true,false
+2026-12-26T21:42:59.260Z,dativ_pronomen,er-es-sie,Alltag ∞,Das Handy ist modern. ___ ist toll!,Es,Es,true,false
+2026-12-26T21:43:10.024Z,dativ_pronomen,er-es-sie,Alltag ∞,Der Bus ist pünktlich. ___ ist toll!,Er,Er,true,false
+2026-12-26T21:43:44.446Z,dativ_pronomen,dativ-pronomen,Satz-Mixer ∞,Respondé que hoy te sentís re bien.,Es mir geht sehr gut heute,Es geht mir heute sehr gut,false,false
+2026-12-26T21:44:38.023Z,dativ_pronomen,dativ-artikel,Satz-Mixer ∞,De dónde viene la chica (das Mädchen).,Das Mädchen kommt aus Berlin,Das Mädchen kommt aus Berlin,true,false
+2026-12-26T21:44:48.673Z,dativ_pronomen,dativ-artikel,Satz-Mixer ∞,A la tarde jugás con los amigos.,Am Nachmittag spiele ich mit den Freunden,Am Nachmittag spiele ich mit den Freunden,true,false
+2026-12-26T21:45:05.493Z,dativ_pronomen,er-es-sie,Satz-Mixer ∞,"Reemplazá ""der Tisch"" por su pronombre.",Der Tisch ist groß und er ist neu,Der Tisch ist groß und er ist neu,true,false
+2026-12-26T21:45:20.840Z,dativ_pronomen,er-es-sie,Satz-Mixer ∞,"Reemplazá ""die Tasche"" por su pronombre.",Die Tasche ist schön und sie ist praktisch,Die Tasche ist schön und sie ist praktisch,true,false
+2026-12-26T21:45:28.981Z,dativ_pronomen,dativ-pronomen,Satz-Mixer ∞,Preguntale a tu amiga cómo está hoy.,Wie geht es dir heute,Wie geht es dir heute,true,false
+2026-12-26T21:45:47.589Z,dativ_pronomen,er-es-sie,Satz-Mixer ∞,"Usá ""es"" para reemplazar ""das Mädchen"".",Es Monat lernt Deutsch einem seit,Es lernt seit einem Monat Deutsch,false,false
+2026-12-26T21:46:38.803Z,dativ_pronomen,er-es-sie,Satz-Mixer ∞,"Reemplazá ""der Kaffee"" con su pronombre.",Er steht dem Tisch auf,Er steht auf dem Tisch,false,false
+2026-12-26T21:46:48.101Z,dativ_pronomen,er-es-sie,Satz-Mixer ∞,"Reemplazá ""der Kaffee"" con su pronombre.",Er steht auf dem Tisch,Er steht auf dem Tisch,true,true
+2026-12-26T21:47:00.287Z,dativ_pronomen,dativ-verben-prep,Satz-Mixer ∞,El celular es del papá (gehören + Dativ).,Das Handy dem Vater gehört,Das Handy gehört dem Vater,false,false
+2026-12-26T21:47:06.005Z,dativ_pronomen,dativ-verben-prep,Satz-Mixer ∞,El celular es del papá (gehören + Dativ).,Das Handy gehört dem Vater,Das Handy gehört dem Vater,true,true
+2026-12-26T21:47:29.233Z,dativ_pronomen,dativ-verben-prep,Satz-Mixer ∞,Ayudás a tu hermano anfitrión a estudiar.,Ich helfe beim Lernen dem Bruder,Ich helfe dem Bruder beim Lernen,false,false
+2026-12-26T21:47:39.415Z,dativ_pronomen,dativ-verben-prep,Satz-Mixer ∞,Ayudás a tu hermano anfitrión a estudiar.,Ich helfe dem Bruder beim Lernen,Ich helfe dem Bruder beim Lernen,true,true
+2026-12-26T21:47:53.559Z,dativ_pronomen,dativ-pronomen,Satz-Mixer ∞,Le regalás una flor a ella (ihr).,Ich schenke ihr eine Blume,Ich schenke ihr eine Blume,true,false
+2026-12-26T21:48:50.089Z,dativ_pronomen,dativ-artikel,Satz-Mixer ∞,Cómo vas todos los días al colegio (mit + Dativ).,Ich fahre Schule mit zur dem Bus,Ich fahre mit dem Bus zur Schule,false,false
+2026-12-26T21:49:24.439Z,dativ_pronomen,dativ-pronomen,Satz-Mixer ∞,Decí que te encanta la habitación.,Das Zimmer gefällt mir sehr gut,Das Zimmer gefällt mir sehr gut,true,false
+2026-12-26T21:49:36.245Z,dativ_pronomen,dativ-pronomen,Satz-Mixer ∞,Le das el libro a él (ihm).,Ich gebe ihm das Buch,Ich gebe ihm das Buch,true,false
+2026-12-26T21:50:01.343Z,dativ_pronomen,dativ-pronomen,Satz-Mixer ∞,El regalo les gusta mucho a ellos.,Das Geschenk gefällt ihnen sehr,Das Geschenk gefällt ihnen sehr,true,false
+2026-12-26T21:50:24.559Z,dativ_pronomen,dativ-verben-prep,Satz-Mixer ∞,A la hermana le gusta la sopa.,Die Suppe schmeckt der Schwester sehr gut,Die Suppe schmeckt der Schwester sehr gut,true,false
+2026-12-26T21:50:45.004Z,dativ_pronomen,dativ-verben-prep,Satz-Mixer ∞,Agradecé a la profesora por la ayuda.,Ich danke die Lehrerin für der Hilfe,Ich danke der Lehrerin für die Hilfe,false,false
+2026-12-26T21:50:55.055Z,dativ_pronomen,dativ-verben-prep,Satz-Mixer ∞,Agradecé a la profesora por la ayuda.,Ich danke der Lehrerin für die Hilfe,Ich danke der Lehrerin für die Hilfe,true,true
+2026-12-26T21:51:06.069Z,dativ_pronomen,dativ-artikel,Satz-Mixer ∞,Recién volvemos del colegio.,Wir kommen aus gerade der Schule,Wir kommen gerade aus der Schule,false,false
+2026-12-26T21:51:16.099Z,dativ_pronomen,dativ-artikel,Satz-Mixer ∞,Recién volvemos del colegio.,Wir kommen gerade aus der Schule,Wir kommen gerade aus der Schule,true,true
+2026-12-26T21:51:33.277Z,dativ_pronomen,dativ-verben-prep,Satz-Mixer ∞,A la hermana le gusta la sopa.,Die Suppe schmeckt sehr gut der Schwester,Die Suppe schmeckt der Schwester sehr gut,false,false
+2026-12-26T21:51:38.647Z,dativ_pronomen,dativ-verben-prep,Satz-Mixer ∞,A la hermana le gusta la sopa.,Die Suppe schmeckt der Schwester sehr gut,Die Suppe schmeckt der Schwester sehr gut,true,true
+2026-12-26T21:51:50.431Z,dativ_pronomen,er-es-sie,Satz-Mixer ∞,"Usá ""es"" para reemplazar ""das Mädchen"".",Es lernt seit Monat einem Deutsch,Es lernt seit einem Monat Deutsch,false,false
+2026-12-26T21:51:54.463Z,dativ_pronomen,er-es-sie,Satz-Mixer ∞,"Usá ""es"" para reemplazar ""das Mädchen"".",Es lernt seit einem Monat Deutsch,Es lernt seit einem Monat Deutsch,true,true
+2026-12-26T21:52:08.544Z,dativ_pronomen,er-es-sie,Espejo,Das Handy ist modern.,Es,Es,true,false
+2026-12-26T21:52:20.144Z,dativ_pronomen,er-es-sie,Espejo,Die Schule ist groß.,Sie,Sie,true,false
+2026-12-26T21:52:38.233Z,dativ_pronomen,dativ-pronomen,Espejo,Ich antworte der Lehrerin.,ihm,ihr,false,false
+2026-12-26T21:52:41.964Z,dativ_pronomen,dativ-pronomen,Espejo,Ich antworte der Lehrerin.,ihr,ihr,true,true
+2026-12-26T21:52:48.118Z,dativ_pronomen,er-es-sie,Espejo,Der Bus ist pünktlich.,Er,Er,true,false
+2026-12-26T21:53:03.562Z,dativ_pronomen,dativ-artikel,Espejo,Das ist das Fahrrad.,dem,dem,true,false
+2026-12-26T21:53:11.404Z,dativ_pronomen,dativ-pronomen,Espejo,Ich danke der Mutter.,ihm,ihr,false,false
+2026-12-26T21:53:14.565Z,dativ_pronomen,dativ-pronomen,Espejo,Ich danke der Mutter.,ihr,ihr,true,true
+2026-12-26T21:54:31.808Z,dativ_pronomen,er-es-sie,Espejo,Das Mädchen ist siebzehn.,Es,Es,true,false
+2026-12-26T21:57:56.511Z,dativ_pronomen,dativ-pronomen,Espejo,Das Buch gehört dem Vater.,er,ihm,false,false
+2026-12-26T21:58:01.847Z,dativ_pronomen,dativ-pronomen,Espejo,Das Buch gehört dem Vater.,ihm,ihm,true,true
+2026-12-26T21:58:15.084Z,dativ_pronomen,dativ-pronomen,Espejo,Ich helfe dem Bruder.,ihm,ihm,true,false
+2026-12-26T21:58:59.234Z,dativ_pronomen,er-es-sie,Espejo,Ich kaufe den Pullover.,es,ihn,false,false
+2026-12-26T22:00:24.231Z,dativ_pronomen,dativ-pronomen,Espejo,Wir helfen den Freunden.,ihnen,ihnen,true,false
+2026-12-26T22:00:48.746Z,dativ_pronomen,er-es-sie,Espejo,Die Bücher sind neu.,Sie,Sie,true,false
+2026-12-26T22:01:51.856Z,dativ_pronomen,dativ-pronomen,Espejo,Das Zimmer gefällt dem Mädchen.,ihr,ihm,false,false
+2026-12-26T22:02:14.877Z,dativ_pronomen,er-es-sie,Espejo,Der Tisch ist neu.,Er,Er,true,false
+2026-12-26T22:02:33.732Z,dativ_pronomen,dativ-artikel,Espejo,Das ist die Schule.,ihr,der,false,false
+2026-12-26T22:02:36.217Z,dativ_pronomen,dativ-artikel,Espejo,Das ist die Schule.,der,der,true,true
+2026-12-26T22:03:21.329Z,dativ_pronomen,dativ-artikel,Espejo,Das ist das Handy.,dem,dem,true,false
+2026-12-26T22:03:26.567Z,dativ_pronomen,er-es-sie,Espejo,Das Buch ist toll.,Es,Es,true,false
+2026-12-26T22:03:35.864Z,dativ_pronomen,er-es-sie,Espejo,Die Lampe ist schön.,Sie,Sie,true,false
+2026-12-26T22:03:46.184Z,dativ_pronomen,dativ-artikel,Espejo,Das ist die Freundin.,der,der,true,false
+2026-12-26T22:03:53.489Z,dativ_pronomen,er-es-sie,Espejo,Das Brot ist frisch.,Es,Es,true,false
+2026-12-26T22:04:18.775Z,dativ_pronomen,er-es-sie,Espejo,Ich lese das Buch.,ihm,es,false,false
+2026-12-26T22:04:35.495Z,dativ_pronomen,er-es-sie,Espejo,Ich trinke den Kaffee.,er,ihn,false,false
+2026-12-26T22:04:59.799Z,dativ_pronomen,dativ-artikel,Espejo,Das ist der Zug.,ihm,dem,false,false
+2026-12-26T22:05:02.791Z,dativ_pronomen,dativ-artikel,Espejo,Das ist der Zug.,dem,dem,true,true
+2026-12-26T22:05:20.567Z,dativ_pronomen,er-es-sie,Blitz-Runde ∞,"¿Con qué pronombre reemplazás ""Das Buch"" y ""Das Handy""?",es,es,true,false
+2026-12-26T22:05:25.504Z,dativ_pronomen,er-es-sie,Blitz-Runde ∞,"¿Con qué pronombre reemplazás ""Die Schule"" y ""Die Lampe""?",sie,sie,true,false
+2026-12-26T22:05:31.261Z,dativ_pronomen,dativ-pronomen,Blitz-Runde ∞,"¿Cómo dices ""a mí"" (ich) en Dativ?",mir,mir,true,false
+2026-12-26T22:05:36.561Z,dativ_pronomen,er-es-sie,Blitz-Runde ∞,"En ""Der Tisch ist neu"", ¿con qué pronombre reemplazás ""Der Tisch""?",er,er,true,false
+2026-12-26T22:05:45.249Z,dativ_pronomen,er-es-sie,Blitz-Runde ∞,"En ""Die Äpfel sind lecker. ___ kosten 2 Euro."", ¿qué va?",Sie,Sie,true,false
+2026-12-26T22:05:51.621Z,dativ_pronomen,dativ-pronomen,Blitz-Runde ∞,"Completa: ""Ich danke ___."" (sie singular)",ihr,ihr,true,false
+2026-12-26T22:05:55.015Z,dativ_pronomen,dativ-pronomen,Blitz-Runde ∞,"Completa: ""Wie geht es ___?"" (du)",dir,dir,true,false
+2026-12-26T22:06:00.937Z,dativ_pronomen,dativ-verben-prep,Blitz-Runde ∞,Elige el verbo que rige SIEMPRE Dativ:,helfen (ayudar),helfen (ayudar),true,false
+2026-12-26T22:06:17.793Z,dativ_pronomen,er-es-sie,Blitz-Runde ∞,"¿Qué pronombre reemplaza a ""das Mädchen""?",es,es,true,false
+2026-12-26T22:06:22.706Z,dativ_pronomen,dativ-pronomen,Blitz-Runde ∞,"Completa: ""Ich helfe ___."" (er)",ihm,ihm,true,false
+2026-12-26T22:06:35.891Z,dativ_pronomen,dativ-artikel,Blitz-Runde ∞,"En Dativ, ¿a qué cambian ""der"" (masc.) y ""das"" (neutro)?","Ambos a ""dem""","Ambos a ""dem""",true,false
+2026-12-26T22:06:40.957Z,dativ_pronomen,dativ-verben-prep,Blitz-Runde ∞,¿Cuál grupo rige SIEMPRE Dativ?,"mit, bei, zu, aus, nach, von, seit","mit, bei, zu, aus, nach, von, seit",true,false
+2026-12-26T22:06:51.262Z,dativ_pronomen,er-es-sie,Blitz-Runde ∞,¿Qué relación te salva siempre en Alemania?,der→er · das→es · die→sie,der→er · das→es · die→sie,true,false
+2026-12-26T22:06:55.827Z,dativ_pronomen,dativ-pronomen,Blitz-Runde ∞,"Completa: ""Das Geschenk gefällt ___."" (ellos)",ihnen,ihnen,true,false
+2026-12-26T22:07:03.987Z,dativ_pronomen,dativ-pronomen,Blitz-Runde ∞,"Completa: ""Ich danke ___ sehr!"" (usted formal)",Sie,Ihnen,false,false
+2026-12-26T22:07:06.156Z,dativ_pronomen,dativ-pronomen,Blitz-Runde ∞,"Completa: ""Ich danke ___ sehr!"" (usted formal)",Ihnen,Ihnen,true,true
+2026-12-26T22:07:11.983Z,dativ_pronomen,dativ-artikel,Blitz-Runde ∞,"En Dativ, ¿cómo cambia el femenino ""die Lampe""?",der Lampe,der Lampe,true,false
+2026-12-26T22:07:20.201Z,dativ_pronomen,dativ-artikel,Blitz-Runde ∞,"Completa rápido: ""mit ___ Freunden (plural)""",den,den,true,false
+2026-12-26T22:07:32.956Z,dativ_pronomen,dativ-pronomen,Blitz-Runde ∞,¿Qué par NO cambia entre Akkusativ y Dativ?,er / sie,wir (uns) / ihr (euch),false,false
+2026-12-26T22:07:50.036Z,dativ_pronomen,dativ-pronomen,Blitz-Runde ∞,"Completa: ""Ich helfe ___."" (er)",ihm,ihm,true,false

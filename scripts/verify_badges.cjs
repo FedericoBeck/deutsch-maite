@@ -166,7 +166,7 @@ function runFunctionalSuite(label, html) {
 
   // 1. Ranks & Badges counts
   assert.strictEqual(ctx.RANKS.length, 6, `${label}: expected 6 ranks`);
-  assert.strictEqual(ctx.BADGES.length, 23, `${label}: expected 23 badges`);
+  assert.strictEqual(ctx.BADGES.length, 26, `${label}: expected 26 badges`);
 
   // 2. getRankInfo boundaries
   const r0 = ctx.getRankInfo(0);
@@ -185,7 +185,7 @@ function runFunctionalSuite(label, html) {
 
   // 3. Initial state
   assert.strictEqual(Object.keys(ctx.state.stats.unlockedBadges).length, 0);
-  assert.strictEqual(document.getElementById('badge-header-count').textContent, '0/23');
+  assert.strictEqual(document.getElementById('badge-header-count').textContent, '0/26');
 
   // 4. First correct answer unlocks first-step
   ctx.recordAttempt({ skillId: 'können', isCorrect: true, baseXp: 15, topicId: 'modalverben', modeType: 'alltag' });
@@ -233,7 +233,7 @@ function runFunctionalSuite(label, html) {
   assert.strictEqual(ctx.state.showBadgesPanel, true);
   const vitrinaHtml = document.getElementById('view-container').innerHTML;
   assert(vitrinaHtml.includes('Vitrina de Medallas de Maite'), `${label}: Vitrina header missing`);
-  assert.strictEqual((vitrinaHtml.match(/<article /g) || []).length, 23, `${label}: Expected 23 badge cards in Vitrina`);
+  assert.strictEqual((vitrinaHtml.match(/<article /g) || []).length, 26, `${label}: Expected 26 badge cards in Vitrina`);
 
   // Filter unlocked vs locked
   const unlockedCount = Object.keys(ctx.state.stats.unlockedBadges).length;
@@ -243,7 +243,7 @@ function runFunctionalSuite(label, html) {
 
   ctx.state.badgeFilter = 'locked';
   ctx.renderBadgesGallery(document.getElementById('view-container'));
-  assert.strictEqual((document.getElementById('view-container').innerHTML.match(/<article /g) || []).length, 23 - unlockedCount);
+  assert.strictEqual((document.getElementById('view-container').innerHTML.match(/<article /g) || []).length, 26 - unlockedCount);
 
   // 8. Reset clears stats, badges, banner, panel
   ctx.resetAllHistory();
@@ -251,7 +251,7 @@ function runFunctionalSuite(label, html) {
   assert.strictEqual(ctx.state.stats.totalCorrect, 0);
   assert.strictEqual(Object.keys(ctx.state.stats.unlockedBadges).length, 0);
   assert.strictEqual(ctx.state.showBadgesPanel, false);
-  assert.strictEqual(document.getElementById('badge-header-count').textContent, '0/23');
+  assert.strictEqual(document.getElementById('badge-header-count').textContent, '0/26');
   assert(document.getElementById('badge-unlock-banner').classList.contains('hidden'));
 
   // 9. Legacy v2 localStorage backward compatibility (missing stats)

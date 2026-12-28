@@ -424,6 +424,82 @@
     "text": "Ich helfe ihm. Ich danke ihr."
   },
   {
+    "key": "01aa57dc6758d4d2",
+    "text": "Ich kaufe den Tisch. Ich kaufe ihn."
+  },
+  {
+    "key": "29eef1c3664865ad",
+    "text": "Ich lese das Buch. Ich lese es."
+  },
+  {
+    "key": "bce7224c9f92904e",
+    "text": "Ich nehme die Tasche. Ich nehme sie."
+  },
+  {
+    "key": "7a3aabd8f8178850",
+    "text": "Ich brauche die Bücher. Ich brauche sie."
+  },
+  {
+    "key": "c932ae30dde4cafe",
+    "text": "Ich rufe dich an! Das ist für mich."
+  },
+  {
+    "key": "035eacbc96764a7a",
+    "text": "Ohne ihn gehe ich nicht ins Kino."
+  },
+  {
+    "key": "957e909d55874869",
+    "text": "Ich helfe dem Bruder. Ich helfe ihm."
+  },
+  {
+    "key": "0f0ecd7ab39153fe",
+    "text": "Das Buch gefällt dem Mädchen. Es gefällt ihm."
+  },
+  {
+    "key": "0adab92a929eb8ce",
+    "text": "Ich danke der Mutter. Ich danke ihr."
+  },
+  {
+    "key": "7fda35592024e0e9",
+    "text": "Wir helfen den Freunden. Wir helfen ihnen."
+  },
+  {
+    "key": "8d960993adcbd0d5",
+    "text": "Ich rufe dich an. Ich antworte dir."
+  },
+  {
+    "key": "25c33a2c04dab2d4",
+    "text": "Kommst du mit mir? Ich danke Ihnen!"
+  },
+  {
+    "key": "ada24096216046e2",
+    "text": "In Deutschland spricht man Deutsch."
+  },
+  {
+    "key": "15ff75f9772f531d",
+    "text": "Jemand steht vor der Tür. Niemand ist da."
+  },
+  {
+    "key": "2c6e6d8dbb1fc9dd",
+    "text": "Alles ist klar. Alle sind da."
+  },
+  {
+    "key": "d53cba7b522fedd7",
+    "text": "Hast du ein Handy? Ja, ich habe eins. Nein, ich habe keins."
+  },
+  {
+    "key": "95be6ffff5d484f9",
+    "text": "Hast du Äpfel? Ja, ich habe welche."
+  },
+  {
+    "key": "b08c51b26133e368",
+    "text": "Hast du einen Stift? Nein, ich habe keinen."
+  },
+  {
+    "key": "ab2234aa0bacd4f8",
+    "text": "Kein Problem, das macht nichts!"
+  },
+  {
     "key": "985246339b380a1d",
     "text": "Entschuldigung, Frau Klein, darf ich kurz auf die Toilette gehen?"
   },
@@ -3116,12 +3192,944 @@
     "text": "Wir helfen ihnen."
   },
   {
-    "key": "f20e18a3b0527583",
-    "text": "Wir kaufen ein Geschenk."
+    "key": "8703ff50dcb173a8",
+    "text": "Ich rufe dich heute Abend an!"
+  },
+  {
+    "key": "9897bad5c757b5f9",
+    "text": "Super, Sie verstehen mich sehr gut!"
+  },
+  {
+    "key": "683f45e659d8f016",
+    "text": "Hallo Mia! Siehst du mich?"
+  },
+  {
+    "key": "c8591de74e3b5a61",
+    "text": "Ich hole dich um 15 Uhr ab."
+  },
+  {
+    "key": "0dc4f76479232abe",
+    "text": "Wie findest du den Tisch? — Ich finde ihn super!"
+  },
+  {
+    "key": "d249f8b18663b8dd",
+    "text": "Hast du das Buch? — Ja, ich lese es gerade."
+  },
+  {
+    "key": "cde224b4f3585462",
+    "text": "Gefällt dir die Jacke? — Ja, ich kaufe sie!"
+  },
+  {
+    "key": "c38ba609faaef4d9",
+    "text": "Kennst du das Mädchen? — Ja, ich kenne es aus der Schule."
+  },
+  {
+    "key": "34f0c36b1338ab53",
+    "text": "Trinkst du den Kaffee? — Nein, ich trinke ihn nicht."
+  },
+  {
+    "key": "5d476e25d3a7147b",
+    "text": "Wann besuchst du uns in Berlin?"
+  },
+  {
+    "key": "fd820e35e7879969",
+    "text": "Ich lade euch am Samstag zum Essen ein!"
+  },
+  {
+    "key": "cd9407201559b7ee",
+    "text": "Brauchst du die Bücher? — Ja, ich brauche sie heute."
+  },
+  {
+    "key": "3cba3f2122facbc5",
+    "text": "Herr Klein, darf ich Sie kurz fragen?"
+  },
+  {
+    "key": "b75bb7dd65af03bb",
+    "text": "Wo sind Lukas und Anna? Ich sehe sie nicht."
+  },
+  {
+    "key": "650729e13997c783",
+    "text": "Schau mal, diese Schokolade ist für dich!"
+  },
+  {
+    "key": "7d3a9a5f839d465f",
+    "text": "Ich rufe ihn nach dem Unterricht an."
+  },
+  {
+    "key": "55f67fc573f752e9",
+    "text": "Oh, ist das Geschenk wirklich für mich?"
+  },
+  {
+    "key": "b7031002106597ec",
+    "text": "Er sieht mich am Bahnhof."
+  },
+  {
+    "key": "87d04329cb6efc47",
+    "text": "Ich verstehe dich sehr gut."
+  },
+  {
+    "key": "960416eddcb173b5",
+    "text": "Ich rufe dich heute Abend an."
+  },
+  {
+    "key": "f730ebb03d69b4c0",
+    "text": "Holst du mich um drei Uhr ab?"
+  },
+  {
+    "key": "a488575a9695973a",
+    "text": "Ich kaufe ihn morgen."
+  },
+  {
+    "key": "d7f800e6b8496ad2",
+    "text": "Wir lesen es im Unterricht."
+  },
+  {
+    "key": "69e7af76722eb784",
+    "text": "Sie nimmt sie mit."
+  },
+  {
+    "key": "8f2b54d3e3c1c249",
+    "text": "Ich trinke ihn nicht."
+  },
+  {
+    "key": "12f9e57435adb7d8",
+    "text": "Ich kenne es aus der Schule."
+  },
+  {
+    "key": "cd6f62808195cbe0",
+    "text": "Sie besucht uns morgen."
+  },
+  {
+    "key": "62e84322e1b325f8",
+    "text": "Ich lade euch zum Essen ein."
+  },
+  {
+    "key": "2db4adb3e9c263af",
+    "text": "Wir sehen sie nicht."
+  },
+  {
+    "key": "dcf9b8af6578436d",
+    "text": "Darf ich Sie etwas fragen?"
+  },
+  {
+    "key": "451d0509bd31c04f",
+    "text": "Das Geschenk ist für dich."
+  },
+  {
+    "key": "b90bd745d7839833",
+    "text": "Geh bitte nicht ohne mich!"
+  },
+  {
+    "key": "8d6cdc95d391889f",
+    "text": "Die Blume ist für sie."
+  },
+  {
+    "key": "0394a8b3af3c5b19",
+    "text": "Ich rufe ihn später an."
+  },
+  {
+    "key": "ab6acfbb247d4eb9",
+    "text": "Sind die Äpfel für uns?"
+  },
+  {
+    "key": "3e4645e09844f268",
+    "text": "Er sieht mich."
+  },
+  {
+    "key": "6a7a0cf9f8ede025",
+    "text": "Ich verstehe dich."
+  },
+  {
+    "key": "214c3bde01664f52",
+    "text": "Ich kaufe ihn."
+  },
+  {
+    "key": "a29726a7a4a12017",
+    "text": "Ich suche es."
+  },
+  {
+    "key": "94847ae1fafd1f75",
+    "text": "Ich nehme sie."
+  },
+  {
+    "key": "b8cff2ce995fda10",
+    "text": "Ich kenne es."
+  },
+  {
+    "key": "2947db0e313b1376",
+    "text": "Ich esse ihn."
+  },
+  {
+    "key": "c8756de09ac512b8",
+    "text": "Sie besucht uns."
+  },
+  {
+    "key": "c3875bf8279cffde",
+    "text": "Ich lade euch ein."
+  },
+  {
+    "key": "b6694d5e58be2102",
+    "text": "Ich brauche sie."
+  },
+  {
+    "key": "fad29663815014cd",
+    "text": "Ich frage Sie."
+  },
+  {
+    "key": "5d585b1a1f6ef448",
+    "text": "Ich rufe dich morgen an."
+  },
+  {
+    "key": "15e5d961814a95eb",
+    "text": "Ich frage ihn."
+  },
+  {
+    "key": "dcd6322d43fe3107",
+    "text": "Das ist für dich."
+  },
+  {
+    "key": "f904b76e7e68ef5e",
+    "text": "Ohne mich."
+  },
+  {
+    "key": "2564fcf9571e2f11",
+    "text": "Ich hole ihn ab."
+  },
+  {
+    "key": "079b40e9b6b8ce13",
+    "text": "Wir besuchen sie."
+  },
+  {
+    "key": "8bb57cdbb26e64bb",
+    "text": "ihn / es / sie"
+  },
+  {
+    "key": "023d3f0b982a05e3",
+    "text": "Ich kaufe den Pullover."
+  },
+  {
+    "key": "9648e42bbba7caad",
+    "text": "Ich trinke den Kaffee."
+  },
+  {
+    "key": "bbb79ec579087573",
+    "text": "Ich trinke ihn."
   },
   {
     "key": "d8354e473048ab81",
     "text": "Wir nehmen den Bus."
+  },
+  {
+    "key": "109a410375d54bdf",
+    "text": "Wir nehmen ihn."
+  },
+  {
+    "key": "51c4b7a4db9b0100",
+    "text": "Ich suche den Stift."
+  },
+  {
+    "key": "c5a2ed9e38c72e1e",
+    "text": "Ich suche ihn."
+  },
+  {
+    "key": "3812a7bc4264a096",
+    "text": "Ich esse den Apfel."
+  },
+  {
+    "key": "86b5a952861de7ca",
+    "text": "Ich lese das Buch."
+  },
+  {
+    "key": "30fbbd88511f3a08",
+    "text": "Ich lese es."
+  },
+  {
+    "key": "81574ae18bf48aeb",
+    "text": "Ich suche das Handy."
+  },
+  {
+    "key": "e1c2be7e83246e42",
+    "text": "Ich kaufe das Brot."
+  },
+  {
+    "key": "8768e7e7f086eacb",
+    "text": "Ich kaufe es."
+  },
+  {
+    "key": "ed75e98700d12a03",
+    "text": "Ich kenne das Mädchen."
+  },
+  {
+    "key": "6cbdb3d1d6000ab7",
+    "text": "Wir öffnen das Fenster."
+  },
+  {
+    "key": "366b277e12222740",
+    "text": "Wir öffnen es."
+  },
+  {
+    "key": "ff9ea9c81f33463e",
+    "text": "Ich nehme die Tasche."
+  },
+  {
+    "key": "90cc40e0b61aed74",
+    "text": "Ich kaufe die Lampe."
+  },
+  {
+    "key": "58f7337c016bce34",
+    "text": "Ich kaufe sie."
+  },
+  {
+    "key": "b617d073e45436b5",
+    "text": "Ich besuche die Oma."
+  },
+  {
+    "key": "71b7725ddbc72107",
+    "text": "Ich besuche sie."
+  },
+  {
+    "key": "83a65d1d97f4b00f",
+    "text": "Wir lieben die Musik."
+  },
+  {
+    "key": "4d8c8923f7022c15",
+    "text": "Wir lieben sie."
+  },
+  {
+    "key": "c94b76fde7650083",
+    "text": "Er liest die Zeitung."
+  },
+  {
+    "key": "6643cb1a8c6c81ac",
+    "text": "Er liest sie."
+  },
+  {
+    "key": "bb65c1a836899948",
+    "text": "Ich stehe hier."
+  },
+  {
+    "key": "7238796d51e4ff3d",
+    "text": "Du siehst mich."
+  },
+  {
+    "key": "9426d73c54faa3bc",
+    "text": "Du weißt das."
+  },
+  {
+    "key": "64256a8eaa433e04",
+    "text": "Ich frage dich."
+  },
+  {
+    "key": "ad84fc51217983c3",
+    "text": "Ich rufe Jonas an."
+  },
+  {
+    "key": "6f86b0dcf51dfa40",
+    "text": "Ich rufe dich an."
+  },
+  {
+    "key": "55df3bed68479e17",
+    "text": "Danke, es geht mir richtig gut!"
+  },
+  {
+    "key": "e3a39cc2247925a4",
+    "text": "Hallo Lena, wie geht es dir?"
+  },
+  {
+    "key": "23d65b50d3d132ca",
+    "text": "Kannst du mir bitte kurz helfen?"
+  },
+  {
+    "key": "dba83dd13d43d789",
+    "text": "Die rote Jacke passt dir super!"
+  },
+  {
+    "key": "535ac2d51ea61f25",
+    "text": "Das Buch gefällt ihm bestimmt!"
+  },
+  {
+    "key": "bc21ac8fdfa7bd57",
+    "text": "Ich danke ihr für das tolle Essen."
+  },
+  {
+    "key": "b62975c38b68bf51",
+    "text": "Wir gratulieren ihm herzlich!"
+  },
+  {
+    "key": "7b7475e83b55ca7e",
+    "text": "Das Zimmer gehört ihm jetzt."
+  },
+  {
+    "key": "a1abcbfa8df9ec0e",
+    "text": "Ich antworte ihr gleich auf WhatsApp."
+  },
+  {
+    "key": "5aaad1545aeb0a86",
+    "text": "Die Pizza schmeckt uns fantastisch!"
+  },
+  {
+    "key": "9c329b8b45e8d5f3",
+    "text": "Wie gefällt euch die neue Schule?"
+  },
+  {
+    "key": "5c35c9f51b0d7b8b",
+    "text": "Ich erkläre ihnen die Aufgabe gern."
+  },
+  {
+    "key": "533564a3d69b24f5",
+    "text": "Ich danke Ihnen, Frau Becker!"
+  },
+  {
+    "key": "9db2152b8d1ca645",
+    "text": "Kommst du mit mir ins Kino?"
+  },
+  {
+    "key": "ad799e9b8db244c5",
+    "text": "Heute esse ich bei ihr."
+  },
+  {
+    "key": "691b7cb08233335e",
+    "text": "Am Freitag fahre ich zu ihnen."
+  },
+  {
+    "key": "ba420104ec593790",
+    "text": "Ich rufe ihn an und helfe ihm."
+  },
+  {
+    "key": "ac1ab1b6f708f3f0",
+    "text": "Das ist ein Brief von ihm."
+  },
+  {
+    "key": "f58bd43fdf319b7d",
+    "text": "Es geht mir sehr gut."
+  },
+  {
+    "key": "ccc5358316c2117d",
+    "text": "Die Jacke passt dir gut."
+  },
+  {
+    "key": "9f09ff3b44d1e5e1",
+    "text": "Kannst du mir heute helfen?"
+  },
+  {
+    "key": "63e636f0d061fbe0",
+    "text": "Der Kaffee schmeckt mir lecker."
+  },
+  {
+    "key": "7ccf9dcdc3d9d66d",
+    "text": "Das Handy gehört ihm."
+  },
+  {
+    "key": "ebff884545c52a5f",
+    "text": "Ich danke ihr sehr."
+  },
+  {
+    "key": "5ced555f3e31fd01",
+    "text": "Wir glauben ihm."
+  },
+  {
+    "key": "64efb0bf820413bb",
+    "text": "Ich antworte ihr sofort."
+  },
+  {
+    "key": "a0290e8c2e9c4060",
+    "text": "Das Essen schmeckt uns super."
+  },
+  {
+    "key": "3d5cfb427fadd8ac",
+    "text": "Wie gefällt euch Berlin?"
+  },
+  {
+    "key": "b9378e73442c0465",
+    "text": "Ich helfe ihnen morgen."
+  },
+  {
+    "key": "e691fad5e7303aa1",
+    "text": "Wir danken Ihnen herzlich."
+  },
+  {
+    "key": "bea19b50b61c2cea",
+    "text": "Kommst du mit mir?"
+  },
+  {
+    "key": "54b19b9c7fb6110a",
+    "text": "Ich wohne bei ihnen."
+  },
+  {
+    "key": "05f350983799b75e",
+    "text": "Wir gehen zu ihr."
+  },
+  {
+    "key": "47555283027a3429",
+    "text": "Die Mail ist von ihm."
+  },
+  {
+    "key": "88404bfd99c8a1f3",
+    "text": "Ich schicke ihm ein Foto."
+  },
+  {
+    "key": "afca68650956b0e9",
+    "text": "Er hilft mir."
+  },
+  {
+    "key": "aa96566860e1d228",
+    "text": "Wie geht es dir?"
+  },
+  {
+    "key": "0ec0143eeb45bae6",
+    "text": "Das Haus gefällt mir."
+  },
+  {
+    "key": "afe4880325a63299",
+    "text": "Es gehört ihm."
+  },
+  {
+    "key": "8b47c60519739b19",
+    "text": "Ich antworte ihm."
+  },
+  {
+    "key": "7a00585c2edb327e",
+    "text": "Ich gratuliere ihr."
+  },
+  {
+    "key": "6a458d18c7b5139c",
+    "text": "Ich danke Ihnen."
+  },
+  {
+    "key": "60d68b6f4cf3e1cf",
+    "text": "uns / euch"
+  },
+  {
+    "key": "79cb22566ea34c58",
+    "text": "bei ihr"
+  },
+  {
+    "key": "4c5b2bcd70cdc521",
+    "text": "Ich gehe zu ihnen."
+  },
+  {
+    "key": "d7a4ce1889de1c36",
+    "text": "von ihm"
+  },
+  {
+    "key": "edad71aa19238054",
+    "text": "anrufen dich · helfen dir"
+  },
+  {
+    "key": "89f7d8f798e7bf83",
+    "text": "für mich · mit mir"
+  },
+  {
+    "key": "c36b483a61226282",
+    "text": "ihm / ihm / ihr"
+  },
+  {
+    "key": "548caae0c33c5762",
+    "text": "Ich finde das Buch toll."
+  },
+  {
+    "key": "27a99505678932f7",
+    "text": "Das Buch gefällt mir."
+  },
+  {
+    "key": "3d9f4b9ec779dd1e",
+    "text": "Du bist heute da."
+  },
+  {
+    "key": "17a66a301970e21a",
+    "text": "Ich antworte dir."
+  },
+  {
+    "key": "47f19016a6249534",
+    "text": "Die Suppe schmeckt gut."
+  },
+  {
+    "key": "6e283992a627ac2c",
+    "text": "Die Suppe schmeckt mir."
+  },
+  {
+    "key": "d4c932344fc6f592",
+    "text": "Der Pullover passt."
+  },
+  {
+    "key": "4d97a0991dc6baf1",
+    "text": "Der Pullover passt dir."
+  },
+  {
+    "key": "0826136cf634a342",
+    "text": "Ich danke dem Vater."
+  },
+  {
+    "key": "53eec012f032b4e8",
+    "text": "Ich danke ihm."
+  },
+  {
+    "key": "14e2b19aa1a0c7ae",
+    "text": "Ich gebe dem Freund das Buch."
+  },
+  {
+    "key": "a52b915176af4961",
+    "text": "Die Pizza schmeckt dem Kind."
+  },
+  {
+    "key": "ef89f85714054143",
+    "text": "Die Pizza schmeckt ihm."
+  },
+  {
+    "key": "d7f70d4e247deb7e",
+    "text": "Das Geschenk gefällt dem Mädchen."
+  },
+  {
+    "key": "14f7b7e989298d53",
+    "text": "Das Geschenk gefällt ihm."
+  },
+  {
+    "key": "2a839d94c2fc481e",
+    "text": "Ich helfe der Schwester."
+  },
+  {
+    "key": "ea258b3478e7e48e",
+    "text": "Ich helfe ihr."
+  },
+  {
+    "key": "fd3ca2ad1d2ca54b",
+    "text": "Ich schicke der Freundin ein Foto."
+  },
+  {
+    "key": "4ab1a33034982c38",
+    "text": "Ich schicke ihr ein Foto."
+  },
+  {
+    "key": "f67ecf47d800566b",
+    "text": "Ich glaube der Lehrerin."
+  },
+  {
+    "key": "5f81545ab831023a",
+    "text": "Ich glaube ihr."
+  },
+  {
+    "key": "e17e4f69b8310195",
+    "text": "Ich glaube ihm."
+  },
+  {
+    "key": "f97046a19c14f415",
+    "text": "Wir brauchen Hilfe."
+  },
+  {
+    "key": "d4d9fc89095b2957",
+    "text": "Er hilft uns."
+  },
+  {
+    "key": "31a8e9caf53afc30",
+    "text": "Hier darf man nicht rennen."
+  },
+  {
+    "key": "f4a08b5e6f6c2e90",
+    "text": "Abends isst man oft Brot mit Käse."
+  },
+  {
+    "key": "6331159ba9cb09a7",
+    "text": "Wo kann man hier Tickets kaufen?"
+  },
+  {
+    "key": "a971c7ecd3753598",
+    "text": "Hörst du das? Jemand steht vor der Tür!"
+  },
+  {
+    "key": "58d9d7f8f22c455a",
+    "text": "Oh, niemand ist da!"
+  },
+  {
+    "key": "0c1a7ee9901d5529",
+    "text": "Hat jemand einen Stift? — Nein, niemand hat einen."
+  },
+  {
+    "key": "c74f4530b90ff424",
+    "text": "Niemand ist zu Hause."
+  },
+  {
+    "key": "b7d6fa0854803eaa",
+    "text": "Möchtest du etwas trinken?"
+  },
+  {
+    "key": "759e9708ee56638c",
+    "text": "Super, Alles ist klar!"
+  },
+  {
+    "key": "eaa83c651692e215",
+    "text": "Alle sind schon im Klassenzimmer."
+  },
+  {
+    "key": "fa1685723a5a0334",
+    "text": "Ist hier noch ein Stuhl? — Ja, hier ist einer."
+  },
+  {
+    "key": "7b637e0afe7ea3d2",
+    "text": "Hast du einen Stift? — Ja, ich habe einen."
+  },
+  {
+    "key": "87b500f560c4c609",
+    "text": "Hast du ein Handy? — Ja, ich habe eins."
+  },
+  {
+    "key": "d91f0cf18ea23c17",
+    "text": "Hast du ein Fahrrad? — Nein, ich habe keins."
+  },
+  {
+    "key": "cd37804efbcc8db4",
+    "text": "Hast du eine Jacke? — Nein, ich habe keine."
+  },
+  {
+    "key": "05f46ec38bcb27ad",
+    "text": "Hast du Äpfel? — Ja, ich habe welche."
+  },
+  {
+    "key": "299ba41d52389d0b",
+    "text": "Hier darf man nicht parken."
+  },
+  {
+    "key": "575138ba35c248c4",
+    "text": "Wo lernt man schnell Deutsch?"
+  },
+  {
+    "key": "199c655a0d6f4740",
+    "text": "Im Winter trinkt man heißen Tee."
+  },
+  {
+    "key": "87ee958ee702fa5e",
+    "text": "Jemand steht vor der Tür."
+  },
+  {
+    "key": "14013fd281d55a16",
+    "text": "Hat jemand eine Frage?"
+  },
+  {
+    "key": "8468ff9cead316d4",
+    "text": "Niemand weiß die Antwort."
+  },
+  {
+    "key": "0d6d7dfdae62f255",
+    "text": "Ich sehe nichts."
+  },
+  {
+    "key": "76b5df8324b712a1",
+    "text": "Das macht nichts."
+  },
+  {
+    "key": "454f1fc9aa6709cd",
+    "text": "Möchtest du etwas essen?"
+  },
+  {
+    "key": "b8fafb6ec8d43ade",
+    "text": "Alles ist klar."
+  },
+  {
+    "key": "75be508fa5350a7f",
+    "text": "Alle sind schon da."
+  },
+  {
+    "key": "e669b553c57460b1",
+    "text": "Ja ich habe eins."
+  },
+  {
+    "key": "3c26fc27ced500fb",
+    "text": "Nein ich habe keins."
+  },
+  {
+    "key": "591ebaa64d28b406",
+    "text": "Hier ist noch einer."
+  },
+  {
+    "key": "8a459d22542700da",
+    "text": "Ja ich habe welche."
+  },
+  {
+    "key": "962853dda974ed3b",
+    "text": "Nein ich habe keinen."
+  },
+  {
+    "key": "a8c70b2452185884",
+    "text": "Hier spricht man Deutsch."
+  },
+  {
+    "key": "750afb261110548c",
+    "text": "Hier lernt man viel."
+  },
+  {
+    "key": "b62eea062eb45588",
+    "text": "Man darf nicht rauchen."
+  },
+  {
+    "key": "8445fca642ac8aba",
+    "text": "Jemand ist hier."
+  },
+  {
+    "key": "9c60fa742bf7d304",
+    "text": "Niemand ist da."
+  },
+  {
+    "key": "ef86912d7859b91f",
+    "text": "Niemand ruft an."
+  },
+  {
+    "key": "5c5912604d710384",
+    "text": "Alle sind da."
+  },
+  {
+    "key": "dc66c10f9160ad5d",
+    "text": "Ja, ich habe eins."
+  },
+  {
+    "key": "cad724c9bc633307",
+    "text": "Nein, ich habe keins."
+  },
+  {
+    "key": "a90d768b6fe767f5",
+    "text": "Ja, hier ist einer."
+  },
+  {
+    "key": "55163045bd7625dd",
+    "text": "Ja, ich habe einen."
+  },
+  {
+    "key": "785e5a6ecc592886",
+    "text": "Ja, ich habe welche."
+  },
+  {
+    "key": "4aeff32fbc633139",
+    "text": "Nein, ich habe keine."
+  },
+  {
+    "key": "4ee6f8c7ea1856d9",
+    "text": "man spricht · niemand ist · alles ist"
+  },
+  {
+    "key": "5be47ddf7e184981",
+    "text": "Ich spreche Deutsch."
+  },
+  {
+    "key": "110708625b9faa3c",
+    "text": "Man spricht Deutsch."
+  },
+  {
+    "key": "e857f767a3225083",
+    "text": "Wir essen oft Brot."
+  },
+  {
+    "key": "ccf61e5ac37cd632",
+    "text": "Man isst oft Brot."
+  },
+  {
+    "key": "1f67d6c742c4e4c3",
+    "text": "Wir dürfen hier fotografieren."
+  },
+  {
+    "key": "b89d5699c6aff0df",
+    "text": "Man darf hier fotografieren."
+  },
+  {
+    "key": "7ad68273c93c342d",
+    "text": "Ich lerne viel."
+  },
+  {
+    "key": "6a7be21962438943",
+    "text": "Hier zahlt der Mann."
+  },
+  {
+    "key": "6ae04b85d5b9addb",
+    "text": "Hier zahlt man mit Karte."
+  },
+  {
+    "key": "10cdab6e8b016414",
+    "text": "Du kannst hier warten."
+  },
+  {
+    "key": "ac16cbd6704c6790",
+    "text": "Hier kann man warten."
+  },
+  {
+    "key": "6a8bd8a7b1c7ab17",
+    "text": "Jemand ist da."
+  },
+  {
+    "key": "1aebe47240ee32ce",
+    "text": "Ich sehe jemanden."
+  },
+  {
+    "key": "ca1566fc7fbb8f68",
+    "text": "Ich sehe niemand."
+  },
+  {
+    "key": "a9cca6e77c767a93",
+    "text": "Alle kommen heute."
+  },
+  {
+    "key": "e030809079052412",
+    "text": "Niemand kommt heute."
+  },
+  {
+    "key": "99756a84b8249392",
+    "text": "Jemand ruft an."
+  },
+  {
+    "key": "0cbe620143747517",
+    "text": "Jemand wartet draußen."
+  },
+  {
+    "key": "850562e49a4789d0",
+    "text": "Jemand ist draußen."
+  },
+  {
+    "key": "2f8ea3dfebc1c6b7",
+    "text": "Ich kaufe etwas."
+  },
+  {
+    "key": "818e3ed6fdb7fb5c",
+    "text": "Ich kaufe nichts."
+  },
+  {
+    "key": "2df2f4949c5150aa",
+    "text": "Entschuldigung!"
+  },
+  {
+    "key": "83b5f3fa24b71294",
+    "text": "Das macht nichts!"
+  },
+  {
+    "key": "db0554c680505776",
+    "text": "Er isst nichts."
+  },
+  {
+    "key": "4a60e68f5c520791",
+    "text": "Er isst etwas."
+  },
+  {
+    "key": "5d2667dc85e82be0",
+    "text": "Alle sind fertig."
+  },
+  {
+    "key": "c8a1a10bbeccdff5",
+    "text": "Alles ist fertig."
+  },
+  {
+    "key": "ef79cba22cdd9ba4",
+    "text": "Alles ist gut."
+  },
+  {
+    "key": "68933a54e81a7a0e",
+    "text": "Ich finde alles gut."
+  },
+  {
+    "key": "1e195313f6afc383",
+    "text": "Alles ist super."
+  },
+  {
+    "key": "e75bde48e3ddec02",
+    "text": "Hier ist ein Tisch."
+  },
+  {
+    "key": "f20e18a3b0527583",
+    "text": "Wir kaufen ein Geschenk."
   },
   {
     "key": "b055f1cff75fe567",
@@ -3130,10 +4138,6 @@
   {
     "key": "f78254ef6a935e9b",
     "text": "Jonas braucht das Wörterbuch."
-  },
-  {
-    "key": "51c4b7a4db9b0100",
-    "text": "Ich suche den Stift."
   },
   {
     "key": "bf0a618617a29140",
@@ -3294,6 +4298,98 @@
   {
     "key": "44957dad9a845cf5",
     "text": "Sprechen Sie bitte etwas langsamer!"
+  },
+  {
+    "key": "e5c16e82b2b1ba68",
+    "text": "Ich antworte der Lehrerin. Ich antworte ihr."
+  },
+  {
+    "key": "b1b9404101cd5b47",
+    "text": "Ich helfe der Schwester. Ich helfe ihr."
+  },
+  {
+    "key": "8cca0d61120b834f",
+    "text": "Wir fahren mit dem Zug."
+  },
+  {
+    "key": "bcb7217b632c57cb",
+    "text": "Wir gehen nach dem Essen spazieren."
+  },
+  {
+    "key": "953ccd68518c6724",
+    "text": "Das Zimmer gefällt dem Mädchen. Das Zimmer gefällt ihm."
+  },
+  {
+    "key": "45daf8c19434fd0b",
+    "text": "Das Buch gehört dem Vater. Das Buch gehört ihm."
+  },
+  {
+    "key": "a72919912e9c4053",
+    "text": "Das Essen schmeckt uns super!"
+  },
+  {
+    "key": "eeac62908b96bd82",
+    "text": "Wie gefällt euch die Stadt?"
+  },
+  {
+    "key": "e55367ea1be84004",
+    "text": "Der Bus ist pünktlich. Er ist toll!"
+  },
+  {
+    "key": "23a312ccbc407018",
+    "text": "Der Tisch ist neu. Er steht im Zimmer."
+  },
+  {
+    "key": "6bc0aee209b60930",
+    "text": "Ich kaufe den Pullover. Ich kaufe ihn."
+  },
+  {
+    "key": "cffdc2e1b9c183db",
+    "text": "Ich trinke den Kaffee. Ich trinke ihn."
+  },
+  {
+    "key": "a39e92d7524dda8d",
+    "text": "Das Mädchen ist nett. Es ist toll!"
+  },
+  {
+    "key": "53f8339124a2af29",
+    "text": "Wir sehen den Film. Wir sehen ihn."
+  },
+  {
+    "key": "e626baa560a95801",
+    "text": "Ich brauche das Handy. Ich brauche es."
+  },
+  {
+    "key": "c9ad76ec8c231386",
+    "text": "Das ist mein Bruder. Ich besuche ihn am Samstag."
+  },
+  {
+    "key": "4f15203149e1642d",
+    "text": "Das ist mein Bruder. Ich helfe ihm beim Lernen."
+  },
+  {
+    "key": "fa653fdc8c8db308",
+    "text": "Das ist meine Freundin. Ich rufe sie an."
+  },
+  {
+    "key": "f9652825993443e9",
+    "text": "Das ist meine Freundin. Ich antworte ihr gleich."
+  },
+  {
+    "key": "fce6a7c9ac8f3449",
+    "text": "Willst du heute Abend mit uns kochen?"
+  },
+  {
+    "key": "373cb5c8312ec200",
+    "text": "Hier darf man nicht laut telefonieren."
+  },
+  {
+    "key": "99237d66ef147462",
+    "text": "Ich fahre morgen Justo antes de mit dem Bus mit dem Bus."
+  },
+  {
+    "key": "c30c88b288a1e380",
+    "text": "Wir haben heute leider keine Zeit für Kino."
   },
   {
     "key": "0989ade7f965b523",
@@ -4382,10 +5478,6 @@
   {
     "key": "6d5f1163d74622bb",
     "text": "Die Tische sind hier."
-  },
-  {
-    "key": "e75bde48e3ddec02",
-    "text": "Hier ist ein Tisch."
   },
   {
     "key": "72478ebaa8ebaa08",
@@ -6780,10 +7872,6 @@
     "text": "Ich nehme den Computer."
   },
   {
-    "key": "ff9ea9c81f33463e",
-    "text": "Ich nehme die Tasche."
-  },
-  {
     "key": "41f3b780aa0bf604",
     "text": "Wir brauchen eine Maus."
   },
@@ -7692,10 +8780,6 @@
     "text": "Wir essen das Brot."
   },
   {
-    "key": "81574ae18bf48aeb",
-    "text": "Ich suche das Handy."
-  },
-  {
     "key": "376c713542d91091",
     "text": "Ich brauche das Fahrrad."
   },
@@ -7984,32 +9068,8 @@
     "text": "Mein Bruder schläft nicht gut."
   },
   {
-    "key": "023d3f0b982a05e3",
-    "text": "Ich kaufe den Pullover."
-  },
-  {
-    "key": "214c3bde01664f52",
-    "text": "Ich kaufe ihn."
-  },
-  {
-    "key": "94847ae1fafd1f75",
-    "text": "Ich nehme sie."
-  },
-  {
-    "key": "86b5a952861de7ca",
-    "text": "Ich lese das Buch."
-  },
-  {
-    "key": "30fbbd88511f3a08",
-    "text": "Ich lese es."
-  },
-  {
-    "key": "9648e42bbba7caad",
-    "text": "Ich trinke den Kaffee."
-  },
-  {
-    "key": "bbb79ec579087573",
-    "text": "Ich trinke ihn."
+    "key": "adba39cb473bd835",
+    "text": "Ich fahre morgen nicht mit dem Bus."
   },
   {
     "key": "e819f82c00009640",
@@ -8038,10 +9098,6 @@
   {
     "key": "68a84d58000dbdcc",
     "text": "Das ist der Zug."
-  },
-  {
-    "key": "8cca0d61120b834f",
-    "text": "Wir fahren mit dem Zug."
   },
   {
     "key": "abbc84c6fe4b2148",
@@ -8100,10 +9156,6 @@
     "text": "Die Jacke ist warm. Sie ist toll!"
   },
   {
-    "key": "e55367ea1be84004",
-    "text": "Der Bus ist pünktlich. Er ist toll!"
-  },
-  {
     "key": "59933cf879e3f6fc",
     "text": "Das Zimmer ist gemütlich. Es ist toll!"
   },
@@ -8114,10 +9166,6 @@
   {
     "key": "1dbf4a7f01e6069f",
     "text": "Der Apfel ist lecker. Er ist toll!"
-  },
-  {
-    "key": "a39e92d7524dda8d",
-    "text": "Das Mädchen ist nett. Es ist toll!"
   },
   {
     "key": "8881b1819a22c543",
@@ -8160,20 +9208,536 @@
     "text": "Das Buch gefällt ihm sehr."
   },
   {
-    "key": "a72919912e9c4053",
-    "text": "Das Essen schmeckt uns super!"
-  },
-  {
-    "key": "eeac62908b96bd82",
-    "text": "Wie gefällt euch die Stadt?"
-  },
-  {
     "key": "f5a5e575a4605011",
     "text": "Wir helfen ihnen morgen."
   },
   {
     "key": "f3820c4c981e049c",
     "text": "Ich danke Ihnen, Frau Klein!"
+  },
+  {
+    "key": "4ffbfcae74800a8e",
+    "text": "Ich warte am Bahnhof."
+  },
+  {
+    "key": "0b0d5eef99e278cb",
+    "text": "Holst du mich ab?"
+  },
+  {
+    "key": "571d16e862795186",
+    "text": "Ich verstehe den Lehrer."
+  },
+  {
+    "key": "d2968ce42194cfb6",
+    "text": "Wir sind schon hier."
+  },
+  {
+    "key": "045b4e37585bfd27",
+    "text": "Sie sieht uns."
+  },
+  {
+    "key": "d094e9cb743c8405",
+    "text": "Ihr seid alle eingeladen."
+  },
+  {
+    "key": "e792c5e42fd870ce",
+    "text": "Ich suche die Schlüssel."
+  },
+  {
+    "key": "fd4de53c38ccad00",
+    "text": "Ich suche sie."
+  },
+  {
+    "key": "8050db0c7ef7d8fa",
+    "text": "Ich treffe meine Freunde."
+  },
+  {
+    "key": "3cfca82cc42a5984",
+    "text": "Ich treffe sie."
+  },
+  {
+    "key": "292740d4da3764e6",
+    "text": "Ich frage den Professor."
+  },
+  {
+    "key": "bf1f001578779f39",
+    "text": "Ich mag Schokolade."
+  },
+  {
+    "key": "eaacd5c644a10d90",
+    "text": "Das ist für mich."
+  },
+  {
+    "key": "feab067c2bd2fa34",
+    "text": "Du hast Geburtstag."
+  },
+  {
+    "key": "20be227bcf579897",
+    "text": "Mein Bruder bleibt zu Hause."
+  },
+  {
+    "key": "dbc81617b32f3a5f",
+    "text": "Ohne ihn gehe ich nicht."
+  },
+  {
+    "key": "3e4476a9f9fa9781",
+    "text": "Meine Schwester kommt nicht mit."
+  },
+  {
+    "key": "b51990894d68a629",
+    "text": "Ohne sie ist es langweilig."
+  },
+  {
+    "key": "daa8c0a014e9ee24",
+    "text": "Ihr liebt Kuchen."
+  },
+  {
+    "key": "348613cdb16e1c15",
+    "text": "Der Kuchen ist für euch."
+  },
+  {
+    "key": "7d52c9df1b48e561",
+    "text": "Ihr versteht das noch nicht."
+  },
+  {
+    "key": "e13062770efa840d",
+    "text": "Ich erkläre euch das."
+  },
+  {
+    "key": "b34864b7bcb34d79",
+    "text": "Ich helfe den Freunden."
+  },
+  {
+    "key": "fea80199527206dd",
+    "text": "Ich helfe ihnen."
+  },
+  {
+    "key": "5be8f5d32e503b0b",
+    "text": "Ich danke den Eltern."
+  },
+  {
+    "key": "9649393cefe10fcc",
+    "text": "Sie fragen mich etwas."
+  },
+  {
+    "key": "c3c1042744c84a0d",
+    "text": "Ich antworte Ihnen."
+  },
+  {
+    "key": "aac695c989ca409b",
+    "text": "Ich gehe ins Kino."
+  },
+  {
+    "key": "f95c86305426ac38",
+    "text": "Du gehst spazieren."
+  },
+  {
+    "key": "89ad1ae7f892dcc9",
+    "text": "Ich gehe mit dir."
+  },
+  {
+    "key": "f5b8f23188c4d9a7",
+    "text": "Ich wohne bei dem Onkel."
+  },
+  {
+    "key": "5bc428b643597ed6",
+    "text": "Ich wohne bei ihm."
+  },
+  {
+    "key": "19b6b67985187a9f",
+    "text": "Ich esse bei der Oma."
+  },
+  {
+    "key": "aaf27b8a4dbc90ea",
+    "text": "Ich esse bei ihr."
+  },
+  {
+    "key": "98d9c6be0e4d8990",
+    "text": "Wir fahren zu den Großeltern."
+  },
+  {
+    "key": "f5d7f7b0d4b4059a",
+    "text": "Wir fahren zu ihnen."
+  },
+  {
+    "key": "72004181a5bdb957",
+    "text": "Die Blume ist von dem Freund."
+  },
+  {
+    "key": "8ac0a27d28813edb",
+    "text": "Die Blume ist von ihm."
+  },
+  {
+    "key": "7bf9fddaf175b170",
+    "text": "Der Brief ist von der Tante."
+  },
+  {
+    "key": "bf1c053c41ed017c",
+    "text": "Der Brief ist von ihr."
+  },
+  {
+    "key": "a9957c09a2c534e1",
+    "text": "Ihr fahrt nach Berlin."
+  },
+  {
+    "key": "47ef51565df4c55c",
+    "text": "Ich fahre mit euch."
+  },
+  {
+    "key": "0733c9822f992330",
+    "text": "Ich habe einen Stift."
+  },
+  {
+    "key": "362afd750b260c71",
+    "text": "Ja, hier ist eins."
+  },
+  {
+    "key": "4976aadfddb32a71",
+    "text": "Ich brauche eine Lampe."
+  },
+  {
+    "key": "1a07bf8efd1bb14c",
+    "text": "Hier ist eine."
+  },
+  {
+    "key": "674b65dc541dced8",
+    "text": "Hast du Äpfel?"
+  },
+  {
+    "key": "4dc37f1707224c8d",
+    "text": "Hast du Bücher?"
+  },
+  {
+    "key": "faa7e5acc4c47588",
+    "text": "Ist hier ein Stuhl?"
+  },
+  {
+    "key": "6cba45154962d55f",
+    "text": "Nein, hier ist keiner."
+  },
+  {
+    "key": "581e0846edb42306",
+    "text": "Hast du einen Bus?"
+  },
+  {
+    "key": "781cf05348c960c7",
+    "text": "Nein, ich habe keinen."
+  },
+  {
+    "key": "f3d197cbfd0208e1",
+    "text": "Hast du ein Fahrrad?"
+  },
+  {
+    "key": "19ab67bc6ed4ab46",
+    "text": "Hast du eine Tasche?"
+  },
+  {
+    "key": "e4219d2f39165325",
+    "text": "Hast du Tomaten?"
+  },
+  {
+    "key": "3e94d965bde71337",
+    "text": "Gibt es hier ein Problem?"
+  },
+  {
+    "key": "fdd8b13f245da441",
+    "text": "Nein, es gibt keins."
+  },
+  {
+    "key": "22a42bc6becfab3e",
+    "text": "Ich kaufe ihn gern."
+  },
+  {
+    "key": "c41c0ac02135b7b4",
+    "text": "Ich lese es gern."
+  },
+  {
+    "key": "409f4087a8cd0941",
+    "text": "Ich nehme sie gern."
+  },
+  {
+    "key": "629804eb3cb3cdff",
+    "text": "Ich trinke ihn gern."
+  },
+  {
+    "key": "9c3f272572d4bf23",
+    "text": "Ich suche es gern."
+  },
+  {
+    "key": "c39a55148321c760",
+    "text": "Ich kaufe sie gern."
+  },
+  {
+    "key": "d218fcf67a38a5e2",
+    "text": "Ich esse ihn gern."
+  },
+  {
+    "key": "07b97936dd839cbc",
+    "text": "Ich kenne es gern."
+  },
+  {
+    "key": "32230046653e0aee",
+    "text": "Ich brauche sie gern."
+  },
+  {
+    "key": "967da585e47aed1f",
+    "text": "Ich nehme ihn gern."
+  },
+  {
+    "key": "70c602e5cbc95a57",
+    "text": "Ich kaufe es gern."
+  },
+  {
+    "key": "7fcc572546acf495",
+    "text": "Ich liebe sie gern."
+  },
+  {
+    "key": "6a9337bbca050f29",
+    "text": "Rufst du mich morgen an?"
+  },
+  {
+    "key": "97b003acabb0ad64",
+    "text": "Ich hole dich um 18 Uhr ab."
+  },
+  {
+    "key": "6284a8c7f4a9c78f",
+    "text": "Ich besuche sie am Sonntag."
+  },
+  {
+    "key": "1566f3efc19839ff",
+    "text": "Du verstehst uns sehr gut!"
+  },
+  {
+    "key": "d480dba21a9d938c",
+    "text": "Ich lade euch heute ein!"
+  },
+  {
+    "key": "bcec1bb1c605822b",
+    "text": "Ich sehe sie hier nicht."
+  },
+  {
+    "key": "48c1c3c351aacff5",
+    "text": "Darf ich Sie kurz fragen?"
+  },
+  {
+    "key": "e5721491673d16c9",
+    "text": "Das Buch ist für dich."
+  },
+  {
+    "key": "649f7ec23097b646",
+    "text": "Gehst du ohne mich weg?"
+  },
+  {
+    "key": "69c89df2d3fc939e",
+    "text": "Ohne ihn macht es keinen Spaß."
+  },
+  {
+    "key": "65b03e7bde0493a3",
+    "text": "Sie fragt mich immer."
+  },
+  {
+    "key": "f82e1fee6a82d346",
+    "text": "Kannst du mir helfen?"
+  },
+  {
+    "key": "3c2a8e4cc4e1fa9a",
+    "text": "Ich danke ihm sehr."
+  },
+  {
+    "key": "2f7cddce9f836b02",
+    "text": "Das Buch gefällt ihr gut."
+  },
+  {
+    "key": "8510913bc8576491",
+    "text": "Das Fahrrad gehört ihm."
+  },
+  {
+    "key": "c0325b4346ba9ffd",
+    "text": "Die Pizza schmeckt uns super!"
+  },
+  {
+    "key": "9babe231f5f81af7",
+    "text": "Die Schuhe passen euch gut!"
+  },
+  {
+    "key": "b0c5aae75d405681",
+    "text": "Wir antworten ihnen morgen."
+  },
+  {
+    "key": "c43f0ea5f9a210bb",
+    "text": "Ich glaube Ihnen, Herr Weber."
+  },
+  {
+    "key": "c3298a3a8b68bf5e",
+    "text": "Wir gratulieren ihm herzlich."
+  },
+  {
+    "key": "b7f5052b9fea1e39",
+    "text": "Ich schicke ihr eine Nachricht."
+  },
+  {
+    "key": "f9417ca16943bf13",
+    "text": "Ich erkläre dir das gleich."
+  },
+  {
+    "key": "860a4cee2d953d7e",
+    "text": "Ich spiele gern mit dir."
+  },
+  {
+    "key": "120095588247402c",
+    "text": "Wir essen heute bei ihm."
+  },
+  {
+    "key": "812e1b6b3c036c09",
+    "text": "Anna lernt bei ihr."
+  },
+  {
+    "key": "75f89ec9d2f5c96f",
+    "text": "Kommt ihr heute zu uns?"
+  },
+  {
+    "key": "cee52a8c2b84188c",
+    "text": "Wir kommen gern zu euch."
+  },
+  {
+    "key": "aecfd7d032f7b836",
+    "text": "Ich fahre morgen zu ihnen."
+  },
+  {
+    "key": "7397aa76a9f7a124",
+    "text": "Das Foto ist von ihm."
+  },
+  {
+    "key": "8f4199b0afd2d402",
+    "text": "Die Idee ist von ihr."
+  },
+  {
+    "key": "e4a52c75f1a23cd9",
+    "text": "Ich spreche gern mit Ihnen."
+  },
+  {
+    "key": "12bd50cd9bb9e349",
+    "text": "Ich rufe dich um 8 Uhr an."
+  },
+  {
+    "key": "7a1e39e1eb3f1a97",
+    "text": "Ich antworte dir sofort."
+  },
+  {
+    "key": "2012f9c7d9cff7bd",
+    "text": "Ich frage ihn später."
+  },
+  {
+    "key": "b5f34e4ce308e79c",
+    "text": "Wir besuchen sie oft."
+  },
+  {
+    "key": "a1aac26d37378beb",
+    "text": "Wir danken ihr sehr."
+  },
+  {
+    "key": "3f04286f55fa02d1",
+    "text": "Der Tee ist für mich."
+  },
+  {
+    "key": "211c9842d98e0b7c",
+    "text": "Trinkst du Tee mit mir?"
+  },
+  {
+    "key": "c5a14ba88de9a52c",
+    "text": "Ohne ihn fahre ich nicht."
+  },
+  {
+    "key": "d9fc313024da0ff0",
+    "text": "Das Buch liegt bei ihm."
+  },
+  {
+    "key": "9ce4254d49d0567f",
+    "text": "Niemand ist heute zu Hause."
+  },
+  {
+    "key": "a3b8a1f6767dc29c",
+    "text": "Ich kenne hier niemand."
+  },
+  {
+    "key": "259d3c8b9e8b5fa7",
+    "text": "Ich habe etwas für dich."
+  },
+  {
+    "key": "880f9a6d843dfdc9",
+    "text": "Alles ist sehr gut!"
+  },
+  {
+    "key": "7c2e1c0e91bfb01a",
+    "text": "Alle sind schon im Bus."
+  },
+  {
+    "key": "0a2c3f196e24d2a9",
+    "text": "Niemand ist im Zimmer."
+  },
+  {
+    "key": "2e170622e7828f8c",
+    "text": "Alle sind heute müde."
+  },
+  {
+    "key": "df5e209038e6e8ec",
+    "text": "Ist hier ein Stuhl? — Ja, hier ist einer."
+  },
+  {
+    "key": "4419b396f8f97d08",
+    "text": "Kommt ein Bus? — Nein, es kommt keiner."
+  },
+  {
+    "key": "0b2cee032cef194b",
+    "text": "Willst du einen Kaffee? — Nein, ich will keinen."
+  },
+  {
+    "key": "9e01b3c20aee41f8",
+    "text": "Hast du ein Auto? — Nein, ich habe keins."
+  },
+  {
+    "key": "959943f638601ec4",
+    "text": "Liegt hier ein Buch? — Ja, hier liegt eins."
+  },
+  {
+    "key": "91163cb7149d6c0d",
+    "text": "Brauchst du ein Fahrrad? — Nein, ich brauche keins."
+  },
+  {
+    "key": "d0ac2704b4cb2224",
+    "text": "Hast du eine Tasche? — Ja, ich habe eine."
+  },
+  {
+    "key": "bf80cacb052a908d",
+    "text": "Hast du Tomaten? — Nein, ich habe keine."
+  },
+  {
+    "key": "1309797369937b7f",
+    "text": "Abends isst man oft Brot."
+  },
+  {
+    "key": "249a4342f1bc2f50",
+    "text": "Morgens trinkt man Kaffee oder Tee."
+  },
+  {
+    "key": "649cb04571a285d3",
+    "text": "Hier kann man gut lernen."
+  },
+  {
+    "key": "35bb3af20c673c9a",
+    "text": "In der Schule lernt man viel."
+  },
+  {
+    "key": "49bdabf8cd23b4f8",
+    "text": "Wie sagt man das auf Deutsch?"
+  },
+  {
+    "key": "2b241be15de79c05",
+    "text": "Wo kauft man hier Brötchen?"
+  },
+  {
+    "key": "e7510b4f6b8c9929",
+    "text": "Im Kino darf man nicht telefonieren."
   },
   {
     "key": "0a2f9973e983031f",

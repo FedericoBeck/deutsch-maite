@@ -5,7 +5,7 @@ Plataforma interactiva de alemán A1 para Maite con **Milo 🐱** (tutor socrát
 - **Link exclusivo para Maite:** https://federicobeck.github.io/deutsch-maite/?u=maite-2026
 - **Modo Lehrer (sin PIN):** https://federicobeck.github.io/deutsch-maite/?lehrer=1
 
-## Temas actuales (10 módulos + Mejora Continua)
+## Temas actuales (13 módulos + Mejora Continua)
 1. **Modalverben** (`können`, `wollen`, `möchten`, `dürfen`, `sollen`)
 2. **Negación: `kein` vs. `nicht`**
 3. **Fundamentos y Pronombres** (`du/Sie`, `sein/haben`, `TEKAMOLO`)
@@ -16,6 +16,9 @@ Plataforma interactiva de alemán A1 para Maite con **Milo 🐱** (tutor socrát
 8. **Nominativ** (Cap. 18, cartas reversibles y ejercicios infinitos, sin reloj)
 9. **Akkusativ** (Caps. 19–20, cartas "Solo Azules", `Ein Tag in Deutschland` con Spickzettel, sin reloj)
 10. **Dativ & `er / es / sie`** (MRMN, 7 preposiciones, verbos A1, pronombres Dativ y reemplazo de sustantivos, sin reloj)
+11. **Personalpronomen im Akkusativ** (Cap. 24: `mich/dich/ihn/es/sie/uns/euch/sie/Sie`, `für/ohne` y trampas `anrufen`/`fragen`, sin reloj)
+12. **Personalpronomen im Dativ** (Cap. 25: `mir/dir/ihm/ihr/uns/euch/ihnen/Ihnen`, `mit/bei/zu/von`, verbos Dativ y duelos Akk vs. Dat, sin reloj)
+13. **Indefinitpronomen** (Cap. 26: `man`, `jemand`/`niemand`, `etwas`/`nichts`, `alles` vs. `alle` y `einer/eins/welche/keiner`, sin reloj)
 - **🚀 Mejora Continua** (acceso separado en el header, basado en las métricas reales de Maite en `analytics/`)
 
 ## Estructura del repositorio

@@ -153,9 +153,9 @@ function runSuite(label, html) {
   const ctx = makeCtx(scriptCode, dom, label);
 
   // 1. Structure counts
-  assert.strictEqual(ctx.TOPICS.length, 11, `${label}: expected 11 topics (10 curriculum + 1 standalone)`);
+  assert.strictEqual(ctx.TOPICS.length, 14, `${label}: expected 14 topics (13 curriculum + 1 standalone)`);
   assert.strictEqual(ctx.RANKS.length, 6, `${label}: expected 6 ranks`);
-  assert.strictEqual(ctx.BADGES.length, 23, `${label}: expected 23 badges`);
+  assert.strictEqual(ctx.BADGES.length, 26, `${label}: expected 26 badges`);
   assert.strictEqual(ctx.VOCAB_ARTIKEL.length, 33, `${label}: expected 33 vocab articles`);
   assert.strictEqual(ctx.PARTIZIP_BUCKETS.length, 22, `${label}: expected 22 partizip items`);
   assert.strictEqual(ctx.PLURAL_BUCKETS.length, 20, `${label}: expected 20 plural items`);
@@ -189,8 +189,8 @@ function runSuite(label, html) {
     }
   }
 
-  // 3. Test all 8 Core Infinite Generators (80 cards each, zero immediate back-to-back repeats)
-  const coreIds = ['modalverben', 'praesens', 'imperativ_trennbar', 'perfekt', 'genus_plural', 'nominativ', 'akkusativ', 'dativ_pronomen'];
+  // 3. Test all 11 Core Infinite Generators (80 cards each, zero immediate back-to-back repeats)
+  const coreIds = ['modalverben', 'praesens', 'imperativ_trennbar', 'perfekt', 'genus_plural', 'nominativ', 'akkusativ', 'dativ_pronomen', 'pronomen_akk', 'pronomen_dat', 'indefinitpronomen'];
   for (const coreId of coreIds) {
     const t = ctx.TOPICS.find(x => x.id === coreId);
     assert(t && t.isCore && t.generator, `${label}: missing core generator on ${coreId}`);
@@ -277,13 +277,16 @@ function runSuite(label, html) {
     assert.strictEqual(ctx.state.waMode, 'curated', `${label}/${focusedId}: non-core topic should stay curated`);
   }
 
-  // 3b. Verify Nominativ, Akkusativ, Dativ & Repaso disable countdown timer even if state.turboMode = true
+  // 3b. Verify Nominativ, Akkusativ, Dativ, Pronomen Akk/Dat, Indefinitpronomen & Repaso disable countdown timer even if state.turboMode = true
   assert.strictEqual(ctx.isTimerAllowedForTopic('nominativ'), false, `${label}: nominativ must disallow timer`);
   assert.strictEqual(ctx.isTimerAllowedForTopic('akkusativ'), false, `${label}: akkusativ must disallow timer`);
   assert.strictEqual(ctx.isTimerAllowedForTopic('dativ_pronomen'), false, `${label}: dativ_pronomen must disallow timer`);
+  assert.strictEqual(ctx.isTimerAllowedForTopic('pronomen_akk'), false, `${label}: pronomen_akk must disallow timer`);
+  assert.strictEqual(ctx.isTimerAllowedForTopic('pronomen_dat'), false, `${label}: pronomen_dat must disallow timer`);
+  assert.strictEqual(ctx.isTimerAllowedForTopic('indefinitpronomen'), false, `${label}: indefinitpronomen must disallow timer`);
   assert.strictEqual(ctx.isTimerAllowedForTopic('repaso'), false, `${label}: repaso must disallow timer`);
   assert.strictEqual(ctx.isTimerAllowedForTopic('modalverben'), true, `${label}: modalverben allows timer`);
-  for (const untimedId of ['nominativ', 'akkusativ', 'dativ_pronomen', 'repaso']) {
+  for (const untimedId of ['nominativ', 'akkusativ', 'dativ_pronomen', 'pronomen_akk', 'pronomen_dat', 'indefinitpronomen', 'repaso']) {
     ctx.switchTopic(untimedId);
     ctx.state.turboMode = true;
     ctx.startQuestionTimer(() => {});
@@ -371,6 +374,48 @@ function runSuite(label, html) {
   assert.strictEqual(ctx.state.mirrorResolved, true);
   assert.strictEqual(ctx.state.mirrorCorrect, true);
   assert.strictEqual(ctx.state.stats.mirrorSolved, 5);
+
+  // Topic 11: Personalpronomen im Akkusativ Mirror (Cap. 24)
+  ctx.switchTopic('pronomen_akk');
+  ctx.state.mirrorMode = 'curated';
+  ctx.switchTab('mirror');
+  ctx.state.mirrorIndex = 0; // ihn
+  ctx.resetMirrorCardState();
+  ctx.submitMirrorAnswer('ihm', viewEl); // wrong 1st try
+  assert.strictEqual(ctx.state.mirrorResolved, false, `${label}: pronomen_akk mirror should allow retry after 1st mistake`);
+  assert(ctx.state.mirrorMiloTip && !ctx.state.mirrorMiloTip.includes('ihn'), `${label}: pronomen_akk mirror Milo must not spoil`);
+  ctx.submitMirrorAnswer('ihn', viewEl); // 2nd try right
+  assert.strictEqual(ctx.state.mirrorResolved, true);
+  assert.strictEqual(ctx.state.mirrorCorrect, true);
+  assert.strictEqual(ctx.state.stats.mirrorSolved, 6);
+
+  // Topic 12: Personalpronomen im Dativ Mirror (Cap. 25)
+  ctx.switchTopic('pronomen_dat');
+  ctx.state.mirrorMode = 'curated';
+  ctx.switchTab('mirror');
+  ctx.state.mirrorIndex = 0; // mir
+  ctx.resetMirrorCardState();
+  ctx.submitMirrorAnswer('mich', viewEl); // wrong 1st try
+  assert.strictEqual(ctx.state.mirrorResolved, false, `${label}: pronomen_dat mirror should allow retry after 1st mistake`);
+  assert(ctx.state.mirrorMiloTip && !ctx.state.mirrorMiloTip.includes('mir'), `${label}: pronomen_dat mirror Milo must not spoil`);
+  ctx.submitMirrorAnswer('mir', viewEl); // 2nd try right
+  assert.strictEqual(ctx.state.mirrorResolved, true);
+  assert.strictEqual(ctx.state.mirrorCorrect, true);
+  assert.strictEqual(ctx.state.stats.mirrorSolved, 7);
+
+  // Topic 13: Indefinitpronomen Mirror (Cap. 26)
+  ctx.switchTopic('indefinitpronomen');
+  ctx.state.mirrorMode = 'curated';
+  ctx.switchTab('mirror');
+  ctx.state.mirrorIndex = 0; // spricht
+  ctx.resetMirrorCardState();
+  ctx.submitMirrorAnswer('sprechen', viewEl); // wrong 1st try
+  assert.strictEqual(ctx.state.mirrorResolved, false, `${label}: indefinitpronomen mirror should allow retry after 1st mistake`);
+  assert(ctx.state.mirrorMiloTip && !ctx.state.mirrorMiloTip.includes('spricht'), `${label}: indefinitpronomen mirror Milo must not spoil`);
+  ctx.submitMirrorAnswer('spricht', viewEl); // 2nd try right
+  assert.strictEqual(ctx.state.mirrorResolved, true);
+  assert.strictEqual(ctx.state.mirrorCorrect, true);
+  assert.strictEqual(ctx.state.stats.mirrorSolved, 8);
 
   // 5b. Test Infinite Blitz on Topic 5 (imperativ_trennbar) with 2-step Milo coaching
   ctx.switchTopic('imperativ_trennbar');
@@ -620,7 +665,7 @@ function runSuite(label, html) {
     const txt = `${sc.promptDe} || ${sc.promptEs} || ${sc.context}`;
     assert(!literalRegex.test(txt) && !txt.includes('Wo ist Sie?'), `${label}: literal or awkward Spanish/German found in Ein Tag (${sc.id}): ${txt}`);
   }
-  for (const tid of ['genus_plural', 'nominativ', 'akkusativ', 'dativ_pronomen']) {
+  for (const tid of ['genus_plural', 'nominativ', 'akkusativ', 'dativ_pronomen', 'pronomen_akk', 'pronomen_dat', 'indefinitpronomen']) {
     const tObj = ctx.TOPICS.find(t => t.id === tid);
     const s1 = new Set(), s2 = new Set(), s3 = new Set();
     for (let k = 0; k < 80; k++) {
@@ -637,24 +682,27 @@ function runSuite(label, html) {
     }
   }
 
-  // 6e. Standalone Hub — Mejora Continua (48 drills, apart from Tema switcher, anti-spoiler, natural Spanish, spaced repetition)
+  // 6e. Standalone Hub — Mejora Continua (84 drills, apart from Tema switcher, anti-spoiler, natural Spanish, spaced repetition)
   const repasoTopic = ctx.TOPICS.find(t => t.id === 'repaso');
   assert(repasoTopic && repasoTopic.isStandalone === true, `${label}: Mejora Continua must be standalone`);
   assert(!repasoTopic.title.includes('10.') && !repasoTopic.title.toLowerCase().includes('repaso'), `${label}: title must not say 10. or Repaso`);
-  assert(repasoTopic && repasoTopic.tabs.length === 5, `${label}: Mejora Continua must have 5 tabs`);
-  assert.strictEqual(repasoTopic.alltag.length, 48, `${label}: Mejora Continua must have 48 total drills`);
+  assert(repasoTopic && repasoTopic.tabs.length === 8, `${label}: Mejora Continua must have 8 tabs`);
+  assert.strictEqual(repasoTopic.alltag.length, 84, `${label}: Mejora Continua must have 84 total drills`);
   assert.strictEqual(ctx.REPASO_SEMAFORO_WORDS.length, 9, `${label}: expected 9 Semaforo words`);
-  assert.strictEqual(ctx.REPASO_MISSIONS.length, 4, `${label}: expected 4 Mejora Continua missions`);
+  assert.strictEqual(ctx.REPASO_MISSIONS.length, 7, `${label}: expected 7 Mejora Continua missions`);
 
-  // Verify standalone hub is excluded from #topic-switcher & toggled by #btn-repaso-open (while topic 10 Dativ IS included)
+  // Verify standalone hub is excluded from #topic-switcher & toggled by #btn-repaso-open (while topics 10-13 ARE included)
   ctx.switchTopic('modalverben');
   const swHtml = dom.document.getElementById('topic-switcher').innerHTML;
   assert(swHtml.includes('data-topic-id="dativ_pronomen"'), `${label}: #topic-switcher must include Topic 10 dativ_pronomen`);
+  assert(swHtml.includes('data-topic-id="pronomen_akk"'), `${label}: #topic-switcher must include Topic 11 pronomen_akk`);
+  assert(swHtml.includes('data-topic-id="pronomen_dat"'), `${label}: #topic-switcher must include Topic 12 pronomen_dat`);
+  assert(swHtml.includes('data-topic-id="indefinitpronomen"'), `${label}: #topic-switcher must include Topic 13 indefinitpronomen`);
   assert(!swHtml.includes('data-topic-id="repaso"'), `${label}: #topic-switcher must NOT list standalone Mejora Continua`);
   const repasoHeaderBtn = dom.document.getElementById('btn-repaso-open');
   repasoHeaderBtn.click();
   assert.strictEqual(ctx.state.activeTopicId, 'repaso', `${label}: clicking #btn-repaso-open must open standalone hub`);
-  assert.strictEqual(dom.document.getElementById('repaso-header-count').textContent, '0/48', `${label}: initial repaso header count should be 0/48`);
+  assert.strictEqual(dom.document.getElementById('repaso-header-count').textContent, '0/84', `${label}: initial repaso header count should be 0/84`);
   repasoHeaderBtn.click();
   assert.strictEqual(ctx.state.activeTopicId, 'modalverben', `${label}: clicking #btn-repaso-open again must toggle back to previous topic`);
 
@@ -699,6 +747,12 @@ function runSuite(label, html) {
   assert(viewEl.innerHTML.includes('data-repaso-opt="0"'), `${label}: repaso_neg options missing`);
   ctx.switchTab('repaso_modales');
   assert(viewEl.innerHTML.includes('data-repaso-opt="0"'), `${label}: repaso_modales options missing`);
+  ctx.switchTab('repaso_dativ_casos');
+  assert(viewEl.innerHTML.includes('data-repaso-opt="0"'), `${label}: repaso_dativ_casos options missing`);
+  ctx.switchTab('repaso_pron_casos');
+  assert(viewEl.innerHTML.includes('data-repaso-opt="0"'), `${label}: repaso_pron_casos options missing`);
+  ctx.switchTab('repaso_orden_bloques');
+  assert(viewEl.innerHTML.includes('data-repaso-opt="0"'), `${label}: repaso_orden_bloques options missing`);
 
   // 7. Test badges unlocking & polyglot-month
   for (let i = 0; i < 12; i++) ctx.recordAttempt({ skillId: 'genus', isCorrect: true, topicId: 'genus_plural', modeType: 'alltag' });
@@ -709,6 +763,15 @@ function runSuite(label, html) {
 
   for (let i = 0; i < 12; i++) ctx.recordAttempt({ skillId: 'akk-maskulin', isCorrect: true, topicId: 'akkusativ', modeType: 'alltag' });
   assert(ctx.state.stats.unlockedBadges['akkusativ-boss'], `${label}: akkusativ-boss should unlock`);
+
+  for (let i = 0; i < 12; i++) ctx.recordAttempt({ skillId: 'pakk-ich-du', isCorrect: true, topicId: 'pronomen_akk', modeType: 'alltag' });
+  assert(ctx.state.stats.unlockedBadges['pronomen-akk-pro'], `${label}: pronomen-akk-pro should unlock`);
+
+  for (let i = 0; i < 12; i++) ctx.recordAttempt({ skillId: 'pdat-mir-dir', isCorrect: true, topicId: 'pronomen_dat', modeType: 'alltag' });
+  assert(ctx.state.stats.unlockedBadges['pronomen-dat-pro'], `${label}: pronomen-dat-pro should unlock`);
+
+  for (let i = 0; i < 12; i++) ctx.recordAttempt({ skillId: 'indef-man', isCorrect: true, topicId: 'indefinitpronomen', modeType: 'alltag' });
+  assert(ctx.state.stats.unlockedBadges['indefinit-pro'], `${label}: indefinit-pro should unlock`);
 
   for (let i = 0; i < 10; i++) ctx.recordAttempt({ skillId: 'vokalwechsel', isCorrect: true, topicId: 'praesens', modeType: 'mirror' });
   assert(ctx.state.stats.unlockedBadges['vokal-mirror'], `${label}: vokal-mirror should unlock`);
@@ -727,7 +790,7 @@ function runSuite(label, html) {
   ctx.recordAttempt({ skillId: 'kein', isCorrect: true, topicId: 'negation', modeType: 'alltag' });
   assert(ctx.state.stats.unlockedBadges['polyglot-month'], `${label}: polyglot-month should unlock after >=6 topics have right`);
 
-  assert.strictEqual(dom.document.getElementById('badge-header-count').textContent.endsWith('/23'), true);
+  assert.strictEqual(dom.document.getElementById('badge-header-count').textContent.endsWith('/26'), true);
 
   // 8. Test resetAllHistory
   ctx.resetAllHistory();
@@ -735,7 +798,7 @@ function runSuite(label, html) {
   assert.strictEqual(ctx.state.stats.mirrorSolved, 0);
   assert.strictEqual(ctx.state.stats.classifierSolved, 0);
   assert.strictEqual(Object.keys(ctx.state.stats.unlockedBadges).length, 0);
-  assert.strictEqual(dom.document.getElementById('badge-header-count').textContent, '0/23');
+  assert.strictEqual(dom.document.getElementById('badge-header-count').textContent, '0/26');
 
   // 9. Backward compatibility: load an older 2-topic v2 localStorage save without mirrorSolved/classifierSolved/new topics
   const oldDom = makeMockDom();
@@ -770,9 +833,12 @@ function runSuite(label, html) {
   assert(oldCtx.state.masteryByTopic.genus_plural && oldCtx.state.masteryByTopic.genus_plural.genus, `${label}: missing default bucket for topic 7`);
   assert(oldCtx.state.masteryByTopic.nominativ && oldCtx.state.masteryByTopic.nominativ['nom-bestimmt'], `${label}: missing default bucket for topic 8`);
   assert(oldCtx.state.masteryByTopic.akkusativ && oldCtx.state.masteryByTopic.akkusativ['akk-maskulin'], `${label}: missing default bucket for topic 9`);
+  assert(oldCtx.state.masteryByTopic.pronomen_akk && oldCtx.state.masteryByTopic.pronomen_akk['pakk-ich-du'], `${label}: missing default bucket for topic 11`);
+  assert(oldCtx.state.masteryByTopic.pronomen_dat && oldCtx.state.masteryByTopic.pronomen_dat['pdat-mir-dir'], `${label}: missing default bucket for topic 12`);
+  assert(oldCtx.state.masteryByTopic.indefinitpronomen && oldCtx.state.masteryByTopic.indefinitpronomen['indef-man'], `${label}: missing default bucket for topic 13`);
   assert.strictEqual(oldCtx.state.masteryByTopic.modalverben.können.right, 4);
 
-  console.log(`PASS: ${label} (11 topics, 23 badges, 8 core infinite generators x80 + Mejora Continua 48 drills verified)`);
+  console.log(`PASS: ${label} (14 topics, 26 badges, 11 core infinite generators x80 + Mejora Continua 84 drills verified)`);
 }
 
 const portableHtml = fs.readFileSync(PORTABLE, 'utf8');
