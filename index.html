@@ -1101,6 +1101,133 @@
     .sprechen-num-btn:hover { border-color: var(--tertiary); background: var(--tertiary-container); color: var(--on-tertiary-container); transform: translateY(-1px); }
     .sprechen-num-btn.is-talked { border-color: var(--success); background: var(--success-container); color: var(--success); }
     .sprechen-num-btn.is-active { background: var(--tertiary); color: var(--primary-foreground); border-color: var(--tertiary); box-shadow: var(--m3-elev-1); }
+    /* Lehrer Grouped Topic Error Bubbles */
+    .lehrer-bubbles-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .lehrer-bubble-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .lehrer-bubble-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      padding: 0.42rem 0.82rem;
+      border-radius: 9999px;
+      border: 1.5px solid var(--card-border);
+      background: var(--secondary);
+      color: var(--foreground);
+      font-size: 0.77rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.14s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+    }
+    .lehrer-bubble-chip:hover { transform: translateY(-1px); box-shadow: var(--m3-elev-1); }
+    .lehrer-bubble-chip:active { transform: scale(0.97); }
+    .lehrer-bubble-chip.is-sev-high { background: var(--error-container); border-color: rgba(190, 42, 42, 0.35); color: var(--error); }
+    .lehrer-bubble-chip.is-sev-mid { background: var(--accent-gold-bg); border-color: rgba(168, 100, 8, 0.32); color: var(--warning); }
+    .lehrer-bubble-chip.is-sev-low { background: var(--secondary); border-color: var(--border); color: var(--primary); }
+    .lehrer-bubble-chip.is-open { box-shadow: 0 0 0 2px var(--foreground), var(--m3-elev-1); }
+    html[data-theme="dark"] .lehrer-bubble-chip.is-sev-high { border-color: rgba(255, 142, 136, 0.42); }
+    html[data-theme="dark"] .lehrer-bubble-chip.is-sev-mid { border-color: rgba(244, 193, 93, 0.4); }
+    .lehrer-bubble-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+    .lehrer-bubble-card {
+      border-radius: 1.35rem;
+      background: var(--secondary);
+      border: 1.5px solid var(--card-border);
+      overflow: hidden;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .lehrer-bubble-card.is-sev-high { border-color: rgba(190, 42, 42, 0.35); }
+    .lehrer-bubble-card.is-sev-mid { border-color: rgba(168, 100, 8, 0.32); }
+    .lehrer-bubble-card.is-sev-low { border-color: var(--border); }
+    .lehrer-bubble-card.is-open { box-shadow: var(--m3-elev-1); }
+    html[data-theme="dark"] .lehrer-bubble-card.is-sev-high { border-color: rgba(255, 142, 136, 0.38); }
+    html[data-theme="dark"] .lehrer-bubble-card.is-sev-mid { border-color: rgba(244, 193, 93, 0.36); }
+    .lehrer-bubble-head {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      text-align: left;
+      cursor: pointer;
+      color: var(--foreground);
+      transition: background-color 0.16s ease;
+    }
+    .lehrer-bubble-head:hover { background: var(--secondary-high); }
+    .lehrer-bubble-pct {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.16rem 0.55rem;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      background: var(--card);
+      color: inherit;
+    }
+    .lehrer-bubble-card.is-sev-high .lehrer-bubble-pct { background: var(--error); color: var(--primary-foreground); }
+    .lehrer-bubble-card.is-sev-mid .lehrer-bubble-pct { background: var(--warning); color: var(--primary-foreground); }
+    .lehrer-bubble-card.is-sev-low .lehrer-bubble-pct { background: var(--primary); color: var(--primary-foreground); }
+    html[data-theme="dark"] .lehrer-bubble-card.is-sev-high .lehrer-bubble-pct { color: #2b0908; }
+    html[data-theme="dark"] .lehrer-bubble-card.is-sev-mid .lehrer-bubble-pct { color: #2a1a00; }
+    .lehrer-bubble-meta {
+      font-size: 0.72rem;
+      color: var(--muted-foreground);
+      font-variant-numeric: tabular-nums;
+    }
+    .lehrer-bubble-bar {
+      width: 100%;
+      height: 5px;
+      border-radius: 9999px;
+      background: var(--card);
+      overflow: hidden;
+    }
+    .lehrer-bubble-fill {
+      height: 100%;
+      border-radius: 9999px;
+      transition: width 0.3s cubic-bezier(0.2, 0, 0, 1);
+    }
+    .lehrer-bubble-card.is-sev-high .lehrer-bubble-fill { background: var(--error); }
+    .lehrer-bubble-card.is-sev-mid .lehrer-bubble-fill { background: var(--warning); }
+    .lehrer-bubble-card.is-sev-low .lehrer-bubble-fill { background: var(--primary); }
+    .lehrer-bubble-chevron {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted-foreground);
+      flex-shrink: 0;
+    }
+    .lehrer-bubble-body {
+      padding: 0 0.85rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      border-top: 1px solid var(--card-border);
+      padding-top: 0.75rem;
+    }
+    .lehrer-err-item {
+      padding: 0.72rem 0.85rem;
+      border-radius: 1rem;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
@@ -9359,7 +9486,9 @@
       lehrerError: '',
       lehrerData: null,
       lehrerFilter: 'errors',
-      lehrerTopicFilter: 'all'
+      lehrerTopicFilter: 'all',
+      lehrerExpandedErrorTopics: {},
+      lehrerExpandAllErrors: false
     };
 
     const LEHRER_SYNC_URL = 'https://script.google.com/macros/s/AKfycby3jUxTLHLShF6Zp-i9IcjlmLJcSh22c_OUNTs3QzMx7kNmfo85-w_WfbZj9El793zi/exec';
@@ -16733,6 +16862,42 @@
         .slice(0, 6);
     }
 
+    function computeErrorBubblesByTopic(events) {
+      const buckets = {};
+      let totalAllErrors = 0;
+      (events || []).forEach(ev => {
+        const tid = ev.topicId || 'general';
+        if (!buckets[tid]) buckets[tid] = { topicId: tid, total: 0, errors: [] };
+        buckets[tid].total += 1;
+        if (!ev.isCorrect) {
+          buckets[tid].errors.push(ev);
+          totalAllErrors += 1;
+        }
+      });
+      return Object.values(buckets)
+        .filter(b => b.errors.length > 0)
+        .map(b => {
+          const tObj = TOPICS.find(x => x.id === b.topicId);
+          const errorCount = b.errors.length;
+          const errorRatePct = b.total > 0 ? Math.round((errorCount / b.total) * 100) : 100;
+          const shareOfErrorsPct = totalAllErrors > 0 ? Math.round((errorCount / totalAllErrors) * 100) : 0;
+          const severity = errorRatePct >= 35 ? 'high' : (errorRatePct >= 18 ? 'mid' : 'low');
+          return {
+            topicId: b.topicId,
+            icon: tObj ? tObj.icon : '📌',
+            title: tObj ? tObj.title : b.topicId,
+            shortTitle: tObj ? tObj.shortTitle : b.topicId,
+            total: b.total,
+            errorCount,
+            errorRatePct,
+            shareOfErrorsPct,
+            severity,
+            errors: b.errors
+          };
+        })
+        .sort((a, b) => (b.errorCount - a.errorCount) || (b.errorRatePct - a.errorRatePct));
+    }
+
     function buildLehrerCoachingTips(snap, events, weakest, topicStats, modeStats) {
       const tips = [];
       const snapStats = (snap && snap.stats) || createFreshStats();
@@ -16947,6 +17112,17 @@
 
       const evFilter = state.lehrerFilter || 'errors';
       const topicFilter = state.lehrerTopicFilter || 'all';
+      const errorBubblesAll = computeErrorBubblesByTopic(events);
+      const visibleErrorBubbles = topicFilter === 'all'
+        ? errorBubblesAll
+        : errorBubblesAll.filter(b => b.topicId === topicFilter);
+      const expandedErrMap = state.lehrerExpandedErrorTopics || {};
+      const isErrorBubbleOpen = b => (
+        topicFilter !== 'all' ||
+        visibleErrorBubbles.length === 1 ||
+        Boolean(state.lehrerExpandAllErrors) ||
+        Boolean(expandedErrMap[b.topicId])
+      );
       const filteredEvents = evFilter === 'activity'
         ? systemEvents
         : events.filter(ev => {
@@ -17228,7 +17404,89 @@
               </div>
             ` : ''}
 
-            ${filteredEvents.length === 0 ? `
+            ${evFilter === 'errors' ? (
+              visibleErrorBubbles.length === 0 ? `
+                <div class="p-4 rounded-xl bg-[var(--secondary)] border border-[var(--border)] text-xs sm:text-sm text-[var(--muted-foreground)]">
+                  🎉 ¡Sin errores registrados para este filtro!
+                </div>
+              ` : `
+                <div class="lehrer-bubbles-wrap">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-[var(--muted-foreground)]">
+                      🫧 Errores agrupados por tema (${visibleErrorBubbles.length} ${visibleErrorBubbles.length === 1 ? 'burbuja' : 'burbujas'})
+                    </span>
+                    ${visibleErrorBubbles.length > 1 ? `
+                      <button type="button" id="btn-lehrer-toggle-all-bubbles"
+                        class="px-3 py-1 rounded-full text-xs font-semibold bg-[var(--secondary)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer hover:border-[var(--primary)] transition">
+                        ${state.lehrerExpandAllErrors ? 'Contraer todas ▴' : 'Desplegar todas ▾'}
+                      </button>
+                    ` : ''}
+                  </div>
+
+                  <div class="lehrer-bubble-cloud">
+                    ${visibleErrorBubbles.map(b => {
+                      const open = isErrorBubbleOpen(b);
+                      return `
+                        <button type="button" data-lehrer-err-bubble="${escapeHtml(b.topicId)}"
+                          class="lehrer-bubble-chip is-sev-${b.severity}${open ? ' is-open' : ''}"
+                          title="${b.errorCount} ${b.errorCount === 1 ? 'error' : 'errores'} de ${b.total} intentos (${b.shareOfErrorsPct}% del total de errores)">
+                          <span>${b.icon} ${escapeHtml(b.shortTitle)}</span>
+                          <span class="lehrer-bubble-pct">${b.errorRatePct}% error</span>
+                          <span class="tabular-nums opacity-60">(${b.errorCount})</span>
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+
+                  <div class="lehrer-bubble-groups">
+                    ${visibleErrorBubbles.map(b => {
+                      const open = isErrorBubbleOpen(b);
+                      return `
+                        <div class="lehrer-bubble-card is-sev-${b.severity}${open ? ' is-open' : ''}">
+                          <button type="button" data-lehrer-err-bubble="${escapeHtml(b.topicId)}" class="lehrer-bubble-head">
+                            <div class="flex flex-wrap items-center justify-between gap-2 w-full">
+                              <div class="flex flex-wrap items-center gap-2 min-w-0">
+                                <span class="text-sm font-bold">${b.icon} ${escapeHtml(b.shortTitle)}</span>
+                                <span class="lehrer-bubble-pct">${b.errorRatePct}% error</span>
+                              </div>
+                              <div class="flex items-center gap-2.5">
+                                <span class="lehrer-bubble-meta">
+                                  ${b.errorCount} ${b.errorCount === 1 ? 'error' : 'errores'} de ${b.total} intentos · ${b.shareOfErrorsPct}% del total
+                                </span>
+                                <span class="lehrer-bubble-chevron">${open ? '▴' : '▾'}</span>
+                              </div>
+                            </div>
+                            <div class="lehrer-bubble-bar">
+                              <div class="lehrer-bubble-fill" style="width: ${b.errorRatePct}%;"></div>
+                            </div>
+                          </button>
+                          ${open ? `
+                            <div class="lehrer-bubble-body">
+                              ${b.errors.slice(0, 40).map(ev => `
+                                <div class="lehrer-err-item">
+                                  <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                      <span class="px-2 py-0.5 rounded-full bg-[var(--secondary)] border border-[var(--card-border)] text-[var(--muted-foreground)] font-semibold">${escapeHtml(ev.mode || '')}</span>
+                                      ${ev.skillId ? `<span class="text-[var(--muted-foreground)] font-mono">${escapeHtml(ev.skillId)}</span>` : ''}
+                                    </div>
+                                    <span class="text-[var(--muted-foreground)] tabular-nums">${escapeHtml(formatLehrerDate(ev.ts))}</span>
+                                  </div>
+                                  ${ev.prompt ? `<div class="text-xs sm:text-sm font-semibold">${escapeHtml(ev.prompt)}</div>` : ''}
+                                  <div class="flex flex-wrap items-center gap-3 text-xs">
+                                    ${ev.chosen ? `<span>Maite eligió: <strong style="color: var(--error);">${escapeHtml(ev.chosen)}</strong></span>` : ''}
+                                    ${ev.correct ? `<span>Correcta: <strong style="color: var(--success);">${escapeHtml(ev.correct)}</strong></span>` : ''}
+                                  </div>
+                                </div>
+                              `).join('')}
+                            </div>
+                          ` : ''}
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              `
+            ) : filteredEvents.length === 0 ? `
               <div class="p-4 rounded-xl bg-[var(--secondary)] border border-[var(--border)] text-xs sm:text-sm text-[var(--muted-foreground)]">
                 No hay registros para este filtro todavía.
               </div>
@@ -17370,6 +17628,32 @@
       container.querySelectorAll('[data-lehrer-topic]').forEach(btn => {
         btn.addEventListener('click', () => {
           state.lehrerTopicFilter = btn.dataset.lehrerTopic;
+          renderLehrerDashboard(container);
+        });
+      });
+      const toggleAllBubblesBtn = document.getElementById('btn-lehrer-toggle-all-bubbles');
+      if (toggleAllBubblesBtn) {
+        toggleAllBubblesBtn.addEventListener('click', () => {
+          state.lehrerExpandAllErrors = !state.lehrerExpandAllErrors;
+          state.lehrerExpandedErrorTopics = {};
+          renderLehrerDashboard(container);
+        });
+      }
+      container.querySelectorAll('[data-lehrer-err-bubble]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tid = btn.dataset.lehrerErrBubble;
+          if (!state.lehrerExpandedErrorTopics || typeof state.lehrerExpandedErrorTopics !== 'object') {
+            state.lehrerExpandedErrorTopics = {};
+          }
+          if (state.lehrerExpandAllErrors) {
+            visibleErrorBubbles.forEach(b => {
+              state.lehrerExpandedErrorTopics[b.topicId] = true;
+            });
+            state.lehrerExpandAllErrors = false;
+            state.lehrerExpandedErrorTopics[tid] = false;
+          } else {
+            state.lehrerExpandedErrorTopics[tid] = !state.lehrerExpandedErrorTopics[tid];
+          }
           renderLehrerDashboard(container);
         });
       });
