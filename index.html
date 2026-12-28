@@ -13,56 +13,86 @@
     :root {
       --background: #f9f8f6;
       --card: #ffffff;
-      --secondary: #f3f2ee;
-      --secondary-foreground: #1c1917;
-      --foreground: #1c1917;
-      --muted-foreground: #57534e;
-      --border: #e5e2dc;
-      --card-border: #eeece7;
-      --primary: #2f54eb;
+      --secondary: #f0f2f7;
+      --secondary-high: #e4e8f2;
+      --secondary-foreground: #1a1c1e;
+      --foreground: #1a1c1e;
+      --muted-foreground: #5c606b;
+      --border: #d9dfe9;
+      --card-border: #e6eaf2;
+      --primary: #1a56db;
       --primary-foreground: #ffffff;
-      --success: #15803d;
-      --warning: #b45309;
-      --error: #be123c;
-      --chart-1: #2f54eb;
-      --chart-2: #be185d;
-      --chart-3: #0f766e;
-      --chart-4: #b45309;
-      --chart-5: #6d28d9;
+      --primary-container: #dbe6ff;
+      --on-primary-container: #0c2666;
+      --tertiary: #006a65;
+      --tertiary-container: #cceee9;
+      --on-tertiary-container: #00201e;
+      --success: #146c3c;
+      --success-container: #d3f5df;
+      --warning: #945700;
+      --error: #ba1a1a;
+      --error-container: #ffdad6;
+      --chart-1: #1e56c5;
+      --chart-2: #ad245f;
+      --chart-3: #006a65;
+      --chart-4: #a35700;
+      --chart-5: #6842b8;
+      --m3-elev-1: 0 1px 2px rgba(26, 28, 30, 0.05), 0 2px 8px rgba(26, 28, 30, 0.04);
+      --m3-elev-2: 0 2px 6px rgba(26, 28, 30, 0.07), 0 8px 20px rgba(26, 28, 30, 0.05);
+      --m3-elev-3: 0 8px 24px rgba(26, 28, 30, 0.12), 0 2px 8px rgba(26, 28, 30, 0.06);
+      --m3-state-hover: rgba(26, 28, 30, 0.05);
+      --m3-topbar-bg: rgba(255, 255, 255, 0.88);
     }
     html[data-theme="dark"] {
-      --background: #0e1116;
-      --card: #151921;
-      --secondary: #1d232e;
-      --secondary-foreground: #f1f5f9;
-      --foreground: #f1f5f9;
-      --muted-foreground: #94a3b8;
-      --border: #28303f;
-      --card-border: #1f2633;
-      --primary: #5b7cfa;
-      --primary-foreground: #ffffff;
-      --success: #34d399;
-      --warning: #fbbf24;
-      --error: #fb7185;
-      --chart-1: #60a5fa;
-      --chart-2: #f472b6;
-      --chart-3: #2dd4bf;
-      --chart-4: #fbbf24;
-      --chart-5: #a78bfa;
+      --background: #111318;
+      --card: #1a1d24;
+      --secondary: #232732;
+      --secondary-high: #2d3240;
+      --secondary-foreground: #e3e5ec;
+      --foreground: #e3e5ec;
+      --muted-foreground: #9ca3b5;
+      --border: #313746;
+      --card-border: #262b38;
+      --primary: #8ab4f8;
+      --primary-foreground: #072252;
+      --primary-container: #1f3b70;
+      --on-primary-container: #d7e3ff;
+      --tertiary: #6ad3ca;
+      --tertiary-container: #0e4440;
+      --on-tertiary-container: #c7f2ed;
+      --success: #6dd58c;
+      --success-container: #153c25;
+      --warning: #f6bf5c;
+      --error: #ffb4ab;
+      --error-container: #5c1916;
+      --chart-1: #8ab4f8;
+      --chart-2: #f48fb1;
+      --chart-3: #6ad3ca;
+      --chart-4: #f6bf5c;
+      --chart-5: #b8a3f8;
+      --m3-elev-1: 0 1px 3px rgba(0, 0, 0, 0.3), 0 3px 10px rgba(0, 0, 0, 0.22);
+      --m3-elev-2: 0 3px 10px rgba(0, 0, 0, 0.36), 0 10px 24px rgba(0, 0, 0, 0.28);
+      --m3-elev-3: 0 12px 32px rgba(0, 0, 0, 0.5), 0 2px 10px rgba(0, 0, 0, 0.3);
+      --m3-state-hover: rgba(227, 229, 236, 0.08);
+      --m3-topbar-bg: rgba(26, 29, 36, 0.88);
     }
     *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: "Google Sans Text", "Google Sans", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       font-size: 14px;
       line-height: 1.55;
-      letter-spacing: -0.006em;
+      letter-spacing: -0.004em;
       background-color: var(--background);
       color: var(--foreground);
       -webkit-font-smoothing: antialiased;
     }
     button, input { font-family: inherit; color: inherit; }
+    button:focus-visible, input:focus-visible, [role="button"]:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
     .hidden { display: none !important; }
     .block { display: block; }
     .inline-block { display: inline-block; }
@@ -172,10 +202,10 @@
     .whitespace-nowrap { white-space: nowrap; }
     .overflow-x-auto { overflow-x: auto; }
     .overflow-hidden { overflow: hidden; }
-    .rounded-md { border-radius: 0.375rem; }
-    .rounded-lg { border-radius: 0.5rem; }
-    .rounded-xl { border-radius: 0.75rem; }
-    .rounded-2xl { border-radius: 1rem; }
+    .rounded-md { border-radius: 0.5rem; }
+    .rounded-lg { border-radius: 0.625rem; }
+    .rounded-xl { border-radius: 0.875rem; }
+    .rounded-2xl { border-radius: 1.25rem; }
     .rounded-full { border-radius: 9999px; }
     .border { border: 1px solid var(--border); }
     .border-2 { border: 2px solid var(--border); }
@@ -183,10 +213,10 @@
     .border-b { border-bottom: 1px solid var(--card-border); }
     .border-b-2 { border-bottom: 2px solid var(--primary); }
     .border-dashed { border-style: dashed; }
-    .shadow-sm { box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04), 0 4px 16px rgba(28, 25, 23, 0.03); }
-    html[data-theme="dark"] .shadow-sm { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28), 0 6px 20px rgba(0, 0, 0, 0.22); }
-    .shadow-lg { box-shadow: 0 12px 32px rgba(28, 25, 23, 0.14), 0 2px 8px rgba(28, 25, 23, 0.06); }
-    html[data-theme="dark"] .shadow-lg { box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 2px 10px rgba(0, 0, 0, 0.28); }
+    .shadow-sm { box-shadow: var(--m3-elev-1); }
+    html[data-theme="dark"] .shadow-sm { box-shadow: var(--m3-elev-1); }
+    .shadow-lg { box-shadow: var(--m3-elev-3); }
+    html[data-theme="dark"] .shadow-lg { box-shadow: var(--m3-elev-3); }
     .bg-\[var\(--background\)\] { background-color: var(--background); }
     .bg-\[var\(--card\)\] { background-color: var(--card); }
     .bg-\[var\(--secondary\)\] { background-color: var(--secondary); }
@@ -204,11 +234,292 @@
     .opacity-60 { opacity: 0.6; }
     .disabled\:opacity-40:disabled { opacity: 0.4; cursor: not-allowed; }
     .cursor-pointer { cursor: pointer; }
-    .transition { transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1); }
-    .studio-control { transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s ease, background-color 0.16s ease, opacity 0.16s ease; }
-    .studio-control:active { transform: scale(0.97); }
-    .studio-header { transition: box-shadow 0.2s ease, border-color 0.2s ease; }
-    .nav-strip { background-color: var(--secondary); border: 1px solid var(--card-border); border-radius: 0.875rem; padding: 0.25rem; }
+    .transition { transition: all 0.2s cubic-bezier(0.2, 0, 0, 1); }
+    .studio-control { transition: transform 0.14s cubic-bezier(0.2, 0, 0, 1), border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease, opacity 0.16s ease; }
+    .studio-control:hover:not(:disabled) { box-shadow: var(--m3-elev-1); }
+    .studio-control:active:not(:disabled) { transform: scale(0.97); }
+    .studio-header { transition: box-shadow 0.22s ease, border-color 0.22s ease; }
+    .nav-strip { background-color: var(--secondary); border: 1px solid var(--card-border); border-radius: 9999px; padding: 0.25rem; }
+    /* Material Design 3 Application Shell */
+    .m3-shell { display: flex; flex-direction: column; gap: 0.875rem; }
+    .m3-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: var(--card);
+      background-color: var(--m3-topbar-bg);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--card-border);
+      box-shadow: var(--m3-elev-1);
+    }
+    .m3-topbar-inner {
+      max-width: 68rem;
+      margin: 0 auto;
+      padding: 0.6rem 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+    @media (min-width: 640px) {
+      .m3-topbar-inner { padding: 0.65rem 1.5rem; gap: 0.85rem; }
+    }
+    .m3-brand-group { display: flex; align-items: center; gap: 0.65rem; min-width: 0; }
+    .m3-avatar-btn {
+      width: 2.95rem;
+      height: 2.95rem;
+      border-radius: 9999px;
+      border: 1px solid var(--card-border);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.16s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+    .m3-avatar-btn:hover { box-shadow: var(--m3-elev-2); transform: translateY(-1px); }
+    .m3-avatar-btn:active { transform: scale(0.95); }
+    .m3-wordmark {
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--foreground);
+      white-space: nowrap;
+    }
+    .m3-brand-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.12rem 0.5rem;
+      border-radius: 9999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      cursor: pointer;
+    }
+    .m3-rank-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--muted-foreground);
+      white-space: nowrap;
+    }
+    .m3-destinations { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+    .m3-tonal-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      height: 2.25rem;
+      padding: 0 0.85rem;
+      border-radius: 9999px;
+      border: 1px solid transparent;
+      font-size: 0.76rem;
+      font-weight: 600;
+      line-height: 1;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.18s cubic-bezier(0.2, 0, 0, 1), color 0.18s ease, box-shadow 0.18s ease, transform 0.14s ease, border-color 0.18s ease;
+    }
+    .m3-tonal-btn:hover:not(:disabled) { box-shadow: var(--m3-elev-1); filter: brightness(0.97); }
+    html[data-theme="dark"] .m3-tonal-btn:hover:not(:disabled) { filter: brightness(1.08); }
+    .m3-tonal-btn:active:not(:disabled) { transform: scale(0.97); }
+    .m3-tonal-primary { background: var(--primary-container); color: var(--on-primary-container); }
+    .m3-tonal-tertiary { background: var(--tertiary-container); color: var(--on-tertiary-container); }
+    .m3-tonal-neutral { background: var(--secondary); color: var(--foreground); border-color: var(--card-border); }
+    .m3-count-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.15rem 0.45rem;
+      border-radius: 9999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.58);
+      color: inherit;
+      font-variant-numeric: tabular-nums;
+    }
+    html[data-theme="dark"] .m3-count-pill { background: rgba(0, 0, 0, 0.28); }
+    .m3-utility-dock { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+    .m3-stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      height: 2.25rem;
+      padding: 0 0.75rem;
+      border-radius: 9999px;
+      background: var(--secondary);
+      border: 1px solid var(--card-border);
+    }
+    .m3-stat-item { display: inline-flex; align-items: baseline; gap: 0.25rem; }
+    .m3-stat-val { font-size: 0.78rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--foreground); }
+    .m3-stat-lbl { font-size: 0.66rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted-foreground); }
+    .m3-divider { width: 1px; height: 1rem; background: var(--border); }
+    .m3-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.28rem;
+      min-width: 2.2rem;
+      height: 2.2rem;
+      padding: 0 0.6rem;
+      border-radius: 9999px;
+      border: 1px solid transparent;
+      background: var(--secondary);
+      color: var(--foreground);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease, opacity 0.16s ease;
+    }
+    .m3-icon-btn:hover:not(:disabled) { background: var(--secondary-high); border-color: var(--border); }
+    .m3-icon-btn:active:not(:disabled) { transform: scale(0.95); }
+    .m3-icon-btn:disabled { cursor: default; }
+    .m3-icon-danger { background: transparent; color: var(--muted-foreground); padding: 0; width: 2.2rem; }
+    .m3-icon-danger:hover { background: var(--error-container); color: var(--error); border-color: transparent; }
+    .m3-topic-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.15rem 0;
+    }
+    .m3-topic-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted-foreground);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .m3-rail {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 0.4rem;
+      overflow-x: auto;
+      flex: 1 1 0%;
+      min-width: 0;
+      padding-bottom: 0.25rem;
+      scroll-behavior: smooth;
+    }
+    .m3-rail-expanded {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      flex: 1 1 0%;
+      min-width: 0;
+    }
+    .m3-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.42rem 0.82rem;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--foreground);
+      font-size: 0.77rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
+    }
+    .m3-chip:hover { background: var(--secondary); border-color: var(--primary); }
+    .m3-chip:active { transform: scale(0.97); }
+    .m3-chip.is-active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+      box-shadow: var(--m3-elev-1);
+    }
+    .m3-chip-count {
+      font-size: 0.68rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.78;
+    }
+    .m3-expand-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.4rem 0.72rem;
+      border-radius: 9999px;
+      border: 1px solid var(--card-border);
+      background: var(--secondary);
+      color: var(--muted-foreground);
+      font-size: 0.72rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+    .m3-expand-btn:hover { background: var(--secondary-high); color: var(--foreground); }
+    .m3-hero-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 1.5rem;
+      padding: 1.05rem 1.15rem;
+      box-shadow: var(--m3-elev-1);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    @media (min-width: 640px) {
+      .m3-hero-card { padding: 1.25rem 1.5rem; gap: 0.95rem; }
+    }
+    .m3-hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+    .m3-mastery-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.26rem 0.62rem;
+      border-radius: 9999px;
+      background: var(--secondary);
+      color: var(--foreground);
+      font-size: 0.72rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    /* Elevated M3 surfaces inside main workspace */
+    main section.bg-\[var\(--card\)\],
+    main article.bg-\[var\(--card\)\] {
+      border-color: var(--card-border);
+      box-shadow: var(--m3-elev-1);
+    }
+    main button[data-wa-opt]:hover:not(:disabled),
+    main button[data-blitz-opt]:hover:not(:disabled),
+    main button[data-repaso-opt]:hover:not(:disabled),
+    main button[data-mirror-choice]:hover:not(:disabled),
+    main button[data-eintag-opt]:hover:not(:disabled),
+    main button[data-flipped-opt]:hover:not(:disabled),
+    main button[data-clf-bucket]:hover:not(:disabled) {
+      border-color: var(--primary);
+      background-color: var(--secondary);
+      box-shadow: var(--m3-elev-1);
+    }
+    main button[data-speak] {
+      transition: transform 0.14s cubic-bezier(0.2, 0, 0, 1), background-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    main button[data-speak]:hover { box-shadow: var(--m3-elev-1); }
+    main button[data-speak]:active { transform: scale(0.95); }
     @keyframes slideUpSoft {
       0% { opacity: 0; transform: translateY(12px) scale(0.98); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
@@ -345,27 +656,31 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.9rem;
-      padding: 1.4rem 1rem;
-      border-radius: 1.25rem;
-      background: var(--secondary);
-      border: 2px dashed var(--border);
+      gap: 1rem;
+      padding: 1.75rem 1.25rem;
+      border-radius: 1.5rem;
+      background: radial-gradient(circle at 50% 0%, var(--primary-container), transparent 72%), var(--secondary);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--m3-elev-1);
       cursor: pointer;
       user-select: none;
-      transition: border-color 0.2s ease, transform 0.15s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.18s cubic-bezier(0.2, 0, 0, 1);
     }
-    .dice-stage:hover { border-color: var(--primary); transform: translateY(-1px); }
-    .sprechen-die-row { display: flex; align-items: center; justify-content: center; gap: 1rem; }
+    .dice-stage:hover { border-color: var(--primary); box-shadow: var(--m3-elev-2); transform: translateY(-2px); }
+    .sprechen-die-row { display: flex; align-items: center; justify-content: center; gap: 1.15rem; }
     .dice-cube {
-      width: 78px;
-      height: 78px;
-      border-radius: 1rem;
+      width: 82px;
+      height: 82px;
+      border-radius: 1.125rem;
       background: var(--card);
-      border: 2px solid var(--border);
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12), inset 0 -3px 0 rgba(0, 0, 0, 0.06);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 24px rgba(26, 28, 30, 0.12), 0 2px 6px rgba(26, 28, 30, 0.06), inset 0 -3px 0 rgba(26, 28, 30, 0.06);
       display: inline-flex;
       align-items: center;
       justify-content: center;
+    }
+    html[data-theme="dark"] .dice-cube {
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45), inset 0 -3px 0 rgba(0, 0, 0, 0.35);
     }
     .dice-rolling-a { animation: diceShakeA 0.68s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite; }
     .dice-rolling-b { animation: diceShakeB 0.68s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite; }
@@ -374,162 +689,167 @@
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      padding: 0.3rem 0.85rem;
+      padding: 0.32rem 0.9rem;
       border-radius: 9999px;
       font-size: 0.8rem;
-      font-weight: 800;
-      background: var(--primary);
-      color: var(--primary-foreground);
+      font-weight: 700;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
     }
     .sprechen-num-btn {
       min-width: 2.35rem;
       height: 2.35rem;
-      padding: 0 0.55rem;
-      border-radius: 0.75rem;
-      border: 1.5px solid var(--border);
-      background: var(--secondary);
+      padding: 0 0.6rem;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background: var(--card);
       color: var(--foreground);
       font-size: 0.8rem;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.2rem;
-      transition: transform 0.12s ease, border-color 0.15s ease;
+      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .sprechen-num-btn:hover { border-color: var(--primary); transform: translateY(-1px); }
-    .sprechen-num-btn.is-talked { border-color: var(--success); }
-    .sprechen-num-btn.is-active { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+    .sprechen-num-btn:hover { border-color: var(--primary); background: var(--secondary); transform: translateY(-1px); }
+    .sprechen-num-btn.is-talked { border-color: var(--success); background: var(--success-container); color: var(--success); }
+    .sprechen-num-btn.is-active { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); box-shadow: var(--m3-elev-1); }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
-  <div id="app" class="max-w-5xl mx-auto px-3 sm:px-6 py-5 sm:py-8 space-y-5">
-    <!-- Header -->
-    <header class="studio-header bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 space-y-4 shadow-sm">
-      <div class="flex flex-wrap items-start justify-between gap-3">
-        <div class="flex items-start gap-3 min-w-0">
-          <button id="btn-milo-mascot" type="button"
-            class="studio-control shrink-0 p-1.5 rounded-2xl bg-[var(--secondary)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer flex flex-col items-center"
-            title="Toca a Milo para recibir ánimo o un consejo de estudio">
-            <span id="header-milo-svg"></span>
-            <span class="text-xs font-bold leading-snug">Milo 🐾</span>
-          </button>
-
-          <div class="min-w-0">
-            <div class="flex flex-wrap items-center gap-2">
-              <span id="brand-badge-pill" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer" title="Deutsch-Studio · Maite">
-                🇩🇪 A1 · Deutsch-Studio Maite
-              </span>
-              <span id="header-rank-pill" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--foreground)]">
-                🎒 Turista Curiosa
-              </span>
-              <span id="topic-header-badge" class="text-xs text-[var(--muted-foreground)] font-medium"></span>
-            </div>
-            <h1 class="text-lg sm:text-2xl font-bold tracking-tight mt-1">
-              Mission Austausch: Plataforma de Alemán
-            </h1>
-            <p id="topic-header-subtitle" class="text-xs sm:text-sm text-[var(--muted-foreground)]"></p>
+  <!-- Zone 1: Sticky Material 3 Top App Bar -->
+  <header class="m3-topbar studio-header">
+    <div class="m3-topbar-inner">
+      <div class="m3-brand-group">
+        <button id="btn-milo-mascot" type="button"
+          class="m3-avatar-btn"
+          aria-label="Milo"
+          title="Toca a Milo para recibir ánimo o un consejo de estudio">
+          <span id="header-milo-svg"></span>
+        </button>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="m3-wordmark">Deutsch mit Maite</span>
+            <span id="brand-badge-pill" class="m3-brand-pill" title="Deutsch-Studio · Maite">A1</span>
           </div>
-        </div>
-
-        <!-- Score & Global Controls -->
-        <div class="flex flex-wrap items-center gap-2">
-          <div class="flex items-center gap-3 px-3 py-1.5 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
-            <div class="text-center">
-              <div class="text-xs text-[var(--muted-foreground)]">XP</div>
-              <div id="stat-xp" class="text-sm font-bold tabular-nums">0</div>
-            </div>
-            <div class="w-px h-6 bg-[var(--border)]"></div>
-            <div class="text-center">
-              <div class="text-xs text-[var(--muted-foreground)]">Racha</div>
-              <div id="stat-streak" class="text-sm font-bold tabular-nums">0 🔥</div>
-            </div>
-            <div class="w-px h-6 bg-[var(--border)]"></div>
-            <div class="text-center">
-              <div class="text-xs text-[var(--muted-foreground)]">Hoy</div>
-              <div id="stat-daily" class="text-sm font-bold tabular-nums">0</div>
-            </div>
+          <div class="flex items-center gap-2 mt-0.5">
+            <span id="header-rank-pill" class="m3-rank-pill">🎒 Turista Curiosa</span>
           </div>
-
-          <button id="btn-badges-open" type="button"
-            class="studio-control px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--foreground)] hover:opacity-90 transition cursor-pointer"
-            title="Ver tu vitrina de medallas, insignias y rango de intercambio">
-            🏅 <span id="badge-header-count">0/20</span>
-          </button>
-          <button id="btn-repaso-open" type="button"
-            class="studio-control px-3 py-2 rounded-xl text-xs font-bold border-2 bg-[var(--secondary)] text-[var(--foreground)] hover:opacity-90 transition cursor-pointer inline-flex items-center gap-1.5"
-            style="border-color: var(--primary);"
-            title="Abrir tu espacio aparte de Mejora Continua con trucos y ejercicios a medida">
-            🚀 Mejora Continua <span id="repaso-header-count" class="tabular-nums">0/84</span>
-          </button>
-          <button id="btn-sprechen-open" type="button"
-            class="studio-control px-3 py-2 rounded-xl text-xs font-bold border-2 bg-[var(--secondary)] text-[var(--foreground)] hover:opacity-90 transition cursor-pointer inline-flex items-center gap-1.5"
-            style="border-color: var(--chart-3);"
-            title="Tirar los dados para elegir un tema de conversación A1 con Redemittel y vocabulario">
-            🎲 Charla A1 <span id="sprechen-header-count" class="tabular-nums">0/11</span>
-          </button>
-          <button id="btn-lehrer-open" type="button"
-            class="hidden studio-control px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--foreground)] hover:opacity-90 transition cursor-pointer"
-            title="Abrir el panel docente de métricas y rendimiento de Maite">
-            🎓 Métricas Lehrer
-          </button>
-          <button id="btn-mode-toggle" type="button"
-            class="studio-control px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 transition cursor-pointer"
-            title="Cambia entre modo relajado para clase y modo turbo con reloj de 18 segundos">
-            🎓 Modo Clase
-          </button>
-
-          <button id="btn-speed-toggle" type="button"
-            class="studio-control px-2.5 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 transition cursor-pointer"
-            title="Voz alemana natural (Tanja) · Cambia entre velocidad normal y lenta">
-            🎙️ Voz DE 1.0x
-          </button>
-
-          <button id="btn-sfx-toggle" type="button"
-            class="studio-control px-2.5 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 transition cursor-pointer"
-            title="Activar o silenciar sonidos de respuesta">
-            🔔 SFX ON
-          </button>
-
-          <button id="btn-theme-toggle" type="button"
-            class="px-2.5 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 transition cursor-pointer"
-            title="Cambiar tema claro / oscuro">
-            🌙
-          </button>
-
-          <button id="btn-culture-fact" type="button"
-            class="studio-control px-2.5 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:border-[var(--primary)] transition cursor-pointer"
-            title="Descubrir un dato cultural nuevo de Alemania (sin repetir)">
-            🥨 <span id="culture-header-count">0/32</span>
-          </button>
-
-          <button id="btn-reset-toggle" type="button"
-            class="studio-control px-2.5 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 transition cursor-pointer"
-            title="Borrar todo tu historial y empezar desde cero">
-            🗑️ Resetear historial
-          </button>
         </div>
       </div>
 
-      <!-- Extensible Topic Switcher -->
-      <div class="pt-2 border-t border-[var(--card-border)] flex flex-wrap items-center gap-2">
-        <span class="text-xs font-semibold text-[var(--muted-foreground)] mr-1">Tema:</span>
-        <div id="topic-switcher" class="flex flex-wrap items-center gap-2 flex-1 min-w-0"></div>
+      <div class="m3-destinations">
+        <button id="btn-repaso-open" type="button"
+          class="m3-tonal-btn m3-tonal-primary"
+          title="Abrir tu espacio aparte de Mejora Continua con trucos y ejercicios a medida">
+          🚀 Mejora Continua <span id="repaso-header-count" class="m3-count-pill">0/84</span>
+        </button>
+        <button id="btn-sprechen-open" type="button"
+          class="m3-tonal-btn m3-tonal-tertiary"
+          title="Tirar los dados para elegir un tema de conversación A1 con Redemittel y vocabulario">
+          🎲 Charla A1 <span id="sprechen-header-count" class="m3-count-pill">0/11</span>
+        </button>
+        <button id="btn-badges-open" type="button"
+          class="m3-tonal-btn m3-tonal-neutral"
+          title="Ver tu vitrina de medallas, insignias y rango de intercambio">
+          🏅 <span id="badge-header-count" class="tabular-nums">0/26</span>
+        </button>
+        <button id="btn-lehrer-open" type="button"
+          class="hidden m3-tonal-btn m3-tonal-neutral"
+          title="Abrir el panel docente de métricas y rendimiento de Maite">
+          🎓 Métricas Lehrer
+        </button>
+      </div>
+
+      <div class="m3-utility-dock">
+        <div class="m3-stat-pill" aria-label="Progreso">
+          <div class="m3-stat-item">
+            <span id="stat-xp" class="m3-stat-val">0</span>
+            <span class="m3-stat-lbl">XP</span>
+          </div>
+          <div class="m3-divider"></div>
+          <div class="m3-stat-item">
+            <span id="stat-streak" class="m3-stat-val">0 🔥</span>
+          </div>
+          <div class="m3-divider"></div>
+          <div class="m3-stat-item">
+            <span id="stat-daily" class="m3-stat-val">0</span>
+            <span class="m3-stat-lbl">hoy</span>
+          </div>
+        </div>
+
+        <button id="btn-culture-fact" type="button"
+          class="m3-icon-btn"
+          title="Descubrir un dato cultural nuevo de Alemania (sin repetir)">
+          🥨 <span id="culture-header-count" class="tabular-nums">0/32</span>
+        </button>
+        <button id="btn-mode-toggle" type="button"
+          class="m3-icon-btn"
+          title="Cambia entre modo relajado para clase y modo turbo con reloj de 18 segundos">
+          🎓 Modo Clase
+        </button>
+        <button id="btn-speed-toggle" type="button"
+          class="m3-icon-btn"
+          title="Voz alemana natural (Tanja) · Cambia entre velocidad normal y lenta">
+          🎙️ 1.0x
+        </button>
+        <button id="btn-sfx-toggle" type="button"
+          class="m3-icon-btn"
+          title="Activar o silenciar sonidos de respuesta">
+          🔔 ON
+        </button>
+        <button id="btn-theme-toggle" type="button"
+          class="m3-icon-btn"
+          aria-label="Cambiar tema claro u oscuro"
+          title="Cambiar tema claro / oscuro">
+          🌙
+        </button>
+        <button id="btn-reset-toggle" type="button"
+          class="m3-icon-btn m3-icon-danger"
+          aria-label="Resetear historial"
+          title="Borrar todo tu historial y empezar desde cero">
+          🗑️
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="app" class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 m3-shell">
+    <!-- Zone 2: Single-Row Scrollable Material 3 Topic Filter Rail -->
+    <div class="m3-topic-bar">
+      <span class="m3-topic-label">Temas</span>
+      <div id="topic-switcher" class="m3-rail tab-strip" role="tablist" aria-label="Temas A1"></div>
+      <button id="btn-topics-expand" type="button" class="m3-expand-btn" aria-expanded="false">
+        Ver todos ▾
+      </button>
+    </div>
+
+    <!-- Zone 3: Focused Workspace Context Card -->
+    <section class="m3-hero-card">
+      <div class="m3-hero-top">
+        <div class="min-w-0 space-y-0.5">
+          <div id="topic-header-badge" class="text-xs font-semibold text-[var(--primary)] uppercase tracking-wider"></div>
+          <h1 class="text-lg sm:text-2xl font-bold tracking-tight m-0">
+            Mission Austausch: Plataforma de Alemán
+          </h1>
+          <p id="topic-header-subtitle" class="text-xs sm:text-sm text-[var(--muted-foreground)] m-0"></p>
+        </div>
       </div>
 
       <!-- Inline Confirmation Banner for History Reset -->
-      <div id="reset-confirm-bar" class="hidden p-3 rounded-xl border-2 bg-[var(--secondary)] flex flex-wrap items-center justify-between gap-2 anim-pop" style="border-color: var(--error);">
+      <div id="reset-confirm-bar" class="hidden p-3 rounded-xl border bg-[var(--secondary)] flex flex-wrap items-center justify-between gap-2 anim-pop" style="border-color: var(--error);">
         <span class="text-xs sm:text-sm font-semibold">
           ⚠️ ¿Borrar todo el historial, XP, racha y progreso de todos los temas?
         </span>
         <div class="flex items-center gap-2">
           <button id="btn-reset-cancel" type="button"
-            class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--card)] border border-[var(--border)] cursor-pointer">
+            class="px-3 py-1.5 rounded-full text-xs font-semibold bg-[var(--card)] border border-[var(--border)] cursor-pointer">
             Cancelar
           </button>
           <button id="btn-reset-confirm" type="button"
-            class="px-3 py-1.5 rounded-lg text-xs font-bold text-[var(--primary-foreground)] cursor-pointer"
+            class="px-3 py-1.5 rounded-full text-xs font-bold text-[var(--primary-foreground)] cursor-pointer"
             style="background: var(--error);">
             Sí, resetear todo
           </button>
@@ -537,10 +857,10 @@
       </div>
 
       <!-- Toast / Milo Quick Tip Message -->
-      <div id="header-toast" class="hidden px-3 py-2 rounded-xl border text-xs font-semibold anim-pop" style="border-color: var(--success); color: var(--foreground); background: var(--secondary);"></div>
+      <div id="header-toast" class="hidden px-3.5 py-2 rounded-xl border text-xs font-semibold anim-pop" style="border-color: var(--success); color: var(--foreground); background: var(--secondary);"></div>
 
       <!-- New Badge Unlock Celebration Banner -->
-      <div id="badge-unlock-banner" class="hidden px-3.5 py-2.5 rounded-xl border flex flex-wrap items-center justify-between gap-2.5 anim-pop" style="border-color: var(--chart-3); background: var(--secondary); color: var(--foreground);">
+      <div id="badge-unlock-banner" class="hidden px-3.5 py-2.5 rounded-2xl border flex flex-wrap items-center justify-between gap-2.5 anim-pop" style="border-color: var(--chart-3); background: var(--tertiary-container); color: var(--on-tertiary-container);">
         <div class="flex items-center gap-2.5">
           <div id="badge-unlock-milo" class="w-10 h-10 shrink-0 flex items-center justify-center"></div>
           <div class="space-y-0.5">
@@ -552,11 +872,11 @@
         </div>
         <div class="flex items-center gap-2">
           <button id="btn-banner-vitrina" type="button"
-            class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">
+            class="px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">
             Ver vitrina 🏅
           </button>
           <button id="btn-banner-close" type="button"
-            class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:opacity-90 transition cursor-pointer"
+            class="px-2.5 py-1.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:opacity-90 transition cursor-pointer"
             aria-label="Cerrar aviso">
             ✕
           </button>
@@ -564,14 +884,14 @@
       </div>
 
       <!-- Per-skill mastery pills for current topic -->
-      <div class="pt-2 border-t border-[var(--card-border)] flex flex-wrap items-center gap-2">
-        <span class="text-xs font-medium text-[var(--muted-foreground)] mr-1">Dominio:</span>
-        <div id="mastery-strip" class="flex flex-wrap items-center gap-2 flex-1 min-w-0"></div>
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="m3-topic-label mr-1">Dominio</span>
+        <div id="mastery-strip" class="flex flex-wrap items-center gap-1.5 flex-1 min-w-0"></div>
       </div>
 
       <!-- Navigation Tabs for current topic -->
-      <nav id="nav-tabs" class="nav-strip tab-strip flex items-center gap-1.5 overflow-x-auto whitespace-nowrap" aria-label="Modos de juego"></nav>
-    </header>
+      <nav id="nav-tabs" class="nav-strip tab-strip flex items-center gap-1 overflow-x-auto whitespace-nowrap" aria-label="Modos de juego"></nav>
+    </section>
 
     <!-- Main Dynamic View Container -->
     <main id="view-container" class="min-w-0"></main>
@@ -8447,6 +8767,7 @@
       ttsRate: 1.0,
       sfxEnabled: true,
       darkMode: false,
+      topicsExpanded: false,
       confirmReset: false,
       miloTipCycle: 0,
       miloSoundCycle: 0,
@@ -8819,6 +9140,7 @@
       if (id === 'btn-speed-toggle') return 'Velocidad de voz DE';
       if (id === 'btn-sfx-toggle') return 'Sonido SFX';
       if (id === 'btn-theme-toggle') return 'Tema claro / oscuro';
+      if (id === 'btn-topics-expand') return 'Lista de temas';
       const rawText = String(node.textContent || '')
         .replace(/\s+/g, ' ')
         .trim();
@@ -9884,7 +10206,7 @@
 
     function renderHeaderMilo() {
       const el = document.getElementById('header-milo-svg');
-      if (el) el.innerHTML = renderMiloSvg(currentMiloHeaderMood(), 46);
+      if (el) el.innerHTML = renderMiloSvg(currentMiloHeaderMood(), 40);
     }
 
     function renderHeaderStats() {
@@ -9910,7 +10232,7 @@
       }
       const badgesBtn = document.getElementById('btn-badges-open');
       if (badgesBtn) {
-        badgesBtn.style.borderColor = state.showBadgesPanel ? 'var(--primary)' : 'var(--border)';
+        badgesBtn.style.borderColor = state.showBadgesPanel ? 'var(--primary)' : 'var(--card-border)';
         badgesBtn.style.background = state.showBadgesPanel ? 'var(--primary)' : 'var(--secondary)';
         badgesBtn.style.color = state.showBadgesPanel ? 'var(--primary-foreground)' : 'var(--foreground)';
       }
@@ -9925,9 +10247,9 @@
       }
       if (repasoBtn) {
         const isRepasoActive = state.activeTopicId === 'repaso' && !state.showBadgesPanel && !state.showLehrerPanel && !state.showSprechenPanel;
-        repasoBtn.style.borderColor = 'var(--primary)';
-        repasoBtn.style.background = isRepasoActive ? 'var(--primary)' : 'var(--secondary)';
-        repasoBtn.style.color = isRepasoActive ? 'var(--primary-foreground)' : 'var(--foreground)';
+        repasoBtn.style.borderColor = 'transparent';
+        repasoBtn.style.background = isRepasoActive ? 'var(--primary)' : 'var(--primary-container)';
+        repasoBtn.style.color = isRepasoActive ? 'var(--primary-foreground)' : 'var(--on-primary-container)';
       }
 
       const sprechenBtn = document.getElementById('btn-sprechen-open');
@@ -9938,16 +10260,16 @@
       }
       if (sprechenBtn) {
         const isSprActive = Boolean(state.showSprechenPanel && !state.showBadgesPanel && !state.showLehrerPanel);
-        sprechenBtn.style.borderColor = 'var(--chart-3)';
-        sprechenBtn.style.background = isSprActive ? 'var(--chart-3)' : 'var(--secondary)';
-        sprechenBtn.style.color = isSprActive ? 'var(--primary-foreground)' : 'var(--foreground)';
+        sprechenBtn.style.borderColor = 'transparent';
+        sprechenBtn.style.background = isSprActive ? 'var(--tertiary)' : 'var(--tertiary-container)';
+        sprechenBtn.style.color = isSprActive ? 'var(--primary-foreground)' : 'var(--on-tertiary-container)';
       }
 
       const lehrerBtn = document.getElementById('btn-lehrer-open');
       if (lehrerBtn) {
         lehrerBtn.classList.toggle('hidden', !hasLehrerSession());
         lehrerBtn.textContent = state.showLehrerPanel ? '🎓 Métricas (activo)' : '🎓 Métricas Lehrer';
-        lehrerBtn.style.borderColor = state.showLehrerPanel ? 'var(--primary)' : 'var(--border)';
+        lehrerBtn.style.borderColor = state.showLehrerPanel ? 'var(--primary)' : 'var(--card-border)';
         lehrerBtn.style.background = state.showLehrerPanel ? 'var(--primary)' : 'var(--secondary)';
         lehrerBtn.style.color = state.showLehrerPanel ? 'var(--primary-foreground)' : 'var(--foreground)';
       }
@@ -9960,8 +10282,8 @@
         modeBtn.title = 'En Nominativ, Akkusativ y Repaso practicás tranquila, sin reloj ni límite de tiempo.';
       } else {
         modeBtn.disabled = false;
-        modeBtn.textContent = state.turboMode ? '⚡ Modo Turbo (18s)' : '🎓 Modo Clase';
-        modeBtn.style.borderColor = state.turboMode ? 'var(--warning)' : 'var(--border)';
+        modeBtn.textContent = state.turboMode ? '⚡ Turbo (18s)' : '🎓 Clase';
+        modeBtn.style.borderColor = state.turboMode ? 'var(--warning)' : 'transparent';
         modeBtn.title = 'Cambiar entre Modo Clase (sin límite) y Modo Turbo (18s)';
       }
 
@@ -9970,11 +10292,11 @@
         speedBtn.classList.add('hidden');
       } else {
         speedBtn.classList.remove('hidden');
-        speedBtn.textContent = state.ttsRate < 1 ? '🎙️ Voz DE 0.75x 🐢' : '🎙️ Voz DE 1.0x';
+        speedBtn.textContent = state.ttsRate < 1 ? '🎙️ 0.75x 🐢' : '🎙️ 1.0x';
       }
 
       const sfxBtn = document.getElementById('btn-sfx-toggle');
-      sfxBtn.textContent = state.sfxEnabled ? '🔔 SFX ON' : '🔕 SFX OFF';
+      sfxBtn.textContent = state.sfxEnabled ? '🔔 ON' : '🔕 OFF';
 
       const themeBtn = document.getElementById('btn-theme-toggle');
       if (themeBtn) {
@@ -9984,6 +10306,12 @@
         document.documentElement.setAttribute('data-theme', 'dark');
       } else {
         document.documentElement.removeAttribute('data-theme');
+      }
+      if (typeof document.querySelector === 'function') {
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme && typeof metaTheme.setAttribute === 'function') {
+          metaTheme.setAttribute('content', state.darkMode ? '#111318' : '#f9f8f6');
+        }
       }
 
       const cultureCountEl = document.getElementById('culture-header-count');
@@ -9998,24 +10326,34 @@
       }
 
       const switcher = document.getElementById('topic-switcher');
-      switcher.innerHTML = TOPICS.filter(t => !t.isStandalone).map(t => {
-        const active = t.id === state.activeTopicId;
-        const done = (state.seenByTopic[t.id] || []).length;
-        const total = t.alltag.length;
-        return `
-          <button type="button" data-topic-id="${t.id}"
-            class="px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer inline-flex items-center gap-1.5 ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm' : 'bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90'}">
-            <span>${t.icon} ${escapeHtml(t.title)}</span>
-            <span class="px-1.5 py-0.5 rounded-md text-xs tabular-nums ${active ? 'bg-[var(--card)] text-[var(--foreground)]' : 'bg-[var(--background)] text-[var(--muted-foreground)]'}">
-              ${done}/${total}${t.isCore ? ' · ∞' : ''}
-            </span>
-          </button>
-        `;
-      }).join('');
+      if (switcher) {
+        switcher.classList.toggle('m3-rail', !state.topicsExpanded);
+        switcher.classList.toggle('m3-rail-expanded', Boolean(state.topicsExpanded));
+        switcher.innerHTML = TOPICS.filter(t => !t.isStandalone).map(t => {
+          const active = t.id === state.activeTopicId;
+          const done = (state.seenByTopic[t.id] || []).length;
+          const total = t.alltag.length;
+          return `
+            <button type="button" data-topic-id="${t.id}"
+              class="m3-chip${active ? ' is-active' : ''}">
+              <span>${t.icon} ${escapeHtml(t.title)}</span>
+              <span class="m3-chip-count">${done}/${total}${t.isCore ? ' · ∞' : ''}</span>
+            </button>
+          `;
+        }).join('');
 
-      switcher.querySelectorAll('[data-topic-id]').forEach(btn => {
-        btn.addEventListener('click', () => switchTopic(btn.dataset.topicId));
-      });
+        switcher.querySelectorAll('[data-topic-id]').forEach(btn => {
+          btn.addEventListener('click', () => switchTopic(btn.dataset.topicId));
+        });
+      }
+
+      const expandBtn = document.getElementById('btn-topics-expand');
+      if (expandBtn) {
+        expandBtn.textContent = state.topicsExpanded ? 'Compactar ▴' : 'Ver todos ▾';
+        if (typeof expandBtn.setAttribute === 'function') {
+          expandBtn.setAttribute('aria-expanded', state.topicsExpanded ? 'true' : 'false');
+        }
+      }
 
       const strip = document.getElementById('mastery-strip');
       const topicMastery = state.masteryByTopic[topic.id] || {};
@@ -10024,7 +10362,7 @@
         const pct = m.total === 0 ? 0 : Math.round((m.right / m.total) * 100);
         const label = m.total === 0 ? '—' : `${m.right}/${m.total}`;
         return `
-          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--secondary)] border border-[var(--border)] text-xs">
+          <div class="m3-mastery-chip">
             <span class="w-2 h-2 rounded-full shrink-0" style="background: var(${s.colorVar})"></span>
             <span class="font-semibold">${escapeHtml(s.label)}</span>
             <span class="text-[var(--muted-foreground)] tabular-nums">${label}${m.total > 0 ? ` (${pct}%)` : ''}</span>
@@ -10042,8 +10380,8 @@
       nav.innerHTML = topic.tabs.map(tab => {
         const isActive = tab.id === state.activeTab;
         const cls = isActive
-          ? 'nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm'
-          : 'nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer bg-transparent text-[var(--muted-foreground)] hover:bg-[var(--card)] hover:text-[var(--foreground)] border border-transparent';
+          ? 'nav-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm'
+          : 'nav-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition cursor-pointer bg-transparent text-[var(--muted-foreground)] hover:bg-[var(--card)] hover:text-[var(--foreground)] border border-transparent';
         return `<button type="button" data-tab="${tab.id}" class="${cls}">${tab.label}</button>`;
       }).join('');
 
@@ -17140,6 +17478,14 @@
       saveState();
       renderHeaderStats();
     });
+
+    const topicsExpandBtn = document.getElementById('btn-topics-expand');
+    if (topicsExpandBtn) {
+      topicsExpandBtn.addEventListener('click', () => {
+        state.topicsExpanded = !state.topicsExpanded;
+        renderHeaderStats();
+      });
+    }
 
     const cultureFactBtn = document.getElementById('btn-culture-fact');
     if (cultureFactBtn) {
