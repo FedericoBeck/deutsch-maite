@@ -512,8 +512,8 @@
     "text": "Ja, ich kann sehr gut Englisch sprechen!"
   },
   {
-    "key": "d2f0078e41ccbf5c",
-    "text": "Am Samstag ist Sonne! Wir wollen an den See fahren. Kommst du mit?"
+    "key": "7610965271a54bcc",
+    "text": "Am Samstag scheint die Sonne! Wir wollen an den See fahren. Kommst du mit?"
   },
   {
     "key": "34a306726b2c8aea",
@@ -9208,6 +9208,10 @@
     "text": "Das Buch gefällt ihm sehr."
   },
   {
+    "key": "c0325b4346ba9ffd",
+    "text": "Die Pizza schmeckt uns super!"
+  },
+  {
     "key": "f5a5e575a4605011",
     "text": "Wir helfen ihnen morgen."
   },
@@ -9444,52 +9448,48 @@
     "text": "Nein, es gibt keins."
   },
   {
-    "key": "22a42bc6becfab3e",
-    "text": "Ich kaufe ihn gern."
+    "key": "131f1c76c17cea78",
+    "text": "Ich finde ihn richtig schön."
   },
   {
-    "key": "c41c0ac02135b7b4",
-    "text": "Ich lese es gern."
+    "key": "c0b89996457c46b0",
+    "text": "Ich lese es gerade."
   },
   {
-    "key": "409f4087a8cd0941",
-    "text": "Ich nehme sie gern."
+    "key": "8f6501bf69fa0dff",
+    "text": "Ich nehme sie mit."
   },
   {
-    "key": "629804eb3cb3cdff",
-    "text": "Ich trinke ihn gern."
+    "key": "d027a7336d53ca91",
+    "text": "Ich trinke ihn ohne Zucker."
   },
   {
-    "key": "9c3f272572d4bf23",
-    "text": "Ich suche es gern."
+    "key": "fea25ae25898e398",
+    "text": "Ich suche es überall!"
   },
   {
-    "key": "c39a55148321c760",
-    "text": "Ich kaufe sie gern."
+    "key": "87c7cb5884e82564",
+    "text": "Ich kaufe sie sofort!"
   },
   {
-    "key": "d218fcf67a38a5e2",
-    "text": "Ich esse ihn gern."
+    "key": "d9acf7609bcde2c6",
+    "text": "Ich esse ihn in der Pause."
   },
   {
-    "key": "07b97936dd839cbc",
-    "text": "Ich kenne es gern."
+    "key": "863203898c03f26d",
+    "text": "Ich brauche sie für meinen Schreibtisch."
   },
   {
-    "key": "32230046653e0aee",
-    "text": "Ich brauche sie gern."
+    "key": "9a6934cd05ee2dc1",
+    "text": "Ich nehme ihn jeden Morgen."
   },
   {
-    "key": "967da585e47aed1f",
-    "text": "Ich nehme ihn gern."
+    "key": "43961334604051f6",
+    "text": "Ich kaufe es in der Bäckerei."
   },
   {
-    "key": "70c602e5cbc95a57",
-    "text": "Ich kaufe es gern."
-  },
-  {
-    "key": "7fcc572546acf495",
-    "text": "Ich liebe sie gern."
+    "key": "cf544377927b3565",
+    "text": "Ich finde sie wunderschön."
   },
   {
     "key": "6a9337bbca050f29",
@@ -9550,10 +9550,6 @@
   {
     "key": "8510913bc8576491",
     "text": "Das Fahrrad gehört ihm."
-  },
-  {
-    "key": "c0325b4346ba9ffd",
-    "text": "Die Pizza schmeckt uns super!"
   },
   {
     "key": "9babe231f5f81af7",

@@ -250,7 +250,7 @@ for (const mr of [
   addPhrase(`${mr.targetPrefix}${mr.expected[0]}${mr.targetSuffix}`);
 }
 for (const o of (bindings.PRONOMEN_AKK_ALLTAG_OBJ_ITEMS || [])) {
-  addPhrase(`Ich ${o.verb} ${o.pron} gern.`);
+  addPhrase(fillBlanks(o.promptDe, o.pron));
 }
 for (const p of (bindings.PRONOMEN_AKK_ALLTAG_PERSON_ITEMS || [])) {
   addPhrase(fillBlanks(p.promptDe, p.ans));
