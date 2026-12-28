@@ -1297,6 +1297,21 @@
       white-space: nowrap;
       box-shadow: var(--m3-elev-1);
     }
+    .semaforo-legend-pill.is-gen-n {
+      background: radial-gradient(circle at 18% 50%, var(--success-container), var(--card) 78%);
+      border-color: rgba(22, 114, 71, 0.28);
+    }
+    .semaforo-legend-pill.is-gen-f {
+      background: radial-gradient(circle at 18% 50%, var(--tertiary-container), var(--card) 78%);
+      border-color: rgba(181, 52, 99, 0.28);
+    }
+    .semaforo-legend-pill.is-gen-m {
+      background: radial-gradient(circle at 18% 50%, var(--indigo-tint), var(--card) 78%);
+      border-color: rgba(35, 88, 158, 0.28);
+    }
+    html[data-theme="dark"] .semaforo-legend-pill.is-gen-n { border-color: rgba(117, 217, 153, 0.34); }
+    html[data-theme="dark"] .semaforo-legend-pill.is-gen-f { border-color: rgba(244, 142, 181, 0.34); }
+    html[data-theme="dark"] .semaforo-legend-pill.is-gen-m { border-color: rgba(130, 184, 255, 0.34); }
     .semaforo-grid {
       display: grid;
       grid-template-columns: repeat(1, minmax(0, 1fr));
@@ -1312,17 +1327,62 @@
     .semaforo-card {
       width: 100%;
       text-align: left;
-      padding: 0.95rem 1rem;
-      border-radius: 1.25rem;
-      background: var(--card);
+      padding: 1rem 1.05rem;
+      border-radius: 1.35rem;
+      background: var(--secondary);
       border: 1px solid var(--card-border);
-      box-shadow: var(--m3-elev-1);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), var(--m3-elev-1);
       display: flex;
       flex-direction: column;
-      gap: 0.48rem;
+      gap: 0.5rem;
       cursor: pointer;
       position: relative;
       transition: transform 0.16s cubic-bezier(0.2, 0, 0, 1), border-color 0.16s ease, box-shadow 0.18s ease;
+    }
+    html[data-theme="dark"] .semaforo-card {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), var(--m3-elev-1);
+    }
+    .semaforo-card.is-gen-n {
+      background:
+        radial-gradient(circle at 18% 8%, var(--success-container), transparent 60%),
+        radial-gradient(circle at 86% 92%, rgba(22, 114, 71, 0.14), transparent 58%),
+        var(--secondary);
+      border-color: rgba(22, 114, 71, 0.22);
+    }
+    .semaforo-card.is-gen-f {
+      background:
+        radial-gradient(circle at 18% 8%, rgba(181, 52, 99, 0.17), transparent 60%),
+        radial-gradient(circle at 86% 92%, var(--tertiary-container), transparent 58%),
+        var(--secondary);
+      border-color: rgba(181, 52, 99, 0.22);
+    }
+    .semaforo-card.is-gen-m {
+      background:
+        radial-gradient(circle at 18% 8%, rgba(35, 88, 158, 0.17), transparent 60%),
+        radial-gradient(circle at 86% 92%, var(--indigo-tint), transparent 58%),
+        var(--secondary);
+      border-color: rgba(35, 88, 158, 0.22);
+    }
+    html[data-theme="dark"] .semaforo-card.is-gen-n {
+      background:
+        radial-gradient(circle at 18% 8%, rgba(117, 217, 153, 0.22), transparent 62%),
+        radial-gradient(circle at 86% 92%, rgba(20, 58, 36, 0.55), transparent 60%),
+        var(--secondary);
+      border-color: rgba(117, 217, 153, 0.28);
+    }
+    html[data-theme="dark"] .semaforo-card.is-gen-f {
+      background:
+        radial-gradient(circle at 18% 8%, rgba(244, 142, 181, 0.22), transparent 62%),
+        radial-gradient(circle at 86% 92%, rgba(85, 33, 22, 0.5), transparent 60%),
+        var(--secondary);
+      border-color: rgba(244, 142, 181, 0.28);
+    }
+    html[data-theme="dark"] .semaforo-card.is-gen-m {
+      background:
+        radial-gradient(circle at 18% 8%, rgba(130, 184, 255, 0.22), transparent 62%),
+        radial-gradient(circle at 86% 92%, rgba(40, 36, 63, 0.55), transparent 60%),
+        var(--secondary);
+      border-color: rgba(130, 184, 255, 0.28);
     }
     .semaforo-card:hover { transform: translateY(-2px); box-shadow: var(--m3-elev-2); }
     .semaforo-card:active { transform: scale(0.98); }
@@ -1346,8 +1406,9 @@
       width: 2rem;
       height: 2rem;
       border-radius: 9999px;
-      background: var(--secondary);
+      background: var(--card);
       border: 1px solid var(--card-border);
+      box-shadow: var(--m3-elev-1);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -15681,9 +15742,9 @@
                 <p class="text-xs text-[var(--muted-foreground)] m-0">Tocá cualquiera para escucharla en alemán real</p>
               </div>
               <div class="semaforo-legend">
-                <span class="semaforo-legend-pill">💚 das · Neutro (sin -en)</span>
-                <span class="semaforo-legend-pill">❤️ die · Femenino (sin -en)</span>
-                <span class="semaforo-legend-pill">💙 der · Masc. → muta a -en</span>
+                <span class="semaforo-legend-pill is-gen-n">💚 das · Neutro (sin -en)</span>
+                <span class="semaforo-legend-pill is-gen-f">❤️ die · Femenino (sin -en)</span>
+                <span class="semaforo-legend-pill is-gen-m">💙 der · Masc. → muta a -en</span>
               </div>
             </div>
             <div class="semaforo-grid">
