@@ -230,7 +230,8 @@ function verifyAudioSuite(label, html, expectedBase) {
       t.titleDe,
       ...t.questions.map(q => q.de),
       ...t.redemittel.map(r => r.speakDe),
-      ...t.vocab.map(w => w.de)
+      ...t.vocab.map(w => w.de),
+      ...(t.classPhrases || []).map(cp => cp.speakDe)
     ])
   ];
   for (const line of sprechenPhrases) {

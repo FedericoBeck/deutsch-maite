@@ -20,7 +20,7 @@ Plataforma interactiva de alemán A1 para Maite con **Milo 🐱** (tutor socrát
 12. **Personalpronomen im Dativ** (Cap. 25: `mir/dir/ihm/ihr/uns/euch/ihnen/Ihnen`, `mit/bei/zu/von`, verbos Dativ y duelos Akk vs. Dat, sin reloj)
 13. **Indefinitpronomen** (Cap. 26: `man`, `jemand`/`niemand`, `etwas`/`nichts`, `alles` vs. `alle` y `einer/eins/welche/keiner`, sin reloj)
 - **🚀 Mejora Continua** (acceso separado en el header, 84 ejercicios basados en las métricas reales de Maite en `analytics/`)
-- **🎲 Charla A1** (acceso separado en el header: dados animados con 11 temas actuales conectados con Alemania `#2..#12`, preguntas guía, *Redemittel* y vocabulario con audio neural)
+- **🎲 Charla A1** (acceso separado en el header: dados animados con 11 temas actuales `#2..#12`, filtros por gramática de clase —incl. Cap. 24–26, Dativ, Modales y Perfekt—, frases puente, links directos a cada Spickzettel, *Redemittel* y vocabulario con audio neural)
 
 ## Estructura del repositorio
 - `index.html`: fuente única de verdad (HTML standalone sin CDN, con CSS utilitario en `<head><style>` y soporte claro/oscuro).

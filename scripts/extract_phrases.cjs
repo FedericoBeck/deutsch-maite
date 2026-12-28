@@ -283,6 +283,9 @@ for (const t of (bindings.SPRECHEN_TOPICS || [])) {
   for (const w of (t.vocab || [])) {
     if (w.de) addPhrase(w.de);
   }
+  for (const cp of (t.classPhrases || [])) {
+    if (cp.speakDe) addPhrase(cp.speakDe);
+  }
 }
 
 // 4. Aventura + Vocab + Partizip

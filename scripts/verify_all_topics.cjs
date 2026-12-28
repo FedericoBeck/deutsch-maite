@@ -142,7 +142,7 @@ function makeCtx(scriptCode, dom, label) {
     Date, Math, Set, Map, Array, Object, Number, String, Boolean, JSON
   });
   vm.runInContext(scriptCode, ctx, { filename: label });
-  const bindings = vm.runInContext('({ TOPICS, RANKS, BADGES, state, VOCAB_ARTIKEL, PARTIZIP_BUCKETS, PLURAL_BUCKETS, WHATSAPP_QUESTIONS, FLIPPED_MODULES, EIN_TAG_VERBOS_TABS, EIN_TAG_SECTIONS, EIN_TAG_SCENES, REPASO_SEMAFORO_WORDS, REPASO_MISSIONS, REPASO_DRILLS, SPRECHEN_TOPICS, SPRECHEN_UNIVERSAL_REDEMITTEL, buildEinTagInfinitePool, buildInfiniteCardPool })', ctx);
+  const bindings = vm.runInContext('({ TOPICS, RANKS, BADGES, state, VOCAB_ARTIKEL, PARTIZIP_BUCKETS, PLURAL_BUCKETS, WHATSAPP_QUESTIONS, FLIPPED_MODULES, EIN_TAG_VERBOS_TABS, EIN_TAG_SECTIONS, EIN_TAG_SCENES, REPASO_SEMAFORO_WORDS, REPASO_MISSIONS, REPASO_DRILLS, SPRECHEN_TOPICS, SPRECHEN_UNIVERSAL_REDEMITTEL, SPRECHEN_GRAMMAR_FILTERS, buildEinTagInfinitePool, buildInfiniteCardPool })', ctx);
   Object.assign(ctx, bindings);
   return ctx;
 }
@@ -795,6 +795,32 @@ function runSuite(label, html) {
   ctx.toggleSprechenTalked(firstSprId);
   assert(ctx.state.talkedSprechenTopics.includes(firstSprId), `${label}: talkedSprechenTopics did not record topic`);
   assert.strictEqual(dom.document.getElementById('sprechen-header-count').textContent, '1/11', `${label}: sprechen-header-count should update to 1/11`);
+
+  // Verify class grammar integration (grammarLinks, classPhrases & grammar filters)
+  const validTopicIds = new Set(ctx.TOPICS.map(t => t.id));
+  assert(ctx.SPRECHEN_GRAMMAR_FILTERS.length >= 6, `${label}: expected >= 6 SPRECHEN_GRAMMAR_FILTERS`);
+  for (const st of ctx.SPRECHEN_TOPICS) {
+    assert(Array.isArray(st.grammarLinks) && st.grammarLinks.length >= 2, `${label}/${st.id}: expected >= 2 grammarLinks`);
+    for (const gl of st.grammarLinks) {
+      assert(validTopicIds.has(gl.topicId), `${label}/${st.id}: invalid grammarLink topicId ${gl.topicId}`);
+    }
+    assert(Array.isArray(st.classPhrases) && st.classPhrases.length >= 2, `${label}/${st.id}: expected >= 2 classPhrases`);
+    for (const cp of st.classPhrases) {
+      assert(cp.speakDe && !cp.speakDe.includes('...') && !cp.speakDe.includes('___'), `${label}/${st.id}: classPhrase speakDe must be clean full German`);
+      assert(!literalRegex.test(cp.es), `${label}/${st.id}: literal Spanish in classPhrase: ${cp.es}`);
+    }
+  }
+  for (const fid of ['recent_24_26', 'pronomen_akk', 'pronomen_dat', 'indefinitpronomen']) {
+    const fObj = ctx.SPRECHEN_GRAMMAR_FILTERS.find(f => f.id === fid);
+    assert(fObj, `${label}: missing SPRECHEN_GRAMMAR_FILTER ${fid}`);
+    ctx.state.sprechenGrammarFilter = fid;
+    for (let k = 0; k < 10; k++) {
+      const r = ctx.rollSprechenTopic({ instant: true });
+      assert(r.grammarLinks.some(gl => fObj.topicIds.includes(gl.topicId)), `${label}: rolled ${r.id} does not match filter ${fid}`);
+    }
+  }
+  ctx.state.sprechenGrammarFilter = 'all';
+
   sprechenHeaderBtn.click();
   assert.strictEqual(ctx.state.showSprechenPanel, false, `${label}: clicking #btn-sprechen-open again must close Charla A1`);
 
