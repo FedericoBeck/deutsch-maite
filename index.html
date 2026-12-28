@@ -1436,6 +1436,154 @@
       line-height: 1.45;
       color: var(--muted-foreground);
     }
+    /* Radar Akkusativ vs. Dativ (Context-Aware Case Helper) */
+    .case-radar-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      width: 100%;
+    }
+    .case-radar-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: 1.1rem;
+      background: var(--secondary);
+      border: 1px solid var(--card-border);
+    }
+    .case-radar-clue {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.45rem;
+      font-size: 0.77rem;
+      line-height: 1.45;
+      color: var(--foreground);
+      flex: 1 1 15rem;
+      min-width: 0;
+    }
+    .case-radar-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      min-height: 2rem;
+      padding: 0.25rem 0.78rem;
+      border-radius: 9999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--foreground);
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .case-radar-toggle:hover {
+      border-color: var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      transform: translateY(-1px);
+      box-shadow: var(--m3-elev-1);
+    }
+    .case-radar-toggle:active { transform: scale(0.97); }
+    .case-radar-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding: 1rem;
+      border-radius: 1.35rem;
+      background: var(--secondary);
+      border: 1px solid var(--card-border);
+    }
+    .case-radar-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 0.7rem;
+    }
+    @media (min-width: 768px) {
+      .case-radar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .case-radar-card {
+      padding: 0.9rem 1rem;
+      border-radius: 1.2rem;
+      border: 1px solid var(--card-border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), var(--m3-elev-1);
+    }
+    html[data-theme="dark"] .case-radar-card {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), var(--m3-elev-1);
+    }
+    .is-case-akk {
+      background:
+        radial-gradient(circle at 18% 8%, rgba(35, 88, 158, 0.16), transparent 60%),
+        radial-gradient(circle at 86% 92%, var(--indigo-tint), transparent 58%),
+        var(--secondary);
+      border-color: rgba(35, 88, 158, 0.24);
+    }
+    .is-case-dat {
+      background:
+        radial-gradient(circle at 18% 8%, var(--tertiary-container), transparent 60%),
+        radial-gradient(circle at 86% 92%, var(--accent-gold-bg), transparent 58%),
+        var(--secondary);
+      border-color: rgba(196, 75, 50, 0.24);
+    }
+    html[data-theme="dark"] .is-case-akk {
+      background:
+        radial-gradient(circle at 18% 8%, rgba(130, 184, 255, 0.2), transparent 62%),
+        radial-gradient(circle at 86% 92%, rgba(40, 36, 63, 0.52), transparent 60%),
+        var(--secondary);
+      border-color: rgba(130, 184, 255, 0.28);
+    }
+    html[data-theme="dark"] .is-case-dat {
+      background:
+        radial-gradient(circle at 18% 8%, rgba(255, 156, 132, 0.2), transparent 62%),
+        radial-gradient(circle at 86% 92%, rgba(85, 33, 22, 0.48), transparent 60%),
+        var(--secondary);
+      border-color: rgba(255, 156, 132, 0.28);
+    }
+    .case-radar-title {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--foreground);
+    }
+    .case-radar-row {
+      font-size: 0.74rem;
+      line-height: 1.45;
+      color: var(--muted-foreground);
+    }
+    .case-radar-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+    }
+    .case-radar-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.12rem 0.48rem;
+      border-radius: 9999px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--foreground);
+    }
+    .case-radar-foot {
+      padding: 0.55rem 0.85rem;
+      border-radius: 0.95rem;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      font-size: 0.73rem;
+      line-height: 1.45;
+      color: var(--muted-foreground);
+      text-align: center;
+    }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
@@ -8877,6 +9025,113 @@
       `;
     }
 
+    function isCaseRadarRelevant(topicId, tabId = '') {
+      if (['akkusativ', 'dativ_pronomen', 'pronomen_akk', 'pronomen_dat'].includes(topicId)) return true;
+      if (topicId === 'repaso' && ['repaso_akk', 'repaso_dativ_casos', 'repaso_pron_casos'].includes(tabId)) return true;
+      return false;
+    }
+
+    function getCaseRadarClue(sentenceText) {
+      const s = String(sentenceText || '');
+      const gapIdx = s.indexOf('___');
+      const beforeGap = gapIdx >= 0 ? s.slice(Math.max(0, gapIdx - 32), gapIdx).trim() : '';
+
+      if (beforeGap) {
+        if (/\b(mit|bei|zu|zum|zur|aus|nach|von|vom|seit)(?:\s+(?:dem|der|den|des|einem|einer|keinem|keiner|meinem|meiner|deinem|deiner|seinem|seiner|ihrem|ihrer))?\s*$/i.test(beforeGap)) {
+          return '🧲 Preposición imán de DATIV justo antes del hueco (mit / bei / zu / aus / nach / von / seit): ¡siempre dispara Dativ!';
+        }
+        if (/\b(für|ohne|durch|gegen|um)(?:\s+(?:den|die|das|einen|eine|ein|keinen|keine|kein|meinen|meine|mein))?\s*$/i.test(beforeGap)) {
+          return '🧲 Preposición imán de AKKUSATIV justo antes del hueco (für / ohne / durch / gegen / um): ¡siempre dispara Akkusativ!';
+        }
+      }
+
+      if (/\b(geben|gib|gibt|schenken|schenke|schenkst|schenkt|zeigen|zeige|zeigst|zeigt|schicken|schicke|schickst|schickt|erklären|erkläre|erklärst|erklärt|bringen|bringe|bringst|bringt)\b/i.test(s)) {
+        return '🎁 Verbo de dar/regalar/mostrar: la PERSONA destinataria («¿a quién?») va en DATIV; la COSA («¿qué?») va en AKKUSATIV.';
+      }
+
+      if (/\b(helfen|helfe|hilfst|hilft|danken|danke|dankst|dankt|gefallen|gefällt|gefalle|gehören|gehört|gehöre|schmecken|schmeckt|passen|passt|antworten|antworte|antwortest|antwortet|gratulieren|gratuliere|gratulierst|gratuliert|geht es|es geht)\b/i.test(s) || /\btut\b.*\bweh\b/i.test(s)) {
+        return '⭐ Verbo VIP de DATIV en esta frase (helfen / danken / gefallen / gehören / schmecken / passen / antworten / wie geht es): preguntá «¿A quién le…?» → ¡DATIV!';
+      }
+
+      if (/\bes gibt\b/i.test(s) || /\b(anrufen|fragen|frage|fragst|fragt|besuchen|besuche|besuchst|besucht|abholen|treffen|treffe|triffst|trifft|sehen|sehe|siehst|sieht|brauchen|brauche|brauchst|braucht|haben|habe|hast|hat|habt|kaufen|kaufe|kaufst|kauft|finden|finde|findest|findet|lieben|liebe|liebst|liebt|verstehen|verstehe|verstehst|versteht|kennen|kenne|kennst|kennt|hören|höre|hörst|hört|suchen|suche|suchst|sucht|essen|esse|isst|trinken|trinke|trinkst|trinkt|lesen|lese|liest|möchte|möchtest|möchten|nehmen|nehme|nimmst|nimmt)\b/i.test(s) || /\bruf(?:e|st|t|en)?\b.*\ban\b/i.test(s) || /\bhol(?:e|st|t|en)?\b.*\bab\b/i.test(s)) {
+        return '🎯 Verbo de acción directa (como haben / kaufen / sehen / fragen / anrufen / besuchen / es gibt): preguntá «¿Qué / A quién directo?» → ¡AKKUSATIV!';
+      }
+
+      if (/\b(ist|sind|bin|bist|seid|heißt|heißen)\b/i.test(s)) {
+        return '⚠️ Ojo con «sein / heißen»: es NOMINATIV (ni Akkusativ ni Dativ) — nada cambia a -en.';
+      }
+
+      if (/\b(mit|bei|zu|zum|zur|aus|nach|von|vom|seit)\b/i.test(s)) {
+        return '🧲 Hay una preposición imán de DATIV en la frase (mit / bei / zu / aus / nach / von / seit): revisá qué palabra depende de ella.';
+      }
+
+      if (/\b(für|ohne|durch|gegen|um)\b/i.test(s)) {
+        return '🧲 Hay una preposición imán de AKKUSATIV en la frase (für / ohne / durch / gegen / um): revisá qué palabra depende de ella.';
+      }
+
+      return '🧭 Test en 3 segundos: 1) ¿Hay preposición antes del hueco? → 2) ¿Es verbo VIP de Dativ? → 3) ¿Recibe la acción directo (Akk) o es destinatario «a quién le…» (Dat)?';
+    }
+
+    function renderCaseDetectorPanel({ topicId, tabId = '', sentenceText = '' }) {
+      if (!isCaseRadarRelevant(topicId, tabId)) return '';
+      const clue = getCaseRadarClue(sentenceText);
+      const isOpen = Boolean(state.showCaseRadar);
+      return `
+        <div class="case-radar-wrap">
+          <div class="case-radar-bar">
+            <div class="case-radar-clue">
+              <span>🧭</span>
+              <span><strong>Tip de caso:</strong> ${escapeHtml(clue)}</span>
+            </div>
+            <button type="button" id="btn-case-radar-toggle" class="case-radar-toggle">
+              ${isOpen ? 'Ocultar guía ▴' : 'Guía Akk vs. Dat ▾'}
+            </button>
+          </div>
+          ${isOpen ? `
+            <div class="case-radar-panel anim-pop">
+              <div class="case-radar-grid">
+                <div class="case-radar-card is-case-akk">
+                  <div class="case-radar-title">🎯 Akkusativ</div>
+                  <div class="case-radar-row"><strong>Pregunta:</strong> ¿Qué? (<em>Was?</em>) o ¿A quién directo? (<em>Wen?</em>)</div>
+                  <div class="case-radar-row"><strong>Preposiciones imán:</strong></div>
+                  <div class="case-radar-pills">
+                    ${['für', 'ohne', 'durch', 'gegen', 'um'].map(p => `<span class="case-radar-pill">${p}</span>`).join('')}
+                  </div>
+                  <div class="case-radar-row"><strong>Verbos trampa (son Akk!):</strong> anrufen · fragen · besuchen · abholen · es gibt</div>
+                  <div class="case-radar-row"><strong>Cambio:</strong> Solo 💙 masc. (<code>der→den</code>, <code>ein→einen</code>)</div>
+                  <div class="case-radar-row"><strong>Pronombres:</strong> <code>mich · dich · ihn · es · sie · uns · euch · sie/Sie</code></div>
+                </div>
+                <div class="case-radar-card is-case-dat">
+                  <div class="case-radar-title">🎁 Dativ</div>
+                  <div class="case-radar-row"><strong>Pregunta:</strong> ¿A quién le…? (<em>Wem?</em>) — persona destinataria</div>
+                  <div class="case-radar-row"><strong>Preposiciones imán:</strong></div>
+                  <div class="case-radar-pills">
+                    ${['mit', 'bei', 'zu', 'aus', 'nach', 'von', 'seit'].map(p => `<span class="case-radar-pill">${p}</span>`).join('')}
+                  </div>
+                  <div class="case-radar-row"><strong>Verbos VIP:</strong> helfen · danken · gefallen · gehören · schmecken · passen · antworten · es geht</div>
+                  <div class="case-radar-row"><strong>Cambio (M-R-M-N):</strong> <code>der/das→dem</code> · <code>die→der</code> · <code>Pl.→den (+n)</code></div>
+                  <div class="case-radar-row"><strong>Pronombres:</strong> <code>mir · dir · ihm · ihr · uns · euch · ihnen/Ihnen</code></div>
+                </div>
+              </div>
+              <div class="case-radar-foot">
+                💡 <strong>Truco puente:</strong> «Lo veo / I see him» → <strong>Akkusativ (ihn)</strong> · «Le ayudo / I help him» → <strong>Dativ (ihm)</strong>. Si hay <strong>mit / bei / zu / aus / nach / von / seit</strong> o un verbo VIP → ¡siempre Dativ!
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function bindCaseDetectorEvents(container, rerenderFn) {
+      const btn = document.getElementById('btn-case-radar-toggle');
+      if (btn) {
+        btn.addEventListener('click', () => {
+          state.showCaseRadar = !state.showCaseRadar;
+          if (typeof rerenderFn === 'function') rerenderFn();
+        });
+      }
+    }
+
     // =========================================================================
     // 2. PERSISTENCE, GAME STATE & AUDIO / TTS HELPERS
     // =========================================================================
@@ -9537,6 +9792,7 @@
       waResolved: false,
       waMiloTip: null,
       waShowHint: false,
+      showCaseRadar: false,
       waShowEs: false,
       seenGenKeys: new Set(),
       // Mixer state
@@ -9887,6 +10143,7 @@
       if (id === 'btn-sfx-toggle') return 'Sonido SFX';
       if (id === 'btn-theme-toggle') return 'Tema claro / oscuro';
       if (id === 'btn-topics-expand') return 'Lista de temas';
+      if (id === 'btn-case-radar-toggle') return 'Radar Akkusativ vs. Dativ';
       const rawText = String(node.textContent || '')
         .replace(/\s+/g, ' ')
         .trim();
@@ -12860,6 +13117,8 @@
               revealLabel: 'Ver respuesta con Milo'
             }) : ''}
 
+            ${!resolved ? renderCaseDetectorPanel({ topicId: topic.id, sentenceText: q.promptDe }) : ''}
+
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               ${q.options.map((opt, idx) => {
                 const triedWrong = state.waWrongIndices.includes(idx);
@@ -12948,6 +13207,7 @@
         renderHeaderMilo();
         renderWhatsApp(container);
       });
+      bindCaseDetectorEvents(container, () => renderWhatsApp(container));
 
       const revealBtn = document.getElementById('btn-wa-reveal');
       if (revealBtn) {
@@ -13141,6 +13401,8 @@
               ` : ''}
             </div>
 
+            ${!isDone ? renderCaseDetectorPanel({ topicId: topic.id, sentenceText: (item.correctOrder || []).join(' ') }) : ''}
+
             <div class="min-h-[72px] p-3 rounded-2xl bg-[var(--secondary)] border-2 ${isDone ? '' : isWrong ? '' : 'border-dashed border-[var(--border)]'} flex flex-wrap items-center gap-2"
               style="${isSolved ? 'border-color: var(--success);' : isRevealed ? 'border-color: var(--chart-4);' : isWrong ? 'border-color: var(--error);' : ''}">
               ${state.mixPlaced.length === 0 ? `
@@ -13276,6 +13538,7 @@
         state.mixStatus = null;
         renderMixer(container);
       });
+      bindCaseDetectorEvents(container, () => renderMixer(container));
 
       document.getElementById('btn-mix-clear').addEventListener('click', () => {
         if (isDone) return;
@@ -13498,6 +13761,8 @@
               revealLabel: 'Ver respuesta con Milo'
             }) : ''}
 
+            ${!resolved ? renderCaseDetectorPanel({ topicId: topic.id, sentenceText: card.question || '' }) : ''}
+
             <div class="space-y-2.5">
               ${card.options.map((opt, optIdx) => {
                 const triedWrong = state.blitzWrongIndices.includes(optIdx);
@@ -13582,6 +13847,7 @@
 
       const pauseBtn = document.getElementById('btn-timer-pause');
       if (pauseBtn) pauseBtn.addEventListener('click', toggleTimerPause);
+      bindCaseDetectorEvents(container, () => renderBlitz(container));
 
       const revealBtn = document.getElementById('btn-blitz-reveal');
       if (revealBtn) {
@@ -13791,6 +14057,8 @@
             <div class="space-y-3">
               <div class="text-xs sm:text-sm font-bold text-[var(--primary)]">${escapeHtml(item.targetLabel)}</div>
 
+              ${!resolved ? renderCaseDetectorPanel({ topicId: topic.id, sentenceText: `${item.targetPrefix || ''} ___ ${item.targetSuffix || ''}` }) : ''}
+
               ${!resolved ? `
                 <div class="p-3.5 rounded-2xl bg-[var(--secondary)] border border-[var(--border)] space-y-3">
                   ${isPerfekt ? `
@@ -13922,6 +14190,7 @@
 
       const checkBtn = document.getElementById('btn-mirror-check');
       if (checkBtn) checkBtn.addEventListener('click', () => submitMirrorAnswer(state.mirrorInput, container));
+      bindCaseDetectorEvents(container, () => renderMirror(container));
 
       const toggleChips = document.getElementById('btn-mirror-toggle-chips');
       if (toggleChips) {
@@ -15927,6 +16196,8 @@
               <div class="text-xs sm:text-sm text-[var(--muted-foreground)]">💬 ${escapeHtml(item.promptEs)}</div>
             </div>
 
+            ${!resolved ? renderCaseDetectorPanel({ topicId: 'repaso', tabId, sentenceText: item.promptDe || '' }) : ''}
+
             <!-- Options Grid -->
             <div class="grid grid-cols-1 ${item.kind === 'order' ? 'sm:grid-cols-1' : 'sm:grid-cols-3'} gap-2.5">
               ${item.options.map((opt, idx) => {
@@ -15997,6 +16268,7 @@
           renderRepasoTrainer(container, tabId);
         });
       }
+      bindCaseDetectorEvents(container, () => renderRepasoTrainer(container, tabId));
       const colorBtn = document.getElementById('btn-repaso-color-toggle');
       if (colorBtn) {
         colorBtn.addEventListener('click', () => {
