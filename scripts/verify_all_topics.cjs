@@ -142,7 +142,7 @@ function makeCtx(scriptCode, dom, label) {
     Date, Math, Set, Map, Array, Object, Number, String, Boolean, JSON
   });
   vm.runInContext(scriptCode, ctx, { filename: label });
-  const bindings = vm.runInContext('({ TOPICS, RANKS, BADGES, state, VOCAB_ARTIKEL, PARTIZIP_BUCKETS, PLURAL_BUCKETS, WHATSAPP_QUESTIONS, FLIPPED_MODULES, EIN_TAG_VERBOS_TABS, EIN_TAG_SECTIONS, EIN_TAG_SCENES, REPASO_SEMAFORO_WORDS, REPASO_MISSIONS, REPASO_DRILLS, SPRECHEN_TOPICS, SPRECHEN_UNIVERSAL_REDEMITTEL, SPRECHEN_GRAMMAR_FILTERS, buildEinTagInfinitePool, buildInfiniteCardPool })', ctx);
+  const bindings = vm.runInContext('({ TOPICS, RANKS, BADGES, state, VOCAB_ARTIKEL, PARTIZIP_BUCKETS, PLURAL_BUCKETS, WHATSAPP_QUESTIONS, FLIPPED_MODULES, EIN_TAG_VERBOS_TABS, EIN_TAG_SECTIONS, EIN_TAG_SCENES, ARTIKEL_27_28_ZOOM, ARTIKEL_27_28_KOFFER, ARTIKEL_27_28_DOCH, REPASO_SEMAFORO_WORDS, REPASO_MISSIONS, REPASO_DRILLS, SPRECHEN_TOPICS, SPRECHEN_UNIVERSAL_REDEMITTEL, SPRECHEN_GRAMMAR_FILTERS, buildEinTagInfinitePool, buildInfiniteCardPool })', ctx);
   Object.assign(ctx, bindings);
   return ctx;
 }
@@ -153,7 +153,7 @@ function runSuite(label, html) {
   const ctx = makeCtx(scriptCode, dom, label);
 
   // 1. Structure counts
-  assert.strictEqual(ctx.TOPICS.length, 14, `${label}: expected 14 topics (13 curriculum + 1 standalone)`);
+  assert.strictEqual(ctx.TOPICS.length, 15, `${label}: expected 15 topics (14 curriculum + 1 standalone)`);
   assert.strictEqual(ctx.RANKS.length, 6, `${label}: expected 6 ranks`);
   assert.strictEqual(ctx.BADGES.length, 26, `${label}: expected 26 badges`);
   assert.strictEqual(ctx.VOCAB_ARTIKEL.length, 33, `${label}: expected 33 vocab articles`);
@@ -284,9 +284,10 @@ function runSuite(label, html) {
   assert.strictEqual(ctx.isTimerAllowedForTopic('pronomen_akk'), false, `${label}: pronomen_akk must disallow timer`);
   assert.strictEqual(ctx.isTimerAllowedForTopic('pronomen_dat'), false, `${label}: pronomen_dat must disallow timer`);
   assert.strictEqual(ctx.isTimerAllowedForTopic('indefinitpronomen'), false, `${label}: indefinitpronomen must disallow timer`);
+  assert.strictEqual(ctx.isTimerAllowedForTopic('artikel_27_28'), false, `${label}: artikel_27_28 must disallow timer`);
   assert.strictEqual(ctx.isTimerAllowedForTopic('repaso'), false, `${label}: repaso must disallow timer`);
   assert.strictEqual(ctx.isTimerAllowedForTopic('modalverben'), true, `${label}: modalverben allows timer`);
-  for (const untimedId of ['nominativ', 'akkusativ', 'dativ_pronomen', 'pronomen_akk', 'pronomen_dat', 'indefinitpronomen', 'repaso']) {
+  for (const untimedId of ['nominativ', 'akkusativ', 'dativ_pronomen', 'pronomen_akk', 'pronomen_dat', 'indefinitpronomen', 'artikel_27_28', 'repaso']) {
     ctx.switchTopic(untimedId);
     ctx.state.turboMode = true;
     ctx.startQuestionTimer(() => {});
@@ -698,6 +699,7 @@ function runSuite(label, html) {
   assert(swHtml.includes('data-topic-id="pronomen_akk"'), `${label}: #topic-switcher must include Topic 11 pronomen_akk`);
   assert(swHtml.includes('data-topic-id="pronomen_dat"'), `${label}: #topic-switcher must include Topic 12 pronomen_dat`);
   assert(swHtml.includes('data-topic-id="indefinitpronomen"'), `${label}: #topic-switcher must include Topic 13 indefinitpronomen`);
+  assert(swHtml.includes('data-topic-id="artikel_27_28"'), `${label}: #topic-switcher must include Topic 14 artikel_27_28`);
   assert(!swHtml.includes('data-topic-id="repaso"'), `${label}: #topic-switcher must NOT list standalone Mejora Continua`);
   const repasoHeaderBtn = dom.document.getElementById('btn-repaso-open');
   repasoHeaderBtn.click();
@@ -824,6 +826,52 @@ function runSuite(label, html) {
   sprechenHeaderBtn.click();
   assert.strictEqual(ctx.state.showSprechenPanel, false, `${label}: clicking #btn-sprechen-open again must close Charla A1`);
 
+  // 6g. Caps. 27–28: Zoom & Kein-Check (10 Zoom, 10 Koffer >= 3 plural, 8 Doch, Rueditas, Spickzettel Drawer, Socratic Retry, Summary)
+  assert.strictEqual(ctx.ARTIKEL_27_28_ZOOM.length, 10, `${label}: expected 10 Zoom cards`);
+  assert.strictEqual(ctx.ARTIKEL_27_28_KOFFER.length, 10, `${label}: expected 10 Koffer cards`);
+  assert(ctx.ARTIKEL_27_28_KOFFER.filter(c => c.blank1.gender === 'pl' || c.blank2.gender === 'pl').length >= 3, `${label}: expected >= 3 plural Koffer cards`);
+  assert.strictEqual(ctx.ARTIKEL_27_28_DOCH.length, 8, `${label}: expected 8 Doch cards`);
+  for (const c of [...ctx.ARTIKEL_27_28_ZOOM, ...ctx.ARTIKEL_27_28_KOFFER, ...ctx.ARTIKEL_27_28_DOCH]) {
+    assert(c.speakDe && !c.speakDe.includes('___') && !c.speakDe.includes('---'), `${label}/${c.id}: invalid speakDe`);
+    assert(!literalRegex.test(`${c.context} || ${c.promptEs} || ${c.explanation}`), `${label}/${c.id}: literal Spanish found`);
+  }
+  ctx.switchTopic('artikel_27_28');
+  ctx.switchTab('art27_zoom');
+  assert(viewEl.innerHTML.includes('data-rueda-active="1"'), `${label}: art27 should start Con rueditas`);
+  ctx.state.art27Rueditas = false;
+  ctx.renderArt27Trainer(viewEl, 'art27_zoom');
+  assert(viewEl.innerHTML.includes('data-rueda-active="0"'), `${label}: art27 toggle Sin rueditas failed`);
+  ctx.state.art27Rueditas = true;
+
+  dom.els.delete('art27-fab-root');
+  ctx.state.art27DrawerOpen = true;
+  ctx.state.art27DrawerTab = 'zoom';
+  ctx.renderArt27Drawer();
+  assert(dom.document.getElementById('art27-fab-root').innerHTML.includes('Regla Zoom'), `${label}: Zoom drawer tab missing`);
+  ctx.state.art27DrawerTab = 'espejo';
+  ctx.renderArt27Drawer();
+  assert(dom.document.getElementById('art27-fab-root').innerHTML.includes('keinen Regenschirm'), `${label}: Espejo drawer tab missing`);
+  ctx.state.art27DrawerOpen = false;
+
+  // Test Socratic Segunda Oportunidad (wrong answer must NOT resolve or advance)
+  ctx.state.art27IndexByTab.art27_zoom = 0;
+  ctx.resetArt27CardState();
+  ctx.state.art27Sel1 = 'ein';
+  ctx.state.art27Sel2 = 'der';
+  ctx.submitArt27Answer('art27_zoom', viewEl);
+  assert.strictEqual(ctx.state.art27Resolved, false, `${label}: art27 must NOT resolve on error`);
+  assert.strictEqual(ctx.state.art27IndexByTab.art27_zoom, 0, `${label}: art27 must NOT advance on error`);
+  assert(ctx.state.art27MiloTip && ctx.state.art27MiloTip.includes('Akkusativ'), `${label}: art27 masc Akk hint missing`);
+  ctx.state.art27Sel1 = 'einen';
+  ctx.state.art27Sel2 = 'der';
+  const zSpoken = ctx.submitArt27Answer('art27_zoom', viewEl);
+  assert.strictEqual(ctx.state.art27Resolved, true, `${label}: art27 revancha should resolve`);
+  assert.strictEqual(zSpoken, 'Ich suche einen Stift. Hier liegt der Stift!');
+
+  ctx.switchTab('art27_resumen');
+  assert(viewEl.innerHTML.includes('Tu balance de Zoom'), `${label}: art27 summary missing`);
+  assert(ctx.SPRECHEN_GRAMMAR_FILTERS.some(f => f.id === 'artikel_27_28'), `${label}: Charla A1 missing artikel_27_28 filter`);
+
   // 7. Test badges unlocking & polyglot-month
   for (let i = 0; i < 12; i++) ctx.recordAttempt({ skillId: 'genus', isCorrect: true, topicId: 'genus_plural', modeType: 'alltag' });
   assert(ctx.state.stats.unlockedBadges['genus-plural-pro'], `${label}: genus-plural-pro should unlock`);
@@ -906,10 +954,11 @@ function runSuite(label, html) {
   assert(oldCtx.state.masteryByTopic.pronomen_akk && oldCtx.state.masteryByTopic.pronomen_akk['pakk-ich-du'], `${label}: missing default bucket for topic 11`);
   assert(oldCtx.state.masteryByTopic.pronomen_dat && oldCtx.state.masteryByTopic.pronomen_dat['pdat-mir-dir'], `${label}: missing default bucket for topic 12`);
   assert(oldCtx.state.masteryByTopic.indefinitpronomen && oldCtx.state.masteryByTopic.indefinitpronomen['indef-man'], `${label}: missing default bucket for topic 13`);
+  assert(oldCtx.state.masteryByTopic.artikel_27_28 && oldCtx.state.masteryByTopic.artikel_27_28['art-zoom'], `${label}: missing default bucket for topic 14`);
   assert.strictEqual(oldCtx.state.talkedSprechenTopics.length, 0, `${label}: legacy save should default talkedSprechenTopics to []`);
   assert.strictEqual(oldCtx.state.masteryByTopic.modalverben.können.right, 4);
 
-  console.log(`PASS: ${label} (14 topics, 26 badges, 11 core infinite generators x80 + Mejora Continua 84 drills + Charla A1 11 dice topics verified)`);
+  console.log(`PASS: ${label} (15 topics, 26 badges, 11 core infinite generators x80 + Caps 27-28 + Mejora Continua 84 drills + Charla A1 11 dice topics verified)`);
 }
 
 const portableHtml = fs.readFileSync(PORTABLE, 'utf8');

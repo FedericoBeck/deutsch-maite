@@ -31,7 +31,8 @@ function fillBlanks(promptDe, answer) {
   const parts = String(answer || '').split(' / ');
   let out = String(promptDe || '');
   for (const rawPart of parts) {
-    const part = rawPart.trim() === '...' ? '' : rawPart.trim();
+    const trimmed = rawPart.trim();
+    const part = (trimmed === '...' || trimmed === '---') ? '' : trimmed;
     out = out.replace('___', part);
   }
   return normalizeSpeechText(out);
@@ -94,7 +95,7 @@ const ctx = vm.createContext({
   Date, Math, Set, Map, Array, Object, Number, String, Boolean, JSON
 });
 vm.runInContext(script, ctx);
-const bindings = vm.runInContext('({ TOPICS, VERBS, AVENTURA_SCENES, VOCAB_ARTIKEL, PARTIZIP_BUCKETS, PLURAL_BUCKETS, GERMAN_CULTURE_FACTS, PRAESENS_INF_BANK, PRAESENS_SUBJECTS, PERFEKT_INF_VERBS, PERFEKT_INF_SUBJECTS, NOMEN_BANK, FLIPPED_MODULES, EIN_TAG_SCENES, DATIV_MIRROR_BANK, DATIV_ALLTAG_REPL_ITEMS, DATIV_ALLTAG_PREP_ITEMS, DATIV_ALLTAG_PRON_ITEMS, PRONOMEN_AKK_MIRROR_BANK, PRONOMEN_AKK_ALLTAG_OBJ_ITEMS, PRONOMEN_AKK_ALLTAG_PERSON_ITEMS, PRONOMEN_DAT_MIRROR_BANK, PRONOMEN_DAT_ALLTAG_VERB_ITEMS, PRONOMEN_DAT_ALLTAG_PREP_ITEMS, PRONOMEN_DAT_ALLTAG_DUEL_ITEMS, INDEFINIT_MIRROR_BANK, INDEFINIT_ALLTAG_MAN_ITEMS, INDEFINIT_ALLTAG_JEMAND_ITEMS, INDEFINIT_ALLTAG_EINER_ITEMS, REPASO_SEMAFORO_WORDS, REPASO_MISSIONS, REPASO_DRILLS, SPRECHEN_TOPICS, SPRECHEN_UNIVERSAL_REDEMITTEL, buildEinTagInfinitePool, buildInfiniteCardPool, state, renderSpickzettel })', ctx);
+const bindings = vm.runInContext('({ TOPICS, VERBS, AVENTURA_SCENES, VOCAB_ARTIKEL, PARTIZIP_BUCKETS, PLURAL_BUCKETS, GERMAN_CULTURE_FACTS, PRAESENS_INF_BANK, PRAESENS_SUBJECTS, PERFEKT_INF_VERBS, PERFEKT_INF_SUBJECTS, NOMEN_BANK, FLIPPED_MODULES, EIN_TAG_SCENES, DATIV_MIRROR_BANK, DATIV_ALLTAG_REPL_ITEMS, DATIV_ALLTAG_PREP_ITEMS, DATIV_ALLTAG_PRON_ITEMS, PRONOMEN_AKK_MIRROR_BANK, PRONOMEN_AKK_ALLTAG_OBJ_ITEMS, PRONOMEN_AKK_ALLTAG_PERSON_ITEMS, PRONOMEN_DAT_MIRROR_BANK, PRONOMEN_DAT_ALLTAG_VERB_ITEMS, PRONOMEN_DAT_ALLTAG_PREP_ITEMS, PRONOMEN_DAT_ALLTAG_DUEL_ITEMS, INDEFINIT_MIRROR_BANK, INDEFINIT_ALLTAG_MAN_ITEMS, INDEFINIT_ALLTAG_JEMAND_ITEMS, INDEFINIT_ALLTAG_EINER_ITEMS, ARTIKEL_27_28_ZOOM, ARTIKEL_27_28_KOFFER, ARTIKEL_27_28_DOCH, REPASO_SEMAFORO_WORDS, REPASO_MISSIONS, REPASO_DRILLS, SPRECHEN_TOPICS, SPRECHEN_UNIVERSAL_REDEMITTEL, buildEinTagInfinitePool, buildInfiniteCardPool, state, renderSpickzettel })', ctx);
 
 const phrases = new Set();
 const addPhrase = raw => {
@@ -287,6 +288,18 @@ for (const t of (bindings.SPRECHEN_TOPICS || [])) {
     if (cp.speakDe) addPhrase(cp.speakDe);
   }
 }
+
+// 3H. Caps. 27–28: Zoom & Kein-Check (3 mini-juegos + Spickzettel)
+for (const c of [
+  ...(bindings.ARTIKEL_27_28_ZOOM || []),
+  ...(bindings.ARTIKEL_27_28_KOFFER || []),
+  ...(bindings.ARTIKEL_27_28_DOCH || [])
+]) {
+  if (c.speakDe) addPhrase(c.speakDe);
+  if (c.catPromptDe) addPhrase(c.catPromptDe);
+}
+addPhrase('Ich habe einen Rucksack, aber keinen Regenschirm.');
+addPhrase('Ich habe Stifte, aber keine Hefte.');
 
 // 4. Aventura + Vocab + Partizip
 for (const sc of bindings.AVENTURA_SCENES) {

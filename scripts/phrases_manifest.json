@@ -4128,6 +4128,118 @@
     "text": "Hier ist ein Tisch."
   },
   {
+    "key": "bacac1889075296e",
+    "text": "Ich suche einen Stift. – Hier liegt der Stift!"
+  },
+  {
+    "key": "8a9ea948a0d3c908",
+    "text": "Das ist eine Studentin. Die Studentin kommt aus Nigeria."
+  },
+  {
+    "key": "22c4fcee06835874",
+    "text": "Wir kaufen ein Buch. Das Buch ist super interessant."
+  },
+  {
+    "key": "2aa0c5a38a6ee1cf",
+    "text": "In der Küche stehen Äpfel. Die Äpfel sind sehr lecker."
+  },
+  {
+    "key": "38135fc4e2be0860",
+    "text": "Ich möchte einen Kaffee. Aber der Kaffee hier ist zu heiß."
+  },
+  {
+    "key": "797e5633de016351",
+    "text": "Hast du eine Jacke? – Ja, die Jacke ist im Rucksack."
+  },
+  {
+    "key": "1a369d00d8091e8c",
+    "text": "Hier liegt ein Schlüssel. Ich nehme den Schlüssel."
+  },
+  {
+    "key": "5016772eaa78f6b2",
+    "text": "Ich mache ein Foto. Das Foto ist wirklich toll!"
+  },
+  {
+    "key": "d28cb487ab00d61d",
+    "text": "Mia kauft Brötchen. Die Brötchen sind noch warm!"
+  },
+  {
+    "key": "d5ff6b04d10f3aac",
+    "text": "Ich sehe einen Film. Ich finde den Film super!"
+  },
+  {
+    "key": "4fd9dd3482033142",
+    "text": "Ich habe einen Rucksack ✓, aber ich habe keinen Regenschirm ✗."
+  },
+  {
+    "key": "d35fdb1b062ea699",
+    "text": "Hier ist ein Bett ✓, aber hier ist keine Lampe ✗."
+  },
+  {
+    "key": "8d3e682a909701b2",
+    "text": "Ich habe Stifte ✓, aber ich habe keine Hefte ✗."
+  },
+  {
+    "key": "d14db24c0089df00",
+    "text": "Brauchst du einen Adapter? – Nein, ich brauche keinen Adapter ✗."
+  },
+  {
+    "key": "ac3d18f7ea9a493b",
+    "text": "Hast du Geschwister? – Nein, ich habe keine Geschwister ✗."
+  },
+  {
+    "key": "5bd008cdd6e11ec1",
+    "text": "Hier ist ein Schreibtisch ✓, aber hier ist kein Stuhl ✗."
+  },
+  {
+    "key": "28a8d1876d4e05d3",
+    "text": "Ich habe ein Wörterbuch ✓, aber ich habe keinen Kalender ✗."
+  },
+  {
+    "key": "777ca1d2e717085a",
+    "text": "Ich habe Schuhe ✓, aber ich habe keine Socken ✗."
+  },
+  {
+    "key": "5561afcf77c5625d",
+    "text": "Hast du eine Wasserflasche ✓? – Ja, aber ich habe keine Tasche ✗."
+  },
+  {
+    "key": "eb101857fbfbaf81",
+    "text": "Brauchst du Bücher? – Nein, ich brauche keine Bücher ✗."
+  },
+  {
+    "key": "4f314d544f3a70d0",
+    "text": "Nein, das ist doch kein Telefon, das ist eine Banane!"
+  },
+  {
+    "key": "970b2b5682531c12",
+    "text": "Nein, das ist doch kein Bett, das ist eine Badewanne!"
+  },
+  {
+    "key": "d4a00c2e2e1f494c",
+    "text": "Nein, das ist doch kein Hund, das ist eine Katze!"
+  },
+  {
+    "key": "fcbe75c7a4097d21",
+    "text": "Nein, das sind doch keine Äpfel, das sind Tomaten!"
+  },
+  {
+    "key": "3ccb404a5eb7094a",
+    "text": "Nein, das ist doch kein Auto, das ist ein Fahrrad!"
+  },
+  {
+    "key": "702599dcfb990e1e",
+    "text": "Nein, das ist doch keine Suppe, das ist eine Pizza!"
+  },
+  {
+    "key": "e83be01685e71184",
+    "text": "Nein, das ist doch keine Lampe, das ist ein Rucksack!"
+  },
+  {
+    "key": "aeb394dcbb00285e",
+    "text": "Nein, das sind doch keine Bücher, das sind Schuhe!"
+  },
+  {
     "key": "f20e18a3b0527583",
     "text": "Wir kaufen ein Geschenk."
   },
@@ -10012,6 +10124,10 @@
     "text": "Der Kuchen schmeckt uns wirklich super!"
   },
   {
+    "key": "37a0da1a8a6ee1c2",
+    "text": "In der Küche stehen Äpfel. Die Äpfel sind sehr lecker!"
+  },
+  {
     "key": "7c91d670ea4ea96a",
     "text": "Schule & Alltag in Deutschland"
   },
@@ -10178,6 +10294,10 @@
   {
     "key": "34d5c52a1620e780",
     "text": "Hast du eine Jacke? Nein, ich habe keine."
+  },
+  {
+    "key": "65049055552f9017",
+    "text": "Ich brauche eine Jacke, aber ich habe kein Geld mit."
   },
   {
     "key": "3f9c433b19d50157",
@@ -10422,6 +10542,10 @@
   {
     "key": "f0492f745b898dc8",
     "text": "Hast du ein eigenes Zimmer? Ja, ich habe eins!"
+  },
+  {
+    "key": "56a5dfdf67019e15",
+    "text": "In meinem Zimmer ist ein Bett, aber keine Lampe."
   },
   {
     "key": "699290ba28281456",
@@ -10678,6 +10802,94 @@
   {
     "key": "ee03a104fa28a47a",
     "text": "Willst du auch nach Deutschland fahren?"
+  },
+  {
+    "key": "c9712de507a626fb",
+    "text": "Ich suche einen Stift. Hier liegt der Stift!"
+  },
+  {
+    "key": "36d81e9421144a7e",
+    "text": "Hast du eine Jacke? Ja, die Jacke ist im Rucksack."
+  },
+  {
+    "key": "6a7303a0a11ee5d8",
+    "text": "Ich habe einen Rucksack, aber ich habe keinen Regenschirm."
+  },
+  {
+    "key": "c08666e1bdda47cf",
+    "text": "Hier ist ein Bett, aber hier ist keine Lampe."
+  },
+  {
+    "key": "ea066344394fe4a8",
+    "text": "Ich habe Stifte, aber ich habe keine Hefte."
+  },
+  {
+    "key": "827d597204acbaf6",
+    "text": "Brauchst du einen Adapter? Nein, ich brauche keinen Adapter."
+  },
+  {
+    "key": "165a9765e0b92f71",
+    "text": "Hast du Geschwister? Nein, ich habe keine Geschwister."
+  },
+  {
+    "key": "55d365d902df0d57",
+    "text": "Hier ist ein Schreibtisch, aber hier ist kein Stuhl."
+  },
+  {
+    "key": "3ef2ed01ea0210c9",
+    "text": "Ich habe ein Wörterbuch, aber ich habe keinen Kalender."
+  },
+  {
+    "key": "5f8c83be540d2ab0",
+    "text": "Ich habe Schuhe, aber ich habe keine Socken."
+  },
+  {
+    "key": "016c2ed26e511300",
+    "text": "Hast du eine Wasserflasche? Ja, aber ich habe keine Tasche."
+  },
+  {
+    "key": "68cb3001ec86abf7",
+    "text": "Brauchst du Bücher? Nein, ich brauche keine Bücher."
+  },
+  {
+    "key": "1ce99045fcc95875",
+    "text": "Ist das ein Telefon?"
+  },
+  {
+    "key": "b14d1429cb968337",
+    "text": "Ist das ein Bett?"
+  },
+  {
+    "key": "ccc172a5cc0bc0b7",
+    "text": "Ist das ein Hund?"
+  },
+  {
+    "key": "0a5ef96db92ea855",
+    "text": "Sind das Äpfel?"
+  },
+  {
+    "key": "d3890ebfcb8d3021",
+    "text": "Ist das ein Auto?"
+  },
+  {
+    "key": "33a68d220137e15a",
+    "text": "Ist das eine Suppe?"
+  },
+  {
+    "key": "be2ba718ef7835bc",
+    "text": "Ist das eine Lampe?"
+  },
+  {
+    "key": "5d09f4340e4e55aa",
+    "text": "Sind das Bücher?"
+  },
+  {
+    "key": "c6a75bcc3c1dee94",
+    "text": "Ich habe einen Rucksack, aber keinen Regenschirm."
+  },
+  {
+    "key": "5ee3a54a64972ac4",
+    "text": "Ich habe Stifte, aber keine Hefte."
   },
   {
     "key": "0a2f9973e983031f",

@@ -92,7 +92,7 @@ function verifyAudioSuite(label, html, expectedBase) {
     Date, Math, Set, Map, Array, Object, Number, String, Boolean, JSON
   });
   vm.runInContext(script, ctx, { filename: label });
-  const bindings = vm.runInContext('({ AUDIO_BASE, AUDIO_KEYS, REPASO_SEMAFORO_WORDS, REPASO_MISSIONS, REPASO_DRILLS, SPRECHEN_TOPICS, SPRECHEN_UNIVERSAL_REDEMITTEL, state })', ctx);
+  const bindings = vm.runInContext('({ AUDIO_BASE, AUDIO_KEYS, ARTIKEL_27_28_ZOOM, ARTIKEL_27_28_KOFFER, ARTIKEL_27_28_DOCH, REPASO_SEMAFORO_WORDS, REPASO_MISSIONS, REPASO_DRILLS, SPRECHEN_TOPICS, SPRECHEN_UNIVERSAL_REDEMITTEL, state })', ctx);
 
   // 1. Check AUDIO_BASE & AUDIO_KEYS
   assert.strictEqual(bindings.AUDIO_BASE, expectedBase, `${label}: unexpected AUDIO_BASE`);
@@ -241,7 +241,23 @@ function verifyAudioSuite(label, html, expectedBase) {
   }
   assert.strictEqual(spokenFallback.length, beforeSprechenFallback, `${label}: Charla A1 must NEVER fall back to robotic browser TTS`);
 
-  console.log(`PASS AUDIO SUITE: ${label} (${bindings.AUDIO_KEYS.size} MP3s verified, ${espejoChecked} Espejo checks, ${newAlltagChecked} Cap.24-26 Alltag checks, ${cardPools.length} card checks, ${einTagScenes.length} Ein Tag checks, ${repasoPhrases.length} Repaso checks, ${sprechenPhrases.length} Charla A1 checks)`);
+  // 11. Verify 100% of Caps. 27–28 phrases hit neural AUDIO_KEYS (zero fallback)
+  const beforeArt27Fallback = spokenFallback.length;
+  const art27Phrases = [
+    ...bindings.ARTIKEL_27_28_ZOOM.map(c => c.speakDe),
+    ...bindings.ARTIKEL_27_28_KOFFER.map(c => c.speakDe),
+    ...bindings.ARTIKEL_27_28_DOCH.flatMap(c => [c.speakDe, c.catPromptDe]),
+    'Ich habe einen Rucksack, aber keinen Regenschirm.',
+    'Ich habe Stifte, aber keine Hefte.'
+  ];
+  for (const line of art27Phrases) {
+    const k = ctx.hashPhrase(line);
+    assert(bindings.AUDIO_KEYS.has(k), `${label}: Missing Caps. 27-28 AUDIO_KEY for "${line}"`);
+    ctx.speakDe(line);
+  }
+  assert.strictEqual(spokenFallback.length, beforeArt27Fallback, `${label}: Caps. 27-28 must NEVER fall back to robotic browser TTS`);
+
+  console.log(`PASS AUDIO SUITE: ${label} (${bindings.AUDIO_KEYS.size} MP3s verified, ${espejoChecked} Espejo checks, ${newAlltagChecked} Cap.24-26 Alltag checks, ${cardPools.length} card checks, ${einTagScenes.length} Ein Tag checks, ${repasoPhrases.length} Repaso checks, ${sprechenPhrases.length} Charla A1 checks, ${art27Phrases.length} Caps.27-28 checks)`);
 }
 
 verifyAudioSuite('index.html', fs.readFileSync(PORTABLE, 'utf8'), 'audio/');
