@@ -1584,6 +1584,100 @@
       color: var(--muted-foreground);
       text-align: center;
     }
+    .case-radar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .case-radar-hint-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      min-height: 2rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      background: var(--primary-container);
+      border: 1px solid rgba(26, 92, 73, 0.28);
+      color: var(--on-primary-container);
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .case-radar-hint-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+    .case-radar-hint-btn:active { transform: scale(0.97); }
+    .case-radar-check-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      padding-top: 0.45rem;
+      border-top: 1px dashed var(--border);
+      width: 100%;
+    }
+    .case-radar-check-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted-foreground);
+      margin-right: 0.15rem;
+    }
+    .case-radar-check-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      min-height: 1.9rem;
+      padding: 0.2rem 0.72rem;
+      border-radius: 9999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--foreground);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .case-radar-check-btn:active { transform: scale(0.97); }
+    .is-check-akk:hover { border-color: var(--chart-1); background: var(--indigo-tint); }
+    .is-check-dat:hover { border-color: var(--tertiary); background: var(--tertiary-container); }
+    .is-selected-ok { border-color: var(--success); background: var(--success-container); color: var(--success); }
+    .is-selected-err { border-color: var(--error); background: var(--error-container); color: var(--error); }
+    .case-radar-feedback {
+      font-size: 0.73rem;
+      font-weight: 600;
+      line-height: 1.4;
+      padding: 0.38rem 0.72rem;
+      border-radius: 0.85rem;
+      width: 100%;
+    }
+    .is-fb-ok { background: var(--success-container); color: var(--success); }
+    .is-fb-err { background: var(--tertiary-container); color: var(--on-tertiary-container); }
+    .case-radar-l1-box {
+      padding: 0.75rem 0.9rem;
+      border-radius: 1.05rem;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .case-radar-l1-title {
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--foreground);
+    }
+    .case-radar-l1-list {
+      margin: 0;
+      padding-left: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      font-size: 0.73rem;
+      line-height: 1.45;
+      color: var(--muted-foreground);
+    }
 
     /* Vitrina de Medallas — Minimalist Contemporary Gallery Vitrine */
     .vitrina-shell {
@@ -9810,61 +9904,204 @@
       return false;
     }
 
-    function getCaseRadarClue(sentenceText) {
+    function analyzeCaseCue(sentenceText) {
       const s = String(sentenceText || '');
       const gapIdx = s.indexOf('___');
-      const beforeGap = gapIdx >= 0 ? s.slice(Math.max(0, gapIdx - 32), gapIdx).trim() : '';
+      const beforeFull = gapIdx >= 0 ? s.slice(0, gapIdx) : s;
+      const clauses = beforeFull.split(/(?:\b(?:und|aber|oder|denn)\b|[,.;?!])/i);
+      const localClause = (clauses[clauses.length - 1] || beforeFull).trim();
+      const immediateBefore = gapIdx >= 0 ? s.slice(Math.max(0, gapIdx - 32), gapIdx).trim() : '';
 
-      if (beforeGap) {
-        if (/\b(mit|bei|zu|zum|zur|aus|nach|von|vom|seit)(?:\s+(?:dem|der|den|des|einem|einer|keinem|keiner|meinem|meiner|deinem|deiner|seinem|seiner|ihrem|ihrer))?\s*$/i.test(beforeGap)) {
-          return '🧲 Preposición imán de DATIV justo antes del hueco (mit / bei / zu / aus / nach / von / seit): ¡siempre dispara Dativ!';
+      const datPrepRe = /\b(mit|bei|zu|zum|zur|aus|nach|von|vom|seit)(?:\s+(?:dem|der|den|des|einem|einer|keinem|keiner|meinem|meiner|deinem|deiner|seinem|seiner|ihrem|ihrer))?\s*$/i;
+      const akkPrepRe = /\b(für|ohne|durch|gegen|um)(?:\s+(?:den|die|das|einen|eine|ein|keinen|keine|kein|meinen|meine|mein))?\s*$/i;
+
+      const datPrepAnyRe = /\b(mit|bei|zu|zum|zur|aus|nach|von|vom|seit)\b/i;
+      const akkPrepAnyRe = /\b(für|ohne|durch|gegen|um)\b/i;
+
+      const doubleObjRe = /\b(geben|gib|gibt|schenken|schenke|schenkst|schenkt|zeigen|zeige|zeigst|zeigt|schicken|schicke|schickst|schickt|erklären|erkläre|erklärst|erklärt|bringen|bringe|bringst|bringt)\b/i;
+      const datVerbRe = /\b(helfen|helfe|hilfst|hilft|danken|danke|dankst|dankt|gefallen|gefällt|gefalle|gehören|gehört|gehöre|schmecken|schmeckt|passen|passt|antworten|antworte|antwortest|antwortet|gratulieren|gratuliere|gratulierst|gratuliert|glauben|glaube|glaubst|glaubt|geht es|es geht)\b/i;
+      const datTrapRe = /^(helfen|helfe|hilfst|hilft|danken|danke|dankst|dankt|antworten|antworte|antwortest|antwortet|gratulieren|gratuliere|gratulierst|gratuliert|glauben|glaube|glaubst|glaubt)$/i;
+      const akkVerbRe = /\b(es gibt|anrufen|fragen|frage|fragst|fragt|besuchen|besuche|besuchst|besucht|abholen|treffen|treffe|triffst|trifft|sehen|sehe|siehst|sieht|brauchen|brauche|brauchst|braucht|haben|habe|hast|hat|habt|kaufen|kaufe|kaufst|kauft|finden|finde|findest|findet|lieben|liebe|liebst|liebt|verstehen|verstehe|verstehst|versteht|kennen|kenne|kennst|kennt|hören|höre|hörst|hört|suchen|suche|suchst|sucht|essen|esse|isst|trinken|trinke|trinkst|trinkt|lesen|lese|liest|möchte|möchtest|möchten|nehmen|nehme|nimmst|nimmt)\b/i;
+      const akkTrapRe = /^(anrufen|fragen|frage|fragst|fragt|besuchen|besuche|besuchst|besucht|abholen)$/i;
+      const sepAkkRe = /\b(ruf(?:e|st|t|en)?|hol(?:e|st|t|en)?)\b/i;
+      const nomVerbRe = /\b(ist|sind|bin|bist|seid|heißt|heißen)\b/i;
+
+      if (immediateBefore) {
+        const mDat = immediateBefore.match(datPrepRe);
+        if (mDat) {
+          const prep = mDat[1].toLowerCase();
+          return {
+            expectedCase: 'dat',
+            trigger: prep,
+            level1Hint: `El «jefe» justo antes del hueco es la preposición «${prep}». ¿A qué equipo pertenece: für/ohne/durch/gegen/um o mit/bei/zu/aus/nach/von/seit?`,
+            level2Hint: `«${prep}» es preposición imán de DATIV. Bloque fijo: «${prep} + mir / dir / ihm / ihr / dem / der».`
+          };
         }
-        if (/\b(für|ohne|durch|gegen|um)(?:\s+(?:den|die|das|einen|eine|ein|keinen|keine|kein|meinen|meine|mein))?\s*$/i.test(beforeGap)) {
-          return '🧲 Preposición imán de AKKUSATIV justo antes del hueco (für / ohne / durch / gegen / um): ¡siempre dispara Akkusativ!';
+        const mAkk = immediateBefore.match(akkPrepRe);
+        if (mAkk) {
+          const prep = mAkk[1].toLowerCase();
+          return {
+            expectedCase: 'akk',
+            trigger: prep,
+            level1Hint: `El «jefe» justo antes del hueco es la preposición «${prep}». ¿A qué equipo pertenece: für/ohne/durch/gegen/um o mit/bei/zu/aus/nach/von/seit?`,
+            level2Hint: `«${prep}» es preposición imán de AKKUSATIV. Bloque fijo: «${prep} + mich / dich / ihn / sie / den».`
+          };
         }
       }
 
-      if (/\b(geben|gib|gibt|schenken|schenke|schenkst|schenkt|zeigen|zeige|zeigst|zeigt|schicken|schicke|schickst|schickt|erklären|erkläre|erklärst|erklärt|bringen|bringe|bringst|bringt)\b/i.test(s)) {
-        return '🎁 Verbo de dar/regalar/mostrar: la PERSONA destinataria («¿a quién?») va en DATIV; la COSA («¿qué?») va en AKKUSATIV.';
+      const scopes = gapIdx >= 0 ? [localClause, s] : [s];
+      for (const scope of scopes) {
+        const mDbl = scope.match(doubleObjRe);
+        if (mDbl) {
+          const verb = mDbl[1].toLowerCase();
+          return {
+            expectedCase: null,
+            trigger: verb,
+            level1Hint: `El «jefe» es el verbo «${verb}» (dar/regalar/mostrar/enviar). Fijate si el hueco pide la PERSONA destinataria («¿a quién le…?») o la COSA («¿qué?»).`,
+            level2Hint: `Con «${verb}»: la PERSONA destinataria («¿a quién le…?») va en DATIV (mir/dir/ihm/ihr/dem/der) y la COSA («¿qué?») en AKKUSATIV.`
+          };
+        }
+        const mDatV = scope.match(datVerbRe);
+        if (mDatV || /\btut\b.*\bweh\b/i.test(scope)) {
+          const verb = mDatV ? mDatV[1].toLowerCase() : 'weh tun';
+          const isTrap = datTrapRe.test(verb);
+          return {
+            expectedCase: 'dat',
+            trigger: verb,
+            level1Hint: isTrap
+              ? `El «jefe» es el verbo «${verb}». ⚠️ Trampa desde el español: aunque en castellano suena directo, pertenece al grupo de verbos VIP alemanes. ¿Qué caso exige?`
+              : `El «jefe» es «${verb}». Pensá en español: ¿preguntás «¿a quién le…?»? ¿Qué caso corresponde?`,
+            level2Hint: `«${verb}» es verbo VIP de DATIV. Guardalo como bloque fijo: «${verb} + mir / dir / ihm / ihr / dem / der».`
+          };
+        }
+        const mAkkV = scope.match(akkVerbRe);
+        if (mAkkV) {
+          const verb = mAkkV[1].toLowerCase();
+          const isTrap = akkTrapRe.test(verb);
+          return {
+            expectedCase: 'akk',
+            trigger: verb,
+            level1Hint: isTrap
+              ? `El «jefe» es el verbo «${verb}». ⚠️ Trampa desde el español: aunque a veces decimos «le pregunto / la llamo», en alemán la acción cae directo sobre la persona. ¿Qué caso va?`
+              : `El «jefe» es el verbo «${verb}». Probá el truco mental: si lo pasás a «él/ella», ¿decís «lo/la» o «le»?`,
+            level2Hint: `«${verb}» pide AKKUSATIV (acción directa). Bloque fijo: «${verb} + mich / dich / ihn / sie / den».`
+          };
+        }
+        if ((/\bruf(?:e|st|t|en)?\b.*\ban\b/i.test(scope)) || (/\bhol(?:e|st|t|en)?\b.*\bab\b/i.test(scope))) {
+          const mSep = scope.match(sepAkkRe);
+          const verb = mSep && mSep[1].toLowerCase().startsWith('ruf') ? 'anrufen' : 'abholen';
+          return {
+            expectedCase: 'akk',
+            trigger: verb,
+            level1Hint: `El «jefe» es el verbo separable «${verb}». ⚠️ Trampa desde el español: aunque en castellano pueda sonar a «le llamo», en alemán la acción cae directo sobre la persona. ¿Qué caso va?`,
+            level2Hint: `«${verb}» pide AKKUSATIV (acción directa). Bloque fijo: «${verb} + mich / dich / ihn / sie / den».`
+          };
+        }
       }
 
-      if (/\b(helfen|helfe|hilfst|hilft|danken|danke|dankst|dankt|gefallen|gefällt|gefalle|gehören|gehört|gehöre|schmecken|schmeckt|passen|passt|antworten|antworte|antwortest|antwortet|gratulieren|gratuliere|gratulierst|gratuliert|geht es|es geht)\b/i.test(s) || /\btut\b.*\bweh\b/i.test(s)) {
-        return '⭐ Verbo VIP de DATIV en esta frase (helfen / danken / gefallen / gehören / schmecken / passen / antworten / wie geht es): preguntá «¿A quién le…?» → ¡DATIV!';
+      const mDatAny = s.match(datPrepAnyRe);
+      if (mDatAny) {
+        const prep = mDatAny[1].toLowerCase();
+        return {
+          expectedCase: 'dat',
+          trigger: prep,
+          level1Hint: `Hay una preposición jefe en la frase: «${prep}». ¿A qué equipo pertenece: für/ohne/durch/gegen/um o mit/bei/zu/aus/nach/von/seit?`,
+          level2Hint: `«${prep}» es preposición imán de DATIV. Bloque fijo: «${prep} + mir / dir / ihm / ihr / dem / der».`
+        };
       }
 
-      if (/\bes gibt\b/i.test(s) || /\b(anrufen|fragen|frage|fragst|fragt|besuchen|besuche|besuchst|besucht|abholen|treffen|treffe|triffst|trifft|sehen|sehe|siehst|sieht|brauchen|brauche|brauchst|braucht|haben|habe|hast|hat|habt|kaufen|kaufe|kaufst|kauft|finden|finde|findest|findet|lieben|liebe|liebst|liebt|verstehen|verstehe|verstehst|versteht|kennen|kenne|kennst|kennt|hören|höre|hörst|hört|suchen|suche|suchst|sucht|essen|esse|isst|trinken|trinke|trinkst|trinkt|lesen|lese|liest|möchte|möchtest|möchten|nehmen|nehme|nimmst|nimmt)\b/i.test(s) || /\bruf(?:e|st|t|en)?\b.*\ban\b/i.test(s) || /\bhol(?:e|st|t|en)?\b.*\bab\b/i.test(s)) {
-        return '🎯 Verbo de acción directa (como haben / kaufen / sehen / fragen / anrufen / besuchen / es gibt): preguntá «¿Qué / A quién directo?» → ¡AKKUSATIV!';
+      const mAkkAny = s.match(akkPrepAnyRe);
+      if (mAkkAny) {
+        const prep = mAkkAny[1].toLowerCase();
+        return {
+          expectedCase: 'akk',
+          trigger: prep,
+          level1Hint: `Hay una preposición jefe en la frase: «${prep}». ¿A qué equipo pertenece: für/ohne/durch/gegen/um o mit/bei/zu/aus/nach/von/seit?`,
+          level2Hint: `«${prep}» es preposición imán de AKKUSATIV. Bloque fijo: «${prep} + mich / dich / ihn / sie / den».`
+        };
       }
 
-      if (/\b(ist|sind|bin|bist|seid|heißt|heißen)\b/i.test(s)) {
-        return '⚠️ Ojo con «sein / heißen»: es NOMINATIV (ni Akkusativ ni Dativ) — nada cambia a -en.';
+      const mNom = s.match(nomVerbRe);
+      if (mNom) {
+        const verb = mNom[1].toLowerCase();
+        return {
+          expectedCase: null,
+          trigger: verb,
+          level1Hint: `Mirá el verbo «${verb}» (ser/estar/llamarse): ¿hay alguna acción dirigida a un objeto o solo está presentando/describiendo al sujeto?`,
+          level2Hint: `Con «sein / heißen» siempre va NOMINATIV (ni Akkusativ ni Dativ): el artículo NO cambia a -en ni -em.`
+        };
       }
 
-      if (/\b(mit|bei|zu|zum|zur|aus|nach|von|vom|seit)\b/i.test(s)) {
-        return '🧲 Hay una preposición imán de DATIV en la frase (mit / bei / zu / aus / nach / von / seit): revisá qué palabra depende de ella.';
-      }
+      return {
+        expectedCase: null,
+        trigger: null,
+        level1Hint: 'Test en 3 pasos: 1) ¿Hay preposición antes del hueco? → 2) ¿Cuál es el verbo jefe? → 3) Pasalo a «él/ella»: ¿«lo/la» o «le»?',
+        level2Hint: 'Si hay «mit/bei/zu/aus/nach/von/seit» o un verbo VIP (helfen, danken, gefallen, schmecken, passen, gehören, antworten, glauben) → DATIV; si es acción directa o «für/ohne/durch/gegen/um» → AKKUSATIV.'
+      };
+    }
 
-      if (/\b(für|ohne|durch|gegen|um)\b/i.test(s)) {
-        return '🧲 Hay una preposición imán de AKKUSATIV en la frase (für / ohne / durch / gegen / um): revisá qué palabra depende de ella.';
-      }
-
-      return '🧭 Test en 3 segundos: 1) ¿Hay preposición antes del hueco? → 2) ¿Es verbo VIP de Dativ? → 3) ¿Recibe la acción directo (Akk) o es destinatario «a quién le…» (Dat)?';
+    function getCaseRadarClue(sentenceText) {
+      return analyzeCaseCue(sentenceText).level2Hint;
     }
 
     function renderCaseDetectorPanel({ topicId, tabId = '', sentenceText = '' }) {
       if (!isCaseRadarRelevant(topicId, tabId)) return '';
-      const clue = getCaseRadarClue(sentenceText);
+      const key = `${topicId}|${tabId}|${sentenceText}`;
+      if (state.caseHintKey !== key) {
+        state.caseHintKey = key;
+        state.caseHintLevel = 0;
+        state.caseSelfCheck = null;
+      }
+      const cue = analyzeCaseCue(sentenceText);
+      state.caseExpectedCase = cue.expectedCase;
+      const lvl = state.caseHintLevel || 0;
       const isOpen = Boolean(state.showCaseRadar);
+      const check = state.caseSelfCheck;
+      const canSelfCheck = cue.expectedCase === 'akk' || cue.expectedCase === 'dat';
+
+      const clueHtml = lvl === 0
+        ? '<span>🧭</span><span><strong>Detectá el caso primero:</strong> buscá al «jefe» (preposición o verbo).</span>'
+        : lvl === 1
+          ? `<span>🔍</span><span><strong>Pista 1 (El jefe):</strong> ${escapeHtml(cue.level1Hint)}</span>`
+          : `<span>💡</span><span><strong>Pista 2 (Regla + bloque):</strong> ${escapeHtml(cue.level2Hint)}</span>`;
+
+      const stepBtnHtml = lvl === 0
+        ? '<button type="button" id="btn-case-hint-step" class="case-radar-hint-btn">🔍 Pista 1: Ver el jefe</button>'
+        : lvl === 1
+          ? '<button type="button" id="btn-case-hint-step" class="case-radar-hint-btn">💡 Pista 2: Regla del caso</button>'
+          : '';
+
+      const akkCls = check === 'akk'
+        ? (cue.expectedCase === 'akk' ? 'is-selected-ok' : 'is-selected-err')
+        : 'is-check-akk';
+      const datCls = check === 'dat'
+        ? (cue.expectedCase === 'dat' ? 'is-selected-ok' : 'is-selected-err')
+        : 'is-check-dat';
+
+      const selfCheckHtml = canSelfCheck ? `
+        <div class="case-radar-check-row">
+          <span class="case-radar-check-label">Paso 0 · ¿Qué caso es?</span>
+          <button type="button" data-case-check="akk" class="case-radar-check-btn ${akkCls}">🎯 Akkusativ</button>
+          <button type="button" data-case-check="dat" class="case-radar-check-btn ${datCls}">🎁 Dativ</button>
+          ${check ? (check === cue.expectedCase
+            ? '<div class="case-radar-feedback is-fb-ok">✓ ¡Exacto! Detectaste bien el caso — ahora elegí la forma correcta.</div>'
+            : '<div class="case-radar-feedback is-fb-err">🤔 Casi — mirá la Pista 1 arriba para ubicar al «jefe» de la frase.</div>') : ''}
+        </div>
+      ` : '';
+
       return `
         <div class="case-radar-wrap">
           <div class="case-radar-bar">
             <div class="case-radar-clue">
-              <span>🧭</span>
-              <span><strong>Tip de caso:</strong> ${escapeHtml(clue)}</span>
+              ${clueHtml}
             </div>
-            <button type="button" id="btn-case-radar-toggle" class="case-radar-toggle">
-              ${isOpen ? 'Ocultar guía ▴' : 'Guía Akk vs. Dat ▾'}
-            </button>
+            <div class="case-radar-actions">
+              ${stepBtnHtml}
+              <button type="button" id="btn-case-radar-toggle" class="case-radar-toggle">
+                ${isOpen ? 'Ocultar guía ▴' : '📖 Guía Akk vs. Dat ▾'}
+              </button>
+            </div>
+            ${selfCheckHtml}
           </div>
           ${isOpen ? `
             <div class="case-radar-panel anim-pop">
@@ -9876,6 +10113,7 @@
                   <div class="case-radar-pills">
                     ${['für', 'ohne', 'durch', 'gegen', 'um'].map(p => `<span class="case-radar-pill">${p}</span>`).join('')}
                   </div>
+                  <div class="case-radar-row"><strong>Bloques fijos:</strong> <code>für mich · ohne ihn · es gibt einen</code></div>
                   <div class="case-radar-row"><strong>Verbos trampa (son Akk!):</strong> anrufen · fragen · besuchen · abholen · es gibt</div>
                   <div class="case-radar-row"><strong>Cambio:</strong> Solo 💙 masc. (<code>der→den</code>, <code>ein→einen</code>)</div>
                   <div class="case-radar-row"><strong>Pronombres:</strong> <code>mich · dich · ihn · es · sie · uns · euch · sie/Sie</code></div>
@@ -9887,13 +10125,19 @@
                   <div class="case-radar-pills">
                     ${['mit', 'bei', 'zu', 'aus', 'nach', 'von', 'seit'].map(p => `<span class="case-radar-pill">${p}</span>`).join('')}
                   </div>
-                  <div class="case-radar-row"><strong>Verbos VIP:</strong> helfen · danken · gefallen · gehören · schmecken · passen · antworten · es geht</div>
+                  <div class="case-radar-row"><strong>Bloques fijos:</strong> <code>mit mir · bei ihr · helfen ihm · gefällt dir</code></div>
+                  <div class="case-radar-row"><strong>Verbos VIP:</strong> helfen · danken · gefallen · gehören · schmecken · passen · antworten · glauben · es geht</div>
                   <div class="case-radar-row"><strong>Cambio (M-R-M-N):</strong> <code>der/das→dem</code> · <code>die→der</code> · <code>Pl.→den (+n)</code></div>
                   <div class="case-radar-row"><strong>Pronombres:</strong> <code>mir · dir · ihm · ihr · uns · euch · ihnen/Ihnen</code></div>
                 </div>
               </div>
-              <div class="case-radar-foot">
-                💡 <strong>Truco puente:</strong> «Lo veo / I see him» → <strong>Akkusativ (ihn)</strong> · «Le ayudo / I help him» → <strong>Dativ (ihm)</strong>. Si hay <strong>mit / bei / zu / aus / nach / von / seit</strong> o un verbo VIP → ¡siempre Dativ!
+              <div class="case-radar-l1-box">
+                <div class="case-radar-l1-title">🇪🇸→🇩🇪 3 trampas desde el español</div>
+                <ul class="case-radar-l1-list">
+                  <li><strong>Nuestro «me / te» oculta el caso:</strong> en español decimos «me ve» y «me ayuda» igual. Probá pasarlo a <strong>él/ella</strong>: si decís <em>lo/la</em> → <strong>Akkusativ (mich/dich/ihn)</strong>; si decís <em>le</em> → <strong>Dativ (mir/dir/ihm)</strong>.</li>
+                  <li><strong>La «a» personal engaña:</strong> en español ponemos «a» tanto en directo (<em>veo a Luis</em>) como en indirecto (<em>doy a Luis</em>). En alemán no se traduce la «a»: manda el <strong>verbo jefe</strong> o la preposición.</li>
+                  <li><strong>Verbos rebeldes:</strong> <code>helfen · danken · antworten · gratulieren · glauben</code> siempre piden <strong>Dativ</strong> (aunque suenen directos); al revés, <code>anrufen · fragen · besuchen · abholen</code> piden <strong>Akkusativ</strong>.</li>
+                </ul>
               </div>
             </div>
           ` : ''}
@@ -9909,6 +10153,23 @@
           if (typeof rerenderFn === 'function') rerenderFn();
         });
       }
+      const stepBtn = document.getElementById('btn-case-hint-step');
+      if (stepBtn) {
+        stepBtn.addEventListener('click', () => {
+          state.caseHintLevel = Math.min(2, (state.caseHintLevel || 0) + 1);
+          if (typeof rerenderFn === 'function') rerenderFn();
+        });
+      }
+      container.querySelectorAll('[data-case-check]').forEach(checkBtn => {
+        checkBtn.addEventListener('click', () => {
+          const pick = checkBtn.dataset.caseCheck;
+          state.caseSelfCheck = pick;
+          if (state.caseExpectedCase && pick !== state.caseExpectedCase) {
+            state.caseHintLevel = Math.max(1, state.caseHintLevel || 0);
+          }
+          if (typeof rerenderFn === 'function') rerenderFn();
+        });
+      });
     }
 
     // =========================================================================
@@ -10572,6 +10833,10 @@
       waMiloTip: null,
       waShowHint: false,
       showCaseRadar: false,
+      caseHintLevel: 0,
+      caseHintKey: '',
+      caseSelfCheck: null,
+      caseExpectedCase: null,
       waShowEs: false,
       seenGenKeys: new Set(),
       // Mixer state
@@ -14180,7 +14445,7 @@
               ` : ''}
             </div>
 
-            ${!isDone ? renderCaseDetectorPanel({ topicId: topic.id, sentenceText: (item.correctOrder || []).join(' ') }) : ''}
+            ${!isDone ? renderCaseDetectorPanel({ topicId: topic.id, sentenceText: (item.solutions && item.solutions[0]) || (item.tokens || []).join(' ') }) : ''}
 
             <div class="min-h-[72px] p-3 rounded-2xl bg-[var(--secondary)] border-2 ${isDone ? '' : isWrong ? '' : 'border-dashed border-[var(--border)]'} flex flex-wrap items-center gap-2"
               style="${isSolved ? 'border-color: var(--success);' : isRevealed ? 'border-color: var(--chart-4);' : isWrong ? 'border-color: var(--error);' : ''}">
@@ -14540,7 +14805,7 @@
               revealLabel: 'Ver respuesta con Milo'
             }) : ''}
 
-            ${!resolved ? renderCaseDetectorPanel({ topicId: topic.id, sentenceText: card.question || '' }) : ''}
+            ${!resolved ? renderCaseDetectorPanel({ topicId: topic.id, sentenceText: card.question || card.promptDe || '' }) : ''}
 
             <div class="space-y-2.5">
               ${card.options.map((opt, optIdx) => {
