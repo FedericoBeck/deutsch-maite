@@ -1960,6 +1960,13 @@
       25% { opacity: 0.85; }
       100% { transform: translateX(165%) rotate(22deg); opacity: 0; }
     }
+    @keyframes petTagSwing {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(3.5deg); }
+      55% { transform: rotate(-2.5deg); }
+      80% { transform: rotate(1.2deg); }
+      100% { transform: rotate(0deg); }
+    }
     .medal-slot {
       position: relative;
       flex: 1 1 100%;
@@ -1984,9 +1991,6 @@
       }
     }
     .medal-slot.is-unlocked { cursor: pointer; }
-    .medal-slot.is-unlocked:hover .medal-disc {
-      transform: translateY(-3px) scale(1.04);
-    }
     .medal-new-seal {
       position: absolute;
       top: 0.15rem;
@@ -2002,112 +2006,239 @@
       text-transform: uppercase;
       box-shadow: var(--m3-elev-1);
     }
-    .medal-assembly {
+    .pettag-assembly {
       display: flex;
       flex-direction: column;
       align-items: center;
       position: relative;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.7rem;
+      padding-top: 2px;
     }
-    .medal-ribbon {
+    .pettag-pin {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 30%, #ffffff, #9ca3af 65%, #525866 100%);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.28);
+      z-index: 3;
+    }
+    .pettag-hanger {
+      transform-origin: 50% 0%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.25s cubic-bezier(0.2, 0, 0, 1);
+    }
+    .medal-slot.is-unlocked:hover .pettag-hanger,
+    .medal-slot.is-glinting .pettag-hanger {
+      animation: petTagSwing 0.85s ease-in-out;
+    }
+    .pettag-ring {
       width: 22px;
-      height: 18px;
-      border-radius: 3px 3px 2px 2px;
-      position: relative;
-      box-shadow: 0 2px 6px rgba(25, 24, 21, 0.14);
-    }
-    .is-tier-bronze .medal-ribbon {
-      background: linear-gradient(90deg, #9c5332 0%, #c47c4b 30%, #f5e5d8 50%, #c47c4b 70%, #9c5332 100%);
-    }
-    .is-tier-silver .medal-ribbon {
-      background: linear-gradient(90deg, #4b6582 0%, #7b93ad 30%, #eef3f8 50%, #7b93ad 70%, #4b6582 100%);
-    }
-    .is-tier-gold .medal-ribbon {
-      background: linear-gradient(90deg, #1d5744 0%, #2d7a61 28%, #f0d78e 50%, #2d7a61 72%, #1d5744 100%);
-    }
-    .is-tier-platinum .medal-ribbon {
-      background: linear-gradient(90deg, #5d4a96 0%, #8873c9 30%, #f3effc 50%, #8873c9 70%, #5d4a96 100%);
-    }
-    .is-locked .medal-ribbon {
-      opacity: 0.22;
-      filter: grayscale(1);
-    }
-    .medal-clasp {
-      width: 12px;
-      height: 5px;
+      height: 22px;
       border-radius: 9999px;
-      margin-top: -2px;
-      margin-bottom: -3px;
+      margin-top: -4px;
+      margin-bottom: -10px;
+      border: 2.5px solid #b8c2cc;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8), 0 2px 4px rgba(25, 24, 21, 0.22);
+      position: relative;
       z-index: 2;
-      border: 1px solid rgba(25, 24, 21, 0.15);
-      background: linear-gradient(180deg, #e7d19b, #b38a3e);
+      pointer-events: none;
     }
-    .is-tier-silver .medal-clasp { background: linear-gradient(180deg, #f2f5f9, #96a8bc); }
-    .is-tier-bronze .medal-clasp { background: linear-gradient(180deg, #ecc5a7, #a86238); }
-    .is-tier-platinum .medal-clasp { background: linear-gradient(180deg, #f5f2ff, #9b88d6); }
-    .is-locked .medal-clasp { opacity: 0.22; filter: grayscale(1); }
-    .medal-disc {
+    .is-tier-bronze .pettag-ring { border-color: #cb8b5e; }
+    .is-tier-silver .pettag-ring { border-color: #b8c4d1; }
+    .is-tier-gold .pettag-ring { border-color: #d8b35a; }
+    .is-tier-platinum .pettag-ring { border-color: #b5a8df; }
+    .is-locked .pettag-ring {
+      border-color: var(--border);
+      opacity: 0.55;
+      box-shadow: none;
+    }
+    .pettag-ear {
+      width: 28px;
+      height: 15px;
+      border-radius: 9999px 9999px 4px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: -7px;
       position: relative;
-      width: 68px;
-      height: 68px;
+      z-index: 1;
+      border: 1px solid rgba(25, 24, 21, 0.2);
+      border-bottom: none;
+    }
+    .is-unlocked.is-tier-bronze .pettag-ear {
+      background: linear-gradient(180deg, #f2cfb3 0%, #cf8d5e 100%);
+      border-color: rgba(132, 72, 32, 0.42);
+    }
+    .is-unlocked.is-tier-silver .pettag-ear {
+      background: linear-gradient(180deg, #f8fafc 0%, #cfd9e4 100%);
+      border-color: rgba(92, 112, 134, 0.4);
+    }
+    .is-unlocked.is-tier-gold .pettag-ear {
+      background: linear-gradient(180deg, #fcf2c7 0%, #e5c66e 100%);
+      border-color: rgba(156, 110, 22, 0.45);
+    }
+    .is-unlocked.is-tier-platinum .pettag-ear {
+      background: linear-gradient(180deg, #faf8ff 0%, #d5ccf2 100%);
+      border-color: rgba(110, 88, 178, 0.42);
+    }
+    .is-locked .pettag-ear {
+      background: rgba(25, 24, 21, 0.04);
+      border: 1.5px dashed var(--border);
+      border-bottom: none;
+    }
+    html[data-theme="dark"] .is-locked .pettag-ear {
+      background: rgba(0, 0, 0, 0.3);
+      border-color: rgba(255, 255, 255, 0.13);
+    }
+    .pettag-hole {
+      width: 9px;
+      height: 9px;
+      border-radius: 9999px;
+      background: #eee9df;
+      border: 1px solid rgba(25, 24, 21, 0.25);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+    html[data-theme="dark"] .pettag-hole {
+      background: #151412;
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+    .pettag-disc {
+      position: relative;
+      width: 138px;
+      height: 138px;
       border-radius: 9999px;
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 8px;
       overflow: hidden;
-      transition: transform 0.22s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.22s ease;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
-    .medal-slot.is-unlocked.is-tier-bronze .medal-disc {
-      background: linear-gradient(145deg, #f0cdb0 0%, #c88354 52%, #9a5730 100%);
-      box-shadow: 0 8px 18px rgba(25, 24, 21, 0.16), inset 0 1px 2px rgba(255, 246, 236, 0.7), inset 0 -2px 4px rgba(102, 50, 20, 0.28);
-      border: 1px solid rgba(140, 74, 34, 0.45);
+    .medal-slot.is-unlocked.is-tier-bronze .pettag-disc {
+      background:
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.06) 0px, rgba(255, 255, 255, 0.06) 1px, transparent 1px, transparent 3px),
+        linear-gradient(155deg, #f2cfb3 0%, #cf8d5e 52%, #a86538 100%);
+      border: 1px solid rgba(132, 72, 32, 0.45);
+      color: #2c1608;
+      box-shadow: 0 10px 20px rgba(25, 24, 21, 0.14), inset 0 1px 2px rgba(255, 255, 255, 0.8), inset 0 -2px 4px rgba(25, 24, 21, 0.18);
     }
-    .medal-slot.is-unlocked.is-tier-silver .medal-disc {
-      background: linear-gradient(145deg, #f6f9fc 0%, #c5d1df 52%, #8699ae 100%);
-      box-shadow: 0 8px 18px rgba(25, 24, 21, 0.15), inset 0 1px 2px rgba(255, 255, 255, 0.85), inset 0 -2px 4px rgba(58, 76, 98, 0.22);
-      border: 1px solid rgba(94, 114, 136, 0.42);
+    .medal-slot.is-unlocked.is-tier-silver .pettag-disc {
+      background:
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0px, rgba(255, 255, 255, 0.08) 1px, transparent 1px, transparent 3px),
+        linear-gradient(155deg, #f8fafc 0%, #cfd9e4 52%, #9fb0c2 100%);
+      border: 1px solid rgba(92, 112, 134, 0.42);
+      color: #172331;
+      box-shadow: 0 10px 20px rgba(25, 24, 21, 0.14), inset 0 1px 2px rgba(255, 255, 255, 0.88), inset 0 -2px 4px rgba(25, 24, 21, 0.14);
     }
-    .medal-slot.is-unlocked.is-tier-gold .medal-disc {
-      background: linear-gradient(145deg, #fbf0c4 0%, #dfc068 50%, #b58424 100%);
-      box-shadow: 0 8px 20px rgba(25, 24, 21, 0.18), 0 0 14px rgba(201, 148, 42, 0.18), inset 0 1px 2px rgba(255, 253, 240, 0.9), inset 0 -2px 4px rgba(128, 86, 12, 0.25);
-      border: 1px solid rgba(168, 118, 28, 0.48);
+    .medal-slot.is-unlocked.is-tier-gold .pettag-disc {
+      background:
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.07) 0px, rgba(255, 255, 255, 0.07) 1px, transparent 1px, transparent 3px),
+        linear-gradient(155deg, #fcf2c7 0%, #e5c66e 50%, #c49430 100%);
+      border: 1px solid rgba(156, 110, 22, 0.48);
+      color: #2c1d06;
+      box-shadow: 0 10px 20px rgba(25, 24, 21, 0.16), 0 0 14px rgba(201, 148, 42, 0.16), inset 0 1px 2px rgba(255, 255, 255, 0.86), inset 0 -2px 4px rgba(112, 74, 10, 0.2);
     }
-    .medal-slot.is-unlocked.is-tier-platinum .medal-disc {
-      background: linear-gradient(145deg, #faf8ff 0%, #cbc0ed 52%, #8470c4 100%);
-      box-shadow: 0 8px 20px rgba(25, 24, 21, 0.18), 0 0 14px rgba(136, 115, 201, 0.22), inset 0 1px 2px rgba(255, 255, 255, 0.92), inset 0 -2px 4px rgba(78, 56, 142, 0.26);
-      border: 1px solid rgba(114, 92, 184, 0.45);
+    .medal-slot.is-unlocked.is-tier-platinum .pettag-disc {
+      background:
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0px, rgba(255, 255, 255, 0.08) 1px, transparent 1px, transparent 3px),
+        linear-gradient(155deg, #faf8ff 0%, #d5ccf2 52%, #a292d6 100%);
+      border: 1px solid rgba(110, 88, 178, 0.44);
+      color: #1f163b;
+      box-shadow: 0 10px 20px rgba(25, 24, 21, 0.16), 0 0 14px rgba(136, 115, 201, 0.2), inset 0 1px 2px rgba(255, 255, 255, 0.9), inset 0 -2px 4px rgba(68, 48, 128, 0.18);
     }
-    html[data-theme="dark"] .medal-slot.is-unlocked .medal-disc {
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.48), inset 0 1px 2px rgba(255, 255, 255, 0.55);
+    html[data-theme="dark"] .medal-slot.is-unlocked .pettag-disc {
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.48), inset 0 1px 2px rgba(255, 255, 255, 0.6);
     }
-    .medal-inner-ring {
-      width: 54px;
-      height: 54px;
+    .medal-slot.is-unlocked:hover .pettag-disc {
+      box-shadow: 0 14px 26px rgba(25, 24, 21, 0.2), inset 0 1px 2px rgba(255, 255, 255, 0.88);
+    }
+    html[data-theme="dark"] .medal-slot.is-unlocked:hover .pettag-disc {
+      box-shadow: 0 16px 30px rgba(0, 0, 0, 0.58), inset 0 1px 2px rgba(255, 255, 255, 0.72);
+    }
+    .medal-slot.is-locked .pettag-disc {
+      background: rgba(25, 24, 21, 0.04);
+      border: 1.5px dashed var(--border);
+      box-shadow: inset 0 3px 8px rgba(25, 24, 21, 0.08);
+      color: var(--muted-foreground);
+    }
+    html[data-theme="dark"] .medal-slot.is-locked .pettag-disc {
+      background: rgba(0, 0, 0, 0.3);
+      border-color: rgba(255, 255, 255, 0.13);
+      box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.5);
+    }
+    .pettag-inner {
+      width: 100%;
+      height: 100%;
       border-radius: 9999px;
+      border: 1px solid rgba(25, 24, 21, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      border: 1px solid rgba(255, 255, 255, 0.58);
-      box-shadow: inset 0 1px 4px rgba(25, 24, 21, 0.14);
+      gap: 0.16rem;
+      padding: 0.45rem 0.5rem;
       position: relative;
       z-index: 1;
     }
-    .medal-slot.is-unlocked.is-tier-bronze .medal-inner-ring {
-      background: radial-gradient(circle at 32% 28%, #f3d7be 0%, #c98658 72%, #a66236 100%);
+    .medal-slot.is-locked .pettag-inner {
+      border-color: rgba(128, 128, 128, 0.16);
+      box-shadow: none;
     }
-    .medal-slot.is-unlocked.is-tier-silver .medal-inner-ring {
-      background: radial-gradient(circle at 32% 28%, #ffffff 0%, #cdd7e3 72%, #9aadc0 100%);
-    }
-    .medal-slot.is-unlocked.is-tier-gold .medal-inner-ring {
-      background: radial-gradient(circle at 32% 28%, #fff7d6 0%, #e1bd62 70%, #be8d2a 100%);
-    }
-    .medal-slot.is-unlocked.is-tier-platinum .medal-inner-ring {
-      background: radial-gradient(circle at 32% 28%, #ffffff 0%, #d2c8f0 70%, #9884d4 100%);
-    }
-    .medal-icon {
-      font-size: 1.72rem;
+    .pettag-icon {
+      font-size: 1.25rem;
       line-height: 1;
-      filter: drop-shadow(0 1px 2px rgba(25, 24, 21, 0.2));
+    }
+    .medal-slot.is-locked .pettag-icon {
+      opacity: 0.32;
+      filter: grayscale(1);
+    }
+    .pettag-tier {
+      font-size: 0.54rem;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      opacity: 0.68;
+    }
+    .pettag-name {
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: 0.01em;
+      margin: 0;
+      max-width: 100%;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.42);
+    }
+    .medal-slot.is-locked .pettag-name {
+      text-shadow: none;
+      opacity: 0.68;
+    }
+    .pettag-rule {
+      width: 26px;
+      height: 1px;
+      background: currentColor;
+      opacity: 0.25;
+      margin: 0.08rem 0;
+    }
+    .pettag-phone {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      opacity: 0.82;
+      white-space: nowrap;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.38);
+    }
+    .medal-slot.is-locked .pettag-phone {
+      text-shadow: none;
+      opacity: 0.55;
     }
     .medal-shine {
       position: absolute;
@@ -2125,37 +2256,19 @@
     .medal-slot.is-glinting .medal-shine {
       animation: medalGlint 0.72s ease-out forwards;
     }
-    .medal-slot.is-locked .medal-disc {
-      background: rgba(25, 24, 21, 0.045);
-      border: 1px dashed var(--border);
-      box-shadow: inset 0 3px 8px rgba(25, 24, 21, 0.09);
-    }
-    html[data-theme="dark"] .medal-slot.is-locked .medal-disc {
-      background: rgba(0, 0, 0, 0.34);
-      border-color: rgba(255, 255, 255, 0.12);
-      box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.55);
-    }
-    .medal-slot.is-locked .medal-inner-ring {
-      border-color: transparent;
-      box-shadow: none;
-    }
-    .medal-slot.is-locked .medal-icon {
-      opacity: 0.28;
-      filter: grayscale(1);
-    }
     .medal-lock-pip {
       position: absolute;
-      bottom: -3px;
-      right: -2px;
-      width: 20px;
-      height: 20px;
+      bottom: 4px;
+      right: 12px;
+      width: 22px;
+      height: 22px;
       border-radius: 9999px;
       background: var(--card);
       border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.6rem;
+      font-size: 0.62rem;
       box-shadow: var(--m3-elev-1);
       z-index: 3;
     }
@@ -2165,16 +2278,16 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.36rem;
-      padding: 0.7rem 0.8rem 0.65rem;
-      border-radius: 0.9rem;
+      gap: 0.32rem;
+      padding: 0.58rem 0.72rem;
+      border-radius: 0.8rem;
       position: relative;
     }
     .medal-slot.is-unlocked .medal-plaque {
       background: var(--card);
       color: var(--foreground);
       border: 1px solid var(--card-border);
-      border-top: 2.5px solid #c9942a;
+      border-top: 2px solid #c9942a;
       box-shadow: var(--m3-elev-1);
     }
     .medal-slot.is-unlocked.is-tier-bronze .medal-plaque { border-top-color: #c47c4b; }
@@ -2191,48 +2304,26 @@
     html[data-theme="dark"] .medal-slot.is-locked .medal-plaque {
       background: rgba(255, 255, 255, 0.025);
     }
-    .medal-tier-label {
-      font-size: 0.64rem;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted-foreground);
-    }
-    .medal-slot.is-unlocked.is-tier-bronze .medal-tier-label { color: #a86238; }
-    .medal-slot.is-unlocked.is-tier-silver .medal-tier-label { color: #546e8a; }
-    .medal-slot.is-unlocked.is-tier-gold .medal-tier-label { color: #9e7114; }
-    .medal-slot.is-unlocked.is-tier-platinum .medal-tier-label { color: #6649b8; }
-    html[data-theme="dark"] .medal-slot.is-unlocked.is-tier-bronze .medal-tier-label { color: #eab28c; }
-    html[data-theme="dark"] .medal-slot.is-unlocked.is-tier-silver .medal-tier-label { color: #a8bfd6; }
-    html[data-theme="dark"] .medal-slot.is-unlocked.is-tier-gold .medal-tier-label { color: #f4c15d; }
-    html[data-theme="dark"] .medal-slot.is-unlocked.is-tier-platinum .medal-tier-label { color: #c1a8ff; }
-    .medal-title {
-      font-family: var(--font-display);
-      font-size: 0.88rem;
-      font-weight: 700;
-      line-height: 1.25;
-      margin: 0;
-    }
     .medal-desc {
-      font-size: 0.72rem;
-      line-height: 1.38;
+      font-size: 0.71rem;
+      line-height: 1.36;
       margin: 0;
       color: var(--muted-foreground);
     }
     .medal-footer {
-      margin-top: 0.2rem;
-      padding-top: 0.35rem;
+      margin-top: 0.15rem;
+      padding-top: 0.32rem;
       border-top: 1px solid var(--card-border);
       display: flex;
       flex-direction: column;
-      gap: 0.28rem;
+      gap: 0.26rem;
     }
     .medal-meta-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.35rem;
-      font-size: 0.69rem;
+      font-size: 0.68rem;
       font-weight: 700;
       color: var(--muted-foreground);
     }
@@ -17496,29 +17587,33 @@
               const tierKey = BADGE_TIERS[b.tier] ? b.tier : 'bronze';
               const tier = BADGE_TIERS[tierKey];
               const isFresh = state.recentUnlockedBadges.includes(b.id);
+              const badgeNum = String(BADGES.indexOf(b) + 1).padStart(2, '0');
               return `
-                <article class="medal-slot ${isUnlocked ? 'is-unlocked' : 'is-locked'} is-tier-${tierKey}"${isUnlocked ? ' data-medal-shine="1" title="Tocá para ver el brillo"' : ''}>
+                <article class="medal-slot ${isUnlocked ? 'is-unlocked' : 'is-locked'} is-tier-${tierKey}"${isUnlocked ? ' data-medal-shine="1" title="Tocá para mover y brillar la chapita"' : ''}>
                   ${isFresh ? '<span class="medal-new-seal">¡Nueva!</span>' : ''}
-                  <div class="medal-assembly">
-                    <div class="medal-ribbon"></div>
-                    <div class="medal-clasp"></div>
-                    <div class="medal-disc">
-                      <div class="medal-inner-ring">
-                        <span class="medal-icon">${b.icon}</span>
+                  <div class="pettag-assembly">
+                    <div class="pettag-pin"></div>
+                    <div class="pettag-hanger">
+                      <div class="pettag-ring"></div>
+                      <div class="pettag-ear"><span class="pettag-hole"></span></div>
+                      <div class="pettag-disc">
+                        <div class="pettag-inner">
+                          <span class="pettag-icon">${b.icon}</span>
+                          <span class="pettag-tier">${escapeHtml(tier.label)}</span>
+                          <h3 class="pettag-name">${escapeHtml(b.title)}</h3>
+                          <span class="pettag-rule"></span>
+                          <span class="pettag-phone tabular-nums">${isUnlocked ? `☎ +49 30 · ${badgeNum}-${String(BADGES.length).padStart(2, '0')}` : `☎ +49 30 · ${badgeNum}-··`}</span>
+                        </div>
+                        ${isUnlocked ? '<span class="medal-shine"></span>' : ''}
                       </div>
-                      ${isUnlocked ? '<span class="medal-shine"></span>' : ''}
                     </div>
                     ${isUnlocked ? '' : '<span class="medal-lock-pip">🔒</span>'}
                   </div>
                   <div class="medal-plaque">
-                    <div>
-                      <div class="medal-tier-label">${escapeHtml(tier.label)}</div>
-                      <h3 class="medal-title">${escapeHtml(b.title)}</h3>
-                    </div>
                     <p class="medal-desc">${escapeHtml(b.desc)}</p>
                     <div class="medal-footer">
                       <div class="medal-meta-row">
-                        <span>${isUnlocked ? `✓ ${escapeHtml(unlockedDate)}` : 'Por desbloquear'}</span>
+                        <span>${isUnlocked ? `✓ Grabada · ${escapeHtml(unlockedDate)}` : 'Sin grabar aún'}</span>
                         <span class="tabular-nums">${clamped} / ${b.goal}</span>
                       </div>
                       ${isUnlocked ? '' : `
@@ -17618,7 +17713,7 @@
             <div class="vitrina-brass-inlay">
               <div class="vitrina-velvet">
                 <div class="vitrina-cabinet-banner">
-                  <span>Vitrina de Colección · ${unlockedCount} / ${BADGES.length}</span>
+                  <span>🐾 Chapitas de Colección · ${unlockedCount} / ${BADGES.length}</span>
                 </div>
                 ${cabinetBodyHtml}
               </div>
@@ -17645,7 +17740,7 @@
           card.classList.remove('is-glinting');
           void card.offsetWidth;
           card.classList.add('is-glinting');
-          setTimeout(() => card.classList.remove('is-glinting'), 760);
+          setTimeout(() => card.classList.remove('is-glinting'), 860);
         });
       });
     }
