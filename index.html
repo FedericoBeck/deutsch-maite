@@ -8475,7 +8475,8 @@
       { id: 'pronomen_akk', label: '🎯 Cap. 24 · Pron. Akk', topicIds: ['pronomen_akk'] },
       { id: 'pronomen_dat', label: '💌 Cap. 25 · Pron. Dat', topicIds: ['pronomen_dat'] },
       { id: 'indefinitpronomen', label: '🧩 Cap. 26 · Indefinit', topicIds: ['indefinitpronomen'] },
-      { id: 'artikel_27_28', label: '📷 Caps. 27–28 · Zoom & kein-', topicIds: ['artikel_27_28'] },
+      { id: 'artikel_27', label: '📷 Cap. 27 · Zoom (ein/der)', topicIds: ['artikel_27'] },
+      { id: 'artikel_28', label: '🧳 Cap. 28 · Espejo (ein/kein)', topicIds: ['artikel_28'] },
       { id: 'dativ_pronomen', label: '🎁 Dativ & Casos', topicIds: ['dativ_pronomen', 'akkusativ'] },
       { id: 'modalverben', label: '⭐ Modales & Negación', topicIds: ['modalverben', 'negation'] },
       { id: 'perfekt', label: '⏪ Perfekt & Separables', topicIds: ['perfekt', 'imperativ_trennbar'] }
@@ -8607,7 +8608,7 @@
         grammarLinks: [
           { topicId: 'pronomen_dat', label: '💌 Cap. 25 · Pron. Dativ' },
           { topicId: 'indefinitpronomen', label: '🧩 Cap. 26 · Indefinit' },
-          { topicId: 'artikel_27_28', label: '📷 Caps. 27–28 · ein/der/kein' },
+          { topicId: 'artikel_27', label: '📷 Cap. 27 · Zoom (ein/der)' },
           { topicId: 'negation', label: '🚫 Negación' }
         ],
         classPhrases: [
@@ -8698,7 +8699,7 @@
           { topicId: 'pronomen_akk', label: '🎯 Cap. 24 · Pron. Akkusativ' },
           { topicId: 'pronomen_dat', label: '💌 Cap. 25 · Pron. Dativ' },
           { topicId: 'indefinitpronomen', label: '🧩 Cap. 26 · Indefinit' },
-          { topicId: 'artikel_27_28', label: '📷 Caps. 27–28 · ein/der/kein' }
+          { topicId: 'artikel_28', label: '🧳 Cap. 28 · ein / kein' }
         ],
         classPhrases: [
           { grammarTag: 'Cap. 24 · ihn', de: 'Der Pullover ist neu. Ich kaufe ihn sofort!', es: 'El buzo es nuevo. ¡Lo compro ya!', speakDe: 'Der Pullover ist neu. Ich kaufe ihn sofort!' },
@@ -8743,11 +8744,13 @@
         grammarLinks: [
           { topicId: 'perfekt', label: '⏪ Perfekt' },
           { topicId: 'pronomen_akk', label: '🎯 Cap. 24 · Pron. Akkusativ' },
+          { topicId: 'artikel_27', label: '📷 Cap. 27 · Zoom (ein/der)' },
           { topicId: 'negation', label: '🚫 Negación' }
         ],
         classPhrases: [
           { grammarTag: 'Cap. 24 · ihn', de: 'Den Film finde ich spannend. Ich sehe ihn gern.', es: 'La peli está buenísima. Me encanta mirarla.', speakDe: 'Den Film finde ich spannend. Ich sehe ihn gern.' },
-          { grammarTag: 'Perfekt + Neg.', de: 'Ich habe die Serie noch nicht gesehen.', es: 'Todavía no vi la serie.', speakDe: 'Ich habe die Serie noch nicht gesehen.' }
+          { grammarTag: 'Perfekt + Neg.', de: 'Ich habe die Serie noch nicht gesehen.', es: 'Todavía no vi la serie.', speakDe: 'Ich habe die Serie noch nicht gesehen.' },
+          { grammarTag: 'Cap. 27 · Zoom', de: 'Ich sehe einen Film. Ich finde den Film super!', es: 'Estoy viendo una peli. ¡Me encanta la peli!', speakDe: 'Ich sehe einen Film. Ich finde den Film super!' }
         ]
       },
       {
@@ -8832,7 +8835,7 @@
           { topicId: 'pronomen_dat', label: '💌 Cap. 25 · Pron. Dativ' },
           { topicId: 'akkusativ', label: '⚔️ Akkusativ' },
           { topicId: 'indefinitpronomen', label: '🧩 Cap. 26 · Indefinit' },
-          { topicId: 'artikel_27_28', label: '📷 Caps. 27–28 · ein/der/kein' }
+          { topicId: 'artikel_28', label: '🧳 Cap. 28 · ein / kein' }
         ],
         classPhrases: [
           { grammarTag: 'Cap. 25 · helfen', de: 'Ich wohne bei ihnen und helfe ihnen gern.', es: 'Vivo con ellos y me encanta ayudarlos.', speakDe: 'Ich wohne bei ihnen und helfe ihnen gern.' },
@@ -8981,7 +8984,7 @@
       {
         id: 'art27-z1',
         activity: 'zoom',
-        skillId: 'art-akk-mask',
+        skillId: 'art27-akk-mask',
         tag: '📷 Cap. 27 · Masc. Akk → Nom',
         context: 'En el colegio, buscando algo en tu cartuchera:',
         promptDe: 'Ich suche ___ Stift. – Hier liegt ___ Stift!',
@@ -8997,7 +9000,7 @@
       {
         id: 'art27-z2',
         activity: 'zoom',
-        skillId: 'art-zoom',
+        skillId: 'art27-zoom',
         tag: '📷 Cap. 27 · Fem. Nom → Nom',
         context: 'Presentación en el primer día de intercambio:',
         promptDe: 'Das ist ___ Studentin. ___ Studentin kommt aus Nigeria.',
@@ -9013,7 +9016,7 @@
       {
         id: 'art27-z3',
         activity: 'zoom',
-        skillId: 'art-zoom',
+        skillId: 'art27-zoom',
         tag: '📷 Cap. 27 · Neutro Akk → Nom',
         context: 'Paseando por una librería de la ciudad:',
         promptDe: 'Wir kaufen ___ Buch. ___ Buch ist super interessant.',
@@ -9029,7 +9032,7 @@
       {
         id: 'art27-z4',
         activity: 'zoom',
-        skillId: 'art-plural-kein',
+        skillId: 'art27-plural',
         tag: '📷 Cap. 27 · Plural 0 → die',
         context: 'En la cocina de tu Gastfamilie:',
         promptDe: 'In der Küche stehen ___ Äpfel. ___ Äpfel sind sehr lecker.',
@@ -9045,7 +9048,7 @@
       {
         id: 'art27-z5',
         activity: 'zoom',
-        skillId: 'art-akk-mask',
+        skillId: 'art27-akk-mask',
         tag: '📷 Cap. 27 · Masc. Akk → Nom',
         context: 'Pidiendo algo en un café antes de clase:',
         promptDe: 'Ich möchte ___ Kaffee. Aber ___ Kaffee hier ist zu heiß.',
@@ -9061,7 +9064,7 @@
       {
         id: 'art27-z6',
         activity: 'zoom',
-        skillId: 'art-zoom',
+        skillId: 'art27-zoom',
         tag: '📷 Cap. 27 · Fem. Akk → Nom',
         context: 'Saliendo apurada de casa con fresco:',
         promptDe: 'Hast du ___ Jacke? – Ja, ___ Jacke ist im Rucksack.',
@@ -9077,7 +9080,7 @@
       {
         id: 'art27-z7',
         activity: 'zoom',
-        skillId: 'art-akk-mask',
+        skillId: 'art27-akk-mask',
         tag: '📷 Cap. 27 · Masc. Nom → Akk',
         context: 'En la mesa de entrada antes de ir al colegio:',
         promptDe: 'Hier liegt ___ Schlüssel. Ich nehme ___ Schlüssel.',
@@ -9093,7 +9096,7 @@
       {
         id: 'art27-z8',
         activity: 'zoom',
-        skillId: 'art-zoom',
+        skillId: 'art27-zoom',
         tag: '📷 Cap. 27 · Neutro Akk → Nom',
         context: 'Sacando recuerdos frente a la catedral:',
         promptDe: 'Ich mache ___ Foto. ___ Foto ist wirklich toll!',
@@ -9109,7 +9112,7 @@
       {
         id: 'art27-z9',
         activity: 'zoom',
-        skillId: 'art-plural-kein',
+        skillId: 'art27-plural',
         tag: '📷 Cap. 27 · Plural Akk → Nom',
         context: 'En la panadería del barrio por la mañana:',
         promptDe: 'Mia kauft ___ Brötchen. ___ Brötchen sind noch warm!',
@@ -9125,7 +9128,7 @@
       {
         id: 'art27-z10',
         activity: 'zoom',
-        skillId: 'art-akk-mask',
+        skillId: 'art27-akk-mask',
         tag: '📷 Cap. 27 · Masc. Akk → Akk',
         context: 'Recomendando una película después de cenar:',
         promptDe: 'Ich sehe ___ Film. Ich finde ___ Film super!',
@@ -9137,6 +9140,134 @@
         options: ['einen / den', 'ein / der', 'einen / der', 'den / einen'],
         correct: 0,
         explanation: 'Tanto «sehen» como «finden» piden Akkusativ y Film es masculino (der): primero «einen», después zoom con «den».'
+      },
+      {
+        id: 'art27-z11',
+        activity: 'zoom',
+        skillId: 'art27-akk-mask',
+        tag: '📷 Cap. 27 · Masc. Akk → Nom',
+        context: 'Mostrando tu mochila nueva para el colegio:',
+        promptDe: 'Ich habe ___ Rucksack. ___ Rucksack ist super praktisch.',
+        promptEs: 'Tengo una mochila. La mochila es súper práctica.',
+        speakDe: 'Ich habe einen Rucksack. Der Rucksack ist super praktisch.',
+        nouns: [{ word: 'Rucksack', gender: 'm' }],
+        blank1: { label: '1.ª mención (haben)', answer: 'einen', options: ['ein', 'einen', 'der', 'den'], gender: 'm', caseType: 'akk', kind: 'indef' },
+        blank2: { label: '2.ª mención (sein)', answer: 'Der', options: ['Der', 'Den', 'Ein', 'Einen'], gender: 'm', caseType: 'nom', kind: 'def' },
+        options: ['einen / Der', 'ein / Der', 'einen / Den', 'der / Ein'],
+        correct: 0,
+        explanation: 'Rucksack es masculino (der): con «haben» va «einen» (Akk.) y al retomarlo como sujeto usa «Der» (Nom.).'
+      },
+      {
+        id: 'art27-z12',
+        activity: 'zoom',
+        skillId: 'art27-zoom',
+        tag: '📷 Cap. 27 · Fem. Nom → Akk',
+        context: 'Decorando tu habitación en Alemania:',
+        promptDe: 'Dort steht ___ Lampe. Ich finde ___ Lampe sehr schön.',
+        promptEs: 'Allá hay una lámpara. La lámpara me parece lindísima.',
+        speakDe: 'Dort steht eine Lampe. Ich finde die Lampe sehr schön.',
+        nouns: [{ word: 'Lampe', gender: 'f' }],
+        blank1: { label: '1.ª mención (stehen)', answer: 'eine', options: ['ein', 'eine', 'die', 'einen'], gender: 'f', caseType: 'nom', kind: 'indef' },
+        blank2: { label: '2.ª mención (finden)', answer: 'die', options: ['die', 'eine', 'der', 'das'], gender: 'f', caseType: 'akk', kind: 'def' },
+        options: ['eine / die', 'die / eine', 'ein / die', 'eine / der'],
+        correct: 0,
+        explanation: 'Lampe es femenino (die): se presenta con «eine» y en la 2.ª mención hace zoom con «die».'
+      },
+      {
+        id: 'art27-z13',
+        activity: 'zoom',
+        skillId: 'art27-zoom',
+        tag: '📷 Cap. 27 · Neutro Akk → Nom',
+        context: 'Buscando alojamiento para el intercambio:',
+        promptDe: 'Wir suchen ___ Zimmer. ___ Zimmer ist hell und ruhig.',
+        promptEs: 'Buscamos una habitación. La habitación es luminosa y tranquila.',
+        speakDe: 'Wir suchen ein Zimmer. Das Zimmer ist hell und ruhig.',
+        nouns: [{ word: 'Zimmer', gender: 'n' }],
+        blank1: { label: '1.ª mención (suchen)', answer: 'ein', options: ['ein', 'einen', 'eine', 'das'], gender: 'n', caseType: 'akk', kind: 'indef' },
+        blank2: { label: '2.ª mención (sein)', answer: 'Das', options: ['Das', 'Ein', 'Die', 'Der'], gender: 'n', caseType: 'nom', kind: 'def' },
+        options: ['ein / Das', 'einen / Das', 'das / Ein', 'ein / Die'],
+        correct: 0,
+        explanation: 'Zimmer es neutro (das): en 1.ª mención va «ein» (sin -en) y al hacer zoom pasa a «Das».'
+      },
+      {
+        id: 'art27-z14',
+        activity: 'zoom',
+        skillId: 'art27-plural',
+        tag: '📷 Cap. 27 · Plural Nom → Akk',
+        context: 'Sobre el escritorio antes de ir a clase:',
+        promptDe: 'Hier liegen ___ Stifte. Ich brauche ___ Stifte heute.',
+        promptEs: 'Acá hay lapiceras. Necesito las lapiceras hoy.',
+        speakDe: 'Hier liegen Stifte. Ich brauche die Stifte heute.',
+        nouns: [{ word: 'Stifte', gender: 'pl' }],
+        blank1: { label: '1.ª mención (plural)', answer: '---', options: ['---', 'ein', 'eine', 'die'], gender: 'pl', caseType: 'nom', kind: 'indef' },
+        blank2: { label: '2.ª mención (zoom)', answer: 'die', options: ['die', '---', 'der', 'das'], gender: 'pl', caseType: 'akk', kind: 'def' },
+        options: ['... / die', 'eine / die', 'ein / der', 'die / ...'],
+        correct: 0,
+        explanation: 'En plural la 1.ª mención va sin artículo (--- Stifte) y en la 2.ª mención aparece el zoom «die Stifte».'
+      },
+      {
+        id: 'art27-z15',
+        activity: 'zoom',
+        skillId: 'art27-akk-mask',
+        tag: '📷 Cap. 27 · Masc. Akk → Akk',
+        context: 'Antes de enchufar el cargador del celular:',
+        promptDe: 'Brauchst du ___ Adapter? – Ja, ich nehme ___ Adapter.',
+        promptEs: '¿Necesitás un adaptador? — Sí, me llevo el adaptador.',
+        speakDe: 'Brauchst du einen Adapter? Ja, ich nehme den Adapter.',
+        nouns: [{ word: 'Adapter', gender: 'm' }],
+        blank1: { label: '1.ª mención (brauchen)', answer: 'einen', options: ['ein', 'einen', 'der', 'den'], gender: 'm', caseType: 'akk', kind: 'indef' },
+        blank2: { label: '2.ª mención (nehmen)', answer: 'den', options: ['der', 'den', 'ein', 'einen'], gender: 'm', caseType: 'akk', kind: 'def' },
+        options: ['einen / den', 'ein / der', 'einen / der', 'den / einen'],
+        correct: 0,
+        explanation: 'Tanto «brauchen» como «nehmen» piden Akkusativ y Adapter es masculino (der): primero «einen», después «den».'
+      },
+      {
+        id: 'art27-z16',
+        activity: 'zoom',
+        skillId: 'art27-zoom',
+        tag: '📷 Cap. 27 · Fem. Nom → Akk',
+        context: 'En la sala de música del colegio:',
+        promptDe: 'Das ist ___ Gitarre. Ich finde ___ Gitarre toll!',
+        promptEs: 'Esa es una guitarra. ¡Me encanta la guitarra!',
+        speakDe: 'Das ist eine Gitarre. Ich finde die Gitarre toll!',
+        nouns: [{ word: 'Gitarre', gender: 'f' }],
+        blank1: { label: '1.ª mención (sein)', answer: 'eine', options: ['ein', 'eine', 'die', 'einen'], gender: 'f', caseType: 'nom', kind: 'indef' },
+        blank2: { label: '2.ª mención (finden)', answer: 'die', options: ['die', 'eine', 'der', 'das'], gender: 'f', caseType: 'akk', kind: 'def' },
+        options: ['eine / die', 'die / eine', 'ein / die', 'eine / das'],
+        correct: 0,
+        explanation: 'Gitarre es femenino (die): se presenta con «eine» y luego se refiere a esa misma guitarra con «die».'
+      },
+      {
+        id: 'art27-z17',
+        activity: 'zoom',
+        skillId: 'art27-zoom',
+        tag: '📷 Cap. 27 · Neutro Nom → Akk',
+        context: 'Saliendo de la casa anfitriona hacia el centro:',
+        promptDe: 'Hier ist ___ Fahrrad. Ich nehme ___ Fahrrad heute.',
+        promptEs: 'Acá hay una bici. Hoy agarro la bici.',
+        speakDe: 'Hier ist ein Fahrrad. Ich nehme das Fahrrad heute.',
+        nouns: [{ word: 'Fahrrad', gender: 'n' }],
+        blank1: { label: '1.ª mención (sein)', answer: 'ein', options: ['ein', 'einen', 'eine', 'das'], gender: 'n', caseType: 'nom', kind: 'indef' },
+        blank2: { label: '2.ª mención (nehmen)', answer: 'das', options: ['das', 'ein', 'den', 'die'], gender: 'n', caseType: 'akk', kind: 'def' },
+        options: ['ein / das', 'einen / den', 'ein / den', 'das / ein'],
+        correct: 0,
+        explanation: 'Fahrrad es neutro (das): en Akkusativ no cambia a -en → primero «ein» y después zoom con «das».'
+      },
+      {
+        id: 'art27-z18',
+        activity: 'zoom',
+        skillId: 'art27-plural',
+        tag: '📷 Cap. 27 · Plural Akk → Nom',
+        context: 'En el mercado del barrio armando la cena:',
+        promptDe: 'Ich kaufe ___ Tomaten. ___ Tomaten sind frisch!',
+        promptEs: 'Compro tomates. ¡Los tomates están fresquísimos!',
+        speakDe: 'Ich kaufe Tomaten. Die Tomaten sind frisch!',
+        nouns: [{ word: 'Tomaten', gender: 'pl' }],
+        blank1: { label: '1.ª mención (plural)', answer: '---', options: ['---', 'ein', 'eine', 'die'], gender: 'pl', caseType: 'akk', kind: 'indef' },
+        blank2: { label: '2.ª mención (zoom)', answer: 'Die', options: ['Die', '---', 'Das', 'Der'], gender: 'pl', caseType: 'nom', kind: 'def' },
+        options: ['... / Die', 'eine / Die', 'ein / Das', 'Die / ...'],
+        correct: 0,
+        explanation: 'Tomaten está en plural: en plano general no lleva artículo (---) y al hacer zoom usa «Die».'
       }
     ];
 
@@ -9144,7 +9275,7 @@
       {
         id: 'art28-k1',
         activity: 'koffer',
-        skillId: 'art-akk-mask',
+        skillId: 'art28-akk-mask',
         tag: '🧳 Cap. 28 · Masc. Akk (✓ / ✗)',
         context: 'Milo revisa tu mochila en un día nublado:',
         promptDe: 'Ich habe ___ Rucksack ✓, aber ich habe ___ Regenschirm ✗.',
@@ -9160,7 +9291,7 @@
       {
         id: 'art28-k2',
         activity: 'koffer',
-        skillId: 'art-zoom',
+        skillId: 'art28-espejo',
         tag: '🧳 Cap. 28 · Neutro & Fem. Nom',
         context: 'Primer vistazo a tu habitación en Alemania:',
         promptDe: 'Hier ist ___ Bett ✓, aber hier ist ___ Lampe ✗.',
@@ -9176,7 +9307,7 @@
       {
         id: 'art28-k3',
         activity: 'koffer',
-        skillId: 'art-plural-kein',
+        skillId: 'art28-plural-kein',
         tag: '🧳 Cap. 28 · Plural (✓ / ✗)',
         context: 'Chequeo de útiles para la clase de alemán:',
         promptDe: 'Ich habe ___ Stifte ✓, aber ich habe ___ Hefte ✗.',
@@ -9192,7 +9323,7 @@
       {
         id: 'art28-k4',
         activity: 'koffer',
-        skillId: 'art-akk-mask',
+        skillId: 'art28-akk-mask',
         tag: '🧳 Cap. 28 · Masc. Akk (Pregunta)',
         context: 'Enchufe europeo vs. argentino en la pieza:',
         promptDe: 'Brauchst du ___ Adapter? – Nein, ich brauche ___ Adapter ✗.',
@@ -9208,7 +9339,7 @@
       {
         id: 'art28-k5',
         activity: 'koffer',
-        skillId: 'art-plural-kein',
+        skillId: 'art28-plural-kein',
         tag: '🧳 Cap. 28 · Plural (Familia)',
         context: 'Charlando sobre la familia con Milo:',
         promptDe: 'Hast du ___ Geschwister? – Nein, ich habe ___ Geschwister ✗.',
@@ -9224,7 +9355,7 @@
       {
         id: 'art28-k6',
         activity: 'koffer',
-        skillId: 'art-zoom',
+        skillId: 'art28-espejo',
         tag: '🧳 Cap. 28 · Masc. Nom (✓ / ✗)',
         context: 'Revisando los muebles de tu habitación:',
         promptDe: 'Hier ist ___ Schreibtisch ✓, aber hier ist ___ Stuhl ✗.',
@@ -9240,7 +9371,7 @@
       {
         id: 'art28-k7',
         activity: 'koffer',
-        skillId: 'art-akk-mask',
+        skillId: 'art28-akk-mask',
         tag: '🧳 Cap. 28 · Neutro vs. Masc. Akk',
         context: 'Preparando la mochila antes de salir:',
         promptDe: 'Ich habe ___ Wörterbuch ✓, aber ich habe ___ Kalender ✗.',
@@ -9256,7 +9387,7 @@
       {
         id: 'art28-k8',
         activity: 'koffer',
-        skillId: 'art-plural-kein',
+        skillId: 'art28-plural-kein',
         tag: '🧳 Cap. 28 · Plural (Valija)',
         context: 'Abriendo la valija recién llegada:',
         promptDe: 'Ich habe ___ Schuhe ✓, aber ich habe ___ Socken ✗.',
@@ -9272,7 +9403,7 @@
       {
         id: 'art28-k9',
         activity: 'koffer',
-        skillId: 'art-zoom',
+        skillId: 'art28-espejo',
         tag: '🧳 Cap. 28 · Fem. Akk (✓ / ✗)',
         context: 'Chequeo rápido antes de la excursión:',
         promptDe: 'Hast du ___ Wasserflasche ✓? – Ja, aber ich habe ___ Tasche ✗.',
@@ -9288,7 +9419,7 @@
       {
         id: 'art28-k10',
         activity: 'koffer',
-        skillId: 'art-plural-kein',
+        skillId: 'art28-plural-kein',
         tag: '🧳 Cap. 28 · Plural (Libros)',
         context: 'Antes de empezar el cursado en el colegio:',
         promptDe: 'Brauchst du ___ Bücher? – Nein, ich brauche ___ Bücher ✗.',
@@ -9307,7 +9438,7 @@
       {
         id: 'art28-d1',
         activity: 'doch',
-        skillId: 'art-zoom',
+        skillId: 'art28-espejo',
         emoji: '🍌',
         tag: '🎭 Dúo · Neutro → Fem.',
         context: 'Milo señaló mal el dibujo — ¡corregilo!',
@@ -9326,7 +9457,7 @@
       {
         id: 'art28-d2',
         activity: 'doch',
-        skillId: 'art-zoom',
+        skillId: 'art28-espejo',
         emoji: '🛁',
         tag: '🎭 Dúo · Neutro → Fem.',
         context: 'Milo se confundió de mueble en la casa:',
@@ -9345,7 +9476,7 @@
       {
         id: 'art28-d3',
         activity: 'doch',
-        skillId: 'art-zoom',
+        skillId: 'art28-espejo',
         emoji: '🐈',
         tag: '🎭 Dúo · Masc. Nom → Fem.',
         context: '¡Milo no se reconoció ni a él mismo!',
@@ -9364,7 +9495,7 @@
       {
         id: 'art28-d4',
         activity: 'doch',
-        skillId: 'art-plural-kein',
+        skillId: 'art28-plural-kein',
         emoji: '🍅🍅',
         tag: '🎭 Dúo · Plural (keine / ---)',
         context: '¡Milo confundió las verduras en la feria!',
@@ -9383,7 +9514,7 @@
       {
         id: 'art28-d5',
         activity: 'doch',
-        skillId: 'art-zoom',
+        skillId: 'art28-espejo',
         emoji: '🚲',
         tag: '🎭 Dúo · Neutro → Neutro',
         context: 'Milo confundió tu transporte en Berlín:',
@@ -9402,7 +9533,7 @@
       {
         id: 'art28-d6',
         activity: 'doch',
-        skillId: 'art-zoom',
+        skillId: 'art28-espejo',
         emoji: '🍕',
         tag: '🎭 Dúo · Fem. → Fem.',
         context: 'En el comedor, Milo necesita anteojos:',
@@ -9421,7 +9552,7 @@
       {
         id: 'art28-d7',
         activity: 'doch',
-        skillId: 'art-zoom',
+        skillId: 'art28-espejo',
         emoji: '🎒',
         tag: '🎭 Dúo · Fem. → Masc. Nom',
         context: 'Milo señaló tu bolso del colegio:',
@@ -9440,7 +9571,7 @@
       {
         id: 'art28-d8',
         activity: 'doch',
-        skillId: 'art-plural-kein',
+        skillId: 'art28-plural-kein',
         emoji: '👟👟',
         tag: '🎭 Dúo · Plural (keine / ---)',
         context: 'Última ronda graciosa con Milo:',
@@ -9917,26 +10048,43 @@
         }
       },
       {
-        id: 'artikel_27_28',
-        title: '14. Caps. 27–28: Zoom & Kein-Check',
-        shortTitle: 'Zoom & Kein-Check',
+        id: 'artikel_27',
+        title: '14. Definiter & Indefiniter Artikel (Cap. 27)',
+        shortTitle: 'Zoom: ein / der',
         icon: '📷',
         isCore: false,
-        badge: 'Grammatik leicht A1 · Caps. 27–28 · Solo Nom. y Akk.',
-        subtitle: '1.ª mención vs. 2.ª mención (ein-/der-), espejo negativo (ein-/kein-) y plural con --- / keine. Sin Dativ ni adjetivos declinados.',
+        badge: 'Grammatik leicht A1 · Cap. 27 · Solo Nom. y Akk.',
+        subtitle: '1.ª mención / general (ein/eine/einen/---) vs. 2.ª mención / zoom (der/die/das/den/die). Sin Dativ ni adjetivos declinados.',
         skills: [
-          { id: 'art-zoom', label: '📷 1.ª / 2.ª mención (Zoom)', colorVar: '--chart-1' },
-          { id: 'art-akk-mask', label: '💙 Masc. Akkusativ (-en)', colorVar: '--chart-2' },
-          { id: 'art-plural-kein', label: '💛 Plural (--- / keine)', colorVar: '--chart-4' }
+          { id: 'art27-zoom', label: '📷 1.ª / 2.ª mención (Zoom)', colorVar: '--chart-1' },
+          { id: 'art27-akk-mask', label: '💙 Masc. Akkusativ (-en)', colorVar: '--chart-2' },
+          { id: 'art27-plural', label: '💛 Plural (--- / die)', colorVar: '--chart-4' }
         ],
         tabs: [
-          { id: 'art27_zoom', label: '📷 Die Zoom-Kamera (10)' },
+          { id: 'art27_zoom', label: '📷 Die Zoom-Kamera (18)' },
+          { id: 'art27_resumen', label: '📊 Resumen Cap. 27' }
+        ],
+        alltag: ARTIKEL_27_28_ZOOM
+      },
+      {
+        id: 'artikel_28',
+        title: '15. Indefiniter & Negativartikel (Cap. 28)',
+        shortTitle: 'Espejo: ein / kein',
+        icon: '🧳',
+        isCore: false,
+        badge: 'Grammatik leicht A1 · Cap. 28 · Solo Nom. y Akk.',
+        subtitle: 'Espejo negativo (ein-/kein-), plural obligatorio con keine y juego en dúo «Das ist doch kein...!». Sin Dativ ni adjetivos declinados.',
+        skills: [
+          { id: 'art28-espejo', label: '🪞 Espejo ein- → kein-', colorVar: '--chart-1' },
+          { id: 'art28-akk-mask', label: '💙 Masc. Akkusativ (einen/keinen)', colorVar: '--chart-2' },
+          { id: 'art28-plural-kein', label: '💛 Plural (--- / keine)', colorVar: '--chart-4' }
+        ],
+        tabs: [
           { id: 'art28_koffer', label: '🧳 Koffer-Check (10)' },
           { id: 'art28_doch', label: '🎭 Das ist doch kein...! (8)' },
-          { id: 'art27_resumen', label: '📊 Resumen Caps. 27–28' }
+          { id: 'art28_resumen', label: '📊 Resumen Cap. 28' }
         ],
         alltag: [
-          ...ARTIKEL_27_28_ZOOM,
           ...ARTIKEL_27_28_KOFFER,
           ...ARTIKEL_27_28_DOCH
         ]
@@ -12485,7 +12633,7 @@
     }
 
     const AUDIO_BASE = 'audio/';
-    const AUDIO_KEYS = new Set(["000fc253b6c9ee5b","0013f93ae2e336c0","001ec3add87b8e93","003a9b12b77c165c","00753278ecfd1de0","007df446ae206764","009defd60b24c54a","00baf9a308ccd5f9","00c1c4c4d5e7a556","00daad4625e18f6e","00ddaed7dd5ec231","00e69a3b62dd2625","00f5345a1fab6966","010057bb4027a559","010674e91d468903","0120363c15c87bd4","01228eb1e1bde7ff","0139aa601cd6f364","016c2ed26e511300","016e3046700938e2","018c7c68c872171e","01aa57dc6758d4d2","01d81320dd54df18","023d3f0b982a05e3","024a9955ac47c7bb","0276e194261e669e","027c7cbe85193a58","0290305552a12207","02c5e12ba848b609","02c6c7bfeb127d95","02fda1292659f70b","03207fe257d37f50","0340ef56d1822b4a","035eacbc96764a7a","036699c9d8cdc711","038eb0865f797144","038faba54df6ce75","0394a8b3af3c5b19","03969a66ea760af0","03c4efe73d9f6b45","03cc1b2f5353cf7f","03e1124b44d60d65","040d5ab691cf908c","041713dc785b141e","041c59a575f4aad5","0444571e19804b2c","0446af0f2a4abd3f","044c3f6cbac8cc9c","04561524d5de495e","045b4e37585bfd27","04a2ff9b4eaf1915","04b5c9781dac8dc8","04c7b3e5fac63a61","0518d80173be3365","0544cd753e707271","056eba884e716f1a","057a5c0485494012","0598e0b1eb2b7f41","05a7878b90f8cb93","05b7ed5814d3eed0","05ca012dfead4939","05ed07c5003587fd","05f350983799b75e","05f46ec38bcb27ad","05f93e82646062ba","063ab60d806d0103","06664e4f984628dd","06bee2335def67e1","06d90da9bfd44635","070123e30d2ac193","0733c9822f992330","0733ee24f26d8b28","07438107e6561d03","077e8091449924b7","078116860199396a","07995799fe284d8f","079b40e9b6b8ce13","07ada783b0c2b0ff","07b97936dd839cbc","07e82961626d78c3","0826136cf634a342","0842582a95eb1658","084b6664092ade8c","085cac642f19f556","087cd6effad2a34d","08e1d3bfd434a6c3","08ed56ccc59ebdae","08f899d05f5f81b6","0900f729e2ff02f3","0939aef6d49b6470","094c379e5fcb53de","094db33dee6180c5","09538b55082ec77f","095d9ec9d9132807","097d57788d5aabf0","0989ade7f965b523","0998e1ee533393fe","09cca65c96d141f8","09e172406845746a","0a2a8315530b9671","0a2c3f196e24d2a9","0a2f9973e983031f","0a432b65cf782ecd","0a5384540aec7ed4","0a5ef96db92ea855","0a8550f8531c2384","0aac2eb2a4b665ee","0ac94bc6c5d21ec6","0adab92a929eb8ce","0afcb9d37981f77f","0b0d5eef99e278cb","0b2cee032cef194b","0b4fb4515b8da71d","0b87d102886c2e1a","0b8b029abfd96592","0b960e49e2089311","0ba0ec39e34e0e89","0ba79ca0be2314b4","0bb6b158058c9246","0bbe720c87e21be2","0bdf6d131940ab13","0be51b522d4687aa","0be96a55fde65929","0bee8292e64f4e60","0bf07ded5755f30f","0c1648e80f554ef8","0c1a7ee9901d5529","0c34289d6745cbef","0c5524ed8fe2a717","0c68a012eb400cca","0c72450618b9a630","0c7ef6430cd0ee3d","0ca81a86d108e23a","0cbbab29ca2637cd","0cbe620143747517","0cf8967c43544502","0d5e851cab13af20","0d6d7dfdae62f255","0d7609e62d97abd0","0d859352e0658b22","0d900eca073e24f4","0d9e1bdd319642e3","0da78e215a1ce1bd","0da85ef471a2e2e2","0dc4f76479232abe","0dcf5b6a2acd6a5c","0dee66ef5618c3d5","0e03802375349ddf","0e4ab99958b020cd","0e501904ffa547a8","0e66460b09c665d1","0e8832421b5fa020","0e989394003f890e","0ea48fbbb74312e7","0ec0143eeb45bae6","0ec3affc61a9a0a2","0ef1078c590470f8","0ef6a7bae9fb380a","0f0ecd7ab39153fe","0f1b33ca45a1db46","0f1b7066edc20c78","0f22b625075f8f71","0f459d7204692f76","0f5012ebe250ff77","0f5babead92fb080","0f68193ad1699da0","0f6eaed120ee39cf","0f95504f3a093741","0f964e1c67a63ff0","0fb19dcf1522685b","0fb5b7effefccc7b","0fbedd9845aa841a","0fc6a04a2c1f2a34","0fd39f49739b50bb","101b89a9a6bc9a29","102a7dab8cc0f4e7","1039f3232ea08f3f","1054938309e3ff7f","107840d7eb3f8d25","1094f19d750ba22f","109a410375d54bdf","10bc9f39fe164db7","10cdab6e8b016414","10e8417624bff524","110708625b9faa3c","112353bcfcedcf74","1147216d99e77075","115b912d5d7bf5d7","117fc0d5ee6ab965","1191becd5169d749","11a3d6a1832f1d47","11c7d0329ce1319c","11cf650c901163e4","11e04da22a21fe96","11fbb71a48ed7d6c","120095588247402c","1206109196997baf","120fe8dcb793d4b4","1227d280fef741ac","1229525da5f89861","1245155d7a2bc4c9","12829bf1e58e2ca3","1283405543bfd11f","1298254ba09a29f5","12a91561224e5ba5","12bd36cad433d09c","12bd50cd9bb9e349","12c1d51501047883","12c9834a1c8d19f8","12d8361fe2f1af67","12df207de405cbf5","12df9952ac8aff00","12efcce2ead51900","12f9e57435adb7d8","12fd5c50a442f4b8","1309797369937b7f","131a0398e0980d94","131f1c76c17cea78","133bf3ac145a7806","134267b10c52669d","13688a1cbfb9e036","136e77016349695b","139fa8f6d6b6963c","13af45e1b8a0872f","13c90b8e1b8ee5e2","13d2066e931774ca","13d4b62bba41c423","13e8f2954b3bd2f5","13f8a8409c547a8e","14013fd281d55a16","14174041c8e5660f","142727d3761d2059","142f6bccd8d9ae60","14357b7451bcb990","143c25639a30dfc9","143d49093fd0cedd","14482c9840442560","14ae44446ea02af4","14d25e8b7c9dec53","14e2b19aa1a0c7ae","14e37d2dc40a2ec1","14f7b7e989298d53","15275e30fbdf8c3a","152e309e4a814fa6","1561bc05c89b25cd","1562c23eff736856","1566f3efc19839ff","157582f39678ef43","15851769d1a52a5f","15c3dc1f0332164d","15cd62762bf93038","15d54eba8ee9bdfe","15d608c289c30822","15e102b4519a4b34","15e5d961814a95eb","15e6039e38d64d6a","15fd9abdc0a6caa7","15ff75f9772f531d","161e19c49466e0ea","162b6028d534a4be","162d89b920580a17","165a9765e0b92f71","167dfcecf5bf6e8e","1680d9e5325def39","169e3c60d8918e16","16d03f570cbc3525","16ecc7b74a682525","16fb20de62a6b7fc","1755b6226d13ec0e","17772874f19c2410","1779a085b791f991","1786b8f065a22f06","178f9098605f44f2","17a66a301970e21a","17e3a7a6899883f6","181c0f9695033c10","181d5bc41ac99836","1839dccbca63a405","1848a3bed1cfbe8a","1853ce3bd66ae275","186638e73bc1ec57","189190e53f7a22e9","19080ed5b2b51dff","191340f08114222a","19138fe8cf904120","194ed8f7b5d8d759","19582daefe2b3c5e","195c098a3b3992c0","199c655a0d6f4740","199d105a827941d6","19ab67bc6ed4ab46","19b6b67985187a9f","1a07bf8efd1bb14c","1a369d00d8091e8c","1a505b6b4cda155d","1a6cd1741a35bb2e","1a77f33711501b7d","1a90912bf1ccf239","1aa867c66f78f30e","1ae710a65a276f34","1aebe47240ee32ce","1aedbc61904c5221","1af3e2124702c658","1af7106bcbd8e159","1b0c6795931b526d","1b0e574a0067c156","1b6592ec0cae5102","1bc34295ac29221b","1bd744433d1abe7f","1bea40ab411577db","1c541b5d7d256e55","1c8b31836731f469","1c929cd138d5df63","1c99f933881904df","1c9b32420f1e5df4","1cc79adc145a65e4","1ce22b5e6f58c93e","1ce8e268a976af88","1ce99045fcc95875","1cef2104e490517e","1d02958c1b60f302","1d86a50faffda191","1db2842456aaac7a","1dbf4a7f01e6069f","1de4aefcb535fbfa","1df3fb01737cbca9","1df9b89dbab691dd","1e195313f6afc383","1e31cafc0af17146","1e58f8715375bdef","1e7321290b0369c7","1e8fccad9ae11535","1ea23002347b9f68","1ea9a9875bbd2537","1eb53826ecb7ae84","1ec2c67f2d11bdbb","1f0461a2510c43e2","1f1059a37e94999f","1f3a487b5b9e622b","1f4f762dc74c88fb","1f5d32225e9f058e","1f67d6c742c4e4c3","1f94c782eaeab39a","1fa79e7b1148a9c7","1fbd22a084940434","1fd5837e797f247e","1fef587f5c84e00f","1ff83f99c046dde1","200d41a8e00bb34e","2012f9c7d9cff7bd","20168e331292c5bd","202e78cdf66c956f","20384969504d9aad","2055bfb5c25ba6ed","206240e05e8db4b0","207dfb921c504978","20a313fab3dc25d6","20b32c20f20c70b6","20be227bcf579897","20e34fe631b067aa","210b2e4003308e5a","211c9842d98e0b7c","214c3bde01664f52","21552292548f8bb2","2162c1e130939581","217f3357f87e612f","21b62e8d6216e767","21b8673767f1cbfd","21bc02b5b4ea32e5","21f8553867e11308","221a99fd0ff6f5ff","223460032bd21379","2252263f2aedd999","225e4a5701f52107","228cb62215d3bfea","2290b08ab90a5534","229718d90f10e09b","229b94ce37fe711a","22a42bc6becfab3e","22b91d57d7531ef7","22b9b22f3cb450c5","22bdebfa63d69452","22c4fcee06835874","22e57c5b1f2e5d3f","22fa846aeabbebb4","2325d509618b2653","2353a8c3f83dd1ab","2370dba167f153bd","2388df30b33a2efc","239a1ac5d86221e5","23a147f66fee6dc6","23a312ccbc407018","23a3397bbbd46ad9","23b89192862bd918","23c26f68be4eefdc","23d65b50d3d132ca","23e7ffb217f96d44","23eeb9ccfd124e4a","23f7b7df30968e93","23ff4d4d155166ab","24216bd1a519d8df","2421cff115e17b97","245220e963ed7ff1","24609857245c8cb9","249a4342f1bc2f50","24a802d5f531acd9","24ac151d7f74993b","24ba6d89a669a5b7","24c7c81aa0114bba","24f34b22237bd186","252c068c41227a18","2532755eccdd4c6e","254771a9ebc5479b","255abba04328380a","2564fcf9571e2f11","259d3c8b9e8b5fa7","25a111dc6fdba4a2","25b1e6f5efbaddf5","25bf72aea91c00ae","25c33a2c04dab2d4","25c622a4d45cd916","25dff4457053d283","25f50e761bdc48d2","2608496389ae4b71","260f92013e2dc08f","2610365671f70a04","2620dadeb459c988","2635c07ec83a01d4","2638f34d20fafef3","2639794b0a403a3d","264228a9fc683525","2643fe13ab9a67fd","264d7e196db20a3f","2662edb5d20ea6d1","26c30e145b2fa1bc","26c7d3be4deaf1fe","270f20b23dedac44","27101e53b21b1eb7","2749f617858c1847","27822caf2a378031","2783e1f02fc9b7e6","2798b903e4b5b167","27a3c103ff52a673","27a4fb9b609084f3","27a99505678932f7","27f43fd10debaf93","2808b03d007d03c5","28147890e8682d04","282c08f2316634e2","282c1cfc2668f4d2","282fb73438466ee2","283c72051dea9843","2846662c7af06a70","286740ac10eedcb0","287141b3ffccec37","28a8d1876d4e05d3","28ce3b949a03972e","28cffadf2b80b881","28ece8735667edb9","29062d03d51429ab","290aa698f6dfbe66","2919d7572a9b938f","2923e22a61a7aecc","2924e479d196ffa7","292740d4da3764e6","292f0ecb6cc74221","293a0581a87aee7b","29447f9acc311c68","2947db0e313b1376","294f8e275e7e43ab","299ba41d52389d0b","29b4e92fa1ac9d67","29b974b298601c38","29bdaff49bf9f37e","29e9e1fb138ade3d","29ee76281473f454","29eef1c3664865ad","2a11f6748ccf59ae","2a39f6ee2bc04c14","2a585e44420fd510","2a80bd8639de8c3a","2a839d94c2fc481e","2a9a616459c1f628","2aa0c5a38a6ee1cf","2abc14d2d801756a","2ad2c4c00be6c5a8","2ae34b8f8db18087","2ae8254f5c7722a5","2af34bfa9a2306c6","2afa062357eea797","2b0835b1929b55ab","2b241be15de79c05","2b6d5522a9aed62a","2b9dc6e14e91db1d","2bb227539a01eb61","2c08e0a17481e785","2c10d1d88d54c0a6","2c1c2845429f338f","2c2dfa76c85706aa","2c3129b8548bd704","2c5048996ce03f07","2c6e6d8dbb1fc9dd","2c82dd4ac3ddf736","2c8afc6c5bd68dea","2ca9fdc6b6e989c6","2ccad5c14f0bdfa7","2d02b68acb1382cc","2d1f42db02a65ebf","2d29448e21faa2b6","2d601917e43150df","2d66506e7d1a55a6","2d93ee399f184cbb","2db4adb3e9c263af","2db59bcb192a51cb","2dbaa0c7dce2e79f","2dca913357c9d82b","2dd3979a42164d4a","2df2f4949c5150aa","2e1192cafe28f4cc","2e170622e7828f8c","2e22d05f0b88bd73","2e5ea02f94ff9d01","2e6e718cddc274e2","2e73852e8f4a2574","2eaabcc2093aec56","2ebf351a3b8d376c","2eefbaf35f8c45a3","2ef7d3e170509f6d","2f02d4b632d86704","2f580037543e3009","2f66816916d6bba1","2f6fefeb7f663e6b","2f728b5dd2cdc177","2f7cddce9f836b02","2f816258f6e4735c","2f85c2c75fece2c1","2f8ea3dfebc1c6b7","2f9f31a41402a83e","2fd542c920abc7ef","3061be8d34c6e9e3","309eaf714303bdb3","30a60ee90656f659","30a973770b27f1bb","30b32504081deae8","30c5cbbdee6e7e4f","30fbbd88511f3a08","31360527a3aee3b5","31516c4e9d2241d2","31882d90875da27e","3199b24c5f6fce36","31a8e9caf53afc30","31b259d05c5891ce","31c105a1941a8105","31c7d9ee51cc51dc","31e01fe01def9e8c","31f3d76f8274a2dd","321ac6bd8e5ef40d","32230046653e0aee","3241cd6f39dcc63b","324fc0c82884ee62","326dfe1375dd0be1","327885fd599cdb17","328ecd44522066ae","32a257f75d1a1701","32a55695c2efe6a5","32c131192d886b7d","32c6c076979599e2","32d94b16ffb88708","3347346f6dacdc8f","33579674d8d137ac","338ab5251ce79925","33a68d220137e15a","33ae66576d54f42d","33bfb80780805b2d","33c4f5492e3c4587","33d9a6aa6689182e","343f4f602652ef7a","3442e9d0120cdfc2","3448e3c7426026df","347cc8895121b0ed","348613cdb16e1c15","34a306726b2c8aea","34a9837a8335d288","34d5c52a1620e780","34f0c36b1338ab53","34fc26baa4bad7c8","350d621d5feb5bd9","356f8c17f2fc8fa5","3574e76da3ff414f","3579eae38c8831a5","35a058ce3bc04358","35aec44faec0c17f","35bb3af20c673c9a","35d49f7072d356a0","35d4e4c26d1037da","362afd750b260c71","3639f8cf9623e229","3647f03f3b5b5e63","3660cf79f73e95ad","366a3919420e15fb","366b277e12222740","36a394306bd6a2e8","36bc0f276e95f9f9","36c70a1ad5d3d8e8","36d81e9421144a7e","36d9aa5f974a1795","36e58bda852b0c76","3714afc64340f0ec","373cb5c8312ec200","374230c7979687ff","3764896d78776fd7","376c713542d91091","3780e1d62f866a40","37987e0eb0baf316","379c25d26a061c4a","37a0da1a8a6ee1c2","37a934716dfe28cf","37ab22f3a9d0bd09","37d2534b25de9411","3807979568a06d45","3812a7bc4264a096","38135fc4e2be0860","383e2cf9dbcf4a8f","38c73c8ada9c1a98","3909b5c0a27cd25a","395bc96018a9fa64","3966d8ea49c93310","3978ce09b0588fbb","3978ffa305b7c0a3","397ecee9897cfdb9","39988c16fc3cc548","39ae4b2eb44d4964","39c638055549587d","39c8a295a95b127b","39e9f4201f80c278","39f9338df6fb4015","39ff4026feb43f62","3a16f0162fbd5c2a","3a329f9bf98971cf","3a94347db6e8973b","3ad0a6ebfef7837f","3af96f86fa91de2e","3b177d266ffdc79c","3b4361688a49306a","3b91a9468004cdb6","3b9be9b257631d02","3bc8258e170a5a78","3bcac2f3c50c0303","3bccedf1e2af57cd","3bce116094af4c9a","3bef2c6a3964e25e","3c12c6736ccd7c3f","3c1b46c66d3f7fde","3c26fc27ced500fb","3c2a8e4cc4e1fa9a","3cba3f2122facbc5","3ccb404a5eb7094a","3cda62af1306d291","3ceb46fe0dcf1780","3cee21ae4dd5a12e","3cf37e8b8a04aa9f","3cfca82cc42a5984","3d104b7773f06245","3d15de51ff21b3e3","3d3e6b923c2c5cf0","3d591693f9f97711","3d5cfb427fadd8ac","3d9f4b9ec779dd1e","3da5e2788988602e","3db05cbe5c6166e6","3dcadace4a3891c2","3de37cad9e1b854b","3de969b987fcda47","3de9b31395219ecd","3dfe89a51773ff6f","3e034e1ea00bbf7e","3e1369b20d91deec","3e4476a9f9fa9781","3e461c645ca35344","3e4645e09844f268","3e71832b4209e245","3e71bddd76458ee9","3e94d965bde71337","3e9f1b0fa2e97525","3ede96c5e02fe44d","3ef2ed01ea0210c9","3ef7e1107b7c4b3a","3f04286f55fa02d1","3f0f542dfb7fb675","3f13a4470b7a5377","3f1c757ffef99db5","3f81c41fd22a0ef7","3f9c433b19d50157","3fa3d358ca81ccb2","3fbf7f01878ef9c5","3ff02390cb452736","401640e152fb6c3b","405df850a8f62456","406b412f25c90e61","40981f608e8875dc","409891bf854d6f19","409f4087a8cd0941","40a9a8124fac6096","40bf7a0cd0d7506a","40c8788bd1109745","40f0ca9e731ec8b8","410d6f5d0fa5f5d7","411c5bd51d8f1cb5","41269499b1992c09","414d63c02dc476d0","4170d9f59a2a0f81","418bb6ce02317954","4199cc5e03b3459e","41a05c8735191e17","41c380d80678cd08","41c8f44660cbe706","41d2060c5b682cc4","41f3b780aa0bf604","42037dd77f402d8b","42045a57ea8bc305","420996e2c03bf98e","421d89a65920ae38","422de188f7a84cf2","423333c82ac7e888","42390a23de1a86e5","426c08fda07e9c8b","428335daf5e99a56","42a71ca3b4d15c2f","42b27dba9039b168","42fbe6a6fef77854","432aad45119c54cb","432ee3124c6500ce","434556ecda238c62","4348c2e3d577c103","434b60200f93aa3c","435a3ccd5d33e783","435c632cab37c060","437193d479073e54","43767a448c75842c","438c9a550c34ea2d","43961334604051f6","43d744cdfaf14897","4419b396f8f97d08","4449b8b179953f97","446ab34ccc0f9de6","447ffcb450b666aa","449184eb42e158d5","44957dad9a845cf5","449ecbabbe24c903","44aae396c3dc0aa6","44af302b83afe4dd","44da028745239f13","44fd9402350979dc","451a6bd6005977bc","451d0509bd31c04f","454073f4d75f6226","454f1fc9aa6709cd","45907c7675578d7e","45a2a093fef95fef","45afb832fc4fe4ba","45b23e71a3028e19","45dac09e75ebd696","45daf8c19434fd0b","45e06ef038217d28","45fe58c377d1bedb","460c003ea1460e20","461a6d69005977bd","46428ac2bcbeaf06","46f42a0984a83747","47092a992fb770b1","47121ca6a935f25c","4724427044a55b88","474019d6bb4de5e4","4741d3efbd558141","474d6f23793388cb","47555283027a3429","475874ad754e8999","476feca0a471e656","47ef51565df4c55c","47f19016a6249534","48107c90d8d50562","4814dc250be7eeb3","481fe1297136b851","485eb6cc1278a128","4897ced824ecd016","489f598918c6a1d5","48c1c3c351aacff5","48ca091ecfb257aa","48f71764b91cda60","48f9e62ddd48285d","491a111f3df72fcb","492658cc9a148812","4928252f7fe6b9df","493890ea8b2561d6","494d8bf5bd14205d","49635cee4381a788","4976aadfddb32a71","49a23aac41e04088","49bdabf8cd23b4f8","49c5fabd0cf6ff39","49d9d3de3940ba10","49ebf1ffee3aae3f","49f7cdb7a2965723","4a0af787fa203a1f","4a1bb9dc9631d8ac","4a5758bfd22afe35","4a59e631d7d90e89","4a60e68f5c520791","4a61099dd5bc2add","4aa6bee3437f3ed7","4ab1a33034982c38","4ac840013c4b343b","4ad516a8177f3fb0","4add214d7a94e77d","4ae681284526b062","4aeff32fbc633139","4af0284126d2a585","4afbcb14308a980c","4b2415f1052da857","4b2ac59eb8a4ee04","4b6116325d3ff084","4b62b158a709d54a","4b820bfc6d73b9c8","4b856ee433efe140","4bacb12e2022324c","4bbfaccf571730e7","4be416ceb2a357e8","4bfcaf352d8f68b7","4c21704269083c24","4c56c00020f6faae","4c5b2bcd70cdc521","4c6f7dedb2966fe1","4c732e892ec36647","4c919ae617121600","4cacb1606460f04a","4cb28d10fff8077e","4cb31f265f8ebd32","4cba12e87679d91a","4cc390f4784a645e","4cc6cb8da7ee6959","4cd2e402d9e0bbda","4d029d96b1b54e50","4d200b0d3bbaf307","4d2d5fd410d85a22","4d35ecc126888033","4d65f978e938bbe2","4d6ebc5977c423eb","4d8c8923f7022c15","4d97a0991dc6baf1","4d9e1ca0df281a7a","4db0b9e47bc81c92","4dba63723d6e962a","4dc37f1707224c8d","4de95c3100006d27","4de976cb87b224e3","4e10292f2cd1a81d","4e1f66fbc423a09f","4e42c5ece6503f04","4e5ab7f80d470764","4e7b8511ff02e0ef","4e91ba87e77cf4e5","4e925c20def27a32","4e9e38a1f8d1efe9","4ea457f7ce1f5d65","4ee467d9f9c0f63b","4ee6f8c7ea1856d9","4ef62a5e56cbb272","4f0d3f0df9f9b367","4f0df4d19e1ff9bf","4f15203149e1642d","4f314d544f3a70d0","4f6da86f19717079","4f9aa65149c3f3c9","4f9fd905a68c18a1","4fa7da8677b9035a","4fd51ea98af12251","4fd992cbb02395fd","4fd9dd3482033142","4fed16a01a2d6816","4ffbfcae74800a8e","4ffed1683778e8d4","5016772eaa78f6b2","50259e44fefa8a24","502ded8b064a95d7","5045d8a0d268ddc2","5049e4697bf62d3b","506c86549456f5e6","5098de5bfab130e1","50dc1289db1e78d1","50e507dad6f988b8","50f06f45efe4a47b","51060e694e7cf643","514cb0e484abbd02","51a056574334727b","51c4b7a4db9b0100","51d35f24c3ead2de","51f20f8f9707aca3","52430c2ccf5812ec","524bb83ef7f4e5e6","525051f92bb89929","5272ff05ce030721","5298da2cea8dd750","52a82676b846074a","52b116d43ea2edf6","52b5332ff1f3544f","52f68eff51b72125","5300306c01225dd2","5311cb2d3af4caf7","53313ca4610a5b46","533564a3d69b24f5","535ac2d51ea61f25","535d1a1a662dfbb0","536feed75382d73b","537f3a3a764039ee","539f98e6a9b242ba","53a2e0cbc32d1f0d","53aa3365e4b08d99","53d437620de0bca2","53dfcadbaab86b6d","53eec012f032b4e8","53f4f9658594f7af","53f5bcc7ff3acd57","53f8339124a2af29","54075482d7186aba","5445f6b0f9328e4e","547a8da513e0bce9","5483f6ab44039e07","548595c25c74de38","548caae0c33c5762","54a02b5a942c7c02","54b19b9c7fb6110a","54b2adef0f6a3525","54e714b154c28571","54edcac9eac61d63","55163045bd7625dd","5522142a74d27b02","5561afcf77c5625d","557d7e5dd734b45d","55831e20718c9242","559f396d6492e8c9","55afe8b5472970b5","55c8256cd93adbe8","55cebd01484a01cb","55d35406069c0fc0","55d365d902df0d57","55d6833401d53278","55df3bed68479e17","55f67fc573f752e9","56011e7c6e5d60e0","561cca2c6fdd9f3c","56214ac0f7148788","563570d4d97d9870","566500aef1a57726","56a5dfdf67019e15","56af43d9d96a3d55","56c52f06be84e524","56cd4103433917a9","56edb623f9c77bd9","56f10a41e98ba5bf","57003c21770e3465","571d16e862795186","5727b78f42db7e97","57453dd80a7577a4","57490c6acc4fa4be","575138ba35c248c4","577d7344eb9c7db8","57ac41f2c065eb22","57b4e076f8e94c5a","581c416435e41850","581e0846edb42306","58777e7bf1efe7bf","58a032a4fb90a604","58abd14eb7278ba2","58d9d7f8f22c455a","58f7337c016bce34","5907433d9b5319df","590efd22a19516d6","591ebaa64d28b406","593f11b5e0294163","59628269446008a1","5988985e039d2b38","59920118ddff58da","59933cf879e3f6fc","599ebc4c4970a3b0","59bf61bc24d0e8b6","59d5c40474cca5d2","59f68a50d34c6754","5a29f8ff68d60187","5a2fedcaa44952a4","5a42a86aa7685506","5a872e501fec4766","5aa641249a84abf2","5aaad1545aeb0a86","5ab13b774c543ad5","5abf747deb1322ad","5ac4646214cd2650","5b238969b8037baf","5b446d4405c95f06","5b87ad531eb4f7cf","5b8dff208c6d80b2","5b98a77900961373","5bc428b643597ed6","5bd008cdd6e11ec1","5bd45b60fc792860","5be47ddf7e184981","5be8f5d32e503b0b","5beaf18e7e206be6","5bf11d2ec27f9f94","5bf6e1cdd806b18d","5c1ff9fa6b3d39dc","5c35c9f51b0d7b8b","5c43e4d8567d0812","5c5912604d710384","5c620db5026695c1","5c852cf7f21f93a3","5c8c3dbb5257775b","5ca00ec912c3b59b","5ca513d4a6de4524","5cb2db71249b5c0f","5cc39a90eb464c80","5cc55247ff346d99","5cecb436461f1640","5ced555f3e31fd01","5cf1c91acf20c52a","5d09f4340e4e55aa","5d0d4aef5d475c09","5d1760de7af0bf44","5d2667dc85e82be0","5d33d629ddae3953","5d341ef2aa095808","5d476e25d3a7147b","5d484dff4571efe1","5d585b1a1f6ef448","5d75dc24fc99f3c8","5d7aa72b375f25cd","5d7af63368938585","5d7eff0975412e03","5d8e761fb325bdb1","5d922a9ed865d69c","5dc214aa09f277fe","5dc9d8be64ed3dd8","5e0eefe31524fc65","5e46a868a96cf61e","5e86c2b2a72b1b1e","5e98c600613d492a","5ecb0b0c361271cc","5edebc8d86289623","5ee3a54a64972ac4","5f2558ff1775f145","5f29dd33eb5511b7","5f46116fcd1c14c5","5f81545ab831023a","5f8c83be540d2ab0","5fa17941be3adc99","5fb5d3453cb1f15b","5fdd549f7c99f49b","5fe047b32ae36b73","5fe392363ccdb48e","5feffe564d270e72","600d4fa3fa040837","604c0b942a0e450e","6076ab765eb1c58c","60775a3e4c229b3c","60acef71fd55f5b5","60b0511048d295ca","60c264c9ab264713","60c5b6cb63b1e5b9","60cf29c7c24b58e7","60d68b6f4cf3e1cf","60d76596ad0aabd0","60fb467ff136380d","6131a789d1c96547","614874d310b56b93","619daeb8834db59c","61bcc80896fb6388","61f1dff715c2c43d","6219e82e38613466","62447d48a2aca8d6","626cc7c58a7f5203","627f81196c969df1","6284a8c7f4a9c78f","6286acba1fe7a9b6","628902e5f06087f7","629804eb3cb3cdff","62ba96096145c55d","62c70e6a425cdeb8","62e1a06cbd395e28","62e84322e1b325f8","6313fd2545f952bf","6331159ba9cb09a7","633aac930b2278a7","6340bbf019c21f50","634b8a2dfe2bba1f","63b0abbf809e5123","63b63883c91260e9","63c083a57ec10eff","63cb28d965f7be69","63e43b781a1bbfa4","63e636f0d061fbe0","63f9d3fb3407692b","64256a8eaa433e04","642b7b112ca9d4f1","642ee460f20fdcc8","643c8af516e3e32d","643e3ef8b7861052","64456a561c40e1ec","644a9c6fc9c4a8d9","6454786d7995401b","6463517e90e02d62","6468bfce81902ac4","647b447ad5745526","648ec9f0cc448082","649cb04571a285d3","649f7ec23097b646","64b9d56688f72e38","64bb5741f9e0221b","64d9a34a75c4abcc","64dbcec13d22e029","64efb0bf820413bb","65049055552f9017","650729e13997c783","653cd21feafe0611","656bc6295021f541","6580ed615239faef","65ab272b906e8ff1","65b03e7bde0493a3","65f4ac6cb7a09a38","6608436cbe540ccc","66086d6673286fd0","663a78dd1bca6749","663f18d10eb18e3b","6643cb1a8c6c81ac","665af83b3de263bb","667ba12769ad5c8d","668898130881e45b","66cb6eb7453fbadd","66fc6cc18ebcabd7","670ca1997208bef3","672c73de97deba78","672e768ba9742015","673b0af8bb4a9ad2","674a815d716febd3","674b65dc541dced8","674da03a43d49c4e","6754591189fd9bcb","677dee8c0ec709a4","67a44c1f22f31d07","67c0baebca6bd9b3","67c97028974e81a4","6804fe9978c44f99","680a52a92b3491b1","682d9469ebd26409","683c1d7d373f930d","683f45e659d8f016","68712a279a995de3","68933a54e81a7a0e","68a84d58000dbdcc","68aadb982f3ce768","68ab3b730418e581","68cb3001ec86abf7","68db187480e26e7e","68f18c1b6a13f551","690e2f6cb795b2d4","6917591c2f46b5cc","691b7cb08233335e","69227108cc587502","692c8d580eb346c2","6945c22d70735d47","694f258bb2264cff","699290ba28281456","6995d670edf81dd2","699a9006aeec95f4","699ebf2fb86b0d97","69c627f3d9975323","69c89df2d3fc939e","69cc1f53e3cbadc1","69e4e37a255d832e","69e7af76722eb784","6a0e7b03633e7073","6a128efd587ac5d3","6a3fc27ecde7aad8","6a4237ad9794215d","6a458d18c7b5139c","6a61eda94376f4c7","6a6514fa28d367fa","6a7303a0a11ee5d8","6a7a0cf9f8ede025","6a7be21962438943","6a8bd8a7b1c7ab17","6a9337bbca050f29","6aa851b120e17c7d","6ad9c2ab0b39f5b5","6adb79d023417e6e","6adc297cba015bb2","6ae04b85d5b9addb","6af7279e0c6ce380","6b228777c8ae2c59","6b3b5a0d47e9919d","6b3d2126a80da3be","6ba0cbcb0ef7ad55","6ba5ac8136b25d73","6bc0aee209b60930","6bd25b135efb63c1","6bfa2fd401b2c30a","6c269103aad11f1b","6c2971a71231f2c5","6c344a03db04e507","6c415f148bbd05ca","6c422f820a08bd96","6c54230f78e7e3e9","6c55a9e4dcdf37f8","6cba45154962d55f","6cbdb3d1d6000ab7","6cbdcd882f318eb8","6d21b7be332a1be6","6d5f1163d74622bb","6db5d38bfef750bf","6db776024cd8491c","6dc68a7aced597fe","6dcac0126cb9db0c","6dd3ef9c62d95138","6dd62b2ffaa6dc25","6df0ced24d3738b6","6dfab6c8b0560b0e","6e283992a627ac2c","6e7444fa5d8e5ea4","6e8a7b066a4ac50e","6e9008c44c644e14","6ea515b1a5444643","6ea5c68b985b27df","6eba79fd7c510957","6ebb6042a6d1630c","6ed1533fbd5eec53","6ed74817392f171d","6edb5576c4bb289a","6f16a8ce27d5e8b8","6f19d515bcf9c9d7","6f532059de18b933","6f5a9674f139bc9c","6f6b81f67c1e2106","6f7339470198524b","6f8243d18013b2bf","6f86b0dcf51dfa40","6f9a8154d2f80236","6fa0f72a38003410","70090662810f74b2","700cf59c5f3dfdae","7012e362847559ea","702599dcfb990e1e","704df4ff394dcbdf","706812c57a03a811","70684d44bec93eac","7078a1769201616a","70969d07ccbd991b","70c602e5cbc95a57","710c72a3fb676ad5","7126c0f3577e4f49","713cce3951d61e93","7157280e632f89de","715bd596a4f9ad9e","715e2988146f8398","71682fe38e76e0d1","716c885d8ca4afb3","719be02e5baa7a32","71b08212498fda50","71b7725ddbc72107","71bc69f0e5424b26","71ef012bbc058c09","72004181a5bdb957","72304150b3adcddc","7238796d51e4ff3d","72478ebaa8ebaa08","72513d7c89f6ba74","725c021779f9d061","72623f89a7bccbdd","72d3309f79776051","7306ec1ad7c5860a","73270284d559cbcc","734440a5d55e7609","734d54b9c88e3709","7397aa76a9f7a124","73dde96beeac06a5","74757f08885b0742","74fc14549119f8d8","750afb261110548c","7513ad4bfb1d3915","753261fa23ee333a","7549477307becefd","7570a272c7f481ec","758a584a10e654b8","759e9708ee56638c","75a0421350b1e891","75acfd4329b1e46f","75be508fa5350a7f","75df16a34aec7da7","75f89ec9d2f5c96f","7610965271a54bcc","76211faa3868ce82","76215ccdd0fd437b","7623e1bc682cd420","766cb4b08f5e53c2","76860cf8ad6327c0","768d221ed8bbf7c8","769863d3a581d26b","76a02c92b75198d4","76afb80574978613","76b5df8324b712a1","76d72b0e9cf668fa","76f8214cc1716e40","76fe990f46137d25","7709aa6c7e09b1a6","772d8ae299fbf99e","7739c94ba65ad9b9","7743fcf13640812f","774fe3bb27d280c3","77622883168511e3","7763c11e42ff84e2","777ca1d2e717085a","7781ac4b7169fe07","77944af91f07ad2b","779fd4766bbcf8e2","77a07fac9f70e12c","77b2feac39ed5678","77be016b7c49fc71","77e0a0e3855a96a5","77fc58e40b07e6e4","7807cc46348de5a4","781b0058f421b198","781c48e0a6c73c66","781cf05348c960c7","78406de6fae363fe","7859380ac01322f4","785e5a6ecc592886","787ec9ca60d5f00c","788bd2a9274f4319","78ad0ed80a0efd84","78d054ae299ba07e","79072d03eca01d1f","7926639af35d7130","794a8f66c1579f22","797e5633de016351","799c476be79b1e2d","79cb22566ea34c58","79d3885c9f521f4a","7a00585c2edb327e","7a183ccc16fd4562","7a1e39e1eb3f1a97","7a202553b8f2db8b","7a3aabd8f8178850","7a511a7610902b34","7a5460c8cb9b8fd6","7aa65769dc0f7b19","7aae1c31151f0e15","7abfb0ee79e03366","7ad6701a8a89501c","7ad68273c93c342d","7ad8633a9ad233fa","7aedd10b0b887f63","7b0e670a1c4220ae","7b13a6909bd219fe","7b19ed5fde6f2ca7","7b2f70c8e3d487ca","7b39717e330b7764","7b4517ca133d4f7e","7b487cde8069e024","7b637e0afe7ea3d2","7b6c34f8da09b4b4","7b7475e83b55ca7e","7bcf36b09ee24384","7bd99bb9d797b02b","7bee48a917c19c81","7bf9fddaf175b170","7bfc872db065bde3","7bfdebbf639177eb","7c060562ee8b19f0","7c0dda4c028c8a38","7c2e1c0e91bfb01a","7c447706f96ec6c2","7c469aae5de4de0c","7c4a706cf348c4a0","7c8214b681ae16f8","7c91d670ea4ea96a","7ccc6004c21b3844","7ccf9dcdc3d9d66d","7cef7eab0fab181b","7d1d11ce0bf48c00","7d3a9a5f839d465f","7d52c345157fb743","7d52c9df1b48e561","7d5968efd671a77d","7d84d58f07b1a771","7dfbfaaa244483d0","7e390b292f3d0a37","7e404b2f40829bbb","7e4c01b481aec204","7e6bafcc58dd1f04","7e82b4b61637c0dc","7ed48e79ca3a48cf","7ef0988abeb464b2","7f15711cff560d70","7f26b9dceca42734","7f301aefaed7b291","7f3999f736e076b9","7f537875c1213079","7f7ff91672058f28","7f8b4a71d40d419b","7f9e6638153a759e","7f9f869724be5bdf","7faddafb519682b3","7fc745cb3ea33f19","7fcc2b3c615ad740","7fcc572546acf495","7fda35592024e0e9","7ff63695b05becc1","800ec1568fd96042","8014bf9ef4513aac","8050db0c7ef7d8fa","8055c774fefd47e6","805bbb5be70a7c9f","806261db1be72fa5","806f944a551fde9e","80a18e5f6f364e5f","80b80f53bd9e91cf","80ebfd856a9e0e2b","80ef7eb3a499d98b","80f1e841518a921d","810acc2460e7199e","812e1b6b3c036c09","814717c33ebe9ff9","81574ae18bf48aeb","8163e3214c83ac11","81658106d8006560","816d1c530c660075","8171b14df13cb9a5","817f24eaa58baa00","818e3ed6fdb7fb5c","8193a8c9a7721be9","819fb21405efe0b2","81cbe2537bd45db7","81cefd5c908b28c6","81fab72822158002","820ccdffd2791347","821319b0df74fdd2","8224b7a807673a42","8231470037ec1e1e","824337b4fef7bbb0","82538605af0e5ff5","82596149b2e887a9","825f0043a7bbcbe7","827d597204acbaf6","82d6488177d7403d","82dd8908c5e60ff4","8309b71947a126a3","83116f92c62f9bb6","8340798f324259e9","835023d9b775087f","83659a331c6d0205","837935945df2de9c","83a65d1d97f4b00f","83b5f3fa24b71294","83bf451788e9901d","83e3b2faba2d73ba","83f75b264f6c4eca","83fac2406d52ff20","84428ff236d5cf74","8445fca642ac8aba","844c6afe59481f7a","845754a3e98c2cff","8468ff9cead316d4","84971987b0e7b90d","84b00b830bfe571b","84d24a00bb84a042","850562e49a4789d0","850bcf605c3e82e0","8510913bc8576491","852383de07981328","85245c53ae86822b","852543ac8c7e8924","852ea3ecf5712e0c","854d8bc11b1e17af","8552d7cf43059cef","8553af550e9e27db","855e53dd7c36b2a9","860a4cee2d953d7e","8618fed1c53dcf65","86205a5ef2ddc03e","863203898c03f26d","86471de60b0e9a00","8652ce5ebf9ee018","86821755a50da927","86a5d85007d00f8e","86b5a952861de7ca","86db457cd4bdde74","86fd6160017565e2","8703ff50dcb173a8","8715254801cd3a4c","87162431739fa9c7","8730bfe69ecc39de","875241d814332c92","8768e7e7f086eacb","878498ceb5f5782c","87b500f560c4c609","87c7cb5884e82564","87cd536bf862d995","87d04329cb6efc47","87dc99a112ad8f97","87e985d138f671b5","87ede5820b887f68","87ee958ee702fa5e","880f9a6d843dfdc9","8831dcf38365fbf5","883404fc7201996e","8837aa22530be1e8","88404bfd99c8a1f3","8856b2c16dbe9835","88673c285ffafddc","8874eb82977b74aa","8881b1819a22c543","888dcd6bf4b8273d","88a6ca0488f18ef0","88ae3fc37cc5f8a1","88b85626dde2fd74","88ce0235ff7a57f9","88d42d8570b43593","893679be19739bbe","894782870c11db0b","8959353b44191917","89818b8d6fbf2069","89ad1ae7f892dcc9","89c42f1961e23ba1","89ceef270c4a7e5f","89f7d8f798e7bf83","8a137767043212af","8a18c83f5cbfdbbd","8a3e78a34ce40d61","8a459d22542700da","8a5b15ddebf39a95","8a7468dad905db64","8a80826eab209b96","8a83e08cc91f46e8","8a90527c302ca88e","8a9ea948a0d3c908","8aa19663dc302cb1","8aa5d1c0222ece3e","8ab901450b15c0c1","8ac0a27d28813edb","8acb8848daa8a3ec","8ad81c5e57ee6f8c","8b06d7cb59a21c1b","8b47c60519739b19","8b48afe1d29c6f71","8b4d6279b1ec2379","8b76138452ba2080","8ba627038cc7758d","8bb57cdbb26e64bb","8bb9b7598e98f561","8bd171a2cce4d978","8c544dd5850b69db","8ca5f68ffc7724d1","8caf1d498115ae09","8cb1923d537d1525","8cc642b94d9af323","8cca0d61120b834f","8ccd7d46f1481aae","8cd115e3f7428839","8cda430278485ed6","8cef20f3b01cb263","8d206566a3db0364","8d3e682a909701b2","8d458b1c7474889c","8d46945fcc4c36df","8d685da445e85c40","8d69522c50207596","8d6cdc95d391889f","8d749f6e98dbb124","8d960993adcbd0d5","8d980d0c53df7086","8da909c9eaa8adff","8dcb8eb3b115ec77","8deb6b9617ae8c44","8e0113ea8e1d01de","8e080d866aa92dbc","8e12fe88c5b4c046","8e17c3d0614d03ae","8e74f0c964a9ab9b","8e777f2ddd98944d","8e9a380889dd78da","8eb24ab8f1cf7cd0","8ee6f7b041741bbc","8ef5c54c07ce905c","8ef8290efc15128a","8f13920c52abd408","8f2685126798b9e0","8f2b54d3e3c1c249","8f390375377440a5","8f3db4088e1fdefe","8f4199b0afd2d402","8f4682c2f286cf7a","8f4e248fcb55874d","8f6501bf69fa0dff","8f7b9b6b7ab2e02b","8f9b1b5e4e12dc46","8f9cd7a9d84fc47f","8fb4149c3b83cebc","8fbf9124547a11fc","8fd8c6805e1ed66e","9026019384242bcd","904dfc1c8e80494e","905ca1bf94caefe3","9061ae643e481f18","907eccb9a83620fb","90886a61017a6593","909da484abbfb9e0","90cc40e0b61aed74","90d49599f4bf5919","90fd6904766836b2","91163cb7149d6c0d","912b27c6a7086d1e","91419d5e093a864a","917b25f396084009","9191f3002991cc1e","919beba55b8b7df9","91d4f4ad97c88373","91ea61ceba7a7548","91fdccc6ff119f80","92418540c8b128b8","92525d4cc5adbbbc","9257ef90c16c0d64","925867c74cc3d0b1","926e546cbe9e6f3c","92726c4a68361204","927a00f585d766c1","92c8c1b17310bd6f","92cb922a093ad0be","92fbb6c48010f63c","931ffc4c875a95ec","935c2e1bafad1105","939ed4693f172509","93a198a6e56e3974","93cc44e831177b72","93f4aae0a05e03ea","9426d73c54faa3bc","94340559f2de5faf","943a6dea3bcdd2b8","946749db0c92d83f","9467a3d9a9cecb33","947c2c61baa8f11b","94847ae1fafd1f75","94e8948a4511d912","95024ec0069733b4","950a60f91870096b","9524bee6d13a90a8","95374cb60446eb08","953a14f9d9afd5e1","953ccd68518c6724","95413d9922f0c163","956bb62b867d5fa3","957e909d55874869","9587a33cfedfc482","959943f638601ec4","959a2a0a7a656f82","95a3add6c1faecc4","95b087b44e25b0a6","95be6ffff5d484f9","95c88d1b969d7655","95dacb82e6748bb0","95dd69b086e743de","95f962ada75a3e19","960010caf4841b50","960416eddcb173b5","960aaf530acd1515","962853dda974ed3b","962e1dd6a031612c","96311d5aaeda791c","9644c9c2f13dd74a","9648e42bbba7caad","9649393cefe10fcc","96760f2aa96ce1c4","967da585e47aed1f","96ab288584f91e89","96ad053ffede3063","96b5ea099e0db3dd","96e854b80a1d6822","96e9496f60694e85","96ec644860a663e2","96eea5b141fe4141","970b2b5682531c12","970ceaf14727cf5b","970e045ccefe34b6","9715991f0a6f7d19","972be77c756280e8","97605cd41c2bcc48","9777f565625fa495","9789e5c4f154b2a6","979d309859aee46c","97b003acabb0ad64","97db3a3c633512c6","98005327eac8f3f3","981e87b81061891c","9820e5b87be026d8","9851779a6677c624","985246339b380a1d","985dd6970b92ee9d","988b796295012764","9897077dca9dffbb","9897bad5c757b5f9","989f7f30cea53b9e","98b245104a1d6cce","98b99457d58ac1ab","98cb698299ca6f92","98d9c6be0e4d8990","990e0e2f66da633f","992270bf7a625f05","99237d66ef147462","994c3b782df367f0","996572cd7c970401","99756a84b8249392","99d32c745c5df24e","9a14bb20f04fbe8c","9a6934cd05ee2dc1","9a6c2246af89c466","9a8bdc603acf9c44","9a8ef36d9b24340d","9a95ff2974dc8601","9a9ca4da7f9b3d74","9ab789b63c269fba","9acf242efed6f212","9ae391e5a2e5de69","9b7672cb9f9c10a9","9b8fd624e2ca5e40","9babe231f5f81af7","9bbf559b7fb13047","9bc94a4885f45878","9c329b8b45e8d5f3","9c3f272572d4bf23","9c60fa742bf7d304","9c71ed6b43f356c1","9c8afd65462055f5","9cb7302f1dee1645","9cdb711200b95814","9ce4254d49d0567f","9d06308ce5e5a5e8","9d15f215e9292b0d","9d265a94e0f526a8","9d3a26fc8e6a9b5c","9d64e5fdfc9acc2d","9d77cc063522cece","9d84697dcd4b7533","9db2152b8d1ca645","9dc09a7cfded977a","9dcceb93e87333cb","9dd7ba3eba639402","9dd8afb90bafcd57","9dd912a8b7f19b16","9de189ab08473137","9df3c4913c557113","9e01b3c20aee41f8","9e284108065f698e","9e31f82370a2f5b3","9e58d34c61cce862","9e60225cd98e7c50","9e6475e10b303829","9edbde8d2236d84b","9edbdfed6463faa1","9efac3d02600818e","9efeeedec39b24e4","9f09ff3b44d1e5e1","9f1c4f591e958cc3","9f237c301f89a332","9f27121e9279a0d0","9f5d303b35fd511f","9f620c878e21b8ef","9f6d1acb57fd464b","9f7f93ec3751a072","9f9ed3141afef0b4","9fa3dc80477061b8","9fd5f87dc5a9613d","9fe1062b7bd5df35","9fe6abba850e84ce","9ffa1870ea96a6c8","a0016807358b2f43","a006ca6a2a61ef16","a020203b6d472c4d","a0222140e9814026","a0290e8c2e9c4060","a0366735e5065dc9","a03f6c28185e4522","a04601d93b320829","a08f3433cd20025b","a0996f12799592d0","a0acf4679f36ea31","a0f39cd01256f6aa","a11892920aeb9210","a11adcbba555832b","a129c5dc76340934","a12d938afdd489e0","a1443b662934d8ee","a152df6872cf52f4","a157ad795a0f54e1","a157d069b9806a31","a164c98c0df300a2","a169ea97103d29c7","a17bfa7a67939c2a","a17e90b2ba3d269c","a1979517e6fdfadd","a1aac26d37378beb","a1abcbfa8df9ec0e","a1ac6ede6622327e","a1b2fc9fd1b4e8cd","a1b4de900a8ccefe","a1c124dc0359116e","a1c99657c8ddcf0f","a1cee6951ebec387","a1e8a772912e4c7a","a215f7ca7c979068","a26099930a71751f","a27404a9b76871e3","a278c36bb4b80fc1","a29726a7a4a12017","a29a6755f69b3c75","a2e1b3dd9b2e1eb7","a2e349113ace0f55","a2e7f772925823f2","a31ba4f2272658a4","a32e6d480bf482f4","a33c9a919529d31d","a358392ddf90f6ed","a37c0fdd0b7262af","a37d58c799b9633f","a39e92d7524dda8d","a3ad57ab190293eb","a3b07696d9ed8e34","a3b8a1f6767dc29c","a3c0d3ef4274c4b3","a40b3e9dee20942d","a419019a7bfa9552","a4655f4468e2b204","a488575a9695973a","a496d741e0bbde13","a4da38441e1d1146","a501189caef0344a","a51f8624d22ed114","a52b915176af4961","a542a6970ee6cf69","a560347c8aec63b0","a5dd7159ab589aff","a5eeaf56baed1efc","a5fcec2148d8d0d5","a60b88e3d0827493","a617e54f68791deb","a6491db3989f03f5","a6500746dfd0cb34","a678b7d6ef155a16","a6b719c488978de8","a6baf554faa0ad68","a727a45e6133f614","a72919912e9c4053","a746d5c008a1b1a2","a7707eaee00b494e","a7b3d0038da65fa1","a81562ca9cbbe6ea","a8477de9cd0e449b","a850a5ab4554db17","a860af919df77689","a868888d1d53a181","a88a41f4e6248584","a8afa770601122b2","a8b55382602d2476","a8c70b2452185884","a8e569afaab5af7f","a90605715f5e2773","a90d768b6fe767f5","a91b5b56d4ab390a","a921ee1cc14ee98a","a941d91823af77c4","a971c7ecd3753598","a98ea81af61fb5b4","a994add727bf4185","a9957c09a2c534e1","a99e469bccd9387b","a9b5f7a6395c8d40","a9c5d500f22b6c40","a9cca6e77c767a93","a9f6f2a40270e6c0","aa0ab018b67ae9fa","aa29d356d24687e8","aa30eeac132544ca","aa4ba577a4936dbd","aa4c94980c401d8c","aa61087dc3f7bfd7","aa6d3f0131ed3403","aa6f08dd6a3f5d31","aa8473c0d637d330","aa96566860e1d228","aa9b72458870104b","aa9fae4b01d82957","aaaa2589ec411961","aac2488814a319d6","aac695c989ca409b","aaf27b8a4dbc90ea","aafab6cbb5482bb3","ab04b1bfc87abf29","ab2234aa0bacd4f8","ab4b6397221c7f53","ab6acfbb247d4eb9","aba6d881b0837c3d","aba905ff2e5bb77d","abbc84c6fe4b2148","abc58eb747e9246f","abfdb9a9936bb5f9","ac03d64994739755","ac16cbd6704c6790","ac1ab1b6f708f3f0","ac20bf4aaa5886c6","ac3c8af0d4901d3a","ac3d18f7ea9a493b","ac74e11e2ca130c0","ac84ffbe95a531fa","ac8bf43a224179aa","ac8f3d24cd1809c0","ac9ab6052b2cf35d","aca359503fe06fdc","acb85a7cd88e9570","acc6c15fff16c57f","ad1912c774289f69","ad4c937e028f91a2","ad799e9b8db244c5","ad7da40537e82283","ad7fb7dd810f5cfb","ad82a064b390fa92","ad84fc51217983c3","ada24096216046e2","adb023802af449fe","adba39cb473bd835","adce647b5c4c2305","ade44bf01dac6004","adfa714f6137ff29","ae2fc324b34dedcc","ae3bb3e09594c97e","ae3ca746686685f6","ae77fd6ed48ce698","aeb394dcbb00285e","aecbd3902433429e","aecfd7d032f7b836","af32a55031582ff6","af4f0b9ee49a1324","af574f99d918835d","afa202c00af369b0","afae4b653128a3eb","afbda22acf2a28bc","afc2858987cd5247","afca68650956b0e9","afdd39891151c7c5","afe4880325a63299","affaf82dc85cfa53","b02958b4cf806ce4","b030da682c8c34e4","b034e7da44e3fa30","b0363b5d1b993689","b055f1cff75fe567","b08c51b26133e368","b0b928dfa4d184b5","b0b9ec82978fda1e","b0c482ec65187bf6","b0c5aae75d405681","b0e3ace1a9a0b8ef","b0f58d2bab950edf","b108235c15bfc63c","b10abad09bd48052","b13ca1bdcbd0f1fd","b1433caa019e5b5c","b14d1429cb968337","b16f404d1f28940d","b1b9404101cd5b47","b1e2b32991abe3d7","b258704045466934","b27088b3b0887901","b27ae34571810c65","b27d4e9c1deaab18","b2989f165b526d26","b2e908af081baa5b","b31007fa4be2faaa","b31dd5cdff38db81","b3213e77983675f5","b33d1e32192f18f0","b34864b7bcb34d79","b37415199222f355","b3875344dfb9fbde","b38acf3c81a2f910","b3945b5428233a20","b3a382ef3399d377","b3ad432334324325","b3ebf9a320f10129","b41e46a273246c76","b439848dd1f25d2f","b44bda07ef6127a3","b471f2433cd9ce8b","b4777df8cd76f21e","b48a42eaf5dab36e","b491ec43cc22ad57","b4c7b33a32f70f44","b4cbefed3b708fa7","b4cd71a2d5fac5c0","b4e7bf283092a80e","b4e8cfdedb7c1180","b50b1c6dbc5e477d","b5106e81cb3a2b9d","b517328c07905972","b51990894d68a629","b537bd6f868e06db","b55f8e3e2d019154","b5667e24af158d16","b58896f5f2e4670b","b5987a7d97bda571","b5ba8efacf185d1c","b5bb7ebd42666ea3","b5cb2ec1dc8d8cbd","b5cdb77a2528ccec","b5ce4a5211578ffa","b5f34e4ce308e79c","b60b839a0f6f7e4e","b61523ab02a82dc9","b617d073e45436b5","b6200adff2c425a9","b6220571bd1ba471","b62975c38b68bf51","b62ba0ce815b30ee","b62eea062eb45588","b63e188362e09b8d","b6429cd5565e8817","b643579207ed155c","b646de46288a55aa","b6694d5e58be2102","b6774c121201a728","b69e4b5465a53bdc","b6d33fa9fec522c9","b700e739431dd8f5","b7031002106597ec","b70c819f93f0660d","b74e02c792829c57","b753309170b4e499","b75bb7dd65af03bb","b761b75b0d255adb","b7d6fa0854803eaa","b7f5052b9fea1e39","b7f794ffcfb808df","b81a12109b087266","b8227767e384bfbb","b82f7f28d3364518","b839d75e1cd1d53a","b8504b2a839590a4","b8974e921e6b9e08","b8994e9b9620d133","b89d5699c6aff0df","b8cff2ce995fda10","b8d44ebec0281f6c","b8d63eb25f6c49b8","b8de15750378130f","b8fafb6ec8d43ade","b90166ed7b46d845","b90bd745d7839833","b90f137ac4e33dd8","b91962166930ab18","b9378e73442c0465","b93a9c6f382fc9e5","b993f929498b29bd","b99f338c2bf7ea44","b9a58b4d8dbd7cff","b9ec220251c7138c","b9fe24a35540eb69","ba13c25817886ce6","ba334df08451260a","ba39d2e2ff1c5308","ba420104ec593790","ba470ada3f001d3a","ba8489822abf7866","ba9d863717195451","baa07d4a14e163e0","bacac1889075296e","bacdd87e530d8682","bae53468b681811e","bb440f5a5098cc32","bb65c1a836899948","bb727a655339d5ed","bb8281176693d777","bb95444191f7cea7","bba799d1a8e9f6af","bbb79ec579087573","bbc6e321acea9387","bc21ac8fdfa7bd57","bc3327d545d7a85d","bc6f5ecb17698cdf","bc880df3faa40609","bc8ffaff6ed7ec2b","bcb7217b632c57cb","bce7224c9f92904e","bce8875f64124521","bcec1bb1c605822b","bcf5a974c230627c","bd010a61a6ee2517","bd1ebf7140d0d3fb","bd5fcd63df77afa1","bd8e984fa98d52e7","bdab3a64dedd0966","bdb5ed4615a3b1a0","bdc5428e20f46be0","bde3992f072db673","bde8336122a178f1","be166c5b6ed25f53","be17516c78ebf228","be254c5eaa9e2804","be2ba718ef7835bc","be3aa44e382fc9d8","be4ab2d6ba958670","be7f17160a96c692","bea19b50b61c2cea","bea6bb9eaa9fb13e","bec5e99ef417d452","bed23ef91ebcf7e9","bf0a618617a29140","bf1c053c41ed017c","bf1f001578779f39","bf25452865f84592","bf58650e134c98f0","bf5b4a61d171f2b9","bf7fef32b7299d3c","bf80cacb052a908d","bf9f4fbea60c2dcc","bfe1da675dfcc961","bff36f40cf9175a8","c0291446c801a978","c030eedcca64ede2","c03118160b7b2124","c0325b4346ba9ffd","c038cc3e0ecfec06","c0399e45e5d36165","c0543c5c6baad840","c059fac6fe484298","c062c41dcfd013e3","c062deb7aa781697","c08666e1bdda47cf","c0956bacdfafdbce","c0b89996457c46b0","c0bfb7e9ff5db60f","c0c7e78f5739b0d3","c0e322d514ca3c09","c0fac0ffd1b82445","c0fac2cb28acb9d1","c0fd07723a6efd36","c1057efc2f91d49a","c11e92105c9fe6b4","c129af8db99761d9","c167baf88701bf86","c1681a775b658a2b","c16d2023ae5446ad","c17425b5f7233303","c175cf19fda470bb","c1954fb292b93228","c1bde6edaaa8b635","c1d136e1170046b7","c1dd468ba2e31cdf","c1e80b1353cf3647","c2101806713797c4","c2143a95c041513d","c269c5490377cb63","c278fce107ea4631","c284dd9b809f0a7b","c286bf6265ff5c1a","c29a310de161741b","c2a0cac51a9ccfc9","c2af95db73cd1c5d","c2b2c12a5ded8330","c2cafdd5edb60c09","c2e1131900abaabd","c2ee8d1dc39c4d99","c30c88b288a1e380","c3101ee5fec5f9b3","c3298a3a8b68bf5e","c32dd283550543f9","c336853b740e3027","c362f8f4065517cc","c36b483a61226282","c37aa85ffb0cd095","c3875bf8279cffde","c38ba609faaef4d9","c39a55148321c760","c39bd7a4061633fe","c3b45541e65deb3d","c3c1042744c84a0d","c41c0ac02135b7b4","c431348989e88caf","c432743bd61e94a1","c43f0ea5f9a210bb","c451b0c4f32f2374","c4b8a8ef00dc5ba1","c4c24fb8fd21ed6e","c5069d1d0898e411","c50f6e8ca498550e","c514ff5583e85e77","c5216ff796fd8963","c55e82f840bb2d1c","c56196b651176280","c5a14ba88de9a52c","c5a2ed9e38c72e1e","c5ce7830b03c3dac","c5e6187092e42db4","c5e846a83575c01e","c5f350602b7cfc98","c5f7cfed2144913d","c612e30a81e4c498","c640a2ebefbae5d7","c656773673ae5e30","c68b38b004cd690e","c6a75bcc3c1dee94","c71e6821ee53deff","c73cabcb0e475421","c74e3756136c6c40","c74f4530b90ff424","c766c9425be29e16","c77611db50c2f5f1","c798d81af71bd2ac","c7a5ce6587737d79","c7fff1220ede68ee","c81ead4e29693dee","c8591de74e3b5a61","c85ea13c5fffbd90","c8756de09ac512b8","c8885885e9c651e9","c89141005c2b299e","c8a1a10bbeccdff5","c8c9d8ec36f83d68","c8d719585f4e7632","c9067ba3e8d0dfc3","c91f6334cc627cde","c926e19e308d4d88","c932ae30dde4cafe","c93b9465dad4174b","c94b76fde7650083","c958d611c5680ffb","c9712de507a626fb","c9a440fa6440ebd8","c9ad76ec8c231386","c9ca8cb8e9f57ab2","ca034f62f211ce9e","ca1566fc7fbb8f68","ca3b2371d220b25d","ca4ff6bcc403e236","ca64cea7edf0008d","ca909e255c65309f","caa726fcda09fdfc","cad724c9bc633307","caf254622bec08ac","cb130e56d7d56a38","cb2edc02bdfd896e","cb56ac18eea2f988","cb7736440cb8a188","cb9a8ddab4ff6290","cb9f9efafe5e5da6","cba60ab3d9e1c185","cc17e188ac381d9a","cc2d62abf24a699d","cc3589d68a068d10","cc5b412700ebce7f","cc69975ab7265f42","cc734deb57425d11","ccb5e4d8f95eba16","ccb75b8b3d49b6a7","ccc172a5cc0bc0b7","ccc5358316c2117d","ccc6521cc07a60ac","ccd8ed653692cd9b","ccf61e5ac37cd632","cd34d3e2c23a7d2c","cd37804efbcc8db4","cd55eb018cd38641","cd598b240b8869bc","cd5b277ed4ef164e","cd6f62808195cbe0","cd7277497729705b","cd8a76506c19433a","cd8f4ba30b88908d","cd9407201559b7ee","cda2cc86aa0d77ae","cdccd37a30944bae","cdd82777d51a3e77","cde224b4f3585462","ce099d24cec6a000","ce32db92c6c6776a","ce3dc185b07e478b","ce6b03e1a89f91fd","ce736957fa04cc05","ce7887a7dd0213e3","cead0192f6fdd446","cebea046aec9fa62","cee52a8c2b84188c","cf288f5d23e8522f","cf35ac33eaf21487","cf37ff76fefc414e","cf538ba57191f87b","cf544377927b3565","cf818f7d629529db","cf876075ef58b59b","cf8f53d73231d4b9","cfb0b0ce46d04754","cfba3b20a906ffb0","cfcdc89afea89b72","cfce1679b50416e3","cfd3e461fef72e5b","cfe2ff31c6856503","cfe94566b61de176","cff58f82173b773a","cffdc2e1b9c183db","d004f233e5fd06ef","d027a7336d53ca91","d059815c762f1c7e","d062ea9bcec2aebb","d07b89b4606199d8","d07f37f22c622650","d094e9cb743c8405","d0ac2704b4cb2224","d0adcf9e6c2d459c","d0cd0eeb045f65cf","d0e6218292ad2b54","d0ecc17a668555bc","d0ed1e2c045b6c22","d0f444b8378a3daa","d115ab769079fbc6","d129df2c39b64f90","d14db24c0089df00","d15991700b8869c0","d16a465ac3f5cc1e","d173a14fdba921d1","d17511f00fd015d0","d17b8e310893c04d","d17de8947594eddc","d1de394bb5c76255","d1e138311dcb7231","d218fcf67a38a5e2","d2456f57d43e0eef","d249f8b18663b8dd","d25f8ed333ed333d","d2633caf54668eb5","d275574e60d10570","d27f2b216f4e1865","d28cb487ab00d61d","d2968ce42194cfb6","d2a08ccea2dfbe08","d2b90daecc675f9a","d2b93e897915c58b","d2b9aab538d632dd","d2f0078e41ccbf5c","d3131cd50082c459","d32f63e3f1adf359","d339a61da2ba79bb","d35fdb1b062ea699","d361ded0b2ab7288","d36b5a531908ab77","d3890ebfcb8d3021","d3bd1aea39b6c1ea","d3c68552e01292aa","d3ce11740fbbbd3c","d3e01ec2f1b531aa","d3f86b7a4dbbbf70","d3f8fb0d8626e4a3","d4037b6a175776f6","d413be366b9d76a2","d446e8aa65671696","d466911019e6df4a","d4688b7e561b6e12","d47a8ce5b2a855d5","d480dba21a9d938c","d487cc26e40b9212","d4a00c2e2e1f494c","d4c932344fc6f592","d4d305086f7b1436","d4d9fc89095b2957","d4f8202f389197dd","d50490a3de49bd91","d52a3c200f5e2034","d52cafe906057aaf","d53018fc0b88aa06","d53cba7b522fedd7","d54cbab4024c2a36","d5c02982186f1570","d5c4abb1f032b58d","d5d31462681885f0","d5ff6b04d10f3aac","d60725abd6b1208d","d62ba8639d013ec5","d632cfea5652d8de","d64640228d25b590","d64947c51a040799","d654408cab9519da","d655ae5419307636","d68afab2dfcecc6a","d69639d78795e4cb","d6a60c54d21682a6","d6cf1352a361bd44","d6cfaeacd4a878b2","d6e93ba15239efff","d6edb4d88a4b470c","d715624bbcaff9d3","d716e11f17db4ead","d728766154bfd2e9","d73f2a06f5d225c0","d748c751435f1893","d7654f505f031268","d777fd9c49a03ece","d784d94d54819563","d79c3172204d0dde","d7a4ce1889de1c36","d7b17c01a25acafd","d7f42f2b4f9da2bd","d7f70d4e247deb7e","d7f800e6b8496ad2","d7fddf16b59adc98","d8292dc0150e4f3a","d8354e473048ab81","d83dd414db719a6c","d87605d471c12e02","d882f68717f21899","d8ae5d9e8e479cee","d8e42714c878826e","d8edd4d26c193864","d8fc6708fe4a346e","d904355554aca093","d91f0cf18ea23c17","d94fb94e6783dccc","d9579a36a5c52fda","d977232d09f6c6dd","d99b3531eabac4ed","d99e03d0e20c909c","d9acf7609bcde2c6","d9cb9cbeb7d9a65a","d9d5ce2e547e67cc","d9d60ea378bdd1ad","d9dbffac9d2cb3a8","d9ec2d288dff53e8","d9f54ec595b08ac9","d9fc313024da0ff0","da0bb63f60e35baf","da12723aeba49a26","da4f123f0b88693d","da5c746b0063cd21","da79fdab79ff48c7","daa8c0a014e9ee24","dab2194d8d7b02db","dacf11a4949f55d2","db0554c680505776","db405d89fd649aa7","db526e00fb4c68da","dba83dd13d43d789","dbc745f908ddc01d","dbc81617b32f3a5f","dbcca4e7b1c10141","dbe10c3c8195b9ea","dbef35061d0d8eea","dc26f7c4dc3ebc9e","dc4d98fc12930ad4","dc52c7ea3cadbb6a","dc66c10f9160ad5d","dc8629847ca490a2","dca67275f41bb0ed","dcb3d3eb7e716569","dcd6322d43fe3107","dcde9cadbd96b2d1","dcf9b8af6578436d","dd2113dbdc01a2dd","dd2421fe0b342bee","dd39d73040200c52","dd5a8b94d45b17aa","dd6b6fb70cb00589","dd6db0deb548811e","dd7677e6cbf8d27c","ddc281f0aa5b625a","ddfd0f0d9f28316d","de02d34af3744cf2","de0855e056d411bc","de0c962223683dc8","de292dbcd931a256","de90a6841a4d6a9c","dea870a791d3f875","deba8dece2fc9536","decb706b1573662d","ded1f7edcfa32cf5","df11404ad3796c2e","df17d63e8e261b5e","df1f13b013219ee6","df21679cec6a62dc","df2681c488fd60c6","df2688b837c2b528","df2d3d2bed427b47","df5e209038e6e8ec","df6ace022869bfc4","df98884081457b02","df9c5d56106b7c0a","dfc56820eb5edcf0","dfce057dbad596d5","dffc470c56b24350","e030809079052412","e0333f545cfa6892","e03bacaf1e09db03","e046728ac48a1d3a","e0876542c0badfc2","e08783952cea313f","e0a70731a97a3f2f","e0dcafae376150b4","e0e8c5b6d5696c36","e0f60998ba2c2d62","e0f92b8c54574e68","e10c2521173bbf75","e10fbad5a68c79a5","e125691020aa8a4a","e13062770efa840d","e1317cd56e98bd97","e141b4b0c4e5f76e","e14bb1fbd14537ed","e16d176a3546436c","e17e4f69b8310195","e18adbcb7d79037f","e18ea7ef8f8c4757","e1a52b4742224c0b","e1ac642b99546d5b","e1c2be7e83246e42","e1d4018dfc74d213","e1d9548c588f7f12","e20a3e996a1dfffb","e20c53ee41ec85f4","e2127efec3d2930a","e218b5a345bb14bd","e24c8a7609dcf9ea","e271c2482ac6a608","e28a627e0b8bfe9e","e28c0722c1bd7ac2","e2a71d3b25dc2517","e2a8b249b3474459","e2bcb8ac1c5a25b6","e2c03bd18ab99323","e2d4638ede0d0f5e","e2e994e0c8636c54","e2f07551cd63ddf7","e30fcb21d177c983","e32654a7ca41219d","e32e5ce6bb92b510","e36abb205b69d4c6","e36e3b40f0ab80e6","e3888e4f17e37c95","e3a39cc2247925a4","e3ab550cae750d2e","e3ac3744d26be5a0","e3c8897a63279cc4","e3e8213d27129e05","e405f92af4071ef2","e4219d2f39165325","e42b26aaff8387c0","e43769f85df8bad4","e4421ef4a493d728","e445860320d8a1fb","e45d61edf511370d","e47cd1a3c180ff31","e48e9a10c0620d50","e4a52c75f1a23cd9","e4cbd24633854980","e4ccda310113b353","e4cdca94f9d49e1c","e4d2ad39ac9c875d","e4f238569000dde0","e4f6549213750842","e52d0cba46b6e6f8","e5352b80eca5a1ba","e540f24916eeb65f","e55367ea1be84004","e5721491673d16c9","e584f5992b530b71","e58a36ea9694298a","e5974e810440b317","e5a002b2e6672b52","e5c16e82b2b1ba68","e5f06392fa345cee","e60ce81ad59604ae","e61d8b47462e1693","e626baa560a95801","e632b707f7482ab5","e637c85259d74ac0","e6396c59b3709d83","e6401d5864efd832","e646b364da75be62","e6491741e218b2ed","e6648fe712abd529","e6650cf38f353911","e669b553c57460b1","e671c6027a03a4ac","e691fad5e7303aa1","e69c589307078a8b","e69efc64fa132452","e6a73899ba3d3531","e6e0a7f16e7bb9f1","e6e494f8f3dc3344","e6eb3e1c6d3b4116","e706f48a026d46aa","e713833f397838cf","e72a3bc50fddd15f","e73b96d3f20f94eb","e7510b4f6b8c9929","e75673d72da855f1","e75bde48e3ddec02","e75d3074bbad61ba","e7719b60cfb74566","e77cac027917df16","e792c5e42fd870ce","e7be92083e78bd34","e7d3acc979d7d1db","e7e1e9602fb59436","e7e6db7167b34223","e813630e07d43420","e819f82c00009640","e833021a399c09ac","e83be01685e71184","e857f767a3225083","e86349b77c9e059f","e882bd909147142c","e8adf104e8efcbb6","e8e28ab8ff97cf6e","e8ffecad4995608d","e90ddb80a624f140","e95d246c8213ee70","e962b1940b886a44","e9698d22d91e756a","e9a3f29bc1fda1b5","ea066344394fe4a8","ea258b3478e7e48e","ea3696a90cefc7eb","ea60051330921787","eaa83c651692e215","eaacd5c644a10d90","eacf0d69fbd38489","eb027eae1c473142","eb101857fbfbaf81","eb18d9af8bee6209","eb2ca11680395916","eb3613b9c98347a7","eb3fdc9d709971f9","eb54e8dada58a68a","eb9568e4aa9d4e1a","eb9b6cea46246386","ebaea59a413cdb10","ebb863bbf46d1841","ebc43a6249197bd8","ebfa8bf4b6cdbe76","ebff884545c52a5f","ebffe5cf948f717d","ec12e4153c8162f5","ec5916b18480c8c9","ec68d0a8f3b12df6","ec70a194a740009c","ec859c7c3afe4f54","ecba749476daa5fa","ecd0c20c1318ff28","ecde86196aaeab01","ece81965cc7165b3","ed360c0f13795cc1","ed431e27c249c631","ed48e20ac8228e4c","ed61ac819721eaeb","ed6b9b7b641e1a65","ed75e98700d12a03","ed7c92e5b6ec92b1","ed8cea1be28d2f03","edad71aa19238054","edb6c1112a6d08cb","edc4256932d3d8e5","ee03a104fa28a47a","ee0f2e70f84ee778","ee41d028e3a424f6","ee6ba82cb00cd756","ee6e137859d23e4e","eeac62908b96bd82","eeae4ed210303c72","eed966efd504b931","ef1573eccb903442","ef19e532685a3e72","ef303652568618a4","ef6be751a906c1af","ef794966d8ba0132","ef79cba22cdd9ba4","ef85d5d085f3fc90","ef86912d7859b91f","ef89f85714054143","ef8e21ee29281780","efaad7e66bc6f238","efb6584296c3c200","f0056795d65383d1","f0492f745b898dc8","f04f811f14e64eb1","f050e4b4919b9ab8","f059f59308056ec1","f091843d7370c23d","f09cc9f5e137ba8f","f0aff60b6f0c24fb","f0b43551d152cac1","f0bee39063c18128","f0bfaf2cf27b1cdc","f0c9512b1dbb3673","f0ec46c9fba1e4f7","f0fd531f033ba0ff","f0ffb03329627867","f106fa02eb28dfde","f16b5d1915a99247","f18eacff42258e67","f19a654f82328f59","f20e18a3b0527583","f21ed799558adc03","f22df63197022d25","f230763af7ed6228","f2377418ddbb934a","f244b024bf8ef0d8","f24c0a0c7e7729f8","f26cbde6e34670ae","f272720f302b8227","f2975cb68798006e","f2bb661c2639f2ea","f2c05f0dfe82cf6d","f2d16b4cfd6a8ea0","f2d511891bc39323","f2d5a32bb8d2b821","f2d711c986992c5f","f2d8b629bea64ab9","f317eb57c29d19b3","f31a713b3f0e53d9","f31c7c05a8c65623","f343a577e59b6e6b","f354c6771a2b9b29","f35f8dc48793b7da","f3820c4c981e049c","f39e524182147ba5","f3ae8ad25a5ae1a0","f3d197cbfd0208e1","f3dfd321618841f7","f427a295cdb5407b","f42ce32c6e3bec08","f4321e29792ba331","f4810681f193dfd1","f495ad647f97e66c","f4a08b5e6f6c2e90","f4a19d32f4b746c0","f4add1631bc40473","f5276521606b9307","f54c694eefc4d126","f58bd43fdf319b7d","f59d2afe13c483b2","f5a4fc09ecdb7645","f5a5e575a4605011","f5ac000b26fe89f3","f5b8f23188c4d9a7","f5c1fbd15f07e7bd","f5cbac4eeae0b8e2","f5d7f7b0d4b4059a","f5e79110ed96a8a4","f6385f844c955d36","f64827d2c5ea69de","f64eb700a2068892","f663c6bba66d3cf9","f66a64d98d0dc47d","f67ecf47d800566b","f683d30654ab101c","f69fcec4bcad1dfe","f6b1e76c4ed7a620","f6d9ed0a4d7ccc88","f6dc907e66a06228","f6e8d3493ea9d141","f6f4ec8a0650701a","f730ebb03d69b4c0","f735712eab385ae6","f74bea5441af742c","f751db2520cdcbaf","f7632a6ef2e1b53e","f770c2a02364ae9e","f78254ef6a935e9b","f7888af08db3dc74","f796461e4ea7525c","f7af358431655782","f7d611c0b153fe14","f8285d7030948778","f82e1fee6a82d346","f82ec7f8000b8b46","f8411800f229c876","f84a04ecf8ba5d78","f8603ca8941daef8","f86cfd74c7b4ef5a","f879f06d6831a5db","f89ba433e0d35a85","f8f79ee31a001c0f","f904b76e7e68ef5e","f926443eaded8370","f929b6e47b7538b8","f9417ca16943bf13","f94672e21c1475c8","f95c86305426ac38","f9652825993443e9","f97046a19c14f415","f975b9a8e7c9144a","f992e680a736cfc8","f9a5504c4f824004","f9c3b7c22e2dc0b4","fa1685723a5a0334","fa19004acbf967ea","fa1b775787d71f29","fa260a4296e44dcc","fa2894f6616ecc14","fa52bacc8a024ad8","fa653fdc8c8db308","fa688008dce3bb32","fa88ae3a2ffd95b2","faa7e5acc4c47588","fad29663815014cd","fae04e659e487bfb","fae065ce5a9f95fe","fb00d65929b57a1f","fb2379121fe49086","fb2a3e97cecfd647","fb4dd593d77ec669","fb689014bd355aa6","fb7d066e6396223e","fbad4475ae65e75d","fbdb3a24f8e1eae8","fbef5cadeee95fb1","fc05e8b0cd2ca5ce","fc454a2fe1453009","fc7554775f040099","fc805579c5f1c2c7","fc93b34a60131fe0","fc9586c857ce477a","fc95c2f0728efc16","fcbe75c7a4097d21","fcc102f1f829ca41","fccbd4e3441291cb","fccc667d1ce97649","fcd47f1d3a7200ab","fce6a7c9ac8f3449","fceeab722d193fac","fd0dc98d6ff4e555","fd139edc46e2646c","fd15c30db6a9bb13","fd1e4adf5df734b1","fd1e722a522c1eb8","fd3ca2ad1d2ca54b","fd4de53c38ccad00","fd81e49b228ca155","fd820e35e7879969","fdb39564c0c166f0","fdc32d4d4c80ad99","fdd8b13f245da441","fde296415cc1cd93","fdfd1842cadc290c","fe014157f3ef388f","fe03d3f0bc14c74e","fe08cdc69d03b614","fe18e31114239bc7","fe211043a0146b13","fe35540d00aae4f9","fe86e4b12fc66207","fea25ae25898e398","fea80199527206dd","feab067c2bd2fa34","feb87a1023338c54","febf2fea683f3e8a","ff0998109e8ca7ac","ff5db5a1c56300e9","ff91730e57c5a752","ff9ea9c81f33463e","ffa65ff77d36f71b","ffb02cce6ce294d8","ffe7b628dce16814"]);
+    const AUDIO_KEYS = new Set(["000fc253b6c9ee5b","0013f93ae2e336c0","001ec3add87b8e93","003a9b12b77c165c","00753278ecfd1de0","007df446ae206764","009defd60b24c54a","00baf9a308ccd5f9","00c1c4c4d5e7a556","00daad4625e18f6e","00ddaed7dd5ec231","00e69a3b62dd2625","00f5345a1fab6966","010057bb4027a559","010674e91d468903","0120363c15c87bd4","01228eb1e1bde7ff","0139aa601cd6f364","016c2ed26e511300","016e3046700938e2","018c7c68c872171e","01aa57dc6758d4d2","01d81320dd54df18","023d3f0b982a05e3","024a9955ac47c7bb","0276e194261e669e","027c7cbe85193a58","0290305552a12207","02c5e12ba848b609","02c6c7bfeb127d95","02fda1292659f70b","03207fe257d37f50","0340ef56d1822b4a","035eacbc96764a7a","036699c9d8cdc711","038eb0865f797144","038faba54df6ce75","0394a8b3af3c5b19","03969a66ea760af0","03c4efe73d9f6b45","03cc1b2f5353cf7f","03e1124b44d60d65","040d5ab691cf908c","041713dc785b141e","041c59a575f4aad5","0444571e19804b2c","0446af0f2a4abd3f","044c3f6cbac8cc9c","04561524d5de495e","045b4e37585bfd27","04a2ff9b4eaf1915","04b5c9781dac8dc8","04c7b3e5fac63a61","0518d80173be3365","0544cd753e707271","056eba884e716f1a","057a5c0485494012","0598e0b1eb2b7f41","05a7878b90f8cb93","05b7ed5814d3eed0","05ca012dfead4939","05ed07c5003587fd","05f350983799b75e","05f46ec38bcb27ad","05f93e82646062ba","063ab60d806d0103","06664e4f984628dd","066c78c9982b3aa7","06bee2335def67e1","06d90da9bfd44635","070123e30d2ac193","0733c9822f992330","0733ee24f26d8b28","07438107e6561d03","077e8091449924b7","078116860199396a","07995799fe284d8f","079b40e9b6b8ce13","07ada783b0c2b0ff","07b97936dd839cbc","07e82961626d78c3","0826136cf634a342","0842582a95eb1658","084b6664092ade8c","085cac642f19f556","087cd6effad2a34d","08e1d3bfd434a6c3","08ed56ccc59ebdae","08f899d05f5f81b6","0900f729e2ff02f3","0939aef6d49b6470","094c379e5fcb53de","094db33dee6180c5","09538b55082ec77f","095d9ec9d9132807","097d57788d5aabf0","0989ade7f965b523","0998e1ee533393fe","09cca65c96d141f8","09e172406845746a","0a2a8315530b9671","0a2c3f196e24d2a9","0a2f9973e983031f","0a432b65cf782ecd","0a5384540aec7ed4","0a5ef96db92ea855","0a8550f8531c2384","0aac2eb2a4b665ee","0ac94bc6c5d21ec6","0adab92a929eb8ce","0afcb9d37981f77f","0b0d5eef99e278cb","0b2cee032cef194b","0b4fb4515b8da71d","0b87d102886c2e1a","0b8b029abfd96592","0b960e49e2089311","0ba0ec39e34e0e89","0ba79ca0be2314b4","0bb6b158058c9246","0bbe720c87e21be2","0bdf6d131940ab13","0be51b522d4687aa","0be96a55fde65929","0bee8292e64f4e60","0bf07ded5755f30f","0c1648e80f554ef8","0c1a7ee9901d5529","0c34289d6745cbef","0c5524ed8fe2a717","0c68a012eb400cca","0c72450618b9a630","0c7ef6430cd0ee3d","0ca81a86d108e23a","0cbbab29ca2637cd","0cbe620143747517","0cf8967c43544502","0d5e851cab13af20","0d6d7dfdae62f255","0d7609e62d97abd0","0d859352e0658b22","0d900eca073e24f4","0d9e1bdd319642e3","0da78e215a1ce1bd","0da85ef471a2e2e2","0dc4f76479232abe","0dcf5b6a2acd6a5c","0dee66ef5618c3d5","0e03802375349ddf","0e4ab99958b020cd","0e501904ffa547a8","0e66460b09c665d1","0e8832421b5fa020","0e989394003f890e","0ea48fbbb74312e7","0ec0143eeb45bae6","0ec3affc61a9a0a2","0ef1078c590470f8","0ef6a7bae9fb380a","0f0ecd7ab39153fe","0f1b33ca45a1db46","0f1b7066edc20c78","0f22b625075f8f71","0f459d7204692f76","0f5012ebe250ff77","0f5babead92fb080","0f68193ad1699da0","0f6eaed120ee39cf","0f95504f3a093741","0f964e1c67a63ff0","0fb19dcf1522685b","0fb5b7effefccc7b","0fbedd9845aa841a","0fc6a04a2c1f2a34","0fd39f49739b50bb","101b89a9a6bc9a29","102a7dab8cc0f4e7","1039f3232ea08f3f","1054938309e3ff7f","107840d7eb3f8d25","1094f19d750ba22f","109a410375d54bdf","10bc9f39fe164db7","10cdab6e8b016414","10e8417624bff524","110708625b9faa3c","112353bcfcedcf74","1147216d99e77075","115b912d5d7bf5d7","117fc0d5ee6ab965","1191becd5169d749","11a3d6a1832f1d47","11c7d0329ce1319c","11cf650c901163e4","11e04da22a21fe96","11fbb71a48ed7d6c","120095588247402c","1206109196997baf","120fe8dcb793d4b4","1227d280fef741ac","1229525da5f89861","1245155d7a2bc4c9","12829bf1e58e2ca3","1283405543bfd11f","1298254ba09a29f5","12a91561224e5ba5","12bd36cad433d09c","12bd50cd9bb9e349","12c1d51501047883","12c9834a1c8d19f8","12d8361fe2f1af67","12df207de405cbf5","12df9952ac8aff00","12efcce2ead51900","12f9e57435adb7d8","12fd5c50a442f4b8","1309797369937b7f","131a0398e0980d94","131f1c76c17cea78","133bf3ac145a7806","134267b10c52669d","13688a1cbfb9e036","136e77016349695b","139fa8f6d6b6963c","13af45e1b8a0872f","13c90b8e1b8ee5e2","13d2066e931774ca","13d4b62bba41c423","13e8f2954b3bd2f5","13f8a8409c547a8e","14013fd281d55a16","14174041c8e5660f","142727d3761d2059","142f6bccd8d9ae60","14357b7451bcb990","143c25639a30dfc9","143d49093fd0cedd","14482c9840442560","14ae44446ea02af4","14d25e8b7c9dec53","14e2b19aa1a0c7ae","14e37d2dc40a2ec1","14f7b7e989298d53","15275e30fbdf8c3a","152e309e4a814fa6","1561bc05c89b25cd","1562c23eff736856","1566f3efc19839ff","157582f39678ef43","15851769d1a52a5f","15c3dc1f0332164d","15cd62762bf93038","15d54eba8ee9bdfe","15d608c289c30822","15e102b4519a4b34","15e5d961814a95eb","15e6039e38d64d6a","15fd9abdc0a6caa7","15ff75f9772f531d","161e19c49466e0ea","162b6028d534a4be","162d89b920580a17","165a9765e0b92f71","167dfcecf5bf6e8e","1680d9e5325def39","169e3c60d8918e16","16d03f570cbc3525","16ecc7b74a682525","16fb20de62a6b7fc","1755b6226d13ec0e","17772874f19c2410","1779a085b791f991","1786b8f065a22f06","178f9098605f44f2","17a66a301970e21a","17e3a7a6899883f6","181c0f9695033c10","181d5bc41ac99836","1839dccbca63a405","1848a3bed1cfbe8a","1853ce3bd66ae275","186638e73bc1ec57","189190e53f7a22e9","19080ed5b2b51dff","191340f08114222a","19138fe8cf904120","194ed8f7b5d8d759","19582daefe2b3c5e","195c098a3b3992c0","199c655a0d6f4740","199d105a827941d6","19ab67bc6ed4ab46","19b6b67985187a9f","1a07bf8efd1bb14c","1a369d00d8091e8c","1a505b6b4cda155d","1a6cd1741a35bb2e","1a77f33711501b7d","1a90912bf1ccf239","1aa867c66f78f30e","1ae710a65a276f34","1aebe47240ee32ce","1aedbc61904c5221","1af3e2124702c658","1af7106bcbd8e159","1b0c6795931b526d","1b0e574a0067c156","1b6592ec0cae5102","1bc34295ac29221b","1bd744433d1abe7f","1bea40ab411577db","1c52dadab368653a","1c541b5d7d256e55","1c8b31836731f469","1c929cd138d5df63","1c99f933881904df","1c9b32420f1e5df4","1cc79adc145a65e4","1ce22b5e6f58c93e","1ce8e268a976af88","1ce99045fcc95875","1cef2104e490517e","1d02958c1b60f302","1d86a50faffda191","1db2842456aaac7a","1dbf4a7f01e6069f","1de4aefcb535fbfa","1df3fb01737cbca9","1df9b89dbab691dd","1e195313f6afc383","1e31cafc0af17146","1e58f8715375bdef","1e7321290b0369c7","1e8fccad9ae11535","1ea23002347b9f68","1ea9a9875bbd2537","1eb53826ecb7ae84","1ec2c67f2d11bdbb","1f0461a2510c43e2","1f1059a37e94999f","1f3a487b5b9e622b","1f4f762dc74c88fb","1f5d32225e9f058e","1f67d6c742c4e4c3","1f94c782eaeab39a","1fa79e7b1148a9c7","1fbd22a084940434","1fd5837e797f247e","1fef587f5c84e00f","1ff83f99c046dde1","200d41a8e00bb34e","2012f9c7d9cff7bd","20168e331292c5bd","202e78cdf66c956f","20384969504d9aad","204ca0fedf7e55b0","2055bfb5c25ba6ed","206240e05e8db4b0","207dfb921c504978","20a313fab3dc25d6","20b32c20f20c70b6","20be227bcf579897","20e34fe631b067aa","210b2e4003308e5a","211c9842d98e0b7c","214c3bde01664f52","21552292548f8bb2","2162c1e130939581","217f3357f87e612f","21b62e8d6216e767","21b8673767f1cbfd","21bc02b5b4ea32e5","21f8553867e11308","221a99fd0ff6f5ff","223460032bd21379","2252263f2aedd999","225e4a5701f52107","228cb62215d3bfea","2290b08ab90a5534","229718d90f10e09b","229b94ce37fe711a","22a42bc6becfab3e","22b91d57d7531ef7","22b9b22f3cb450c5","22bdebfa63d69452","22c4fcee06835874","22e57c5b1f2e5d3f","22fa846aeabbebb4","2325d509618b2653","2353a8c3f83dd1ab","2370dba167f153bd","2388df30b33a2efc","239a1ac5d86221e5","23a147f66fee6dc6","23a312ccbc407018","23a3397bbbd46ad9","23b89192862bd918","23c26f68be4eefdc","23d65b50d3d132ca","23e7ffb217f96d44","23eeb9ccfd124e4a","23f7b7df30968e93","23ff4d4d155166ab","24216bd1a519d8df","2421cff115e17b97","245220e963ed7ff1","24609857245c8cb9","249a4342f1bc2f50","24a802d5f531acd9","24ac151d7f74993b","24ba6d89a669a5b7","24c7c81aa0114bba","24f34b22237bd186","252c068c41227a18","2532755eccdd4c6e","254771a9ebc5479b","255abba04328380a","2564fcf9571e2f11","259d3c8b9e8b5fa7","25a111dc6fdba4a2","25b1e6f5efbaddf5","25bf72aea91c00ae","25c33a2c04dab2d4","25c622a4d45cd916","25dff4457053d283","25f50e761bdc48d2","2608496389ae4b71","260f92013e2dc08f","2610365671f70a04","2620dadeb459c988","2635c07ec83a01d4","2638f34d20fafef3","2639794b0a403a3d","264228a9fc683525","2643fe13ab9a67fd","264d7e196db20a3f","2662edb5d20ea6d1","26c30e145b2fa1bc","26c7d3be4deaf1fe","270f20b23dedac44","27101e53b21b1eb7","2749f617858c1847","27822caf2a378031","2783e1f02fc9b7e6","2798b903e4b5b167","27a3c103ff52a673","27a4fb9b609084f3","27a99505678932f7","27f43fd10debaf93","2808b03d007d03c5","28147890e8682d04","282c08f2316634e2","282c1cfc2668f4d2","282fb73438466ee2","283c72051dea9843","2846662c7af06a70","286740ac10eedcb0","287141b3ffccec37","28a8d1876d4e05d3","28ce3b949a03972e","28cffadf2b80b881","28ece8735667edb9","29062d03d51429ab","290aa698f6dfbe66","2919d7572a9b938f","2923e22a61a7aecc","2924e479d196ffa7","292740d4da3764e6","292f0ecb6cc74221","293a0581a87aee7b","29447f9acc311c68","2947db0e313b1376","294f8e275e7e43ab","299ba41d52389d0b","29b4e92fa1ac9d67","29b974b298601c38","29bdaff49bf9f37e","29e9e1fb138ade3d","29ee76281473f454","29eef1c3664865ad","2a11f6748ccf59ae","2a39f6ee2bc04c14","2a585e44420fd510","2a80bd8639de8c3a","2a839d94c2fc481e","2a9a616459c1f628","2aa0c5a38a6ee1cf","2abc14d2d801756a","2ad2c4c00be6c5a8","2ae34b8f8db18087","2ae8254f5c7722a5","2af34bfa9a2306c6","2afa062357eea797","2b0835b1929b55ab","2b241be15de79c05","2b6d5522a9aed62a","2b9dc6e14e91db1d","2bb227539a01eb61","2c08e0a17481e785","2c10d1d88d54c0a6","2c1c2845429f338f","2c2dfa76c85706aa","2c3129b8548bd704","2c5048996ce03f07","2c6e6d8dbb1fc9dd","2c82dd4ac3ddf736","2c8afc6c5bd68dea","2ca9fdc6b6e989c6","2ccad5c14f0bdfa7","2d02b68acb1382cc","2d1f42db02a65ebf","2d29448e21faa2b6","2d601917e43150df","2d66506e7d1a55a6","2d93ee399f184cbb","2db4adb3e9c263af","2db59bcb192a51cb","2dbaa0c7dce2e79f","2dca913357c9d82b","2dd3979a42164d4a","2df2f4949c5150aa","2e1192cafe28f4cc","2e170622e7828f8c","2e22d05f0b88bd73","2e5ea02f94ff9d01","2e6e718cddc274e2","2e73852e8f4a2574","2eaabcc2093aec56","2ebf351a3b8d376c","2eefbaf35f8c45a3","2ef7d3e170509f6d","2f02d4b632d86704","2f580037543e3009","2f66816916d6bba1","2f6fefeb7f663e6b","2f728b5dd2cdc177","2f7cddce9f836b02","2f816258f6e4735c","2f85c2c75fece2c1","2f8ea3dfebc1c6b7","2f9f31a41402a83e","2fd542c920abc7ef","3061be8d34c6e9e3","309eaf714303bdb3","30a60ee90656f659","30a973770b27f1bb","30b32504081deae8","30c5cbbdee6e7e4f","30fbbd88511f3a08","31360527a3aee3b5","31516c4e9d2241d2","31882d90875da27e","3199b24c5f6fce36","31a8e9caf53afc30","31b259d05c5891ce","31c105a1941a8105","31c7d9ee51cc51dc","31e01fe01def9e8c","31f3d76f8274a2dd","321ac6bd8e5ef40d","32230046653e0aee","3241cd6f39dcc63b","324fc0c82884ee62","326dfe1375dd0be1","327885fd599cdb17","328ecd44522066ae","32a257f75d1a1701","32a55695c2efe6a5","32c131192d886b7d","32c6c076979599e2","32d94b16ffb88708","3347346f6dacdc8f","33579674d8d137ac","338ab5251ce79925","33a68d220137e15a","33ae66576d54f42d","33bfb80780805b2d","33c4f5492e3c4587","33d9a6aa6689182e","343f4f602652ef7a","3442e9d0120cdfc2","3448e3c7426026df","347cc8895121b0ed","348613cdb16e1c15","34a306726b2c8aea","34a9837a8335d288","34d5c52a1620e780","34f0c36b1338ab53","34fc26baa4bad7c8","350d621d5feb5bd9","356f8c17f2fc8fa5","3574e76da3ff414f","3579eae38c8831a5","35a058ce3bc04358","35aec44faec0c17f","35bb3af20c673c9a","35d49f7072d356a0","35d4e4c26d1037da","362afd750b260c71","3639f8cf9623e229","3647f03f3b5b5e63","3660cf79f73e95ad","366a3919420e15fb","366b277e12222740","36a394306bd6a2e8","36bc0f276e95f9f9","36c70a1ad5d3d8e8","36d81e9421144a7e","36d9aa5f974a1795","36e58bda852b0c76","3714afc64340f0ec","373cb5c8312ec200","374230c7979687ff","3764896d78776fd7","376c713542d91091","3780e1d62f866a40","37987e0eb0baf316","379c25d26a061c4a","37a0da1a8a6ee1c2","37a934716dfe28cf","37ab22f3a9d0bd09","37d2534b25de9411","3807979568a06d45","3812a7bc4264a096","38135fc4e2be0860","383e2cf9dbcf4a8f","38c73c8ada9c1a98","3909b5c0a27cd25a","395bc96018a9fa64","3966d8ea49c93310","3978ce09b0588fbb","3978ffa305b7c0a3","397ecee9897cfdb9","39988c16fc3cc548","39ae4b2eb44d4964","39c638055549587d","39c8a295a95b127b","39e9f4201f80c278","39f9338df6fb4015","39ff4026feb43f62","3a16f0162fbd5c2a","3a329f9bf98971cf","3a94347db6e8973b","3ad0a6ebfef7837f","3af96f86fa91de2e","3b177d266ffdc79c","3b4361688a49306a","3b91a9468004cdb6","3b9be9b257631d02","3bc8258e170a5a78","3bcac2f3c50c0303","3bccedf1e2af57cd","3bce116094af4c9a","3bef2c6a3964e25e","3c12c6736ccd7c3f","3c1b46c66d3f7fde","3c26fc27ced500fb","3c2a8e4cc4e1fa9a","3cba3f2122facbc5","3ccb404a5eb7094a","3cda62af1306d291","3ceb46fe0dcf1780","3cee21ae4dd5a12e","3cf37e8b8a04aa9f","3cfca82cc42a5984","3d104b7773f06245","3d15de51ff21b3e3","3d3e6b923c2c5cf0","3d591693f9f97711","3d5cfb427fadd8ac","3d9f4b9ec779dd1e","3da5e2788988602e","3db05cbe5c6166e6","3dcadace4a3891c2","3de37cad9e1b854b","3de969b987fcda47","3de9b31395219ecd","3dfe89a51773ff6f","3e034e1ea00bbf7e","3e1369b20d91deec","3e4476a9f9fa9781","3e461c645ca35344","3e4645e09844f268","3e71832b4209e245","3e71bddd76458ee9","3e94d965bde71337","3e9f1b0fa2e97525","3ede96c5e02fe44d","3ef2ed01ea0210c9","3ef7e1107b7c4b3a","3f04286f55fa02d1","3f0f542dfb7fb675","3f13a4470b7a5377","3f1c757ffef99db5","3f81c41fd22a0ef7","3f9c433b19d50157","3fa3d358ca81ccb2","3fbf7f01878ef9c5","3ff02390cb452736","401640e152fb6c3b","405df850a8f62456","406b412f25c90e61","40981f608e8875dc","409891bf854d6f19","409f4087a8cd0941","40a9a8124fac6096","40bf7a0cd0d7506a","40c8788bd1109745","40f0ca9e731ec8b8","410d6f5d0fa5f5d7","411c5bd51d8f1cb5","41269499b1992c09","414d63c02dc476d0","4170d9f59a2a0f81","418bb6ce02317954","4199cc5e03b3459e","41a05c8735191e17","41c380d80678cd08","41c8f44660cbe706","41d2060c5b682cc4","41f3b780aa0bf604","42037dd77f402d8b","42045a57ea8bc305","420996e2c03bf98e","421d89a65920ae38","422de188f7a84cf2","423333c82ac7e888","42390a23de1a86e5","426c08fda07e9c8b","428335daf5e99a56","42a71ca3b4d15c2f","42b27dba9039b168","42fbe6a6fef77854","432aad45119c54cb","432ee3124c6500ce","434556ecda238c62","4348c2e3d577c103","434b60200f93aa3c","435a3ccd5d33e783","435c632cab37c060","437193d479073e54","43767a448c75842c","438c9a550c34ea2d","43961334604051f6","43d744cdfaf14897","4419b396f8f97d08","4449b8b179953f97","446ab34ccc0f9de6","447ffcb450b666aa","449184eb42e158d5","44957dad9a845cf5","449ecbabbe24c903","44aae396c3dc0aa6","44af302b83afe4dd","44da028745239f13","44fd9402350979dc","451a6bd6005977bc","451d0509bd31c04f","454073f4d75f6226","454f1fc9aa6709cd","45907c7675578d7e","45a2a093fef95fef","45afb832fc4fe4ba","45b23e71a3028e19","45dac09e75ebd696","45daf8c19434fd0b","45e06ef038217d28","45fe58c377d1bedb","460c003ea1460e20","461a6d69005977bd","46428ac2bcbeaf06","46f42a0984a83747","47092a992fb770b1","47121ca6a935f25c","4724427044a55b88","474019d6bb4de5e4","4741d3efbd558141","474d6f23793388cb","47555283027a3429","475874ad754e8999","476feca0a471e656","47ef51565df4c55c","47f19016a6249534","48107c90d8d50562","4814dc250be7eeb3","481fe1297136b851","485eb6cc1278a128","4897ced824ecd016","489f598918c6a1d5","48c1c3c351aacff5","48ca091ecfb257aa","48f71764b91cda60","48f9e62ddd48285d","491a111f3df72fcb","492658cc9a148812","4928252f7fe6b9df","493890ea8b2561d6","494d8bf5bd14205d","49635cee4381a788","4976aadfddb32a71","49a23aac41e04088","49bdabf8cd23b4f8","49c5fabd0cf6ff39","49d9d3de3940ba10","49ebf1ffee3aae3f","49f7cdb7a2965723","4a0af787fa203a1f","4a1bb9dc9631d8ac","4a5758bfd22afe35","4a59e631d7d90e89","4a60e68f5c520791","4a61099dd5bc2add","4aa6bee3437f3ed7","4ab1a33034982c38","4ac840013c4b343b","4ad516a8177f3fb0","4add214d7a94e77d","4ae681284526b062","4aeff32fbc633139","4af0284126d2a585","4afbcb14308a980c","4b2415f1052da857","4b2ac59eb8a4ee04","4b6116325d3ff084","4b62b158a709d54a","4b820bfc6d73b9c8","4b856ee433efe140","4bacb12e2022324c","4bbfaccf571730e7","4be416ceb2a357e8","4bfcaf352d8f68b7","4c21704269083c24","4c56c00020f6faae","4c5b2bcd70cdc521","4c6f7dedb2966fe1","4c732e892ec36647","4c919ae617121600","4cacb1606460f04a","4cb28d10fff8077e","4cb31f265f8ebd32","4cba12e87679d91a","4cc390f4784a645e","4cc6cb8da7ee6959","4cd2e402d9e0bbda","4d029d96b1b54e50","4d200b0d3bbaf307","4d2d5fd410d85a22","4d35ecc126888033","4d65f978e938bbe2","4d6ebc5977c423eb","4d8c8923f7022c15","4d97a0991dc6baf1","4d9e1ca0df281a7a","4db0b9e47bc81c92","4dba63723d6e962a","4dc37f1707224c8d","4de95c3100006d27","4de976cb87b224e3","4e10292f2cd1a81d","4e1f66fbc423a09f","4e42c5ece6503f04","4e5ab7f80d470764","4e7b8511ff02e0ef","4e91ba87e77cf4e5","4e925c20def27a32","4e9e38a1f8d1efe9","4ea457f7ce1f5d65","4ee467d9f9c0f63b","4ee6f8c7ea1856d9","4ef62a5e56cbb272","4f0d3f0df9f9b367","4f0df4d19e1ff9bf","4f15203149e1642d","4f314d544f3a70d0","4f6da86f19717079","4f9aa65149c3f3c9","4f9fd905a68c18a1","4fa7da8677b9035a","4fd51ea98af12251","4fd992cbb02395fd","4fd9dd3482033142","4fed16a01a2d6816","4ffbfcae74800a8e","4ffed1683778e8d4","5016772eaa78f6b2","50259e44fefa8a24","502ded8b064a95d7","5045d8a0d268ddc2","5049e4697bf62d3b","506c86549456f5e6","5098de5bfab130e1","50dc1289db1e78d1","50e507dad6f988b8","50f06f45efe4a47b","51060e694e7cf643","514cb0e484abbd02","51a056574334727b","51c4b7a4db9b0100","51d35f24c3ead2de","51f20f8f9707aca3","52430c2ccf5812ec","524bb83ef7f4e5e6","525051f92bb89929","5272ff05ce030721","5298da2cea8dd750","52a82676b846074a","52b116d43ea2edf6","52b5332ff1f3544f","52f68eff51b72125","5300306c01225dd2","5311cb2d3af4caf7","53313ca4610a5b46","533564a3d69b24f5","535ac2d51ea61f25","535d1a1a662dfbb0","536feed75382d73b","537f3a3a764039ee","539f98e6a9b242ba","53a2e0cbc32d1f0d","53aa3365e4b08d99","53d437620de0bca2","53dfcadbaab86b6d","53eec012f032b4e8","53f4f9658594f7af","53f5bcc7ff3acd57","53f8339124a2af29","54075482d7186aba","5445f6b0f9328e4e","547a8da513e0bce9","5483f6ab44039e07","548595c25c74de38","548caae0c33c5762","54a02b5a942c7c02","54b19b9c7fb6110a","54b2adef0f6a3525","54e714b154c28571","54edcac9eac61d63","55163045bd7625dd","5522142a74d27b02","5561afcf77c5625d","557d7e5dd734b45d","55831e20718c9242","559f396d6492e8c9","55afe8b5472970b5","55c8256cd93adbe8","55cebd01484a01cb","55d35406069c0fc0","55d365d902df0d57","55d6833401d53278","55df3bed68479e17","55f67fc573f752e9","56011e7c6e5d60e0","561cca2c6fdd9f3c","56214ac0f7148788","563570d4d97d9870","566500aef1a57726","56a5dfdf67019e15","56af43d9d96a3d55","56c52f06be84e524","56cd4103433917a9","56edb623f9c77bd9","56f10a41e98ba5bf","57003c21770e3465","571d16e862795186","5727b78f42db7e97","57453dd80a7577a4","57490c6acc4fa4be","575138ba35c248c4","577d7344eb9c7db8","57ac41f2c065eb22","57b4e076f8e94c5a","581c416435e41850","581e0846edb42306","58777e7bf1efe7bf","58a032a4fb90a604","58abd14eb7278ba2","58d9d7f8f22c455a","58f7337c016bce34","5907433d9b5319df","590efd22a19516d6","591ebaa64d28b406","593f11b5e0294163","59628269446008a1","5988985e039d2b38","59920118ddff58da","59933cf879e3f6fc","599ebc4c4970a3b0","59bf61bc24d0e8b6","59d5c40474cca5d2","59f68a50d34c6754","5a29f8ff68d60187","5a2fedcaa44952a4","5a42a86aa7685506","5a872e501fec4766","5aa641249a84abf2","5aaad1545aeb0a86","5ab13b774c543ad5","5abf747deb1322ad","5ac4646214cd2650","5b238969b8037baf","5b446d4405c95f06","5b87ad531eb4f7cf","5b8dff208c6d80b2","5b98a77900961373","5bc428b643597ed6","5bd008cdd6e11ec1","5bd45b60fc792860","5be47ddf7e184981","5be8f5d32e503b0b","5beaf18e7e206be6","5bf11d2ec27f9f94","5bf6e1cdd806b18d","5c1ff9fa6b3d39dc","5c35c9f51b0d7b8b","5c43e4d8567d0812","5c5912604d710384","5c620db5026695c1","5c852cf7f21f93a3","5c8c3dbb5257775b","5ca00ec912c3b59b","5ca513d4a6de4524","5cb2db71249b5c0f","5cc39a90eb464c80","5cc55247ff346d99","5cecb436461f1640","5ced555f3e31fd01","5cf1c91acf20c52a","5d09f4340e4e55aa","5d0d4aef5d475c09","5d1760de7af0bf44","5d2667dc85e82be0","5d33d629ddae3953","5d341ef2aa095808","5d476e25d3a7147b","5d484dff4571efe1","5d585b1a1f6ef448","5d75dc24fc99f3c8","5d7aa72b375f25cd","5d7af63368938585","5d7eff0975412e03","5d8e761fb325bdb1","5d922a9ed865d69c","5dc214aa09f277fe","5dc9d8be64ed3dd8","5e0eefe31524fc65","5e46a868a96cf61e","5e86c2b2a72b1b1e","5e98c600613d492a","5ecb0b0c361271cc","5edebc8d86289623","5ee3a54a64972ac4","5f2558ff1775f145","5f29dd33eb5511b7","5f46116fcd1c14c5","5f81545ab831023a","5f8c83be540d2ab0","5fa17941be3adc99","5fb5d3453cb1f15b","5fdd549f7c99f49b","5fe047b32ae36b73","5fe392363ccdb48e","5feffe564d270e72","600d4fa3fa040837","604c0b942a0e450e","6076ab765eb1c58c","60775a3e4c229b3c","60acef71fd55f5b5","60b0511048d295ca","60c264c9ab264713","60c5b6cb63b1e5b9","60cf29c7c24b58e7","60d68b6f4cf3e1cf","60d76596ad0aabd0","60fb467ff136380d","6131a789d1c96547","614874d310b56b93","619daeb8834db59c","61bcc80896fb6388","61f1dff715c2c43d","6219e82e38613466","62447d48a2aca8d6","626cc7c58a7f5203","627f81196c969df1","6284a8c7f4a9c78f","6286acba1fe7a9b6","628902e5f06087f7","629804eb3cb3cdff","62ba96096145c55d","62c70e6a425cdeb8","62e1a06cbd395e28","62e84322e1b325f8","6313fd2545f952bf","6331159ba9cb09a7","633aac930b2278a7","6340bbf019c21f50","634b8a2dfe2bba1f","63b0abbf809e5123","63b63883c91260e9","63c083a57ec10eff","63cb28d965f7be69","63e43b781a1bbfa4","63e636f0d061fbe0","63f9d3fb3407692b","64256a8eaa433e04","642b7b112ca9d4f1","642ee460f20fdcc8","643c8af516e3e32d","643e3ef8b7861052","64456a561c40e1ec","644a9c6fc9c4a8d9","6454786d7995401b","6463517e90e02d62","6468bfce81902ac4","647b447ad5745526","648ec9f0cc448082","649cb04571a285d3","649f7ec23097b646","64b9d56688f72e38","64bb5741f9e0221b","64d9a34a75c4abcc","64dbcec13d22e029","64efb0bf820413bb","65049055552f9017","650729e13997c783","653cd21feafe0611","656bc6295021f541","6580ed615239faef","65ab272b906e8ff1","65b03e7bde0493a3","65f4ac6cb7a09a38","6608436cbe540ccc","66086d6673286fd0","663a78dd1bca6749","663f18d10eb18e3b","6643cb1a8c6c81ac","665af83b3de263bb","667ba12769ad5c8d","668898130881e45b","66cb6eb7453fbadd","66fc6cc18ebcabd7","670ca1997208bef3","672c73de97deba78","672e768ba9742015","673b0af8bb4a9ad2","674a815d716febd3","674b65dc541dced8","674da03a43d49c4e","6754591189fd9bcb","677dee8c0ec709a4","67a44c1f22f31d07","67c0baebca6bd9b3","67c97028974e81a4","6804fe9978c44f99","680a52a92b3491b1","682d9469ebd26409","683c1d7d373f930d","683f45e659d8f016","68712a279a995de3","68933a54e81a7a0e","68a84d58000dbdcc","68aadb982f3ce768","68ab3b730418e581","68cb3001ec86abf7","68db187480e26e7e","68f18c1b6a13f551","690e2f6cb795b2d4","6917591c2f46b5cc","691b7cb08233335e","69227108cc587502","692c8d580eb346c2","6945c22d70735d47","694f258bb2264cff","699290ba28281456","6995d670edf81dd2","699a9006aeec95f4","699ebf2fb86b0d97","69c627f3d9975323","69c89df2d3fc939e","69cc1f53e3cbadc1","69e4e37a255d832e","69e7af76722eb784","6a0e7b03633e7073","6a128efd587ac5d3","6a3fc27ecde7aad8","6a4237ad9794215d","6a458d18c7b5139c","6a61eda94376f4c7","6a6514fa28d367fa","6a7303a0a11ee5d8","6a7a0cf9f8ede025","6a7be21962438943","6a8bd8a7b1c7ab17","6a9337bbca050f29","6aa851b120e17c7d","6ad9c2ab0b39f5b5","6adb79d023417e6e","6adc297cba015bb2","6ae04b85d5b9addb","6af7279e0c6ce380","6b228777c8ae2c59","6b3b5a0d47e9919d","6b3d2126a80da3be","6ba0cbcb0ef7ad55","6ba5ac8136b25d73","6bc0aee209b60930","6bd25b135efb63c1","6bfa2fd401b2c30a","6c269103aad11f1b","6c2971a71231f2c5","6c344a03db04e507","6c415f148bbd05ca","6c422f820a08bd96","6c54230f78e7e3e9","6c55a9e4dcdf37f8","6cba45154962d55f","6cbdb3d1d6000ab7","6cbdcd882f318eb8","6d21b7be332a1be6","6d5f1163d74622bb","6db5d38bfef750bf","6db776024cd8491c","6dc68a7aced597fe","6dcac0126cb9db0c","6dd3ef9c62d95138","6dd62b2ffaa6dc25","6df0ced24d3738b6","6dfab6c8b0560b0e","6e283992a627ac2c","6e7444fa5d8e5ea4","6e8a7b066a4ac50e","6e9008c44c644e14","6ea515b1a5444643","6ea5c68b985b27df","6eba79fd7c510957","6ebb6042a6d1630c","6ed1533fbd5eec53","6ed74817392f171d","6edb5576c4bb289a","6f16a8ce27d5e8b8","6f19d515bcf9c9d7","6f532059de18b933","6f5a9674f139bc9c","6f6b81f67c1e2106","6f7339470198524b","6f8243d18013b2bf","6f86b0dcf51dfa40","6f9a8154d2f80236","6fa0f72a38003410","70090662810f74b2","700cf59c5f3dfdae","7012e362847559ea","702599dcfb990e1e","704df4ff394dcbdf","706812c57a03a811","70684d44bec93eac","7078a1769201616a","70969d07ccbd991b","70c602e5cbc95a57","710c72a3fb676ad5","7126c0f3577e4f49","713cce3951d61e93","7157280e632f89de","715bd596a4f9ad9e","715e2988146f8398","71682fe38e76e0d1","716c885d8ca4afb3","719be02e5baa7a32","71b08212498fda50","71b7725ddbc72107","71bc69f0e5424b26","71ef012bbc058c09","72004181a5bdb957","72304150b3adcddc","7238796d51e4ff3d","72478ebaa8ebaa08","72513d7c89f6ba74","725c021779f9d061","72623f89a7bccbdd","72d3309f79776051","7306ec1ad7c5860a","73270284d559cbcc","734440a5d55e7609","734d54b9c88e3709","7397aa76a9f7a124","73dde96beeac06a5","74757f08885b0742","74fc14549119f8d8","750afb261110548c","7513ad4bfb1d3915","753261fa23ee333a","7549477307becefd","7570a272c7f481ec","758a584a10e654b8","759e9708ee56638c","75a0421350b1e891","75acfd4329b1e46f","75be508fa5350a7f","75df16a34aec7da7","75f89ec9d2f5c96f","7610965271a54bcc","76211faa3868ce82","76215ccdd0fd437b","7623e1bc682cd420","766cb4b08f5e53c2","76860cf8ad6327c0","768d221ed8bbf7c8","769863d3a581d26b","76a02c92b75198d4","76afb80574978613","76b5df8324b712a1","76d72b0e9cf668fa","76f8214cc1716e40","76fe990f46137d25","7709aa6c7e09b1a6","772d8ae299fbf99e","7739c94ba65ad9b9","7743fcf13640812f","774fe3bb27d280c3","77622883168511e3","7763c11e42ff84e2","777ca1d2e717085a","7781ac4b7169fe07","77944af91f07ad2b","779fd4766bbcf8e2","77a07fac9f70e12c","77b2feac39ed5678","77be016b7c49fc71","77e0a0e3855a96a5","77fc58e40b07e6e4","7807cc46348de5a4","781b0058f421b198","781c48e0a6c73c66","781cf05348c960c7","78406de6fae363fe","7859380ac01322f4","785e5a6ecc592886","787ec9ca60d5f00c","788bd2a9274f4319","78ad0ed80a0efd84","78d054ae299ba07e","79072d03eca01d1f","7926639af35d7130","794a8f66c1579f22","7954aa57fee9a2e1","797e5633de016351","799c476be79b1e2d","79cb22566ea34c58","79d3885c9f521f4a","7a00585c2edb327e","7a183ccc16fd4562","7a1e39e1eb3f1a97","7a202553b8f2db8b","7a3aabd8f8178850","7a511a7610902b34","7a5460c8cb9b8fd6","7aa65769dc0f7b19","7aae1c31151f0e15","7abfb0ee79e03366","7ad6701a8a89501c","7ad68273c93c342d","7ad8633a9ad233fa","7aedd10b0b887f63","7b0e670a1c4220ae","7b13a6909bd219fe","7b19ed5fde6f2ca7","7b2f70c8e3d487ca","7b39717e330b7764","7b4517ca133d4f7e","7b487cde8069e024","7b637e0afe7ea3d2","7b6c34f8da09b4b4","7b7475e83b55ca7e","7bcf36b09ee24384","7bd99bb9d797b02b","7bee48a917c19c81","7bf9fddaf175b170","7bfc872db065bde3","7bfdebbf639177eb","7c060562ee8b19f0","7c0dda4c028c8a38","7c2e1c0e91bfb01a","7c447706f96ec6c2","7c469aae5de4de0c","7c4a706cf348c4a0","7c8214b681ae16f8","7c91d670ea4ea96a","7ccc6004c21b3844","7ccf9dcdc3d9d66d","7cef7eab0fab181b","7d1d11ce0bf48c00","7d3a9a5f839d465f","7d52c345157fb743","7d52c9df1b48e561","7d5968efd671a77d","7d84d58f07b1a771","7dfbfaaa244483d0","7e390b292f3d0a37","7e404b2f40829bbb","7e4c01b481aec204","7e6bafcc58dd1f04","7e82b4b61637c0dc","7ed48e79ca3a48cf","7ef0988abeb464b2","7f15711cff560d70","7f26b9dceca42734","7f301aefaed7b291","7f3999f736e076b9","7f537875c1213079","7f7ff91672058f28","7f8b4a71d40d419b","7f9e6638153a759e","7f9f869724be5bdf","7faddafb519682b3","7fc745cb3ea33f19","7fcc2b3c615ad740","7fcc572546acf495","7fda35592024e0e9","7ff63695b05becc1","800ec1568fd96042","8014bf9ef4513aac","8050db0c7ef7d8fa","8055c774fefd47e6","805bbb5be70a7c9f","806261db1be72fa5","806f944a551fde9e","80a18e5f6f364e5f","80b80f53bd9e91cf","80ebfd856a9e0e2b","80ef7eb3a499d98b","80f1e841518a921d","810acc2460e7199e","812e1b6b3c036c09","814717c33ebe9ff9","81574ae18bf48aeb","8163e3214c83ac11","81658106d8006560","816d1c530c660075","8171b14df13cb9a5","817f24eaa58baa00","818e3ed6fdb7fb5c","8193a8c9a7721be9","819fb21405efe0b2","81cbe2537bd45db7","81cefd5c908b28c6","81fab72822158002","820ccdffd2791347","821319b0df74fdd2","8224b7a807673a42","8231470037ec1e1e","824337b4fef7bbb0","82538605af0e5ff5","82596149b2e887a9","825f0043a7bbcbe7","827d597204acbaf6","82d6488177d7403d","82dd8908c5e60ff4","8309b71947a126a3","83116f92c62f9bb6","8340798f324259e9","835023d9b775087f","83659a331c6d0205","837935945df2de9c","83a65d1d97f4b00f","83b5f3fa24b71294","83bf451788e9901d","83e3b2faba2d73ba","83f75b264f6c4eca","83fac2406d52ff20","84428ff236d5cf74","8445fca642ac8aba","844c6afe59481f7a","845754a3e98c2cff","8468ff9cead316d4","84971987b0e7b90d","84b00b830bfe571b","84d24a00bb84a042","850562e49a4789d0","850bcf605c3e82e0","8510913bc8576491","852383de07981328","85245c53ae86822b","852543ac8c7e8924","852ea3ecf5712e0c","854d8bc11b1e17af","8552d7cf43059cef","8553af550e9e27db","855e53dd7c36b2a9","860a4cee2d953d7e","8618fed1c53dcf65","86205a5ef2ddc03e","863203898c03f26d","86471de60b0e9a00","8652ce5ebf9ee018","86821755a50da927","86a5d85007d00f8e","86b5a952861de7ca","86db457cd4bdde74","86fd6160017565e2","8703ff50dcb173a8","8715254801cd3a4c","87162431739fa9c7","8730bfe69ecc39de","875241d814332c92","8768e7e7f086eacb","878498ceb5f5782c","87b500f560c4c609","87c7cb5884e82564","87cd536bf862d995","87d04329cb6efc47","87dc99a112ad8f97","87e985d138f671b5","87ede5820b887f68","87ee958ee702fa5e","880f9a6d843dfdc9","8831dcf38365fbf5","883404fc7201996e","8837aa22530be1e8","88404bfd99c8a1f3","8856b2c16dbe9835","88673c285ffafddc","8874eb82977b74aa","8881b1819a22c543","888dcd6bf4b8273d","88a6ca0488f18ef0","88ae3fc37cc5f8a1","88b85626dde2fd74","88ce0235ff7a57f9","88d42d8570b43593","893679be19739bbe","894782870c11db0b","8959353b44191917","89818b8d6fbf2069","89ad1ae7f892dcc9","89c42f1961e23ba1","89ceef270c4a7e5f","89f7d8f798e7bf83","8a137767043212af","8a18c83f5cbfdbbd","8a3e78a34ce40d61","8a459d22542700da","8a5b15ddebf39a95","8a7468dad905db64","8a80826eab209b96","8a83e08cc91f46e8","8a90527c302ca88e","8a9ea948a0d3c908","8aa19663dc302cb1","8aa5d1c0222ece3e","8ab901450b15c0c1","8ac0a27d28813edb","8acb8848daa8a3ec","8ad81c5e57ee6f8c","8b06d7cb59a21c1b","8b47c60519739b19","8b48afe1d29c6f71","8b4d6279b1ec2379","8b76138452ba2080","8ba627038cc7758d","8bb57cdbb26e64bb","8bb9b7598e98f561","8bd171a2cce4d978","8c544dd5850b69db","8ca5f68ffc7724d1","8caf1d498115ae09","8cb1923d537d1525","8cc642b94d9af323","8cca0d61120b834f","8ccd7d46f1481aae","8cd115e3f7428839","8cda430278485ed6","8cef20f3b01cb263","8d206566a3db0364","8d3e682a909701b2","8d458b1c7474889c","8d46945fcc4c36df","8d685da445e85c40","8d69522c50207596","8d6cdc95d391889f","8d749f6e98dbb124","8d960993adcbd0d5","8d980d0c53df7086","8da909c9eaa8adff","8dcb8eb3b115ec77","8deb6b9617ae8c44","8e0113ea8e1d01de","8e080d866aa92dbc","8e12fe88c5b4c046","8e17c3d0614d03ae","8e74f0c964a9ab9b","8e777f2ddd98944d","8e9a380889dd78da","8eb24ab8f1cf7cd0","8ee6f7b041741bbc","8ef5c54c07ce905c","8ef8290efc15128a","8f13920c52abd408","8f2685126798b9e0","8f2b54d3e3c1c249","8f390375377440a5","8f3db4088e1fdefe","8f4199b0afd2d402","8f4682c2f286cf7a","8f4e248fcb55874d","8f6501bf69fa0dff","8f7b9b6b7ab2e02b","8f9b1b5e4e12dc46","8f9cd7a9d84fc47f","8fb4149c3b83cebc","8fbf9124547a11fc","8fd8c6805e1ed66e","9026019384242bcd","904dfc1c8e80494e","905ca1bf94caefe3","9061ae643e481f18","907eccb9a83620fb","90886a61017a6593","909da484abbfb9e0","90cc40e0b61aed74","90d49599f4bf5919","90fd6904766836b2","91163cb7149d6c0d","912b27c6a7086d1e","91419d5e093a864a","917b25f396084009","9191f3002991cc1e","919beba55b8b7df9","91d4f4ad97c88373","91ea61ceba7a7548","91fdccc6ff119f80","92418540c8b128b8","92525d4cc5adbbbc","9257ef90c16c0d64","925867c74cc3d0b1","926e546cbe9e6f3c","92726c4a68361204","927a00f585d766c1","92c8c1b17310bd6f","92cb922a093ad0be","92fbb6c48010f63c","931ffc4c875a95ec","935c2e1bafad1105","939ed4693f172509","93a198a6e56e3974","93cc44e831177b72","93f4aae0a05e03ea","9426d73c54faa3bc","94340559f2de5faf","943a6dea3bcdd2b8","946749db0c92d83f","9467a3d9a9cecb33","947c2c61baa8f11b","94847ae1fafd1f75","94e8948a4511d912","95024ec0069733b4","950a60f91870096b","9524bee6d13a90a8","95374cb60446eb08","953a14f9d9afd5e1","953ccd68518c6724","95413d9922f0c163","956bb62b867d5fa3","957e909d55874869","9587a33cfedfc482","959943f638601ec4","959a2a0a7a656f82","95a3add6c1faecc4","95b087b44e25b0a6","95be6ffff5d484f9","95c88d1b969d7655","95dacb82e6748bb0","95dd69b086e743de","95f962ada75a3e19","960010caf4841b50","960416eddcb173b5","960aaf530acd1515","962853dda974ed3b","962e1dd6a031612c","96311d5aaeda791c","9644c9c2f13dd74a","9648e42bbba7caad","9649393cefe10fcc","96760f2aa96ce1c4","967da585e47aed1f","96ab288584f91e89","96ad053ffede3063","96b5ea099e0db3dd","96e854b80a1d6822","96e9496f60694e85","96ec644860a663e2","96eea5b141fe4141","970b2b5682531c12","970ceaf14727cf5b","970e045ccefe34b6","9715991f0a6f7d19","972be77c756280e8","97605cd41c2bcc48","9777f565625fa495","9789e5c4f154b2a6","979d309859aee46c","97b003acabb0ad64","97db3a3c633512c6","98005327eac8f3f3","981e87b81061891c","9820e5b87be026d8","9851779a6677c624","985246339b380a1d","985dd6970b92ee9d","988b796295012764","9897077dca9dffbb","9897bad5c757b5f9","989f7f30cea53b9e","98b245104a1d6cce","98b99457d58ac1ab","98cb698299ca6f92","98d9c6be0e4d8990","990e0e2f66da633f","992270bf7a625f05","99237d66ef147462","994c3b782df367f0","996572cd7c970401","99756a84b8249392","99d32c745c5df24e","9a14bb20f04fbe8c","9a6934cd05ee2dc1","9a6c2246af89c466","9a8bdc603acf9c44","9a8ef36d9b24340d","9a95ff2974dc8601","9a9ca4da7f9b3d74","9ab789b63c269fba","9acf242efed6f212","9ae391e5a2e5de69","9b7672cb9f9c10a9","9b8fd624e2ca5e40","9babe231f5f81af7","9bbf559b7fb13047","9bc94a4885f45878","9c329b8b45e8d5f3","9c3f272572d4bf23","9c60fa742bf7d304","9c71ed6b43f356c1","9c8afd65462055f5","9cb7302f1dee1645","9cdb711200b95814","9ce4254d49d0567f","9d06308ce5e5a5e8","9d15f215e9292b0d","9d265a94e0f526a8","9d3a26fc8e6a9b5c","9d64e5fdfc9acc2d","9d77cc063522cece","9d84697dcd4b7533","9db2152b8d1ca645","9dc09a7cfded977a","9dcceb93e87333cb","9dd7ba3eba639402","9dd8afb90bafcd57","9dd912a8b7f19b16","9de189ab08473137","9df3c4913c557113","9e01b3c20aee41f8","9e284108065f698e","9e31f82370a2f5b3","9e58d34c61cce862","9e60225cd98e7c50","9e6475e10b303829","9edbde8d2236d84b","9edbdfed6463faa1","9efac3d02600818e","9efeeedec39b24e4","9f09ff3b44d1e5e1","9f1c4f591e958cc3","9f237c301f89a332","9f27121e9279a0d0","9f5d303b35fd511f","9f620c878e21b8ef","9f6d1acb57fd464b","9f7f93ec3751a072","9f9ed3141afef0b4","9fa3dc80477061b8","9fd5f87dc5a9613d","9fe1062b7bd5df35","9fe6abba850e84ce","9ffa1870ea96a6c8","a0016807358b2f43","a006ca6a2a61ef16","a020203b6d472c4d","a0222140e9814026","a0290e8c2e9c4060","a0366735e5065dc9","a03f6c28185e4522","a04601d93b320829","a08f3433cd20025b","a0996f12799592d0","a0acf4679f36ea31","a0f39cd01256f6aa","a11892920aeb9210","a11adcbba555832b","a129c5dc76340934","a12d938afdd489e0","a1443b662934d8ee","a152df6872cf52f4","a157ad795a0f54e1","a157d069b9806a31","a164c98c0df300a2","a169ea97103d29c7","a17bfa7a67939c2a","a17e90b2ba3d269c","a1979517e6fdfadd","a1aac26d37378beb","a1abcbfa8df9ec0e","a1ac6ede6622327e","a1b2fc9fd1b4e8cd","a1b4de900a8ccefe","a1c124dc0359116e","a1c99657c8ddcf0f","a1cee6951ebec387","a1e8a772912e4c7a","a215f7ca7c979068","a26099930a71751f","a27404a9b76871e3","a278c36bb4b80fc1","a29726a7a4a12017","a29a6755f69b3c75","a2e1b3dd9b2e1eb7","a2e349113ace0f55","a2e7f772925823f2","a31ba4f2272658a4","a32e6d480bf482f4","a33c9a919529d31d","a358392ddf90f6ed","a37c0fdd0b7262af","a37d58c799b9633f","a39e92d7524dda8d","a3ad57ab190293eb","a3b07696d9ed8e34","a3b8a1f6767dc29c","a3c0d3ef4274c4b3","a40b3e9dee20942d","a419019a7bfa9552","a4655f4468e2b204","a488575a9695973a","a496d741e0bbde13","a4da38441e1d1146","a501189caef0344a","a51f8624d22ed114","a52b915176af4961","a542a6970ee6cf69","a560347c8aec63b0","a5dd7159ab589aff","a5eeaf56baed1efc","a5fcec2148d8d0d5","a60b88e3d0827493","a617e54f68791deb","a6491db3989f03f5","a6500746dfd0cb34","a678b7d6ef155a16","a6b719c488978de8","a6baf554faa0ad68","a727a45e6133f614","a72919912e9c4053","a746d5c008a1b1a2","a7707eaee00b494e","a7b3d0038da65fa1","a81562ca9cbbe6ea","a8477de9cd0e449b","a850a5ab4554db17","a860af919df77689","a868888d1d53a181","a88a41f4e6248584","a8afa770601122b2","a8b55382602d2476","a8c70b2452185884","a8e569afaab5af7f","a90605715f5e2773","a90d768b6fe767f5","a91b5b56d4ab390a","a921ee1cc14ee98a","a941d91823af77c4","a971c7ecd3753598","a98ea81af61fb5b4","a994add727bf4185","a9957c09a2c534e1","a99e469bccd9387b","a9b5f7a6395c8d40","a9c5d500f22b6c40","a9cca6e77c767a93","a9f6f2a40270e6c0","aa0ab018b67ae9fa","aa29d356d24687e8","aa30eeac132544ca","aa4ba577a4936dbd","aa4c94980c401d8c","aa61087dc3f7bfd7","aa6d3f0131ed3403","aa6f08dd6a3f5d31","aa8473c0d637d330","aa96566860e1d228","aa9b72458870104b","aa9fae4b01d82957","aaaa2589ec411961","aac2488814a319d6","aac695c989ca409b","aaf27b8a4dbc90ea","aafab6cbb5482bb3","ab04b1bfc87abf29","ab2234aa0bacd4f8","ab4b6397221c7f53","ab6acfbb247d4eb9","aba6d881b0837c3d","aba905ff2e5bb77d","abbc84c6fe4b2148","abc58eb747e9246f","abfdb9a9936bb5f9","ac03d64994739755","ac16cbd6704c6790","ac1ab1b6f708f3f0","ac20bf4aaa5886c6","ac3c8af0d4901d3a","ac3d18f7ea9a493b","ac74e11e2ca130c0","ac84ffbe95a531fa","ac8bf43a224179aa","ac8f3d24cd1809c0","ac9ab6052b2cf35d","aca359503fe06fdc","acb85a7cd88e9570","acc6c15fff16c57f","ad1912c774289f69","ad4c937e028f91a2","ad799e9b8db244c5","ad7da40537e82283","ad7fb7dd810f5cfb","ad82a064b390fa92","ad84fc51217983c3","ada24096216046e2","adb023802af449fe","adba39cb473bd835","adce647b5c4c2305","ade44bf01dac6004","adfa714f6137ff29","ae2fc324b34dedcc","ae3bb3e09594c97e","ae3ca746686685f6","ae77fd6ed48ce698","aeb394dcbb00285e","aecbd3902433429e","aecfd7d032f7b836","af32a55031582ff6","af4f0b9ee49a1324","af574f99d918835d","afa202c00af369b0","afae4b653128a3eb","afbda22acf2a28bc","afc2858987cd5247","afca68650956b0e9","afdd39891151c7c5","afe4880325a63299","affaf82dc85cfa53","b02958b4cf806ce4","b030da682c8c34e4","b034e7da44e3fa30","b0363b5d1b993689","b055f1cff75fe567","b08c51b26133e368","b0b928dfa4d184b5","b0b9ec82978fda1e","b0c482ec65187bf6","b0c5aae75d405681","b0e3ace1a9a0b8ef","b0f58d2bab950edf","b108235c15bfc63c","b10abad09bd48052","b13ca1bdcbd0f1fd","b1433caa019e5b5c","b14d1429cb968337","b16f404d1f28940d","b1b9404101cd5b47","b1e2b32991abe3d7","b258704045466934","b27088b3b0887901","b27ae34571810c65","b27d4e9c1deaab18","b2989f165b526d26","b2e908af081baa5b","b31007fa4be2faaa","b31dd5cdff38db81","b3213e77983675f5","b33d1e32192f18f0","b34864b7bcb34d79","b37415199222f355","b3875344dfb9fbde","b38acf3c81a2f910","b3945b5428233a20","b3a382ef3399d377","b3ad432334324325","b3ebf9a320f10129","b41e46a273246c76","b439848dd1f25d2f","b44bda07ef6127a3","b471f2433cd9ce8b","b4777df8cd76f21e","b48a42eaf5dab36e","b491ec43cc22ad57","b4c7b33a32f70f44","b4cbefed3b708fa7","b4cd71a2d5fac5c0","b4e7bf283092a80e","b4e8cfdedb7c1180","b50b1c6dbc5e477d","b5106e81cb3a2b9d","b517328c07905972","b51990894d68a629","b537bd6f868e06db","b55f8e3e2d019154","b5667e24af158d16","b58896f5f2e4670b","b5987a7d97bda571","b5ba8efacf185d1c","b5bb7ebd42666ea3","b5cb2ec1dc8d8cbd","b5cdb77a2528ccec","b5ce4a5211578ffa","b5f34e4ce308e79c","b60b839a0f6f7e4e","b61523ab02a82dc9","b617d073e45436b5","b6200adff2c425a9","b6220571bd1ba471","b62975c38b68bf51","b62ba0ce815b30ee","b62eea062eb45588","b63e188362e09b8d","b6429cd5565e8817","b643579207ed155c","b646de46288a55aa","b6694d5e58be2102","b6774c121201a728","b69e4b5465a53bdc","b6d33fa9fec522c9","b700e739431dd8f5","b7031002106597ec","b70c819f93f0660d","b74e02c792829c57","b753309170b4e499","b75bb7dd65af03bb","b761b75b0d255adb","b7d6fa0854803eaa","b7f5052b9fea1e39","b7f794ffcfb808df","b81a12109b087266","b8227767e384bfbb","b82f7f28d3364518","b839d75e1cd1d53a","b8504b2a839590a4","b8974e921e6b9e08","b8994e9b9620d133","b89d5699c6aff0df","b8cff2ce995fda10","b8d44ebec0281f6c","b8d63eb25f6c49b8","b8de15750378130f","b8fafb6ec8d43ade","b90166ed7b46d845","b90bd745d7839833","b90f137ac4e33dd8","b91962166930ab18","b9378e73442c0465","b93a9c6f382fc9e5","b993f929498b29bd","b99f338c2bf7ea44","b9a58b4d8dbd7cff","b9ec220251c7138c","b9fe24a35540eb69","ba13c25817886ce6","ba334df08451260a","ba39d2e2ff1c5308","ba420104ec593790","ba470ada3f001d3a","ba8489822abf7866","ba9d863717195451","baa07d4a14e163e0","bacac1889075296e","bacdd87e530d8682","bae53468b681811e","bb440f5a5098cc32","bb65c1a836899948","bb727a655339d5ed","bb8281176693d777","bb95444191f7cea7","bba799d1a8e9f6af","bbb79ec579087573","bbc6e321acea9387","bc21ac8fdfa7bd57","bc3327d545d7a85d","bc6f5ecb17698cdf","bc880df3faa40609","bc8ffaff6ed7ec2b","bcb7217b632c57cb","bcc7ab21ebcf2323","bce7224c9f92904e","bce8875f64124521","bcec1bb1c605822b","bcf5a974c230627c","bd010a61a6ee2517","bd1ebf7140d0d3fb","bd5fcd63df77afa1","bd8e984fa98d52e7","bdab3a64dedd0966","bdb5ed4615a3b1a0","bdc5428e20f46be0","bde3992f072db673","bde8336122a178f1","be166c5b6ed25f53","be17516c78ebf228","be254c5eaa9e2804","be2ba718ef7835bc","be3aa44e382fc9d8","be4ab2d6ba958670","be7f17160a96c692","bea19b50b61c2cea","bea6bb9eaa9fb13e","bec5e99ef417d452","bed23ef91ebcf7e9","bf0a618617a29140","bf1c053c41ed017c","bf1f001578779f39","bf25452865f84592","bf58650e134c98f0","bf5b4a61d171f2b9","bf7fef32b7299d3c","bf80cacb052a908d","bf9f4fbea60c2dcc","bfe1da675dfcc961","bff36f40cf9175a8","c0291446c801a978","c030eedcca64ede2","c03118160b7b2124","c0325b4346ba9ffd","c038cc3e0ecfec06","c0399e45e5d36165","c0543c5c6baad840","c059fac6fe484298","c062c41dcfd013e3","c062deb7aa781697","c08666e1bdda47cf","c0956bacdfafdbce","c0b89996457c46b0","c0bfb7e9ff5db60f","c0c7e78f5739b0d3","c0e322d514ca3c09","c0fac0ffd1b82445","c0fac2cb28acb9d1","c0fd07723a6efd36","c1057efc2f91d49a","c11e92105c9fe6b4","c129af8db99761d9","c167baf88701bf86","c1681a775b658a2b","c16d2023ae5446ad","c17425b5f7233303","c175cf19fda470bb","c1954fb292b93228","c1bde6edaaa8b635","c1d136e1170046b7","c1dd468ba2e31cdf","c1e80b1353cf3647","c2101806713797c4","c2143a95c041513d","c269c5490377cb63","c278fce107ea4631","c284dd9b809f0a7b","c286bf6265ff5c1a","c29a310de161741b","c2a0cac51a9ccfc9","c2af95db73cd1c5d","c2b2c12a5ded8330","c2cafdd5edb60c09","c2e1131900abaabd","c2ee8d1dc39c4d99","c30c88b288a1e380","c3101ee5fec5f9b3","c3298a3a8b68bf5e","c32dd283550543f9","c336853b740e3027","c362f8f4065517cc","c36b483a61226282","c37aa85ffb0cd095","c3875bf8279cffde","c38ba609faaef4d9","c39a55148321c760","c39bd7a4061633fe","c3b45541e65deb3d","c3c1042744c84a0d","c41c0ac02135b7b4","c431348989e88caf","c432743bd61e94a1","c43f0ea5f9a210bb","c451b0c4f32f2374","c4b8a8ef00dc5ba1","c4c24fb8fd21ed6e","c5069d1d0898e411","c50f6e8ca498550e","c514ff5583e85e77","c5216ff796fd8963","c55e82f840bb2d1c","c56196b651176280","c5a14ba88de9a52c","c5a2ed9e38c72e1e","c5c0067d06b66859","c5ce7830b03c3dac","c5e6187092e42db4","c5e846a83575c01e","c5f350602b7cfc98","c5f7cfed2144913d","c612e30a81e4c498","c640a2ebefbae5d7","c656773673ae5e30","c68b38b004cd690e","c6a75bcc3c1dee94","c71e6821ee53deff","c73cabcb0e475421","c74e3756136c6c40","c74f4530b90ff424","c766c9425be29e16","c77611db50c2f5f1","c798d81af71bd2ac","c7a5ce6587737d79","c7fff1220ede68ee","c81ead4e29693dee","c8591de74e3b5a61","c85ea13c5fffbd90","c8756de09ac512b8","c8885885e9c651e9","c89141005c2b299e","c8a1a10bbeccdff5","c8c9d8ec36f83d68","c8d719585f4e7632","c9067ba3e8d0dfc3","c91f6334cc627cde","c926e19e308d4d88","c932ae30dde4cafe","c93b9465dad4174b","c94b76fde7650083","c958d611c5680ffb","c9712de507a626fb","c9a440fa6440ebd8","c9ad76ec8c231386","c9ca8cb8e9f57ab2","ca034f62f211ce9e","ca1566fc7fbb8f68","ca3b2371d220b25d","ca4ff6bcc403e236","ca64cea7edf0008d","ca909e255c65309f","caa726fcda09fdfc","cad724c9bc633307","caf254622bec08ac","cb130e56d7d56a38","cb2edc02bdfd896e","cb56ac18eea2f988","cb7736440cb8a188","cb9a8ddab4ff6290","cb9f9efafe5e5da6","cba60ab3d9e1c185","cc17e188ac381d9a","cc2d62abf24a699d","cc3589d68a068d10","cc5b412700ebce7f","cc69975ab7265f42","cc734deb57425d11","ccb5e4d8f95eba16","ccb75b8b3d49b6a7","ccc172a5cc0bc0b7","ccc5358316c2117d","ccc6521cc07a60ac","ccd8ed653692cd9b","ccf61e5ac37cd632","cd34d3e2c23a7d2c","cd37804efbcc8db4","cd55eb018cd38641","cd598b240b8869bc","cd5b277ed4ef164e","cd6f62808195cbe0","cd7277497729705b","cd8a76506c19433a","cd8f4ba30b88908d","cd9407201559b7ee","cda2cc86aa0d77ae","cdccd37a30944bae","cdd82777d51a3e77","cde224b4f3585462","ce099d24cec6a000","ce32db92c6c6776a","ce3dc185b07e478b","ce6b03e1a89f91fd","ce736957fa04cc05","ce7887a7dd0213e3","cead0192f6fdd446","cebea046aec9fa62","cee52a8c2b84188c","cf288f5d23e8522f","cf35ac33eaf21487","cf37ff76fefc414e","cf538ba57191f87b","cf544377927b3565","cf818f7d629529db","cf876075ef58b59b","cf8f53d73231d4b9","cfb0b0ce46d04754","cfba3b20a906ffb0","cfcdc89afea89b72","cfce1679b50416e3","cfd3e461fef72e5b","cfe2ff31c6856503","cfe94566b61de176","cff58f82173b773a","cffdc2e1b9c183db","d004f233e5fd06ef","d027a7336d53ca91","d02f0d3444e225e0","d059815c762f1c7e","d062ea9bcec2aebb","d07b89b4606199d8","d07f37f22c622650","d094e9cb743c8405","d0ac2704b4cb2224","d0adcf9e6c2d459c","d0ca4ad9d469b3a5","d0cd0eeb045f65cf","d0e6218292ad2b54","d0ecc17a668555bc","d0ed1e2c045b6c22","d0f444b8378a3daa","d115ab769079fbc6","d129df2c39b64f90","d14db24c0089df00","d15991700b8869c0","d16a465ac3f5cc1e","d173a14fdba921d1","d17511f00fd015d0","d17b8e310893c04d","d17de8947594eddc","d1de394bb5c76255","d1e138311dcb7231","d218fcf67a38a5e2","d2456f57d43e0eef","d249f8b18663b8dd","d25f8ed333ed333d","d2633caf54668eb5","d275574e60d10570","d27f2b216f4e1865","d28cb487ab00d61d","d2968ce42194cfb6","d2a08ccea2dfbe08","d2b90daecc675f9a","d2b93e897915c58b","d2b9aab538d632dd","d2f0078e41ccbf5c","d3131cd50082c459","d32f63e3f1adf359","d339a61da2ba79bb","d35fdb1b062ea699","d361ded0b2ab7288","d36b5a531908ab77","d3890ebfcb8d3021","d3bd1aea39b6c1ea","d3c68552e01292aa","d3ce11740fbbbd3c","d3e01ec2f1b531aa","d3f86b7a4dbbbf70","d3f8fb0d8626e4a3","d4037b6a175776f6","d413be366b9d76a2","d446e8aa65671696","d466911019e6df4a","d4688b7e561b6e12","d47a8ce5b2a855d5","d480dba21a9d938c","d487cc26e40b9212","d4a00c2e2e1f494c","d4c932344fc6f592","d4d305086f7b1436","d4d9fc89095b2957","d4f8202f389197dd","d50490a3de49bd91","d52a3c200f5e2034","d52cafe906057aaf","d53018fc0b88aa06","d53cba7b522fedd7","d54cbab4024c2a36","d5c02982186f1570","d5c4abb1f032b58d","d5d31462681885f0","d5ff6b04d10f3aac","d60725abd6b1208d","d62ba8639d013ec5","d632cfea5652d8de","d64640228d25b590","d64947c51a040799","d654408cab9519da","d655ae5419307636","d68afab2dfcecc6a","d69639d78795e4cb","d6a60c54d21682a6","d6cf1352a361bd44","d6cfaeacd4a878b2","d6e93ba15239efff","d6edb4d88a4b470c","d715624bbcaff9d3","d716e11f17db4ead","d728766154bfd2e9","d73f2a06f5d225c0","d748c751435f1893","d7654f505f031268","d777fd9c49a03ece","d784d94d54819563","d79c3172204d0dde","d7a4ce1889de1c36","d7b17c01a25acafd","d7f42f2b4f9da2bd","d7f70d4e247deb7e","d7f800e6b8496ad2","d7fddf16b59adc98","d8292dc0150e4f3a","d8354e473048ab81","d83dd414db719a6c","d87605d471c12e02","d882f68717f21899","d8ae5d9e8e479cee","d8e42714c878826e","d8edd4d26c193864","d8fc6708fe4a346e","d904355554aca093","d91f0cf18ea23c17","d94fb94e6783dccc","d9579a36a5c52fda","d977232d09f6c6dd","d99b3531eabac4ed","d99e03d0e20c909c","d9acf7609bcde2c6","d9cb9cbeb7d9a65a","d9d5ce2e547e67cc","d9d60ea378bdd1ad","d9dbffac9d2cb3a8","d9ec2d288dff53e8","d9f54ec595b08ac9","d9fc313024da0ff0","da0bb63f60e35baf","da12723aeba49a26","da4f123f0b88693d","da5c746b0063cd21","da79fdab79ff48c7","daa8c0a014e9ee24","dab2194d8d7b02db","dacf11a4949f55d2","daff4c3a4815a576","db0554c680505776","db405d89fd649aa7","db526e00fb4c68da","dba83dd13d43d789","dbc745f908ddc01d","dbc81617b32f3a5f","dbcca4e7b1c10141","dbe10c3c8195b9ea","dbef35061d0d8eea","dc26f7c4dc3ebc9e","dc4d98fc12930ad4","dc52c7ea3cadbb6a","dc66c10f9160ad5d","dc8629847ca490a2","dca67275f41bb0ed","dcb3d3eb7e716569","dcd6322d43fe3107","dcde9cadbd96b2d1","dcf9b8af6578436d","dd2113dbdc01a2dd","dd2421fe0b342bee","dd39d73040200c52","dd5a8b94d45b17aa","dd6b6fb70cb00589","dd6db0deb548811e","dd7677e6cbf8d27c","ddc281f0aa5b625a","ddfd0f0d9f28316d","de02d34af3744cf2","de0855e056d411bc","de0c962223683dc8","de292dbcd931a256","de90a6841a4d6a9c","dea870a791d3f875","deba8dece2fc9536","decb706b1573662d","ded1f7edcfa32cf5","df11404ad3796c2e","df17d63e8e261b5e","df1f13b013219ee6","df21679cec6a62dc","df2681c488fd60c6","df2688b837c2b528","df2d3d2bed427b47","df5e209038e6e8ec","df6ace022869bfc4","df98884081457b02","df9c5d56106b7c0a","dfc56820eb5edcf0","dfce057dbad596d5","dffc470c56b24350","e030809079052412","e0333f545cfa6892","e03bacaf1e09db03","e046728ac48a1d3a","e0876542c0badfc2","e08783952cea313f","e0a70731a97a3f2f","e0dcafae376150b4","e0e8c5b6d5696c36","e0f60998ba2c2d62","e0f92b8c54574e68","e10c2521173bbf75","e10fbad5a68c79a5","e125691020aa8a4a","e13062770efa840d","e1317cd56e98bd97","e141b4b0c4e5f76e","e14bb1fbd14537ed","e16d176a3546436c","e17e4f69b8310195","e18adbcb7d79037f","e18ea7ef8f8c4757","e1a52b4742224c0b","e1ac642b99546d5b","e1c2be7e83246e42","e1d4018dfc74d213","e1d9548c588f7f12","e20a3e996a1dfffb","e20c53ee41ec85f4","e2127efec3d2930a","e218b5a345bb14bd","e24c8a7609dcf9ea","e271c2482ac6a608","e28a627e0b8bfe9e","e28c0722c1bd7ac2","e2a71d3b25dc2517","e2a8b249b3474459","e2bcb8ac1c5a25b6","e2c03bd18ab99323","e2d4638ede0d0f5e","e2e994e0c8636c54","e2f07551cd63ddf7","e30fcb21d177c983","e32654a7ca41219d","e32e5ce6bb92b510","e36abb205b69d4c6","e36e3b40f0ab80e6","e3888e4f17e37c95","e3a39cc2247925a4","e3ab550cae750d2e","e3ac3744d26be5a0","e3c8897a63279cc4","e3e8213d27129e05","e405f92af4071ef2","e4219d2f39165325","e42b26aaff8387c0","e43769f85df8bad4","e4421ef4a493d728","e445860320d8a1fb","e45d61edf511370d","e47cd1a3c180ff31","e48e9a10c0620d50","e4a52c75f1a23cd9","e4cbd24633854980","e4ccda310113b353","e4cdca94f9d49e1c","e4d2ad39ac9c875d","e4f238569000dde0","e4f6549213750842","e52d0cba46b6e6f8","e5352b80eca5a1ba","e540f24916eeb65f","e55367ea1be84004","e5721491673d16c9","e584f5992b530b71","e58a36ea9694298a","e5974e810440b317","e5a002b2e6672b52","e5c16e82b2b1ba68","e5f06392fa345cee","e60ce81ad59604ae","e61d8b47462e1693","e626baa560a95801","e632b707f7482ab5","e637c85259d74ac0","e6396c59b3709d83","e6401d5864efd832","e646b364da75be62","e6491741e218b2ed","e6648fe712abd529","e6650cf38f353911","e669b553c57460b1","e671c6027a03a4ac","e691fad5e7303aa1","e69c589307078a8b","e69efc64fa132452","e6a73899ba3d3531","e6e0a7f16e7bb9f1","e6e494f8f3dc3344","e6eb3e1c6d3b4116","e706f48a026d46aa","e713833f397838cf","e72a3bc50fddd15f","e73b96d3f20f94eb","e7510b4f6b8c9929","e75673d72da855f1","e75bde48e3ddec02","e75d3074bbad61ba","e7719b60cfb74566","e77cac027917df16","e792c5e42fd870ce","e7be92083e78bd34","e7d3acc979d7d1db","e7e1e9602fb59436","e7e6db7167b34223","e813630e07d43420","e819f82c00009640","e833021a399c09ac","e83be01685e71184","e857f767a3225083","e86349b77c9e059f","e882bd909147142c","e8adf104e8efcbb6","e8e28ab8ff97cf6e","e8ffecad4995608d","e90ddb80a624f140","e95d246c8213ee70","e962b1940b886a44","e9698d22d91e756a","e9a3f29bc1fda1b5","ea066344394fe4a8","ea258b3478e7e48e","ea3696a90cefc7eb","ea60051330921787","eaa83c651692e215","eaacd5c644a10d90","eacf0d69fbd38489","eb027eae1c473142","eb101857fbfbaf81","eb18d9af8bee6209","eb2ca11680395916","eb3613b9c98347a7","eb3fdc9d709971f9","eb54e8dada58a68a","eb9568e4aa9d4e1a","eb9b6cea46246386","ebaea59a413cdb10","ebb863bbf46d1841","ebc43a6249197bd8","ebfa8bf4b6cdbe76","ebff884545c52a5f","ebffe5cf948f717d","ec12e4153c8162f5","ec5916b18480c8c9","ec68d0a8f3b12df6","ec70a194a740009c","ec859c7c3afe4f54","ecba749476daa5fa","ecd0c20c1318ff28","ecde86196aaeab01","ece81965cc7165b3","ed360c0f13795cc1","ed431e27c249c631","ed48e20ac8228e4c","ed61ac819721eaeb","ed6b9b7b641e1a65","ed75e98700d12a03","ed7c92e5b6ec92b1","ed8cea1be28d2f03","edad71aa19238054","edb6c1112a6d08cb","edc4256932d3d8e5","ee03a104fa28a47a","ee0f2e70f84ee778","ee41d028e3a424f6","ee6ba82cb00cd756","ee6e137859d23e4e","eeac62908b96bd82","eeae4ed210303c72","eed966efd504b931","ef1573eccb903442","ef19e532685a3e72","ef303652568618a4","ef6be751a906c1af","ef794966d8ba0132","ef79cba22cdd9ba4","ef85d5d085f3fc90","ef86912d7859b91f","ef89f85714054143","ef8e21ee29281780","efaad7e66bc6f238","efb6584296c3c200","f0056795d65383d1","f0492f745b898dc8","f04f811f14e64eb1","f050e4b4919b9ab8","f059f59308056ec1","f091843d7370c23d","f09cc9f5e137ba8f","f0aff60b6f0c24fb","f0b43551d152cac1","f0bee39063c18128","f0bfaf2cf27b1cdc","f0c9512b1dbb3673","f0ec46c9fba1e4f7","f0fd531f033ba0ff","f0ffb03329627867","f106fa02eb28dfde","f16b5d1915a99247","f18eacff42258e67","f19a654f82328f59","f20e18a3b0527583","f21ed799558adc03","f22df63197022d25","f230763af7ed6228","f2377418ddbb934a","f244b024bf8ef0d8","f24c0a0c7e7729f8","f26cbde6e34670ae","f272720f302b8227","f2975cb68798006e","f2bb661c2639f2ea","f2c05f0dfe82cf6d","f2d16b4cfd6a8ea0","f2d511891bc39323","f2d5a32bb8d2b821","f2d711c986992c5f","f2d8b629bea64ab9","f317eb57c29d19b3","f31a713b3f0e53d9","f31c7c05a8c65623","f343a577e59b6e6b","f354c6771a2b9b29","f35f8dc48793b7da","f3820c4c981e049c","f39e524182147ba5","f3ae8ad25a5ae1a0","f3d197cbfd0208e1","f3dfd321618841f7","f427a295cdb5407b","f42ce32c6e3bec08","f4321e29792ba331","f4810681f193dfd1","f495ad647f97e66c","f4a08b5e6f6c2e90","f4a19d32f4b746c0","f4add1631bc40473","f5276521606b9307","f54c694eefc4d126","f58bd43fdf319b7d","f59d2afe13c483b2","f5a4fc09ecdb7645","f5a5e575a4605011","f5ac000b26fe89f3","f5b8f23188c4d9a7","f5c1fbd15f07e7bd","f5cbac4eeae0b8e2","f5d7f7b0d4b4059a","f5e79110ed96a8a4","f6385f844c955d36","f64827d2c5ea69de","f64eb700a2068892","f663c6bba66d3cf9","f66a64d98d0dc47d","f67ecf47d800566b","f683d30654ab101c","f69fcec4bcad1dfe","f6b1e76c4ed7a620","f6d9ed0a4d7ccc88","f6dc907e66a06228","f6e8d3493ea9d141","f6f4ec8a0650701a","f730ebb03d69b4c0","f735712eab385ae6","f74bea5441af742c","f751db2520cdcbaf","f7632a6ef2e1b53e","f770c2a02364ae9e","f78254ef6a935e9b","f7888af08db3dc74","f796461e4ea7525c","f7af358431655782","f7d611c0b153fe14","f8285d7030948778","f82e1fee6a82d346","f82ec7f8000b8b46","f8411800f229c876","f84a04ecf8ba5d78","f8603ca8941daef8","f86cfd74c7b4ef5a","f879f06d6831a5db","f89ba433e0d35a85","f8f79ee31a001c0f","f904b76e7e68ef5e","f926443eaded8370","f929b6e47b7538b8","f9417ca16943bf13","f94672e21c1475c8","f95c86305426ac38","f9652825993443e9","f97046a19c14f415","f975b9a8e7c9144a","f992e680a736cfc8","f9a5504c4f824004","f9c3b7c22e2dc0b4","fa1685723a5a0334","fa19004acbf967ea","fa1b775787d71f29","fa260a4296e44dcc","fa2894f6616ecc14","fa52bacc8a024ad8","fa653fdc8c8db308","fa688008dce3bb32","fa88ae3a2ffd95b2","faa7e5acc4c47588","fad29663815014cd","fae04e659e487bfb","fae065ce5a9f95fe","fb00d65929b57a1f","fb2379121fe49086","fb2a3e97cecfd647","fb4dd593d77ec669","fb689014bd355aa6","fb7d066e6396223e","fbad4475ae65e75d","fbdb3a24f8e1eae8","fbef5cadeee95fb1","fc05e8b0cd2ca5ce","fc454a2fe1453009","fc7554775f040099","fc805579c5f1c2c7","fc93b34a60131fe0","fc9586c857ce477a","fc95c2f0728efc16","fcbe75c7a4097d21","fcc102f1f829ca41","fccbd4e3441291cb","fccc667d1ce97649","fcd47f1d3a7200ab","fce6a7c9ac8f3449","fceeab722d193fac","fd0dc98d6ff4e555","fd139edc46e2646c","fd15c30db6a9bb13","fd1e4adf5df734b1","fd1e722a522c1eb8","fd3ca2ad1d2ca54b","fd4de53c38ccad00","fd81e49b228ca155","fd820e35e7879969","fdb39564c0c166f0","fdc32d4d4c80ad99","fdd8b13f245da441","fde296415cc1cd93","fdfd1842cadc290c","fe014157f3ef388f","fe03d3f0bc14c74e","fe08cdc69d03b614","fe18e31114239bc7","fe211043a0146b13","fe35540d00aae4f9","fe86e4b12fc66207","fea25ae25898e398","fea80199527206dd","feab067c2bd2fa34","feb87a1023338c54","febf2fea683f3e8a","ff0998109e8ca7ac","ff5db5a1c56300e9","ff91730e57c5a752","ff9ea9c81f33463e","ffa65ff77d36f71b","ffb02cce6ce294d8","ffe7b628dce16814"]);
 
     function normalizeSpeechText(str) {
       return String(str || '')
@@ -12908,7 +13056,7 @@
       if (muteBtn) muteBtn.addEventListener('click', muteCulturePopupToday);
     }
 
-    const UNTIMED_TOPICS = new Set(['nominativ', 'akkusativ', 'dativ_pronomen', 'pronomen_akk', 'pronomen_dat', 'indefinitpronomen', 'artikel_27_28', 'repaso']);
+    const UNTIMED_TOPICS = new Set(['nominativ', 'akkusativ', 'dativ_pronomen', 'pronomen_akk', 'pronomen_dat', 'indefinitpronomen', 'artikel_27', 'artikel_28', 'repaso']);
     function isTimerAllowedForTopic(topicId = state.activeTopicId) {
       return !UNTIMED_TOPICS.has(topicId);
     }
@@ -13285,7 +13433,11 @@
       }
       resetRepasoCardState();
       resetArt27CardState();
-      if (topicId !== 'artikel_27_28') {
+      if (topicId === 'artikel_27') {
+        state.art27DrawerTab = 'zoom';
+      } else if (topicId === 'artikel_28') {
+        state.art27DrawerTab = 'espejo';
+      } else {
         state.art27DrawerOpen = false;
         const artRoot = document.getElementById('art27-fab-root');
         if (artRoot) artRoot.innerHTML = '';
@@ -18650,7 +18802,7 @@
     function renderArt27Drawer() {
       const root = document.getElementById('art27-fab-root');
       if (!root) return;
-      if (state.activeTopicId !== 'artikel_27_28' || !isArt27Tab(state.activeTab)) {
+      if ((state.activeTopicId !== 'artikel_27' && state.activeTopicId !== 'artikel_28') || !isArt27Tab(state.activeTab)) {
         root.innerHTML = '';
         return;
       }
@@ -18765,6 +18917,8 @@
       const ok1 = state.art27Sel1 === card.blank1.answer;
       const ok2 = state.art27Sel2 === card.blank2.answer;
 
+      const targetTopicId = tabId === 'art27_zoom' ? 'artikel_27' : 'artikel_28';
+
       if (!ok1 || !ok2) {
         state.art27FirstTryFailed = true;
         if (!ok1 && !state.art27Wrong1.includes(state.art27Sel1)) state.art27Wrong1.push(state.art27Sel1);
@@ -18775,7 +18929,7 @@
           skillId: card.skillId,
           isCorrect: false,
           baseXp: 0,
-          topicId: 'artikel_27_28',
+          topicId: targetTopicId,
           modeType: 'alltag'
         });
         if (container) renderArt27Trainer(container, tabId);
@@ -18784,9 +18938,9 @@
 
       state.art27Resolved = true;
       state.art27MiloTip = null;
-      if (!state.seenByTopic.artikel_27_28) state.seenByTopic.artikel_27_28 = [];
-      if (!state.seenByTopic.artikel_27_28.includes(card.id)) {
-        state.seenByTopic.artikel_27_28.push(card.id);
+      if (!state.seenByTopic[targetTopicId]) state.seenByTopic[targetTopicId] = [];
+      if (!state.seenByTopic[targetTopicId].includes(card.id)) {
+        state.seenByTopic[targetTopicId].push(card.id);
       }
       state.art27SessionDone[card.id] = { firstTry: !state.art27FirstTryFailed, tabId };
       playChime(true);
@@ -18794,7 +18948,7 @@
         skillId: card.skillId,
         isCorrect: true,
         baseXp: 15,
-        topicId: 'artikel_27_28',
+        topicId: targetTopicId,
         modeType: 'alltag',
         isMiloRescue: state.art27FirstTryFailed
       });
@@ -18812,9 +18966,9 @@
       const canSubmit = !resolved && state.art27Sel1 !== null && state.art27Sel2 !== null;
 
       const metaMap = {
-        art27_zoom: { title: '📷 Die Zoom-Kamera (Cap. 27)', desc: '1.ª mención / general (ein/eine/einen/---) → 2.ª mención / zoom (der/die/das/den/die).', nextTab: 'art28_koffer', nextLabel: 'Ir a Koffer-Check →' },
+        art27_zoom: { title: '📷 Die Zoom-Kamera (Cap. 27)', desc: '1.ª mención / general (ein/eine/einen/---) → 2.ª mención / zoom (der/die/das/den/die).', nextTab: 'art27_resumen', nextLabel: '📊 Ver resumen Cap. 27' },
         art28_koffer: { title: '🧳 Koffer-Check en Alemania (Cap. 28)', desc: 'Milo revisa tu cuarto y mochila con sein, haben y brauchen (✓ afirmativo / ✗ negativo).', nextTab: 'art28_doch', nextLabel: 'Ir a Das ist doch kein...! →' },
-        art28_doch: { title: '🎭 Das ist doch kein...! (Modo Dúo)', desc: 'Para jugar en clase con el profe: Milo adivina mal y vos lo corregís.', nextTab: 'art27_resumen', nextLabel: '📊 Ver resumen del bloque' }
+        art28_doch: { title: '🎭 Das ist doch kein...! (Modo Dúo)', desc: 'Para jugar en clase con el profe: Milo adivina mal y vos lo corregís.', nextTab: 'art28_resumen', nextLabel: '📊 Ver resumen Cap. 28' }
       };
       const meta = metaMap[tabId] || metaMap.art27_zoom;
 
@@ -19012,10 +19166,13 @@
       renderArt27Drawer();
     }
 
-    function renderArt27Summary(container) {
+    function renderArt27Summary(container, scope = 'cap27') {
       const done = state.art27SessionDone || {};
       const errs = state.art27ErrorAreas || { zoom: 0, akkMask: 0, pluralKein: 0 };
-      const allCards = [...ARTIKEL_27_28_ZOOM, ...ARTIKEL_27_28_KOFFER, ...ARTIKEL_27_28_DOCH];
+      const isCap27 = scope === 'cap27';
+      const allCards = isCap27
+        ? ARTIKEL_27_28_ZOOM
+        : [...ARTIKEL_27_28_KOFFER, ...ARTIKEL_27_28_DOCH];
       const totalDone = allCards.filter(c => Boolean(done[c.id])).length;
       const firstTryTotal = allCards.filter(c => done[c.id] && done[c.id].firstTry).length;
 
@@ -19028,17 +19185,60 @@
       const kStat = countDeck(ARTIKEL_27_28_KOFFER);
       const dStat = countDeck(ARTIKEL_27_28_DOCH);
 
-      const areas = [
-        { key: 'zoom', label: '📷 1.ª / 2.ª mención (Zoom)', count: errs.zoom || 0, tip: 'Recordá: 1.ª mención = plano general (ein/eine/einen/---), 2.ª mención = Zoom (der/die/das/den/die).', tab: 'art27_zoom' },
-        { key: 'akkMask', label: '💙 Masculino Akkusativ (-en)', count: errs.akkMask || 0, tip: 'Con haben, brauchen, suchen, kaufen, nehmen, el sustantivo azul (der) suma -en: einen / den / keinen.', tab: 'art28_koffer' },
-        { key: 'pluralKein', label: '💛 Plural con --- / keine', count: errs.pluralKein || 0, tip: 'En plural no existe ein-: en afirmativo va sin artículo (---) y para negar siempre usamos keine.', tab: 'art28_doch' }
+      const areas = isCap27 ? [
+        { key: 'zoom', label: '📷 1.ª / 2.ª mención (Zoom)', count: errs.zoom || 0, tip: 'Recordá: 1.ª mención = plano general (ein/eine/einen/---), 2.ª mención = Zoom (der/die/das/den/die).' },
+        { key: 'akkMask', label: '💙 Masculino Akkusativ (-en)', count: errs.akkMask || 0, tip: 'Con haben, brauchen, suchen, kaufen, nehmen, el sustantivo azul (der) suma -en: einen / den.' },
+        { key: 'pluralKein', label: '💛 Plural (--- → die)', count: errs.pluralKein || 0, tip: 'En plural la 1.ª mención va sin artículo (---) y el zoom usa die.' }
+      ] : [
+        { key: 'pluralKein', label: '💛 Plural con --- / keine', count: errs.pluralKein || 0, tip: 'En plural no existe ein-: en afirmativo va sin artículo (---) y para negar siempre usamos keine.' },
+        { key: 'akkMask', label: '💙 Masculino Akkusativ (einen/keinen)', count: errs.akkMask || 0, tip: 'Con haben y brauchen, el sustantivo azul (der) suma -en: einen / keinen.' },
+        { key: 'zoom', label: '🪞 Espejo ein- → kein-', count: errs.zoom || 0, tip: 'kein- copia exactamente la terminación de ein-: ein/kein, eine/keine, einen/keinen.' }
       ];
       const weakest = areas.slice().sort((a, b) => b.count - a.count)[0];
       const miloSummaryMsg = totalDone === 0
-        ? '¡Arrancá por «Die Zoom-Kamera» o probá «Das ist doch kein...!» con el profe!'
+        ? (isCap27 ? '¡Arrancá por «Die Zoom-Kamera» para dominar ein-/der-!' : '¡Arrancá por «Koffer-Check» o jugá «Das ist doch kein...!» con el profe!')
         : weakest.count === 0
           ? '¡Impecable, Maite! No registraste errores pendientes en ninguno de los 3 ejes 🎉'
           : `Conviene repasar ${weakest.label}: ${weakest.tip}`;
+
+      const cardsHtml = isCap27 ? `
+        <div class="art27-summary-card">
+          <div class="text-xs font-bold text-[var(--primary)]">📷 Die Zoom-Kamera</div>
+          <div class="text-lg font-bold tabular-nums">${zStat.done} / ${zStat.total}</div>
+          <div class="text-xs text-[var(--muted-foreground)]">${zStat.firstTry} a la primera</div>
+          <button type="button" data-art27-jump="art27_zoom" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-bold cursor-pointer">Practicar →</button>
+        </div>
+        <div class="art27-summary-card">
+          <div class="text-xs font-bold text-[var(--primary)]">🎯 Total Cap. 27</div>
+          <div class="text-lg font-bold tabular-nums">${totalDone} / ${allCards.length}</div>
+          <div class="text-xs text-[var(--muted-foreground)]">${firstTryTotal} resueltas sin error</div>
+        </div>
+        <div class="art27-summary-card">
+          <div class="text-xs font-bold text-[var(--primary)]">🧳 Siguiente capítulo</div>
+          <div class="text-sm font-bold">15. Indefiniter &amp; Negativartikel</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Espejo ein- / kein- (Cap. 28)</div>
+          <button type="button" data-art27-topic="artikel_28" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-bold cursor-pointer">Ir al Cap. 28 →</button>
+        </div>
+      ` : `
+        <div class="art27-summary-card">
+          <div class="text-xs font-bold text-[var(--primary)]">🧳 Koffer-Check</div>
+          <div class="text-lg font-bold tabular-nums">${kStat.done} / ${kStat.total}</div>
+          <div class="text-xs text-[var(--muted-foreground)]">${kStat.firstTry} a la primera</div>
+          <button type="button" data-art27-jump="art28_koffer" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-bold cursor-pointer">Practicar →</button>
+        </div>
+        <div class="art27-summary-card">
+          <div class="text-xs font-bold text-[var(--primary)]">🎭 Das ist doch kein...!</div>
+          <div class="text-lg font-bold tabular-nums">${dStat.done} / ${dStat.total}</div>
+          <div class="text-xs text-[var(--muted-foreground)]">${dStat.firstTry} a la primera</div>
+          <button type="button" data-art27-jump="art28_doch" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-bold cursor-pointer">Practicar →</button>
+        </div>
+        <div class="art27-summary-card">
+          <div class="text-xs font-bold text-[var(--primary)]">📷 Repasar anterior</div>
+          <div class="text-sm font-bold">14. Definiter &amp; Indefiniter Artikel</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Zoom ein- / der- (Cap. 27)</div>
+          <button type="button" data-art27-topic="artikel_27" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-bold cursor-pointer">← Ir al Cap. 27</button>
+        </div>
+      `;
 
       container.innerHTML = `
         <div class="space-y-4 anim-pop">
@@ -19047,8 +19247,8 @@
               <div class="flex items-center gap-3 min-w-0">
                 ${renderMiloSvg(totalDone > 0 && weakest.count === 0 ? 'celebrate' : 'happy', 56)}
                 <div class="min-w-0">
-                  <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Resumen Caps. 27–28 · Solo Nom. y Akk.</div>
-                  <h2 class="text-lg sm:text-xl font-bold mt-0.5">📊 Tu balance de Zoom &amp; Kein-Check</h2>
+                  <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">${isCap27 ? 'Resumen Cap. 27 · Solo Nom. y Akk.' : 'Resumen Cap. 28 · Solo Nom. y Akk.'}</div>
+                  <h2 class="text-lg sm:text-xl font-bold mt-0.5">${isCap27 ? '📊 Tu balance de Die Zoom-Kamera' : '📊 Tu balance de Kein-Check'}</h2>
                   <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">${escapeHtml(miloSummaryMsg)}</p>
                 </div>
               </div>
@@ -19058,24 +19258,7 @@
             </div>
 
             <div class="art27-summary-grid">
-              <div class="art27-summary-card">
-                <div class="text-xs font-bold text-[var(--primary)]">📷 Die Zoom-Kamera</div>
-                <div class="text-lg font-bold tabular-nums">${zStat.done} / ${zStat.total}</div>
-                <div class="text-xs text-[var(--muted-foreground)]">${zStat.firstTry} a la primera</div>
-                <button type="button" data-art27-jump="art27_zoom" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-bold cursor-pointer">Practicar →</button>
-              </div>
-              <div class="art27-summary-card">
-                <div class="text-xs font-bold text-[var(--primary)]">🧳 Koffer-Check</div>
-                <div class="text-lg font-bold tabular-nums">${kStat.done} / ${kStat.total}</div>
-                <div class="text-xs text-[var(--muted-foreground)]">${kStat.firstTry} a la primera</div>
-                <button type="button" data-art27-jump="art28_koffer" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-bold cursor-pointer">Practicar →</button>
-              </div>
-              <div class="art27-summary-card">
-                <div class="text-xs font-bold text-[var(--primary)]">🎭 Das ist doch kein...!</div>
-                <div class="text-lg font-bold tabular-nums">${dStat.done} / ${dStat.total}</div>
-                <div class="text-xs text-[var(--muted-foreground)]">${dStat.firstTry} a la primera</div>
-                <button type="button" data-art27-jump="art28_doch" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-bold cursor-pointer">Practicar →</button>
-              </div>
+              ${cardsHtml}
             </div>
 
             <div class="space-y-2.5 pt-2 border-t border-[var(--card-border)]">
@@ -19096,7 +19279,7 @@
             <div class="flex flex-wrap items-center gap-2 pt-1">
               <button type="button" id="btn-art27-reset"
                 class="px-3.5 py-2 rounded-xl bg-[var(--secondary)] border border-[var(--border)] text-xs font-bold cursor-pointer">
-                ↺ Reiniciar práctica de Caps. 27–28
+                ${isCap27 ? '↺ Reiniciar Cap. 27' : '↺ Reiniciar Cap. 28'}
               </button>
             </div>
           </section>
@@ -19107,14 +19290,23 @@
       container.querySelectorAll('[data-art27-jump]').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.dataset.art27Jump));
       });
+      container.querySelectorAll('[data-art27-topic]').forEach(btn => {
+        btn.addEventListener('click', () => switchTopic(btn.dataset.art27Topic));
+      });
       const rstBtn = document.getElementById('btn-art27-reset');
       if (rstBtn) {
         rstBtn.addEventListener('click', () => {
-          state.art27IndexByTab = { art27_zoom: 0, art28_koffer: 0, art28_doch: 0 };
-          state.art27SessionDone = {};
+          if (isCap27) {
+            state.art27IndexByTab.art27_zoom = 0;
+            ARTIKEL_27_28_ZOOM.forEach(c => delete state.art27SessionDone[c.id]);
+          } else {
+            state.art27IndexByTab.art28_koffer = 0;
+            state.art27IndexByTab.art28_doch = 0;
+            [...ARTIKEL_27_28_KOFFER, ...ARTIKEL_27_28_DOCH].forEach(c => delete state.art27SessionDone[c.id]);
+          }
           state.art27ErrorAreas = { zoom: 0, akkMask: 0, pluralKein: 0 };
           resetArt27CardState();
-          renderArt27Summary(container);
+          renderArt27Summary(container, scope);
         });
       }
       renderArt27Drawer();
@@ -20981,7 +21173,8 @@
       else if (state.activeTab === 'repaso_mapa') renderRepasoMapa(container);
       else if (isRepasoDrillTab(state.activeTab)) renderRepasoTrainer(container, state.activeTab);
       else if (isArt27Tab(state.activeTab)) renderArt27Trainer(container, state.activeTab);
-      else if (state.activeTab === 'art27_resumen') renderArt27Summary(container);
+      else if (state.activeTab === 'art27_resumen') renderArt27Summary(container, 'cap27');
+      else if (state.activeTab === 'art28_resumen') renderArt27Summary(container, 'cap28');
       else if (state.activeTab === 'aventura') renderAventura(container);
     }
 

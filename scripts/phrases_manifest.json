@@ -4168,6 +4168,38 @@
     "text": "Ich sehe einen Film. Ich finde den Film super!"
   },
   {
+    "key": "d0ca4ad9d469b3a5",
+    "text": "Ich habe einen Rucksack. Der Rucksack ist super praktisch."
+  },
+  {
+    "key": "7954aa57fee9a2e1",
+    "text": "Dort steht eine Lampe. Ich finde die Lampe sehr schön."
+  },
+  {
+    "key": "204ca0fedf7e55b0",
+    "text": "Wir suchen ein Zimmer. Das Zimmer ist hell und ruhig."
+  },
+  {
+    "key": "daff4c3a4815a576",
+    "text": "Hier liegen Stifte. Ich brauche die Stifte heute."
+  },
+  {
+    "key": "1c52dadab368653a",
+    "text": "Brauchst du einen Adapter? – Ja, ich nehme den Adapter."
+  },
+  {
+    "key": "d02f0d3444e225e0",
+    "text": "Das ist eine Gitarre. Ich finde die Gitarre toll!"
+  },
+  {
+    "key": "c5c0067d06b66859",
+    "text": "Hier ist ein Fahrrad. Ich nehme das Fahrrad heute."
+  },
+  {
+    "key": "bcc7ab21ebcf2323",
+    "text": "Ich kaufe Tomaten. Die Tomaten sind frisch!"
+  },
+  {
     "key": "4fd9dd3482033142",
     "text": "Ich habe einen Rucksack ✓, aber ich habe keinen Regenschirm ✗."
   },
@@ -10810,6 +10842,10 @@
   {
     "key": "36d81e9421144a7e",
     "text": "Hast du eine Jacke? Ja, die Jacke ist im Rucksack."
+  },
+  {
+    "key": "066c78c9982b3aa7",
+    "text": "Brauchst du einen Adapter? Ja, ich nehme den Adapter."
   },
   {
     "key": "6a7303a0a11ee5d8",
