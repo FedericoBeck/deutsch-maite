@@ -1585,7 +1585,7 @@
       text-align: center;
     }
 
-    /* Vitrina de Medallas — Physical Museum Display Cabinet */
+    /* Vitrina de Medallas — Minimalist Contemporary Gallery Vitrine */
     .vitrina-shell {
       display: flex;
       flex-direction: column;
@@ -1661,11 +1661,8 @@
     .vitrina-back-btn:active { transform: scale(0.97); }
     .vitrina-rank-plaque {
       padding: 1rem 1.1rem;
-      border-radius: 1.35rem;
-      background:
-        radial-gradient(circle at 14% 10%, var(--accent-gold-bg), transparent 55%),
-        radial-gradient(circle at 88% 92%, var(--primary-container), transparent 55%),
-        var(--secondary);
+      border-radius: 1.3rem;
+      background: var(--secondary);
       border: 1px solid var(--card-border);
       display: flex;
       flex-direction: column;
@@ -1685,21 +1682,21 @@
       min-width: 0;
     }
     .vitrina-rank-badge {
-      width: 3rem;
-      height: 3rem;
+      width: 2.9rem;
+      height: 2.9rem;
       border-radius: 9999px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       background: var(--card);
-      border: 1px solid var(--border);
+      border: 1px solid var(--card-border);
       box-shadow: var(--m3-elev-1);
       flex-shrink: 0;
     }
     .vitrina-rank-title {
       font-family: var(--font-display);
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       font-weight: 700;
       color: var(--foreground);
       line-height: 1.25;
@@ -1722,17 +1719,15 @@
     }
     .vitrina-rank-track {
       width: 100%;
-      height: 0.6rem;
+      height: 5px;
       border-radius: 9999px;
-      background: var(--card);
-      border: 1px solid var(--border);
+      background: var(--secondary-high);
       overflow: hidden;
-      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08);
     }
     .vitrina-rank-fill {
       height: 100%;
       border-radius: 9999px;
-      background: linear-gradient(90deg, var(--primary), var(--accent-gold));
+      background: var(--primary);
       transition: width 0.4s cubic-bezier(0.2, 0, 0, 1);
     }
     .vitrina-stats-row {
@@ -1744,8 +1739,8 @@
       .vitrina-stats-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
     .vitrina-stat-chip {
-      padding: 0.5rem 0.7rem;
-      border-radius: 0.9rem;
+      padding: 0.48rem 0.7rem;
+      border-radius: 0.85rem;
       background: var(--card);
       border: 1px solid var(--card-border);
       display: flex;
@@ -1765,15 +1760,15 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 0.3rem;
-      padding: 0.28rem;
+      gap: 0.25rem;
+      padding: 0.26rem;
       border-radius: 9999px;
       background: var(--secondary);
       border: 1px solid var(--card-border);
       box-shadow: var(--m3-elev-1);
     }
     .vitrina-filter-btn {
-      padding: 0.42rem 0.9rem;
+      padding: 0.4rem 0.9rem;
       border-radius: 9999px;
       font-size: 0.76rem;
       font-weight: 700;
@@ -1794,7 +1789,7 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 0.45rem;
+      gap: 0.4rem;
     }
     .vitrina-tier-pill {
       display: inline-flex;
@@ -1809,75 +1804,83 @@
       color: var(--foreground);
     }
     .vitrina-tier-dot {
-      width: 0.55rem;
-      height: 0.55rem;
+      width: 0.5rem;
+      height: 0.5rem;
       border-radius: 9999px;
       flex-shrink: 0;
     }
-    .dot-platinum { background: linear-gradient(135deg, #f3efff, #8c78d4); box-shadow: 0 0 0 1px rgba(102, 73, 184, 0.35); }
-    .dot-gold { background: linear-gradient(135deg, #fff0b3, #c98617); box-shadow: 0 0 0 1px rgba(168, 100, 8, 0.35); }
-    .dot-silver { background: linear-gradient(135deg, #f4f7fb, #7d91a8); box-shadow: 0 0 0 1px rgba(35, 88, 158, 0.32); }
-    .dot-bronze { background: linear-gradient(135deg, #f2b788, #8c4820); box-shadow: 0 0 0 1px rgba(140, 72, 32, 0.35); }
+    .dot-platinum { background: linear-gradient(135deg, #d8cff7, #7a65bd); }
+    .dot-gold { background: linear-gradient(135deg, #f3dc97, #c28d22); }
+    .dot-silver { background: linear-gradient(135deg, #dce5f0, #768ba3); }
+    .dot-bronze { background: linear-gradient(135deg, #e8bfa0, #a86238); }
     .vitrina-cabinet {
       position: relative;
-      border-radius: 1.85rem;
-      padding: 14px;
-      background: linear-gradient(145deg, #6b492f 0%, #4a301d 42%, #352113 100%);
-      box-shadow: 0 20px 44px rgba(15, 10, 6, 0.28), inset 0 2px 1px rgba(255, 228, 190, 0.28), inset 0 -2px 4px rgba(0, 0, 0, 0.55);
-      border: 1px solid #2b1a0e;
+      border-radius: 1.75rem;
+      padding: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--m3-elev-2);
       overflow: hidden;
     }
     html[data-theme="dark"] .vitrina-cabinet {
-      background: linear-gradient(145deg, #4e3522 0%, #342114 45%, #24160c 100%);
-      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.58), inset 0 2px 1px rgba(255, 224, 180, 0.18), inset 0 -2px 5px rgba(0, 0, 0, 0.72);
-      border-color: #190f08;
+      background: var(--card);
+      border-color: var(--border);
+      box-shadow: var(--m3-elev-3);
     }
     .vitrina-brass-inlay {
       position: relative;
-      border-radius: 1.25rem;
-      padding: 2px;
-      background: linear-gradient(135deg, rgba(244, 212, 132, 0.68), rgba(168, 118, 42, 0.35) 50%, rgba(244, 212, 132, 0.55));
-      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.45);
+      border-radius: 1.3rem;
+      padding: 1px;
+      background: linear-gradient(180deg, var(--border), rgba(25, 24, 21, 0.06));
+    }
+    html[data-theme="dark"] .vitrina-brass-inlay {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
     }
     .vitrina-velvet {
       position: relative;
-      border-radius: 1.15rem;
-      padding: 1.35rem 1rem 1.5rem;
+      border-radius: 1.24rem;
+      padding: 1.35rem 1rem 1.45rem;
       background:
-        radial-gradient(ellipse 65% 28% at 50% 0%, rgba(255, 232, 178, 0.16), transparent 72%),
-        radial-gradient(circle at 18% 40%, rgba(30, 108, 84, 0.26), transparent 55%),
-        radial-gradient(circle at 82% 75%, rgba(24, 86, 68, 0.22), transparent 55%),
-        linear-gradient(180deg, #16372d 0%, #0f261f 55%, #0b1c17 100%);
-      box-shadow: inset 0 14px 32px rgba(0, 0, 0, 0.58), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+        radial-gradient(ellipse 70% 24% at 50% 0%, rgba(255, 255, 255, 0.85), transparent 72%),
+        linear-gradient(180deg, #f3efe7 0%, #ece7dd 100%);
+      box-shadow: inset 0 8px 22px rgba(25, 24, 21, 0.07);
       display: flex;
       flex-direction: column;
-      gap: 1.65rem;
+      gap: 1.55rem;
       overflow: hidden;
+    }
+    html[data-theme="dark"] .vitrina-velvet {
+      background:
+        radial-gradient(ellipse 70% 24% at 50% 0%, rgba(255, 255, 255, 0.06), transparent 72%),
+        linear-gradient(180deg, #171614 0%, #121110 100%);
+      box-shadow: inset 0 10px 26px rgba(0, 0, 0, 0.52);
     }
     .vitrina-velvet::after {
       content: "";
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background: linear-gradient(122deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.025) 22%, transparent 38%, transparent 74%, rgba(255, 255, 255, 0.035) 100%);
+      background: linear-gradient(122deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.06) 20%, transparent 36%, transparent 78%, rgba(255, 255, 255, 0.1) 100%);
       z-index: 4;
+    }
+    html[data-theme="dark"] .vitrina-velvet::after {
+      background: linear-gradient(122deg, rgba(255, 255, 255, 0.035) 0%, transparent 24%, transparent 78%, rgba(255, 255, 255, 0.02) 100%);
     }
     .vitrina-cabinet-banner {
       align-self: center;
       display: inline-flex;
       align-items: center;
-      gap: 0.55rem;
-      padding: 0.32rem 1.05rem;
-      border-radius: 0.5rem;
-      background: linear-gradient(180deg, #f3e2b7 0%, #d5b268 100%);
-      color: #2b1c0b;
-      font-family: var(--font-display);
-      font-size: 0.74rem;
+      gap: 0.4rem;
+      padding: 0.28rem 0.9rem;
+      border-radius: 9999px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      color: var(--muted-foreground);
+      font-size: 0.69rem;
       font-weight: 700;
-      letter-spacing: 0.11em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      border: 1px solid #9e7830;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 251, 235, 0.75);
+      box-shadow: var(--m3-elev-1);
       position: relative;
       z-index: 2;
     }
@@ -1890,13 +1893,16 @@
     }
     .vitrina-shelf-light {
       position: absolute;
-      top: -0.9rem;
-      left: 8%;
-      right: 8%;
-      height: 6.5rem;
+      top: -0.65rem;
+      left: 10%;
+      right: 10%;
+      height: 5.5rem;
       pointer-events: none;
-      background: radial-gradient(ellipse at 50% 0%, rgba(255, 238, 192, 0.15), transparent 72%);
+      background: radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.55), transparent 72%);
       z-index: 0;
+    }
+    html[data-theme="dark"] .vitrina-shelf-light {
+      background: radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.055), transparent 72%);
     }
     .vitrina-shelf-items {
       position: relative;
@@ -1905,29 +1911,38 @@
       flex-wrap: wrap;
       justify-content: center;
       align-items: stretch;
-      gap: 1rem 0.9rem;
-      padding: 0.25rem 0.35rem 0.95rem;
+      gap: 0.95rem 0.85rem;
+      padding: 0.2rem 0.35rem 0.85rem;
     }
     .vitrina-plank {
       position: relative;
-      height: 18px;
-      border-radius: 4px 4px 6px 6px;
-      background: linear-gradient(180deg, #8b623f 0%, #68462a 28%, #472d19 72%, #2c1b0e 100%);
-      border-top: 1px solid rgba(255, 231, 190, 0.34);
-      border-bottom: 1px solid #1b1008;
-      box-shadow: 0 14px 24px rgba(0, 0, 0, 0.62), 0 4px 6px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 238, 204, 0.28);
+      height: 7px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(228, 223, 214, 0.85) 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.95);
+      border-bottom: 1px solid rgba(25, 24, 21, 0.12);
+      box-shadow: 0 10px 18px rgba(25, 24, 21, 0.09), 0 2px 4px rgba(25, 24, 21, 0.06);
       z-index: 1;
+    }
+    html[data-theme="dark"] .vitrina-plank {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.05) 100%);
+      border-top-color: rgba(255, 255, 255, 0.26);
+      border-bottom-color: rgba(0, 0, 0, 0.55);
+      box-shadow: 0 12px 22px rgba(0, 0, 0, 0.55);
     }
     .vitrina-plank::before,
     .vitrina-plank::after {
       content: "";
       position: absolute;
-      top: 6px;
-      width: 14px;
-      height: 4px;
+      top: 1px;
+      width: 6px;
+      height: 3px;
       border-radius: 9999px;
-      background: linear-gradient(180deg, #f0d797, #9e742c);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+      background: rgba(120, 114, 105, 0.45);
+    }
+    html[data-theme="dark"] .vitrina-plank::before,
+    html[data-theme="dark"] .vitrina-plank::after {
+      background: rgba(255, 255, 255, 0.3);
     }
     .vitrina-plank::before { left: 16px; }
     .vitrina-plank::after { right: 16px; }
@@ -1936,13 +1951,13 @@
       z-index: 2;
       padding: 2.2rem 1.25rem;
       text-align: center;
-      color: #d8e5df;
+      color: var(--muted-foreground);
       font-size: 0.9rem;
       line-height: 1.5;
     }
     @keyframes medalGlint {
       0% { transform: translateX(-140%) rotate(22deg); opacity: 0; }
-      25% { opacity: 0.95; }
+      25% { opacity: 0.85; }
       100% { transform: translateX(165%) rotate(22deg); opacity: 0; }
     }
     .medal-slot {
@@ -1953,90 +1968,88 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: 0.35rem 0.45rem 0.2rem;
+      padding: 0.25rem 0.35rem 0.15rem;
       transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1);
     }
     @media (min-width: 560px) {
       .medal-slot {
-        flex: 0 1 calc(50% - 0.5rem);
-        max-width: calc(50% - 0.5rem);
+        flex: 0 1 calc(50% - 0.45rem);
+        max-width: calc(50% - 0.45rem);
       }
     }
     @media (min-width: 820px) {
       .medal-slot {
-        flex: 0 1 calc(33.333% - 0.65rem);
-        max-width: calc(33.333% - 0.65rem);
+        flex: 0 1 calc(33.333% - 0.6rem);
+        max-width: calc(33.333% - 0.6rem);
       }
     }
     .medal-slot.is-unlocked { cursor: pointer; }
     .medal-slot.is-unlocked:hover .medal-disc {
-      transform: translateY(-4px) scale(1.045);
+      transform: translateY(-3px) scale(1.04);
     }
     .medal-new-seal {
       position: absolute;
       top: 0.15rem;
-      right: 0.35rem;
+      right: 0.4rem;
       z-index: 5;
-      padding: 0.16rem 0.52rem;
+      padding: 0.15rem 0.5rem;
       border-radius: 9999px;
-      background: linear-gradient(135deg, #d95a38, #b0361c);
+      background: var(--tertiary);
       color: #ffffff;
-      font-size: 0.66rem;
+      font-size: 0.64rem;
       font-weight: 800;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
-      border: 1px solid rgba(255, 220, 190, 0.45);
+      box-shadow: var(--m3-elev-1);
     }
     .medal-assembly {
       display: flex;
       flex-direction: column;
       align-items: center;
       position: relative;
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.6rem;
     }
     .medal-ribbon {
-      width: 34px;
-      height: 28px;
+      width: 22px;
+      height: 18px;
       border-radius: 3px 3px 2px 2px;
       position: relative;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      box-shadow: 0 2px 6px rgba(25, 24, 21, 0.14);
     }
     .is-tier-bronze .medal-ribbon {
-      background: linear-gradient(90deg, #7d321c 0%, #c45736 22%, #f4dcc4 46%, #f4dcc4 54%, #c45736 78%, #7d321c 100%);
+      background: linear-gradient(90deg, #9c5332 0%, #c47c4b 30%, #f5e5d8 50%, #c47c4b 70%, #9c5332 100%);
     }
     .is-tier-silver .medal-ribbon {
-      background: linear-gradient(90deg, #1b3f70 0%, #2d62ab 22%, #e6eef8 46%, #e6eef8 54%, #2d62ab 78%, #1b3f70 100%);
+      background: linear-gradient(90deg, #4b6582 0%, #7b93ad 30%, #eef3f8 50%, #7b93ad 70%, #4b6582 100%);
     }
     .is-tier-gold .medal-ribbon {
-      background: linear-gradient(90deg, #0d3b2d 0%, #1d6b52 22%, #f2cf78 46%, #f2cf78 54%, #1d6b52 78%, #0d3b2d 100%);
+      background: linear-gradient(90deg, #1d5744 0%, #2d7a61 28%, #f0d78e 50%, #2d7a61 72%, #1d5744 100%);
     }
     .is-tier-platinum .medal-ribbon {
-      background: linear-gradient(90deg, #352166 0%, #6649b8 22%, #f4effc 46%, #f4effc 54%, #6649b8 78%, #352166 100%);
+      background: linear-gradient(90deg, #5d4a96 0%, #8873c9 30%, #f3effc 50%, #8873c9 70%, #5d4a96 100%);
     }
     .is-locked .medal-ribbon {
-      opacity: 0.24;
-      filter: grayscale(0.85);
+      opacity: 0.22;
+      filter: grayscale(1);
     }
     .medal-clasp {
-      width: 18px;
-      height: 7px;
+      width: 12px;
+      height: 5px;
       border-radius: 9999px;
-      margin-top: -3px;
-      margin-bottom: -4px;
+      margin-top: -2px;
+      margin-bottom: -3px;
       z-index: 2;
-      border: 1px solid rgba(0, 0, 0, 0.35);
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
-      background: linear-gradient(180deg, #d9bc7a, #8c6a2b);
+      border: 1px solid rgba(25, 24, 21, 0.15);
+      background: linear-gradient(180deg, #e7d19b, #b38a3e);
     }
-    .is-tier-silver .medal-clasp { background: linear-gradient(180deg, #eef3f8, #7e90a4); }
-    .is-tier-bronze .medal-clasp { background: linear-gradient(180deg, #efb88d, #8a4720); }
-    .is-tier-platinum .medal-clasp { background: linear-gradient(180deg, #f7f3ff, #8c78d4); }
-    .is-locked .medal-clasp { opacity: 0.28; filter: grayscale(0.9); }
+    .is-tier-silver .medal-clasp { background: linear-gradient(180deg, #f2f5f9, #96a8bc); }
+    .is-tier-bronze .medal-clasp { background: linear-gradient(180deg, #ecc5a7, #a86238); }
+    .is-tier-platinum .medal-clasp { background: linear-gradient(180deg, #f5f2ff, #9b88d6); }
+    .is-locked .medal-clasp { opacity: 0.22; filter: grayscale(1); }
     .medal-disc {
       position: relative;
-      width: 78px;
-      height: 78px;
+      width: 68px;
+      height: 68px;
       border-radius: 9999px;
       display: flex;
       align-items: center;
@@ -2045,59 +2058,62 @@
       transition: transform 0.22s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.22s ease;
     }
     .medal-slot.is-unlocked.is-tier-bronze .medal-disc {
-      background: conic-gradient(from 30deg, #b56537, #f0bc8d, #8a431b, #d88b58, #f5cba2, #7a3915, #b56537);
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.56), inset 0 2px 2px rgba(255, 236, 214, 0.6), inset 0 -3px 6px rgba(68, 28, 8, 0.55);
-      border: 1.5px solid #6b2e0e;
+      background: linear-gradient(145deg, #f0cdb0 0%, #c88354 52%, #9a5730 100%);
+      box-shadow: 0 8px 18px rgba(25, 24, 21, 0.16), inset 0 1px 2px rgba(255, 246, 236, 0.7), inset 0 -2px 4px rgba(102, 50, 20, 0.28);
+      border: 1px solid rgba(140, 74, 34, 0.45);
     }
     .medal-slot.is-unlocked.is-tier-silver .medal-disc {
-      background: conic-gradient(from 30deg, #8b9db0, #f5f9fc, #607285, #c3d0de, #ffffff, #536578, #8b9db0);
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.56), inset 0 2px 2px rgba(255, 255, 255, 0.8), inset 0 -3px 6px rgba(38, 52, 68, 0.45);
-      border: 1.5px solid #4e6073;
+      background: linear-gradient(145deg, #f6f9fc 0%, #c5d1df 52%, #8699ae 100%);
+      box-shadow: 0 8px 18px rgba(25, 24, 21, 0.15), inset 0 1px 2px rgba(255, 255, 255, 0.85), inset 0 -2px 4px rgba(58, 76, 98, 0.22);
+      border: 1px solid rgba(94, 114, 136, 0.42);
     }
     .medal-slot.is-unlocked.is-tier-gold .medal-disc {
-      background: conic-gradient(from 30deg, #c28619, #fff0ae, #8c5705, #e8b848, #fff6cf, #7d4d04, #c28619);
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.58), 0 0 18px rgba(244, 193, 93, 0.24), inset 0 2px 2px rgba(255, 252, 230, 0.85), inset 0 -3px 6px rgba(102, 60, 4, 0.55);
-      border: 1.5px solid #805008;
+      background: linear-gradient(145deg, #fbf0c4 0%, #dfc068 50%, #b58424 100%);
+      box-shadow: 0 8px 20px rgba(25, 24, 21, 0.18), 0 0 14px rgba(201, 148, 42, 0.18), inset 0 1px 2px rgba(255, 253, 240, 0.9), inset 0 -2px 4px rgba(128, 86, 12, 0.25);
+      border: 1px solid rgba(168, 118, 28, 0.48);
     }
     .medal-slot.is-unlocked.is-tier-platinum .medal-disc {
-      background: conic-gradient(from 30deg, #8c78d4, #ffffff, #5d47a6, #d9cff9, #f7f4ff, #4c378f, #8c78d4);
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.6), 0 0 20px rgba(193, 168, 255, 0.3), inset 0 2px 2px rgba(255, 255, 255, 0.92), inset 0 -3px 6px rgba(58, 38, 120, 0.52);
-      border: 1.5px solid #4f3a96;
+      background: linear-gradient(145deg, #faf8ff 0%, #cbc0ed 52%, #8470c4 100%);
+      box-shadow: 0 8px 20px rgba(25, 24, 21, 0.18), 0 0 14px rgba(136, 115, 201, 0.22), inset 0 1px 2px rgba(255, 255, 255, 0.92), inset 0 -2px 4px rgba(78, 56, 142, 0.26);
+      border: 1px solid rgba(114, 92, 184, 0.45);
+    }
+    html[data-theme="dark"] .medal-slot.is-unlocked .medal-disc {
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.48), inset 0 1px 2px rgba(255, 255, 255, 0.55);
     }
     .medal-inner-ring {
-      width: 62px;
-      height: 62px;
+      width: 54px;
+      height: 54px;
       border-radius: 9999px;
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 1.5px solid rgba(255, 255, 255, 0.45);
-      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.32), inset 0 -1px 2px rgba(255, 255, 255, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.58);
+      box-shadow: inset 0 1px 4px rgba(25, 24, 21, 0.14);
       position: relative;
       z-index: 1;
     }
     .medal-slot.is-unlocked.is-tier-bronze .medal-inner-ring {
-      background: radial-gradient(circle at 32% 28%, #f2bf92 0%, #b56536 58%, #6e3313 100%);
+      background: radial-gradient(circle at 32% 28%, #f3d7be 0%, #c98658 72%, #a66236 100%);
     }
     .medal-slot.is-unlocked.is-tier-silver .medal-inner-ring {
-      background: radial-gradient(circle at 32% 28%, #ffffff 0%, #b5c3d1 58%, #66788a 100%);
+      background: radial-gradient(circle at 32% 28%, #ffffff 0%, #cdd7e3 72%, #9aadc0 100%);
     }
     .medal-slot.is-unlocked.is-tier-gold .medal-inner-ring {
-      background: radial-gradient(circle at 32% 28%, #fff4bd 0%, #d49a2a 58%, #8a5607 100%);
+      background: radial-gradient(circle at 32% 28%, #fff7d6 0%, #e1bd62 70%, #be8d2a 100%);
     }
     .medal-slot.is-unlocked.is-tier-platinum .medal-inner-ring {
-      background: radial-gradient(circle at 32% 28%, #ffffff 0%, #b4a2eb 56%, #59439e 100%);
+      background: radial-gradient(circle at 32% 28%, #ffffff 0%, #d2c8f0 70%, #9884d4 100%);
     }
     .medal-icon {
-      font-size: 1.95rem;
+      font-size: 1.72rem;
       line-height: 1;
-      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+      filter: drop-shadow(0 1px 2px rgba(25, 24, 21, 0.2));
     }
     .medal-shine {
       position: absolute;
       top: -20%;
       left: 0;
-      width: 44%;
+      width: 42%;
       height: 140%;
       background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.72), transparent);
       transform: translateX(-140%) rotate(22deg);
@@ -2110,32 +2126,37 @@
       animation: medalGlint 0.72s ease-out forwards;
     }
     .medal-slot.is-locked .medal-disc {
-      background: radial-gradient(circle at 50% 60%, rgba(7, 20, 16, 0.92), rgba(16, 40, 33, 0.72));
-      border: 1.5px dashed rgba(218, 185, 118, 0.3);
-      box-shadow: inset 0 6px 14px rgba(0, 0, 0, 0.68), 0 1px 0 rgba(255, 255, 255, 0.08);
+      background: rgba(25, 24, 21, 0.045);
+      border: 1px dashed var(--border);
+      box-shadow: inset 0 3px 8px rgba(25, 24, 21, 0.09);
+    }
+    html[data-theme="dark"] .medal-slot.is-locked .medal-disc {
+      background: rgba(0, 0, 0, 0.34);
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.55);
     }
     .medal-slot.is-locked .medal-inner-ring {
-      border-color: rgba(255, 255, 255, 0.08);
+      border-color: transparent;
       box-shadow: none;
     }
     .medal-slot.is-locked .medal-icon {
-      opacity: 0.26;
+      opacity: 0.28;
       filter: grayscale(1);
     }
     .medal-lock-pip {
       position: absolute;
-      bottom: -4px;
+      bottom: -3px;
       right: -2px;
-      width: 24px;
-      height: 24px;
+      width: 20px;
+      height: 20px;
       border-radius: 9999px;
-      background: linear-gradient(145deg, #3b2d1d, #1f170f);
-      border: 1px solid rgba(218, 185, 118, 0.45);
+      background: var(--card);
+      border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.68rem;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.55);
+      font-size: 0.6rem;
+      box-shadow: var(--m3-elev-1);
       z-index: 3;
     }
     .medal-plaque {
@@ -2144,53 +2165,47 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.38rem;
-      padding: 0.65rem 0.78rem 0.6rem;
-      border-radius: 0.65rem;
+      gap: 0.36rem;
+      padding: 0.7rem 0.8rem 0.65rem;
+      border-radius: 0.9rem;
       position: relative;
     }
     .medal-slot.is-unlocked .medal-plaque {
-      background: linear-gradient(180deg, #f6ebd1 0%, #e5cf9b 100%);
-      color: #26190a;
-      border: 1px solid #b48d44;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 252, 240, 0.85);
+      background: var(--card);
+      color: var(--foreground);
+      border: 1px solid var(--card-border);
+      border-top: 2.5px solid #c9942a;
+      box-shadow: var(--m3-elev-1);
     }
-    .medal-slot.is-unlocked .medal-plaque::before,
-    .medal-slot.is-unlocked .medal-plaque::after {
-      content: "";
-      position: absolute;
-      top: 6px;
-      width: 4px;
-      height: 4px;
-      border-radius: 9999px;
-      background: radial-gradient(circle at 35% 35%, #fff8dc, #8f6b24);
-      box-shadow: 0 0 1px rgba(0, 0, 0, 0.55);
-    }
-    .medal-slot.is-unlocked .medal-plaque::before { left: 6px; }
-    .medal-slot.is-unlocked .medal-plaque::after { right: 6px; }
-    .medal-slot.is-unlocked.is-tier-silver .medal-plaque {
-      background: linear-gradient(180deg, #f3f6fa 0%, #d5dee8 100%);
-      border-color: #8ea0b5;
-      color: #162230;
-    }
-    .medal-slot.is-unlocked.is-tier-platinum .medal-plaque {
-      background: linear-gradient(180deg, #f8f6ff 0%, #dcd4f2 100%);
-      border-color: #9e8fd1;
-      color: #1d1533;
-    }
+    .medal-slot.is-unlocked.is-tier-bronze .medal-plaque { border-top-color: #c47c4b; }
+    .medal-slot.is-unlocked.is-tier-silver .medal-plaque { border-top-color: #7b93ad; }
+    .medal-slot.is-unlocked.is-tier-gold .medal-plaque { border-top-color: #c9942a; }
+    .medal-slot.is-unlocked.is-tier-platinum .medal-plaque { border-top-color: #8873c9; }
     .medal-slot.is-locked .medal-plaque {
-      background: rgba(8, 22, 18, 0.62);
-      color: #d8e5df;
-      border: 1px solid rgba(218, 185, 118, 0.22);
-      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.4);
+      background: rgba(255, 255, 255, 0.45);
+      color: var(--foreground);
+      border: 1px dashed var(--border);
+      box-shadow: none;
+      opacity: 0.78;
+    }
+    html[data-theme="dark"] .medal-slot.is-locked .medal-plaque {
+      background: rgba(255, 255, 255, 0.025);
     }
     .medal-tier-label {
       font-size: 0.64rem;
       font-weight: 800;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      opacity: 0.78;
+      color: var(--muted-foreground);
     }
+    .medal-slot.is-unlocked.is-tier-bronze .medal-tier-label { color: #a86238; }
+    .medal-slot.is-unlocked.is-tier-silver .medal-tier-label { color: #546e8a; }
+    .medal-slot.is-unlocked.is-tier-gold .medal-tier-label { color: #9e7114; }
+    .medal-slot.is-unlocked.is-tier-platinum .medal-tier-label { color: #6649b8; }
+    html[data-theme="dark"] .medal-slot.is-unlocked.is-tier-bronze .medal-tier-label { color: #eab28c; }
+    html[data-theme="dark"] .medal-slot.is-unlocked.is-tier-silver .medal-tier-label { color: #a8bfd6; }
+    html[data-theme="dark"] .medal-slot.is-unlocked.is-tier-gold .medal-tier-label { color: #f4c15d; }
+    html[data-theme="dark"] .medal-slot.is-unlocked.is-tier-platinum .medal-tier-label { color: #c1a8ff; }
     .medal-title {
       font-family: var(--font-display);
       font-size: 0.88rem;
@@ -2202,18 +2217,15 @@
       font-size: 0.72rem;
       line-height: 1.38;
       margin: 0;
-      opacity: 0.85;
+      color: var(--muted-foreground);
     }
     .medal-footer {
       margin-top: 0.2rem;
       padding-top: 0.35rem;
-      border-top: 1px solid rgba(0, 0, 0, 0.12);
+      border-top: 1px solid var(--card-border);
       display: flex;
       flex-direction: column;
       gap: 0.28rem;
-    }
-    .medal-slot.is-locked .medal-footer {
-      border-top-color: rgba(255, 255, 255, 0.1);
     }
     .medal-meta-row {
       display: flex;
@@ -2222,18 +2234,19 @@
       gap: 0.35rem;
       font-size: 0.69rem;
       font-weight: 700;
+      color: var(--muted-foreground);
     }
     .medal-progress-track {
       width: 100%;
-      height: 5px;
+      height: 3px;
       border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.14);
+      background: var(--secondary-high);
       overflow: hidden;
     }
     .medal-progress-fill {
       height: 100%;
       border-radius: 9999px;
-      background: linear-gradient(90deg, #72d6b3, #f4c15d);
+      background: var(--primary);
     }
   </style>
 </head>
@@ -17605,9 +17618,7 @@
             <div class="vitrina-brass-inlay">
               <div class="vitrina-velvet">
                 <div class="vitrina-cabinet-banner">
-                  <span>✦</span>
-                  <span>Salón de Honor · ${unlockedCount} / ${BADGES.length}</span>
-                  <span>✦</span>
+                  <span>Vitrina de Colección · ${unlockedCount} / ${BADGES.length}</span>
                 </div>
                 ${cabinetBodyHtml}
               </div>
