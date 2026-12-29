@@ -8472,11 +8472,11 @@
     const SPRECHEN_GRAMMAR_FILTERS = [
       { id: 'all', label: '🎲 Todos (2–12)', topicIds: null },
       { id: 'recent_24_26', label: '✨ Recientes: Cap. 24–26', topicIds: ['pronomen_akk', 'pronomen_dat', 'indefinitpronomen'] },
-      { id: 'pronomen_akk', label: '🎯 Cap. 24 · Pron. Akk', topicIds: ['pronomen_akk'] },
-      { id: 'pronomen_dat', label: '💌 Cap. 25 · Pron. Dat', topicIds: ['pronomen_dat'] },
-      { id: 'indefinitpronomen', label: '🧩 Cap. 26 · Indefinit', topicIds: ['indefinitpronomen'] },
-      { id: 'artikel_27', label: '📷 Cap. 27 · Zoom (ein/der)', topicIds: ['artikel_27'] },
-      { id: 'artikel_28', label: '🧳 Cap. 28 · Espejo (ein/kein)', topicIds: ['artikel_28'] },
+      { id: 'pronomen_akk', label: '🎯 Pronomen · Akk', topicIds: ['pronomen_akk'] },
+      { id: 'pronomen_dat', label: '💌 Pronomen · Dat', topicIds: ['pronomen_dat'] },
+      { id: 'indefinitpronomen', label: '🧩 Indefinitpronomen', topicIds: ['indefinitpronomen'] },
+      { id: 'artikel_27', label: '📷 Zoom: ein / der', topicIds: ['artikel_27'] },
+      { id: 'artikel_28', label: '🧳 Espejo: ein / kein', topicIds: ['artikel_28'] },
       { id: 'dativ_pronomen', label: '🎁 Dativ & Casos', topicIds: ['dativ_pronomen', 'akkusativ'] },
       { id: 'modalverben', label: '⭐ Modales & Negación', topicIds: ['modalverben', 'negation'] },
       { id: 'perfekt', label: '⏪ Perfekt & Separables', topicIds: ['perfekt', 'imperativ_trennbar'] }
@@ -9935,7 +9935,7 @@
       },
       {
         id: 'pronomen_akk',
-        title: '11. Pronomen · Akkusativ (Cap. 24)',
+        title: '11. Pronomen · Akkusativ',
         shortTitle: 'Pron. Akkusativ',
         icon: '🎯',
         isCore: true,
@@ -9973,7 +9973,7 @@
       },
       {
         id: 'pronomen_dat',
-        title: '12. Pronomen · Dativ (Cap. 25)',
+        title: '12. Pronomen · Dativ',
         shortTitle: 'Pron. Dativ',
         icon: '💌',
         isCore: true,
@@ -10011,7 +10011,7 @@
       },
       {
         id: 'indefinitpronomen',
-        title: '13. Indefinitpronomen (Cap. 26)',
+        title: '13. Indefinitpronomen',
         shortTitle: 'Indefinitpron.',
         icon: '🧩',
         isCore: true,
@@ -10049,7 +10049,7 @@
       },
       {
         id: 'artikel_27',
-        title: '14. Definiter & Indefiniter Artikel (Cap. 27)',
+        title: '14. Definiter & Indefiniter Artikel',
         shortTitle: 'Zoom: ein / der',
         icon: '📷',
         isCore: false,
@@ -10062,13 +10062,13 @@
         ],
         tabs: [
           { id: 'art27_zoom', label: '📷 Die Zoom-Kamera (18)' },
-          { id: 'art27_resumen', label: '📊 Resumen Cap. 27' }
+          { id: 'art27_resumen', label: '📊 Resumen' }
         ],
         alltag: ARTIKEL_27_28_ZOOM
       },
       {
         id: 'artikel_28',
-        title: '15. Indefiniter & Negativartikel (Cap. 28)',
+        title: '15. Indefiniter & Negativartikel',
         shortTitle: 'Espejo: ein / kein',
         icon: '🧳',
         isCore: false,
@@ -10082,7 +10082,7 @@
         tabs: [
           { id: 'art28_koffer', label: '🧳 Koffer-Check (10)' },
           { id: 'art28_doch', label: '🎭 Das ist doch kein...! (8)' },
-          { id: 'art28_resumen', label: '📊 Resumen Cap. 28' }
+          { id: 'art28_resumen', label: '📊 Resumen' }
         ],
         alltag: [
           ...ARTIKEL_27_28_KOFFER,
@@ -18812,7 +18812,7 @@
           ${state.art27DrawerOpen ? `
             <div id="art27-drawer" class="eintag-drawer space-y-2.5 anim-pop" role="dialog" aria-label="Spickzettel de Artículos Caps. 27–28">
               <div class="flex items-center justify-between gap-2">
-                <div class="text-xs font-bold">📘 Spickzettel · Artículos (Caps. 27–28)</div>
+                <div class="text-xs font-bold">📘 Spickzettel · Artículos</div>
                 <button type="button" id="btn-art27-drawer-close"
                   class="px-2 py-0.5 rounded-lg bg-[var(--secondary)] border border-[var(--border)] text-xs font-bold cursor-pointer" aria-label="Cerrar">
                   ✕
@@ -18821,11 +18821,11 @@
               <div class="grid grid-cols-2 gap-1.5">
                 <button type="button" data-art27-drawer-tab="zoom"
                   class="p-1.5 rounded-lg border text-xs font-bold cursor-pointer transition ${tab === 'zoom' ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--secondary)] border-[var(--border)]'}">
-                  📷 Zoom (Cap. 27)
+                  📷 Zoom (ein / der)
                 </button>
                 <button type="button" data-art27-drawer-tab="espejo"
                   class="p-1.5 rounded-lg border text-xs font-bold cursor-pointer transition ${tab === 'espejo' ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--secondary)] border-[var(--border)]'}">
-                  🪞 Espejo (Cap. 28)
+                  🪞 Espejo (ein / kein)
                 </button>
               </div>
               ${tab === 'zoom' ? `
@@ -18966,9 +18966,9 @@
       const canSubmit = !resolved && state.art27Sel1 !== null && state.art27Sel2 !== null;
 
       const metaMap = {
-        art27_zoom: { title: '📷 Die Zoom-Kamera (Cap. 27)', desc: '1.ª mención / general (ein/eine/einen/---) → 2.ª mención / zoom (der/die/das/den/die).', nextTab: 'art27_resumen', nextLabel: '📊 Ver resumen Cap. 27' },
-        art28_koffer: { title: '🧳 Koffer-Check en Alemania (Cap. 28)', desc: 'Milo revisa tu cuarto y mochila con sein, haben y brauchen (✓ afirmativo / ✗ negativo).', nextTab: 'art28_doch', nextLabel: 'Ir a Das ist doch kein...! →' },
-        art28_doch: { title: '🎭 Das ist doch kein...! (Modo Dúo)', desc: 'Para jugar en clase con el profe: Milo adivina mal y vos lo corregís.', nextTab: 'art28_resumen', nextLabel: '📊 Ver resumen Cap. 28' }
+        art27_zoom: { title: '📷 Die Zoom-Kamera', desc: '1.ª mención / general (ein/eine/einen/---) → 2.ª mención / zoom (der/die/das/den/die).', nextTab: 'art27_resumen', nextLabel: '📊 Ver resumen' },
+        art28_koffer: { title: '🧳 Koffer-Check en Alemania', desc: 'Milo revisa tu cuarto y mochila con sein, haben y brauchen (✓ afirmativo / ✗ negativo).', nextTab: 'art28_doch', nextLabel: 'Ir a Das ist doch kein...! →' },
+        art28_doch: { title: '🎭 Das ist doch kein...! (Modo Dúo)', desc: 'Para jugar en clase con el profe: Milo adivina mal y vos lo corregís.', nextTab: 'art28_resumen', nextLabel: '📊 Ver resumen' }
       };
       const meta = metaMap[tabId] || metaMap.art27_zoom;
 
@@ -19209,15 +19209,15 @@
           <button type="button" data-art27-jump="art27_zoom" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-bold cursor-pointer">Practicar →</button>
         </div>
         <div class="art27-summary-card">
-          <div class="text-xs font-bold text-[var(--primary)]">🎯 Total Cap. 27</div>
+          <div class="text-xs font-bold text-[var(--primary)]">🎯 Total del bloque</div>
           <div class="text-lg font-bold tabular-nums">${totalDone} / ${allCards.length}</div>
           <div class="text-xs text-[var(--muted-foreground)]">${firstTryTotal} resueltas sin error</div>
         </div>
         <div class="art27-summary-card">
-          <div class="text-xs font-bold text-[var(--primary)]">🧳 Siguiente capítulo</div>
-          <div class="text-sm font-bold">15. Indefiniter &amp; Negativartikel</div>
-          <div class="text-xs text-[var(--muted-foreground)]">Espejo ein- / kein- (Cap. 28)</div>
-          <button type="button" data-art27-topic="artikel_28" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-bold cursor-pointer">Ir al Cap. 28 →</button>
+          <div class="text-xs font-bold text-[var(--primary)]">🧳 Siguiente tema</div>
+          <div class="text-sm font-bold">Indefiniter &amp; Negativartikel</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Espejo ein- / kein-</div>
+          <button type="button" data-art27-topic="artikel_28" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-bold cursor-pointer">Ir a Negativartikel →</button>
         </div>
       ` : `
         <div class="art27-summary-card">
@@ -19234,9 +19234,9 @@
         </div>
         <div class="art27-summary-card">
           <div class="text-xs font-bold text-[var(--primary)]">📷 Repasar anterior</div>
-          <div class="text-sm font-bold">14. Definiter &amp; Indefiniter Artikel</div>
-          <div class="text-xs text-[var(--muted-foreground)]">Zoom ein- / der- (Cap. 27)</div>
-          <button type="button" data-art27-topic="artikel_27" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-bold cursor-pointer">← Ir al Cap. 27</button>
+          <div class="text-sm font-bold">Definiter &amp; Indefiniter Artikel</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Zoom ein- / der-</div>
+          <button type="button" data-art27-topic="artikel_27" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-bold cursor-pointer">← Ir a Zoom: ein / der</button>
         </div>
       `;
 
@@ -19247,7 +19247,7 @@
               <div class="flex items-center gap-3 min-w-0">
                 ${renderMiloSvg(totalDone > 0 && weakest.count === 0 ? 'celebrate' : 'happy', 56)}
                 <div class="min-w-0">
-                  <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">${isCap27 ? 'Resumen Cap. 27 · Solo Nom. y Akk.' : 'Resumen Cap. 28 · Solo Nom. y Akk.'}</div>
+                  <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">${isCap27 ? 'Definiter &amp; Indefiniter Artikel · Solo Nom. y Akk.' : 'Indefiniter &amp; Negativartikel · Solo Nom. y Akk.'}</div>
                   <h2 class="text-lg sm:text-xl font-bold mt-0.5">${isCap27 ? '📊 Tu balance de Die Zoom-Kamera' : '📊 Tu balance de Kein-Check'}</h2>
                   <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">${escapeHtml(miloSummaryMsg)}</p>
                 </div>
@@ -19279,7 +19279,7 @@
             <div class="flex flex-wrap items-center gap-2 pt-1">
               <button type="button" id="btn-art27-reset"
                 class="px-3.5 py-2 rounded-xl bg-[var(--secondary)] border border-[var(--border)] text-xs font-bold cursor-pointer">
-                ${isCap27 ? '↺ Reiniciar Cap. 27' : '↺ Reiniciar Cap. 28'}
+                ↺ Reiniciar práctica
               </button>
             </div>
           </section>
