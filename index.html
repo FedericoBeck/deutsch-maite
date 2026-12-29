@@ -2106,13 +2106,14 @@
     }
     .pettag-disc {
       position: relative;
-      width: 138px;
-      height: 138px;
+      width: 146px;
+      height: 146px;
       border-radius: 9999px;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 8px;
+      box-sizing: border-box;
       overflow: hidden;
       transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
@@ -2178,8 +2179,10 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.16rem;
-      padding: 0.45rem 0.5rem;
+      text-align: center;
+      gap: 0.18rem;
+      padding: 0.6rem 0.85rem;
+      box-sizing: border-box;
       position: relative;
       z-index: 1;
     }
@@ -2187,58 +2190,67 @@
       border-color: rgba(128, 128, 128, 0.16);
       box-shadow: none;
     }
-    .pettag-icon {
-      font-size: 1.25rem;
+    .pettag-owner {
+      display: block;
+      width: 100%;
+      text-align: center;
+      font-size: 0.56rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0.62;
       line-height: 1;
     }
+    .pettag-icon {
+      display: block;
+      font-size: 1.45rem;
+      line-height: 1;
+      margin: 0.06rem 0;
+    }
     .medal-slot.is-locked .pettag-icon {
-      opacity: 0.32;
+      opacity: 0.3;
       filter: grayscale(1);
     }
-    .pettag-tier {
-      font-size: 0.54rem;
-      font-weight: 800;
-      letter-spacing: 0.13em;
-      text-transform: uppercase;
-      opacity: 0.68;
-    }
     .pettag-name {
+      display: block;
+      width: 100%;
+      text-align: center;
       font-family: var(--font-display);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 800;
       line-height: 1.15;
-      letter-spacing: 0.01em;
       margin: 0;
-      max-width: 100%;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+      overflow-wrap: break-word;
       text-shadow: 0 1px 0 rgba(255, 255, 255, 0.42);
     }
     .medal-slot.is-locked .pettag-name {
       text-shadow: none;
-      opacity: 0.68;
+      opacity: 0.72;
     }
     .pettag-rule {
-      width: 26px;
+      display: block;
+      width: 24px;
       height: 1px;
       background: currentColor;
-      opacity: 0.25;
-      margin: 0.08rem 0;
+      opacity: 0.24;
+      margin: 0.08rem auto;
     }
-    .pettag-phone {
-      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.6rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      opacity: 0.82;
-      white-space: nowrap;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.38);
+    .pettag-stamp {
+      display: block;
+      width: 100%;
+      text-align: center;
+      font-size: 0.58rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.78;
+      line-height: 1;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.36);
     }
-    .medal-slot.is-locked .pettag-phone {
+    .medal-slot.is-locked .pettag-stamp {
       text-shadow: none;
-      opacity: 0.55;
+      opacity: 0.65;
+      letter-spacing: 0.08em;
     }
     .medal-shine {
       position: absolute;
@@ -2258,8 +2270,9 @@
     }
     .medal-lock-pip {
       position: absolute;
-      bottom: 4px;
-      right: 12px;
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%);
       width: 22px;
       height: 22px;
       border-radius: 9999px;
@@ -17587,7 +17600,6 @@
               const tierKey = BADGE_TIERS[b.tier] ? b.tier : 'bronze';
               const tier = BADGE_TIERS[tierKey];
               const isFresh = state.recentUnlockedBadges.includes(b.id);
-              const badgeNum = String(BADGES.indexOf(b) + 1).padStart(2, '0');
               return `
                 <article class="medal-slot ${isUnlocked ? 'is-unlocked' : 'is-locked'} is-tier-${tierKey}"${isUnlocked ? ' data-medal-shine="1" title="Tocá para mover y brillar la chapita"' : ''}>
                   ${isFresh ? '<span class="medal-new-seal">¡Nueva!</span>' : ''}
@@ -17598,11 +17610,11 @@
                       <div class="pettag-ear"><span class="pettag-hole"></span></div>
                       <div class="pettag-disc">
                         <div class="pettag-inner">
+                          <span class="pettag-owner">MAITE</span>
                           <span class="pettag-icon">${b.icon}</span>
-                          <span class="pettag-tier">${escapeHtml(tier.label)}</span>
                           <h3 class="pettag-name">${escapeHtml(b.title)}</h3>
                           <span class="pettag-rule"></span>
-                          <span class="pettag-phone tabular-nums">${isUnlocked ? `☎ +49 30 · ${badgeNum}-${String(BADGES.length).padStart(2, '0')}` : `☎ +49 30 · ${badgeNum}-··`}</span>
+                          <span class="pettag-stamp tabular-nums">${isUnlocked ? escapeHtml(tier.label) : `${clamped} / ${b.goal}`}</span>
                         </div>
                         ${isUnlocked ? '<span class="medal-shine"></span>' : ''}
                       </div>
